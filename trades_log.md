@@ -89276,3 +89276,113 @@ none showing a fresh breakout. All 7 rejected with evidence.
   "git_push": "pending"
 }
 ```
+
+---
+
+### 2026-11-28T21:37Z — Crypto 24/7 Scan (§21, AUTONOMOUS_EXECUTE)
+
+**STEP 0:** CLAUDE.md §14 Mode B AUTONOMOUS_EXECUTE Authority confirmed Status: ACTIVE. No kill
+phrase ("STOP AUTONOMOUS EXECUTION"/"PAUSE AUTONOMOUS TRADING") found in recent history. Full live
+order authority in force, no dry-run hold.
+
+**Robinhood MCP connectivity:** fully reachable this cycle (`get_accounts`, `get_crypto_positions`
+both succeeded cleanly on the first attempt after reloading the deferred tool schemas).
+
+**Positions:** `get_crypto_positions` (rhs_account_number 748688058) → `[]`. Crypto desk flat, 0 of
+2 concurrent-position-cap slots used. No existing positions to manage this cycle — breakeven/
+trailing/peak-retracement/time-stop checks and the per-cycle stop-audit are all N/A (nothing open
+to audit).
+
+**Circuit breakers:** same-day 2-stop-out cross-mode cooldown — still at 1 (LINK, from earlier
+today), below the 2-threshold, not active. Market-shock pause (SPY/QQQ >1.5% single-cycle move) —
+inapplicable, Saturday, equities closed. Portfolio heat cap — $0 committed across every mode,
+6%-of-equity cap fully open, moot this cycle (no new entry attempted against it).
+
+**Near-miss queue (§21):** read `near_miss_queue.md`'s "Current queue — Crypto (§21)" table —
+empty (AAVE was the last entry, removed 2026-11-28T03:37Z as invalidated; no candidate queued
+since). Reassessed: 0, cleared: 0, still-near-miss: 0, invalidated: 0, ineligible: 0, expired: 0.
+No file change this cycle.
+
+**Data sourcing this cycle — TradingView attempted per protocol (state recorded AVAILABLE from
+earlier today), hit quota mid-pipeline, correctly routed to Kraken for the rest:**
+- `should_attempt_tradingview()` returned `True` (today's state: AVAILABLE, 3 prior successful
+  attempts earlier this UTC day). Per protocol, attempted the real Stage A batch call rather than
+  continuing the session's earlier informal skip-on-warning heuristic.
+- **Stage A** (`mcp-tv-get-symbol-data-batch`, all 8 pairs): succeeded. Every pair read
+  `MARating_1h: StrongSell` and `MARating_4h: StrongSell`, RSI(4h) 34.9-47.4, RSI(1h) 29.8-39.3,
+  MACD below signal on 1h for all 8 — confirming the broad bearish tone carried over from the
+  20:37Z cycle. `usage_notice` again warned <10% of daily quota remained (same warning seen
+  repeatedly all session).
+- **Stage B** (`mcp-tv-get-ohlcv`): first 4 calls (BTC 4h/1h, ETH 4h/1h) all failed with
+  `TOOL_QUOTA_EXCEEDED` ("daily usage limit... 10-minute MCP cooldown enabled"). Recorded
+  `record_tradingview_result(success=False, quota_error=True)` immediately — state now
+  `EXHAUSTED` for 2026-11-28. Per protocol, did not retry TradingView again this cycle; routed
+  every pair to the Kraken fallback for Stage B instead.
+- **Kraken fallback** (`dev_scanner/kraken_fallback.py`): all 8 pairs' 1h bars required a fresh
+  fetch (`status: "OK"`, 988 completed bars each, last bar t=1795896000); all 8 pairs' 4h bars
+  were still cache-fresh from the 20:37Z cycle (no new 4h candle has rolled since, last bar
+  t=1795881600, 787 bars) — no network call needed for 4h. No `UNSUPPORTED_PAIR`/`FETCH_ERROR`/
+  `DATA_BLOCKED` on any pair — full, clean coverage from Kraken for every pair that needed it.
+  `calls_made_this_cycle` (TradingView attempts only): **5** (1 Stage A success + 4 Stage B
+  quota-exceeded failures).
+
+**Full-allowlist screen — structure computed via `tv_structure.py` (EMA9/20, RSI14, MACD, ATR14,
+`swing_points`) on the Kraken/cache-sourced completed bars for all 8 pairs, both timeframes:**
+
+| Pair | 1h EMA9/20 | 1h RSI14 | 1h vs swing | 4h EMA9/20 | 4h RSI14 | 4h vs swing | Label |
+|---|---|---|---|---|---|---|---|
+| BTC | 59360/59527 (bearish) | 38.0 | inside range | 59779/60044 (bearish) | 34.9 | inside range | Rejected — item 3 (Trend/State bearish both TF), item 7 (no breakout either TF) |
+| ETH | 1647/1653 (bearish) | 38.7 | inside range | 1663/1675 (bearish) | 35.2 | inside range | Rejected — item 3, item 7 |
+| SOL | 70.56/70.88 (bearish) | 34.3 | inside range | 71.16/71.14 (flat/bearish) | 47.4 | inside range | Rejected — item 3, item 7 |
+| XRP | 0.9384/0.9414 (bearish) | 38.0 | inside range | 0.9452/0.9451 (flat) | 43.2 | inside range | Rejected — item 3, item 7 |
+| LINK | 9.097/9.159 (bearish) | 32.0 | inside range | 9.194/9.176 (flat) | 41.2 | **below 4h swing low** (continuing breakdown) | Rejected — item 3 (bearish), no bullish instrument for this read |
+| AAVE | 92.45/93.12 (bearish) | 20.8 | inside range | 93.67/94.42 (bearish) | 35.3 | **below 4h swing low** (continuing breakdown) | Rejected — item 3, no bullish instrument |
+| HBAR | 0.0524/0.0528 (bearish) | 29.7 | inside range | 0.0532/0.0531 (flat) | 38.9 | **below 4h swing low** (continuing breakdown) | Rejected — item 3, no bullish instrument |
+| AVAX | 6.453/6.497 (bearish) | 27.6 | inside range | 6.539/6.584 (bearish) | 36.9 | **below 4h swing low** (continuing breakdown) | Rejected — item 3, no bullish instrument |
+
+No pair shows `current_above_prior_swing_high: True` on either timeframe — zero bullish 4H setups,
+zero 1H triggers, across the full allowlist. The LINK/AAVE/HBAR/AVAX 4H structural breakdown first
+confirmed at 16:37Z (HBAR/AVAX) and broadened through 20:37Z (all 4) persists unchanged this
+cycle — still bearish, still not actionable under §21's spot-only, long-only instrument rule (no
+inverse crypto instrument exists on this allowlist). BTC/ETH/SOL/XRP remain inside their own 4h
+range (not below swing low), but all four are bearish-aligned (EMA9<EMA20) with no breakout either
+direction.
+
+**Coverage:** universe_size 8, triaged 8 (Stage A), full_gate_evaluated 8 (Stage B/Kraken +
+`tv_structure.py` computation for every pair), rejected_with_evidence 8, not_evaluated 0,
+tool_failures 0.
+
+**Outcome: OBSERVE, no trade.** No candidate clears item 3 (Trend/State/Momentum) or item 7 (4H
+setup + 1H trigger) in the bullish direction §21 can actually act on. No order placed. No chat
+report warranted (routine no-trade cycle, no fill/exit/breaker/DATA_BLOCKED threshold).
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-11-28T21:37:47Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 8,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 5,
+  "data_source": "tradingview (Stage A, 1 call) + kraken_fallback (Stage B, all 8 pairs, 1h fresh/4h cache-fresh)",
+  "tradingview_quota_status": "EXHAUSTED",
+  "robinhood_mcp_connectivity": "OK",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
