@@ -89386,3 +89386,85 @@ report warranted (routine no-trade cycle, no fill/exit/breaker/DATA_BLOCKED thre
   "git_push": "pending"
 }
 ```
+
+---
+
+### 2026-11-28T22:37Z — Crypto 24/7 Scan (§21, AUTONOMOUS_EXECUTE)
+
+**STEP 0:** §14 Status: ACTIVE confirmed. No kill phrase found. Full live order authority, no
+dry-run hold.
+
+**Robinhood MCP connectivity:** OK — `get_accounts`/`get_crypto_positions` both succeeded cleanly.
+
+**Positions:** 0 of 2 concurrent-position-cap slots used (`get_crypto_positions` → `[]`). Nothing
+open to manage; stop-audit N/A.
+
+**Circuit breakers:** same-day 2-stop-out cooldown still at 1 (LINK), not active. Market-shock
+pause inapplicable (Saturday, equities closed). Portfolio heat cap: $0 committed, moot.
+
+**Near-miss queue (§21):** empty (unchanged since AAVE's removal at 03:37Z). Reassessed 0,
+cleared 0, still-near-miss 0, invalidated 0, ineligible 0, expired 0. No file change.
+
+**Data sourcing:** `should_attempt_tradingview()` → `False` (state recorded EXHAUSTED for
+2026-11-28 from the prior 21:37Z cycle's `TOOL_QUOTA_EXCEEDED`). Per protocol, skipped TradingView
+entirely this cycle — no call spent re-discovering an already-known-dead quota. Routed straight to
+Kraken fallback for all 8 pairs: 1h required a fresh fetch for every pair (`status: "OK"`, 989
+completed bars each, last bar t=1795899600); 4h remained cache-fresh from the 20:37Z cycle (no new
+4h candle since, 787 bars, last bar t=1795881600) — no network call needed. No `UNSUPPORTED_PAIR`/
+`FETCH_ERROR`/`DATA_BLOCKED` on any pair. `calls_made_this_cycle` (TradingView): **0**.
+
+**Full-allowlist screen** (`tv_structure.py` — EMA9/20, RSI14, MACD, `swing_points` on the
+Kraken/cache-sourced completed bars):
+
+| Pair | 1h EMA9/20 | 1h RSI14 | 1h vs swing | 4h vs swing | Label |
+|---|---|---|---|---|---|
+| BTC | 59337/59500 (bearish) | 34.3 | inside range | inside range | Rejected — item 3, item 7 |
+| ETH | 1646/1652 (bearish) | 35.5 | inside range | inside range | Rejected — item 3, item 7 |
+| SOL | 70.50/70.82 (bearish) | 34.5 | inside range | inside range | Rejected — item 3, item 7 |
+| XRP | 0.9381/0.9410 (bearish) | 39.2 | inside range | inside range | Rejected — item 3, item 7 |
+| LINK | 9.085/9.147 (bearish) | 26.1 | inside range | **below 4h swing low** (persisting) | Rejected — item 3, no bullish instrument |
+| AAVE | 92.27/92.97 (bearish) | 15.3 | **below 1h swing low** (new this cycle) | **below 4h swing low** (persisting) | Rejected — item 3, no bullish instrument |
+| HBAR | 0.0523/0.0527 (bearish) | 21.5 | inside range | **below 4h swing low** (persisting) | Rejected — item 3, no bullish instrument |
+| AVAX | 6.448/6.490 (bearish) | 22.1 | inside range | **below 4h swing low** (persisting) | Rejected — item 3, no bullish instrument |
+
+AAVE newly confirmed a 1H swing-low breakdown this cycle (close $91.55 < prior 1h swing low
+$91.69, RSI14(1h) 15.28 — deeply oversold, no reclaim) on top of its already-broken 4h structure —
+the bearish breakdown is deepening on this pair, not resolving. LINK/HBAR/AVAX's 4H breakdown
+persists unchanged. No pair shows `above_prior_swing_high` on either timeframe — zero bullish
+setups across the full allowlist.
+
+**Coverage:** universe_size 8, triaged 8, full_gate_evaluated 8, rejected_with_evidence 8,
+not_evaluated 0, tool_failures 0.
+
+**Outcome: OBSERVE, no trade.** No order placed. No chat report warranted (routine no-trade cycle).
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-11-28T22:37:29Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 8,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback (TradingView skipped - quota EXHAUSTED for 2026-11-28, confirmed via should_attempt_tradingview())",
+  "tradingview_quota_status": "EXHAUSTED",
+  "robinhood_mcp_connectivity": "OK",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
