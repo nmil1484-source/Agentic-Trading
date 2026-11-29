@@ -90498,3 +90498,59 @@ OBSERVE — no qualifying candidate, but flagged: a broad, simultaneous 1H break
 
 OBSERVE — no qualifying candidate, but the broad rally flagged last cycle is continuing/strengthening. The 4h candle closes right after this cycle (~16:37Z) — evaluate that close very carefully next time.
 
+
+---
+
+## 2026-11-29T16:38Z — AUTONOMOUS (Crypto 24/7 Scan, trigger_id trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Status gate**: §14 ACTIVE. Execution-origin validated. Robinhood MCP: OK (0 positions, flat). Same-day stop-out count: 1 (LINK), below the §6 2-stop-out threshold.
+
+**Data source**: TradingView still EXHAUSTED for 2026-11-29 — no TradingView call attempted this cycle (`should_attempt_tradingview()` → False). Both 4h and 1h re-fetched directly from Kraken for all 8 pairs (not served from cache) given how much hinged on the 4h close this cycle. **The 4h candle flagged over the last two cycles has now closed** (t=1795953600).
+
+**Coverage — the 4H confirmation arrived for 5 of 8 pairs, the most substantive evaluation this session; all 5 ultimately rejected on hard evidence, not assumption.**
+
+- **BTC, ETH, SOL, XRP, AVAX**: the newly-closed 4h bar confirms `above_swing_high: true` for all five — a genuine, real 4H Location confirmation (item 3 cleared via Location alone, reinforced by strong volume on the 1h breakout bar: ETH 2.3x baseline, SOL 2.8x, XRP 3.1x, AVAX 5.3x, all well above the 1.2x floor). **1H trigger**: traced the actual 1h bar sequence for all five — a decisive breakout bar fired at t=1795957200 for every one (large, multi-x-baseline volume), followed by two bars of orderly consolidation that never closed back below the breakout launch point — a held breakout-and-retest, same pattern and same interpretation as LINK's (ultimately R:R-rejected) breakout at 08:38Z. Item 7 **clears** for all five.
+  - **BTC — rejected on item 2.** BTC is the benchmark itself, so the RS-vs-BTC path doesn't apply, and no catalyst source was reachable this cycle (TradingView quota exhausted — no retry attempted per the trigger's own instruction; no alternative news tool available in this session). Per Conflict Resolution item 4, an unverifiable required gate item is NO_TRADE, not assumed favorable. **NO_TRADE — item 2 unverifiable this cycle.**
+  - **ETH, SOL, XRP, AVAX — item 2 cleared via RS vs BTC**, computed directly from completed 1h closes over the breakout window (t=1795946400→1795964400): ETH +0.24pp, SOL +1.32pp, XRP +0.67pp, AVAX +0.87pp vs BTC's own +2.49% — modest but specific and checkable.
+  - **All four rejected on item 4 (R:R <1.5:1), using the real nearby structural resistance each actually has overhead rather than an optimistic ATR projection** (per §13.F: ATR-based targets apply only when no real structural target exists — all four have one close by):
+    - **ETH**: live ask $1677.63; nearest unbroken 4h resistance ~$1685.50 (bar 1795795200's high). Stop just below the breakout-retest low (~$1645, 1.18x ATR, structurally justified). Reward $7.87 vs risk $32.63 → **R:R ≈0.24:1.**
+    - **SOL**: live ask $72.785; nearest resistance ~$73.45 (bar 1795780800's high). Stop ~$71.40 (below the 1h consolidation). Reward $0.665 vs risk $1.385 → **R:R ≈0.48:1.**
+    - **XRP**: live ask $0.95528; nearest resistance ~$0.97643 (bar 1795780800's high). Stop at the genuinely-confirmed breakout pullback low ($0.92067, not just the latest unconfirmed bar low). Reward $0.02115 vs risk $0.03461 → **R:R ≈0.61:1.**
+    - **AVAX**: live ask $6.56049; nearest resistance ~$6.619 (bar 1795838400's high). Stop at the 1h breakout bar's own low ($6.34). Reward $0.059 vs risk $0.22049 → **R:R ≈0.27:1.**
+  - All four fail badly, not marginally — the overhead resistance from the prior multi-day range is simply too close given how far price has already run off the breakout. Same lesson as LINK's 08:38Z rejection, now confirmed across four simultaneous candidates: a confirmed 4H+1H setup is necessary but not sufficient when dense resistance sits just overhead.
+- **LINK, AAVE, HBAR**: none show `above_swing_high: true` on the newly-closed 4h bar. **Rejected — item 7 (no 4H setup).**
+
+**Near-miss queue**: no changes — every candidate that reached full evaluation failed on a quantified item (R:R math or an unverifiable gate item), not a single marginal unknown, so none qualifies as a clean near-miss. **Circuit breakers**: none active. Portfolio heat: $0 (flat). No stop-audit needed (0 positions). **Also noted**: live bid/ask spreads were unusually wide across every pair checked this cycle (~1.9%, consistent across BTC/ETH/SOL/XRP/AVAX) — this is the same spread level observed for LINK earlier in the session, so treated as a standing characteristic of this account's Market Maker Routing rather than a new, pair-specific anomaly, but it materially affects every R:R computation above (all computed off the realistic ask, not the tighter mark price).
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-11-29T16:38:13Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": {"checked": true, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 5,
+    "rejected_with_evidence": 8,
+    "not_evaluated": []
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 15,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED_2026-11-29",
+  "robinhood_mcp_connectivity": "OK",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
+
+OBSERVE — no qualifying candidate. The 4H confirmation flagged over the last two cycles arrived for BTC/ETH/SOL/XRP/AVAX, but all five were rejected on hard evidence (BTC: unverifiable catalyst/RS; the other four: R:R 0.24-0.61:1 against real nearby resistance, far short of the 1.5:1 floor). LINK/AAVE/HBAR still show no 4H setup.
+
