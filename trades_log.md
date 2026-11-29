@@ -89913,3 +89913,71 @@ checked thoroughly and correctly rejected, not a fill or a queued near-miss).
   "git_push": "pending"
 }
 ```
+
+---
+
+### 2026-11-29T05:37Z — Crypto 24/7 Scan (§21, AUTONOMOUS_EXECUTE)
+
+**STEP 0:** §14 Status: ACTIVE confirmed. No kill phrase found. Full live order authority, no
+dry-run hold.
+
+**Robinhood MCP connectivity:** OK.
+
+**Positions:** 0 of 2 concurrent-position-cap slots used. Nothing open to manage; stop-audit N/A.
+
+**Circuit breakers:** same-day 2-stop-out cooldown still at 1 (LINK), not active. Market-shock
+pause inapplicable. Portfolio heat cap: $0 committed, moot.
+
+**Near-miss queue (§21):** empty, unchanged. Reassessed 0, cleared 0, still-near-miss 0,
+invalidated 0, ineligible 0, expired 0. No file change.
+
+**Data sourcing:** `should_attempt_tradingview()` → `False` (confirmed still EXHAUSTED for
+2026-11-29). Routed straight to Kraken for all 8 pairs: 1h required a fresh fetch for every pair
+(996 completed bars each, last bar t=1795924800); 4h stayed cache-fresh (789 bars, no new 4h
+candle since t=1795910400). No failures. `calls_made_this_cycle` (TradingView): **0**.
+
+**Full-allowlist screen — LINK again prints a 1h breakout, again checked and rejected for the
+same structural reason:** LINK's 1h completed bar closed $9.13205, above its own prior 1h swing
+high ($9.12246), RSI14(1h) now 45.91 (crossed above 45 for the first time) — but volume this
+cycle is only 0.88x the baseline (no Volume confirmation), and the 4h leg is **unchanged from
+last cycle** (same last completed 4h bar, close $9.11618, still well below the 4h prior swing
+high $9.24283) — no 4H setup exists. **Rejected again — item 7**, same conclusion as the 04:38Z
+cycle; this 1h chop around the same level is not developing into a genuine dual-timeframe setup.
+XRP newly confirms a 1h swing-low breakdown ($0.93255 < prior $0.93392). AAVE/HBAR continue their
+bearish 1h/4h structure. All 8 pairs remain without a genuine 4H bullish setup.
+
+**Coverage:** universe_size 8, triaged 8, full_gate_evaluated 8, rejected_with_evidence 8,
+not_evaluated 0, tool_failures 0.
+
+**Outcome: OBSERVE, no trade.** No order placed. No chat report warranted.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-11-29T05:37:30Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 8,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback (TradingView skipped - quota EXHAUSTED for 2026-11-29)",
+  "tradingview_quota_status": "EXHAUSTED",
+  "robinhood_mcp_connectivity": "OK",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
