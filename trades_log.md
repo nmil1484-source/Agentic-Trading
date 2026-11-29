@@ -90644,3 +90644,61 @@ OBSERVE — no qualifying candidate. Consolidation just under last cycle's ident
 
 OBSERVE — no qualifying candidate. Continued range-bound consolidation under the same resistance levels; next 4h bar closes around the 20:37Z cycle.
 
+
+---
+
+## 2026-11-29T19:38Z — AUTONOMOUS (Crypto 24/7 Scan, trigger_id trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Status gate**: §14 ACTIVE. Execution-origin validated. Robinhood MCP: OK (0 positions, flat). Same-day stop-out count: 1 (LINK), below threshold.
+
+**Data source**: TradingView still EXHAUSTED for 2026-11-29. Kraken fallback — 4h bars from cache (still unchanged, last bar t=1795953600), fresh 1h bars fetched (last bar t=1795975200).
+
+**Coverage — a genuine fresh breakout this cycle (current 1h bar, not a stale one) for 6 of 8 pairs, but all fail R:R for the same structural reason.**
+
+- **BTC, ETH, SOL, AAVE, HBAR, AVAX**: all show `above_swing_high: true` on the *current* 1h bar (a fresh trigger, not a held-retest), with strong volume (2-3.5x baseline) and strong RSI (60-70). Item 3 clears easily (Location + Volume + Momentum).
+  - **BTC — rejected on item 2 again** (no catalyst/RS source reachable, TradingView still exhausted, no retry attempted).
+  - **ETH, SOL, AAVE, HBAR, AVAX — item 2 cleared via RS vs BTC** (all positive, modest).
+  - **All six rejected on item 4 (R:R).** Checked each against the nearest genuinely-unbroken 4h swing high above the live ask (not just the most recent level, which several pairs have already cleared) — in every case this rally has run straight back up into the exact supply zone that produced the preceding multi-day decline, capping reward to almost nothing:
+    - **BTC**: ask $60944.31; nearest unbroken high **$60981.8** (bar 1795680000) — reward **$37.50**, essentially zero. R:R ≈0.
+    - **ETH**: ask $1682.19; nearest unbroken high **$1685.50** — reward $3.31. R:R ≈0.
+    - **SOL**: ask $72.835; nearest unbroken high **$73.83** — reward $0.995; stop at the confirmed 1h swing low ($70.45) → risk $2.385. **R:R ≈0.42:1.**
+    - **AAVE**: ask $93.567; nearest unbroken high **$93.80** — reward $0.233; stop $91.76 → risk $1.807. **R:R ≈0.13:1.**
+    - **HBAR**: ask $0.053159; nearest unbroken high **$0.05333** — reward $0.00017, essentially zero. R:R ≈0.
+    - **AVAX**: ask $6.54367; nearest unbroken high **$6.619** — reward $0.0753; stop $6.46 → risk $0.0837. **R:R ≈0.90:1.**
+  - All six fail, several by an extreme margin — this is the same lesson as 16:38Z's rejections, now explained structurally: price broke down from this exact zone days ago, and the bounce has simply retraced back into the same overhead supply, leaving almost no room to the next real ceiling.
+- **LINK, XRP**: neither shows a fresh 1h breakout this cycle. **Rejected — item 7.**
+
+**Near-miss queue**: no changes — every evaluated candidate failed a quantified item, not a single marginal unknown. **Circuit breakers**: none active. Portfolio heat: $0 (flat). No stop-audit needed (0 positions).
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-11-29T19:38:00Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": {"checked": true, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 6,
+    "rejected_with_evidence": 8,
+    "not_evaluated": []
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 18,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED_2026-11-29",
+  "robinhood_mcp_connectivity": "OK",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
+
+OBSERVE — no qualifying candidate. A fresh, broad breakout (BTC/ETH/SOL/AAVE/HBAR/AVAX) cleared confirmation but failed R:R across the board: the rally has run straight back into the exact supply zone that caused the preceding decline, capping reward near zero for most pairs.
+
