@@ -89623,3 +89623,85 @@ not_evaluated 0, tool_failures 0.
   "git_push": "pending"
 }
 ```
+
+---
+
+### 2026-11-29T01:37Z — Crypto 24/7 Scan (§21, AUTONOMOUS_EXECUTE)
+
+**STEP 0:** §14 Status: ACTIVE confirmed. No kill phrase found. Full live order authority, no
+dry-run hold.
+
+**Robinhood MCP connectivity:** OK.
+
+**Positions:** 0 of 2 concurrent-position-cap slots used. Nothing open to manage; stop-audit N/A.
+
+**Circuit breakers:** same-day 2-stop-out cooldown still at 1 (LINK), not active. Market-shock
+pause inapplicable. Portfolio heat cap: $0 committed, moot.
+
+**Near-miss queue (§21):** empty, unchanged. Reassessed 0, cleared 0, still-near-miss 0,
+invalidated 0, ineligible 0, expired 0. No file change.
+
+**Data sourcing — mid-pipeline quota exhaustion, correctly routed to Kraken for the remainder:**
+`should_attempt_tradingview()` → `True` (state: AVAILABLE from the 00:37Z cycle). Stage A
+succeeded (all 8 pairs, still StrongSell on both timeframes). Stage B: BTC 4h and BTC 1h
+succeeded; the next call (ETH 4h) failed with `TOOL_QUOTA_EXCEEDED` — recorded
+`record_tradingview_result(success=False, quota_error=True)`, state now EXHAUSTED for
+2026-11-29. Per protocol, did not retry TradingView again this cycle; routed the remaining 7
+pairs (ETH, SOL, XRP, LINK, AAVE, HBAR, AVAX) to Kraken fallback for both timeframes — all
+succeeded (992 1h bars / 788 4h bars each, fresh fetch). BTC's own structure used the
+TradingView bars already fetched this cycle (data-reuse rule — never re-fetch a pair already
+retrieved this cycle). `calls_made_this_cycle` (TradingView): **9** (1 Stage A + 2 successful
+Stage B + 6 quota-exceeded failures).
+
+**Full-allowlist screen:**
+
+| Pair | Source | 1h EMA9/20 | 1h RSI14 | 4h EMA9/20 | 4h RSI14 | vs swing | Label |
+|---|---|---|---|---|---|---|---|
+| BTC | TradingView | 59329/59467 (bearish) | 50.1 | 59669/59976 (bearish) | 34.6 | inside range both TF | Rejected — item 3, item 7 |
+| ETH | Kraken | 1645/1650 (bearish) | 45.5 | 1659/1672 (bearish) | 37.0 | inside range | Rejected — item 3, item 7 |
+| SOL | Kraken | 70.45/70.71 (bearish) | 42.1 | 71.03/71.08 (bearish) | 45.6 | inside range | Rejected — item 3, item 7 |
+| XRP | Kraken | 0.9383/0.9404 (bearish) | 49.7 | 0.944/0.9446 (bearish) | 46.3 | inside range | Rejected — item 3, item 7 |
+| LINK | Kraken | 9.056/9.116 (bearish) | 27.9 | 9.162/9.162 (flat/bearish) | 43.4 | inside range | Rejected — item 3, item 7 |
+| AAVE | Kraken | 92.03/92.67 (bearish) | 24.2 | 93.35/94.19 (bearish) | 44.4 | inside range | Rejected — item 3, item 7 |
+| HBAR | Kraken | 0.0522/0.0526 (bearish) | 22.3 | 0.0530/0.0530 (flat) | 40.7 | inside range | Rejected — item 3, item 7 |
+| AVAX | Kraken | 6.448/6.480 (bearish) | 37.0 | 6.523/6.572 (bearish) | 42.5 | inside range | Rejected — item 3, item 7 |
+
+No pair shows `above_prior_swing_high` on either timeframe — zero bullish setups across the full
+allowlist. BTC's 1h RSI has climbed to 50.1 (from the mid-30s/40s over prior cycles) but EMA
+structure remains bearish and no breakout confirms.
+
+**Coverage:** universe_size 8, triaged 8, full_gate_evaluated 8, rejected_with_evidence 8,
+not_evaluated 0, tool_failures 0.
+
+**Outcome: OBSERVE, no trade.** No order placed. No chat report warranted.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-11-29T01:37:26Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 8,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 9,
+  "data_source": "mixed: tradingview (BTC, Stage A + Stage B) + kraken_fallback (ETH/SOL/XRP/LINK/AAVE/HBAR/AVAX, after TOOL_QUOTA_EXCEEDED)",
+  "tradingview_quota_status": "EXHAUSTED",
+  "robinhood_mcp_connectivity": "OK",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
