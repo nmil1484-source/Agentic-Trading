@@ -89538,3 +89538,88 @@ not_evaluated 0, tool_failures 0.
   "git_push": "pending"
 }
 ```
+
+---
+
+### 2026-11-29T00:37Z — Crypto 24/7 Scan (§21, AUTONOMOUS_EXECUTE)
+
+**STEP 0:** §14 Status: ACTIVE confirmed. No kill phrase found. Full live order authority, no
+dry-run hold.
+
+**Robinhood MCP connectivity:** OK.
+
+**Positions:** 0 of 2 concurrent-position-cap slots used. Nothing open to manage; stop-audit N/A.
+
+**Circuit breakers:** same-day 2-stop-out cooldown still at 1 (LINK, from 2026-11-27), not
+active. Market-shock pause inapplicable (equities closed at this hour). Portfolio heat cap: $0
+committed, moot.
+
+**Near-miss queue (§21):** empty, unchanged. Reassessed 0, cleared 0, still-near-miss 0,
+invalidated 0, ineligible 0, expired 0. No file change.
+
+**Data sourcing — new UTC day, fresh TradingView quota, full pipeline run per protocol:**
+`should_attempt_tradingview()` → `True` (UNTESTED_TODAY, 2026-11-29). Stage A
+(`mcp-tv-get-symbol-data-batch`, all 8 pairs) succeeded — recorded
+`record_tradingview_result(success=True)`. All 8 pairs still read `MARating_1h`/`MARating_4h:
+StrongSell`. Proceeded with the full Stage B pipeline (16 `mcp-tv-get-ohlcv` calls, 8 pairs × 2
+timeframes, documented `interval` strings, 60 bars each) — **all 16 succeeded**, no quota error
+this cycle. `calls_made_this_cycle`: **17** (1 Stage A + 16 Stage B).
+
+**Full-allowlist screen** (`tv_structure.py` on the real TradingView-sourced completed bars):
+
+| Pair | 1h EMA9/20 | 1h RSI14 | 1h vs swing | 4h EMA9/20 | 4h RSI14 | 4h vs swing | Label |
+|---|---|---|---|---|---|---|---|
+| BTC | 59389/59521 (bearish) | 43.2 | inside range | 59743/60039 (bearish) | 36.0 | inside range | Rejected — item 3, item 7 |
+| ETH | 1648/1652 (bearish) | 43.9 | inside range | 1661/1674 (bearish) | 37.0 | inside range | Rejected — item 3, item 7 |
+| SOL | 70.56/70.82 (bearish) | 41.2 | inside range | 71.09/71.15 (bearish) | 45.3 | inside range | Rejected — item 3, item 7 |
+| XRP | 0.9394/0.9415 (bearish) | 48.2 | inside range | 0.9448/0.9455 (bearish) | 46.1 | inside range | Rejected — item 3, item 7 |
+| LINK | 9.078/9.135 (bearish) | 29.0 | inside range | 9.172/9.172 (flat/bearish) | 43.5 | inside range (this 60-bar window) | Rejected — item 3, item 7 |
+| AAVE | 92.22/92.85 (bearish) | 31.3 | inside range | 93.42/94.28 (bearish) | 44.3 | inside range (this window) | Rejected — item 3, item 7 |
+| HBAR | 0.0523/0.0527 (bearish) | 24.6 | inside range | 0.0530/0.0531 (bearish) | 40.5 | inside range (this window) | Rejected — item 3, item 7 |
+| AVAX | 6.459/6.491 (bearish) | 34.2 | inside range | 6.532/6.581 (bearish) | 42.7 | inside range (this window) | Rejected — item 3, item 7 |
+
+**Data-source note on LINK/AAVE/HBAR/AVAX's 4H swing classification**: this cycle's 60-bar
+TradingView window computes a shallower (more recent) 4h swing low for these four than the
+Kraken-sourced, much-longer (787+ bar) window used in prior cycles this session — so this cycle's
+`swing_points()` reads price as inside-range rather than below-swing-low for these four, differing
+from the last several cycles' Kraken-based reads. **This does not change the trading conclusion**:
+EMA9<EMA20 remains bearish on both timeframes for every pair either way, and no pair shows
+`above_prior_swing_high` on either timeframe under either data source — zero bullish setups
+regardless of which swing-low classification is used. Flagged for data-source transparency, not
+acted on as a new signal.
+
+**Coverage:** universe_size 8, triaged 8, full_gate_evaluated 8, rejected_with_evidence 8,
+not_evaluated 0, tool_failures 0.
+
+**Outcome: OBSERVE, no trade.** No order placed. No chat report warranted.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-11-29T00:37:48Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 8,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 17,
+  "data_source": "tradingview (full Stage A + Stage B pipeline, new UTC day, fresh quota)",
+  "tradingview_quota_status": "AVAILABLE",
+  "robinhood_mcp_connectivity": "OK",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
