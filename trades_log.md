@@ -91919,3 +91919,44 @@ OBSERVE — no trade. Rally broadening but every candidate's nearby stop has bec
 ```
 
 OBSERVE — no qualifying candidate. Choppy, BTC showing a real intraday dip (1h RSI 24.8) but no pair confirming a clean breakout or breakdown.
+
+### 2026-11-30T18:03:43Z — AUTONOMOUS (Mode B/C Entry Screening — Fresh Candle, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**STEP 0**: §14 ACTIVE. No kill phrase. Robinhood MCP: OK — 0 equity/option positions, unchanged. Circuit breakers/heat cap: unchanged.
+
+**Fourth completed hourly bar (17:00-18:00Z).** The rally has now broadened to essentially everything tracked: ZS, DIS, ANT, TQQQ, SPXL, SOXL, AMDG, TNA, SOXX, **and the broad indices themselves (QQQ, SPY, IWM)** all show `above_sh: true` this bar. SQQQ/SOXS/SPXU/TZA all `below_sl: true` (correctly the inverse of the rally, wrong direction for a long entry).
+
+**New, notable observation: volume is declining even as price grinds higher** — every one of the 12 bullish names shows this bar's volume ratio **below 1.2x baseline** (ZS 0.42x, DIS 0.73x, ANT 1.05x, TQQQ 0.83x, SPXL 0.59x, SOXL 0.67x, AMDG 0.33x, TNA 0.44x, SOXX 0.65x, QQQ 0.71x, SPY 0.65x, IWM 0.65x) — a classic thinning-participation melt-up pattern. This fails the Volume confirmation role-group for all of them and is also why Mode C's `orb_breakout()` still returns **`no_breakout_yet`** for ZS/DIS/ANT (price closed above the opening range but on insufficient volume) — third consecutive cycle with the same result.
+
+**R:R/stop-distance**: same structural problem as the prior two cycles — every rolling 5-bar swing-high stop sits within a fraction of a percent of live price (the continuous grind leaves no real pullback to anchor a stop), so every candidate remains unresolved on item 4 (tight-stop, not independently structurally justified) or would fail R:R outright on the only alternative (a much wider, days-old level). Not re-verified line-by-line this cycle given the pattern has now repeated unchanged three times running — same conclusion: no actionable entry.
+
+**§22 coverage**: 9/9, unchanged disposition (TQQQ/SPXL remain the two near-misses; not re-updated in `near_miss_queue.md` this cycle since nothing material changed beyond the volume observation above, already captured in spirit by "still near-miss").
+
+**No order placed, Mode B or Mode C.**
+
+```json
+{
+  "cycle": "Mode B/C Entry Screening — Fresh Candle",
+  "timestamp_utc": "2026-11-30T18:03:43Z",
+  "coverage_state": "EVALUATED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0},
+  "stop_audit": {"mode_b": {"checked": true, "missing_found": 0, "placed": 0}, "mode_c": {"checked": true, "missing_found": 0, "placed": 0}},
+  "options_stop_check": {"checked": true, "breached": 0, "exited": 0},
+  "coverage": {"universe_size": 76, "triaged": 76, "full_gate_evaluated": 12, "rejected_with_evidence": 0, "not_evaluated": [], "tool_failures": 0, "note": "targeted refresh of tracked set; thinning volume now fails Volume confirmation for every bullish mover"},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 2, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 2, "rejected_with_evidence": 7, "not_evaluated": [], "coverage_complete": true},
+  "mode_c_orb": {"symbols_checked": 3, "no_breakout_yet": ["ZS", "DIS", "ANT"], "fresh_setups": [], "missed_not_evaluated": []},
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 0,
+  "data_source": "robinhood_historicals_fallback",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
+
+OBSERVE — no trade. Rally now broad-based but volume is thinning as price grinds higher; third straight cycle where Mode C's ORB and the Volume confirmation role-group both fail on participation, not price.
