@@ -91543,3 +91543,17 @@ OBSERVE — no qualifying candidate. Choppy, directionless action continues: 4h 
 ```
 
 OBSERVE — no qualifying candidate, but a real volume-confirmed bounce has every pair within 1% of its own 1h swing high. Worth a close look next cycle; the 4h chart still needs to confirm a genuine setup regardless of whether the 1h trigger fires.
+
+### 2026-11-30T14:09:05Z — PREMARKET_PREP (trig_01FRC5Yt8UVcGH8GxcAURYXX, read-only, no order authority)
+
+**STEP 0** — §14 Status: ACTIVE (per standing record); no kill phrase issued. Local fire time verified: 2026-11-30 06:09 PST, matches documented 6:00am America/Los_Angeles weekday schedule.
+
+**STEP 1 (call 1 of 10)** — SPY freshness check attempted: `get_ohlcv(symbol="AMEX:SPY", interval="5m", count=3)`. Result: **TOOL_QUOTA_EXCEEDED** (TradingView daily quota already exhausted — confirmed via shared cross-trigger state `dev_scanner/state/data_budget_state.json` before this call: `status=EXHAUSTED`, 3 attempts today, last at 01:38Z from the Crypto 24/7 Scan trigger's own earlier exhaustion; this call is the first direct confirmation for this trigger specifically). Per this trigger's own Step 1 branch, a connector that cannot serve the SPY check at all qualifies as "the connector itself is degraded."
+
+**Outcome: `coverage_state: "DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE"`.** No candidates reported — a stale/unavailable premarket read is worse than no read. Steps 2-7 (watchlist batch, screener, news, shortlist write) skipped entirely; `premarket_shortlist.md` not written this cycle. No equity/option/crypto order-adjacent tool was called (none exists in this trigger's own protocol). Calls used: 1 of 10.
+
+**Separate note, unrelated to this trigger's own scope but material going forward**: this cycle's environment also reports the `robinhood-trading` MCP server as requiring reauthorization (OAuth). This trigger made no Robinhood calls (none required by its protocol) so it is unaffected, but the next Crypto 24/7 Scan cycle will need Robinhood account/order tools and should be checked for this at that time — flagged here for continuity, not acted on by this read-only cycle.
+
+```json
+{"cycle": "premarket_prep", "timestamp_utc": "2026-11-30T14:09:05Z", "read_only": true, "calls_made_this_cycle": 1, "coverage_state": "DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE", "candidates_found": 0, "watchlist_candidates": 0, "offwatchlist_research_only_candidates": 0, "tradingview_quota_status": "EXHAUSTED", "git_push": "pending"}
+```
