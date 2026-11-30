@@ -15,7 +15,7 @@ TTD, ONDS, RKLB, AMD, TSLA, IREN, AMZN, SHOP, LMND, PATH, ARKG, NFLX, RGTI, AAPL
 GOOG, RUN, MU, RDW, ASTS, KTOS, AVA, STM, SPY, DUOL, PLTR, OSCR, QQQ, NVDA, OKLO, ZETA, HOOD, TEM,
 AVAV, TSM, NOW, ORCL, PURR, BMNR, CVX, KEEL, DRAM, DELL, UBER, HPE, NBIS, CRWV, ZS, SOFI, FIG, GDX,
 IGV, CRCL, CBRS, GLD, SLV, PGY, IWM, TPST, INTC, VST, BE, DIS, IBIT, ETHA, CORZ, CAI, AMDG, SE,
-SPCX, LLY, XLI, ANT
+SPCX, LLY, XLI, ANT, CHIP
 
 **Note on prioritizing IGV/HOOD/SOFI (2026-11-10):** user asked to prioritize independent evaluation
 of these three on normal scan cycles, after sharing a "Monday Q&A + Charts - November 09" investment-
@@ -349,6 +349,19 @@ moment it clears the applicable gate — there is no separate options-only list 
 further action was needed for that part of the request. Live price at add time: $88.44
 (2026-11-20 20:59:59Z trade), down from the prior session's $97.17 close (~-9%, consistent with
 that day's broad market selloff) — noted for context, not a catalyst or signal.
+
+**Note on CHIP (2026-11-30):** added per explicit user instruction ("Add chip to the watchlist").
+Resolved via `search` (single unambiguous match, no leveraged variant alongside it) and confirmed
+via `get_equity_tradability`: **CHIP = REX ETF Trust REX AI Chipmaking ETF** — a basket (non-
+leveraged) thematic fund tracking AI-chipmaking-related companies, tradable, active,
+individual-account-tradable (fractional: closing-only, no new fractional buys — not a blocker for
+ordinary whole-share Mode B entries). Same as every other addition, inclusion here grants no
+trading authority on its own — it still requires full independent §5B Swing Entry Gate / Bearish
+Mirror Gate catalyst/confirmation/stop/reward-to-risk verification before it can appear on a Trade
+Card. **TradingView exchange prefix not yet verified** (TradingView's daily call quota was
+exhausted at add time) — a future screening cycle should resolve it live via `search_symbols`
+rather than guess, per this file's standing practice, and add it to the exchange-prefix table below
+once confirmed.
 
 **Note on SPCX and LLY (2026-10-21):** added per explicit user instruction, after two more posts
 in the same "stockinvesting" Slack channel — context per §9, never a signal:
