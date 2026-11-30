@@ -92104,3 +92104,55 @@ OBSERVE — no qualifying candidate (no instrument for the bearish moves anyway)
 ```
 
 OBSERVE — no trade. Last Fresh Candle cycle of the day; market holding most of today's strong gains but consolidating just below highs, no fresh breakout this bar either.
+
+### 2026-11-30T20:38:09Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0**: §14 ACTIVE. No kill phrase found in recent history. Robinhood MCP: OK (`get_accounts` live despite a stale ambient "requires reauthorization" banner — same recurring non-issue as every prior cycle this session). 0 crypto positions (flat, unchanged). Circuit breakers: same-day stop-out count still 1 (LINK, 2026-11-29) — below the 2-threshold, not active. Market-shock check: SPY $734.165 vs. last cycle's (19:38:15Z) $733.27 = +0.12%; QQQ $659.567 vs. $659.21 = +0.05% — both well under 1.5%, no shock pause. Portfolio heat cap: $0 committed across all modes, N/A.
+
+**TradingView quota**: still `EXHAUSTED` for 2026-11-30 (3 attempts, exhausted since ~01:38Z) — `should_attempt_tradingview()` correctly returned False; routed straight to Kraken fallback with zero TradingView calls spent re-testing a known-dead quota.
+
+**Kraken fallback — all 8 allowlist pairs, both timeframes, fresh fetches (no cache was fresh enough for any pair this hour):** BTC, ETH, SOL, XRP, LINK, AAVE, HBAR, AVAX — all returned `status: OK` with completed-bar-only data (4h: 799 bars each; 1h: 1035 bars each), merged into the shared candle cache.
+
+**Near-miss queue reassessment**: `near_miss_queue.md`'s Crypto (§21) table has zero active rows currently (every prior entry struck through/removed) — nothing to reassess this cycle.
+
+**Full-allowlist gate screen — every pair evaluated, every pair rejected. The broad crypto-wide risk-off divergence first confirmed at 19:38:15Z (BTC/HBAR bearish breakdowns) has now spread across the entire allowlist, while equities continue to hold their rally:**
+
+- **BTC**: REJECTED — Trend/State fails (price $58,030.9 below EMA9/20/50 on both 4h and 1h, bearish alignment), Location fails (`below_sl: true` on both timeframes — broke below the prior swing low, the opposite of a bullish setup), Momentum fails (RSI14 39.36/**20.65** 4h/1h, both sub-45; MACD histogram negative both tf). RSI(1h) now more oversold than last cycle's 20.45. No qualifying confirmation role-group.
+- **ETH**: REJECTED — bearish EMA alignment both tf, RSI14 40.85/27.87 (both <45, falling), MACD histogram negative both tf. Deep pullback structure (94-97% retracement) but no breakout/reclaim; no Location confirmation.
+- **SOL**: REJECTED — bearish EMA alignment both tf, RSI14 44.77/33.97, MACD histogram negative both tf. No breakout.
+- **XRP**: REJECTED — bearish EMA alignment both tf, RSI14 39.64/34.97, MACD histogram negative both tf. No pullback/breakout structure detected (null).
+- **LINK**: REJECTED — bearish EMA alignment both tf, RSI14 41.57/39.31 (both <45), MACD histogram negative 4h and flat-negative 1h. Pullback structure present (87-91% retracement) but no reclaim of the prior swing high.
+- **AAVE**: REJECTED (closest of the 8, but still a clean multi-item failure, not a near-miss) — 4h still shows bearish-aligned EMAs (price $92.22 below EMA9/20/50, EMA50 $95.20 confirms the larger downtrend) and RSI14(4h) 44.11, just under the 45 Momentum threshold. The 1h chart shows an early reversal attempt (RSI14 47.97, EMA9 just crossing above EMA20, MACD histogram ~flat at -0.008) and a real 56% pullback-recovery structure, but with the 4h "daily-chart-equivalent" setup still unconfirmed bearish-to-neutral, this does not clear the dual 4H-setup-plus-1H-trigger requirement — logged as the one pair worth re-checking next cycle, not queued as a near-miss since more than one item is genuinely unresolved (4h trend direction itself, not just a single named gate item).
+- **HBAR**: REJECTED — both timeframes `below_sl: true` (continued bearish breakdown, same theme as BTC), RSI14 26.75/34.26, bearish EMA alignment both tf.
+- **AVAX**: REJECTED — bearish EMA alignment both tf, RSI14 41.09/44.79 (1h just under 45), MACD histogram ~flat-negative both tf. No breakout.
+
+No candidate clears any of the 8. No near-miss added — every rejection fails 2+ independent role-groups (Trend/State + Momentum at minimum), not the single-item gap the near-miss queue is scoped to. `near_miss_queue.md` unchanged this cycle.
+
+**Stop-audit**: N/A — 0 open crypto positions. **No order placed.**
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-11-30T20:38:09Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": true, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "robinhood_mcp_connectivity": "OK",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
+
+OBSERVE — no trade. Crypto-wide bearish divergence (BTC/HBAR confirmed breakdowns, remaining 6 pairs bearish-aligned/sub-45-RSI) continues to broaden even as equities hold their rally; no instrument exists to act on it under spot-long-only rules. AAVE is the one pair showing an early 1h reversal attempt worth re-checking next cycle.
