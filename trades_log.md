@@ -91619,3 +91619,89 @@ Every pair sits below its own 4h EMA9/EMA20 (bearish Trend/State alignment) with
 ```
 
 OBSERVE — no qualifying candidate. The 13:37Z bounce stalled and reversed; 4 of 8 pairs (ETH/SOL/HBAR/AVAX) have confirmed fresh 1h breakdowns, and every pair sits below its own 4h EMA9/20 with no breakout anywhere. Next cycle: watch whether this is a continuation of the broader pullback or another failed-bounce-then-recovery cycle (same pattern seen repeatedly this session).
+
+### 2026-11-30T15:04:27Z — AUTONOMOUS (Mode B/C First Scan of Day, trig_01RN6ZbtgxKpoDApzmGswWAs) — MANDATORY FULL REPORT
+
+**Time/DST check**: fired 15:04:27 UTC = 10:04 EST (2026-11-30 is past the November DST changeover — US is on standard time). Cron target (~10am ET) matches actual ET wall-clock time; no drift.
+
+**STEP 0 — Status gate**: §14 Mode B AUTONOMOUS_EXECUTE: ACTIVE. No kill phrase found in recent history. Execution-origin validated (genuine scheduled-trigger firing, trigger_id matches the enabled "Mode B/C First Scan of Day" trigger).
+
+**Account/positions**: `get_accounts` — ••••7533 retail excluded (unchanged); ••••8058 Agentic active, `limited_margin`, equity **$4,636.87**, 100% cash, buying power $4,636.87. `get_equity_positions`/`get_option_positions` (nonzero=true): **0 open equity positions, 0 open option positions** — fully flat in Mode B/C (crypto separately confirmed flat on its own 14:38Z cycle). Robinhood MCP connectivity: **OK**.
+
+**Mode B/C equity stop-audit (§16 item 15 / §20 guardrail 12)**: N/A — zero open positions in either mode, nothing to audit. `checked: true, missing_found: 0, placed: 0` for both.
+
+**§18/§19 options/LEAPS stop-check (step 2b)**: N/A — zero open option positions. `checked: true, breached: 0, exited: 0`.
+
+**Circuit breakers (§6)**: Same-day 2-stop-out cooldown — only 1 stop-out on record (LINK, 2026-11-29), below the 2-threshold; the cooldown was **never actually triggered**, so there is nothing for this First Scan cycle to clear (`same_day_2_stop_out_cooldown_cleared_this_cycle: not_applicable`). Market-shock pause (SPY/QQQ): SPY $731.31→$730.96, QQQ $656.43→$654.85 between the 14:38Z crypto cycle's equity read and this cycle's (both within the same session, ~26 min apart) — well under 1.5%, not triggered. No other circuit breaker active. Portfolio heat cap: $0 committed across every mode — full 6%-of-equity headroom, not binding.
+
+**FTA Regime Dashboard**: not pulled this cycle (context/sizing-modifier only, not a hard gate; no new swing entry sized this cycle to apply it to) — will pull on the next cycle that actually sizes a position.
+
+**Data sourcing (TradingView quota handling)**: Checked shared cross-trigger state before any call: `should_attempt_tradingview('2026-11-30')` → **False** (`EXHAUSTED`, 3 attempts today, exhausted since ~01:38Z from the earlier Crypto 24/7 cycles). Per the "never spend a call re-discovering a quota already known dead today" rule, **zero TRADING_VIEW_2 calls attempted this cycle** — routed directly to the documented equities exhaustion-handling fallback: Robinhood-native `get_equity_historicals` (batched, up to 75 symbols/call with an explicit interval) for both Stage 1 and Stage 2, for the full UTC day. `calls_made_this_cycle` (TradingView): 0.
+
+**Universe size correction**: `watchlist.md`'s current eligible-candidate-pool line has **76 names** (not the 74 this trigger's own stale prompt text assumed — CHIP was added this session, and the count had already drifted before that). Logged here per the Screening Coverage subsection's own "recompute explicitly whenever the universe size changes" instruction.
+
+**Stage 1 + Stage 2 (combined — full daily+hourly structural computation run for the ENTIRE 76-name universe, not a rotated 12-name subset)**: Robinhood's batch cap (75 symbols/call with an explicit interval) made a full-universe pass cheaper via this fallback than the rotation cap exists to bound for TradingView — pulled daily OHLCV (2026-06-01 to now, 2 calls) and hourly OHLCV (2026-11-13 to now, regular session, 2 calls) for all 76 names, then ran `completed_bars`/`ema`/`rsi14`/`macd`/`atr14`/`swing_points`/`pullback_depth`/`volume_baseline_13h` (the same `dev_scanner/tv_structure.py` functions used on TradingView-sourced bars) on every name, both timeframes. **Freshness note, important**: today is the Monday after Thanksgiving weekend (Thu holiday, Fri half-day) — the last genuinely **completed** hourly bar for every name is Friday 2026-11-27T17:00Z; today's own first hourly bar (14:30-15:30 UTC) had not yet completed at check time (~15:06-15:12 UTC) and was correctly excluded by `completed_bars()`'s no-lookahead rule — this is real market closure, not stale/broken data.
+
+Of 76 names, only **3** (ZS, DIS, ANT) showed a genuine combined daily-bullish-setup + hourly-breakout-trigger (`above_sh: true` on both daily trend alignment and a confirmed 1h close above the prior swing high); **0** showed the bearish mirror combination. The other 73 fail item 7 outright (no daily+hourly dual trigger in either direction) — **rejected with evidence** (the completed-bar EMA/RSI/MACD/swing data itself).
+
+**The 3 names with a real combined trigger — re-evaluated using LIVE pricing, not the stale Friday anchor** (direct application of the 2026-11-12 AMDG-incident lesson: a structural stop computed from completed bars stays valid, but entry/R:R must use a fresh quote, never the last-completed-bar close, once price has moved materially since):
+- **ZS**: live $247.195 (vs. Fri close $239.49, +3.22%). Confirmations: Trend/State (daily EMA9>20>50) + Location (1h breakout) = 2 of 5. RS vs. SPY: +16.4pp/5d, +27.8pp/10d — real, checkable, clears item 2. Stop = broken 1h level $236.80 → risk $10.40 (4.2% of entry). Daily "structural" target ($247.90) is **already reached** by the live price — no room left there. ATR target (1.5×1h-ATR $4.90) = $254.55 → reward $7.35 → **R:R 0.71:1 — fails the 1.3:1 floor.** **REJECTED, item 4** — the breakout already ran its course before this cycle could act on it at a favorable reward/risk.
+- **DIS**: live $127.46 (vs. Fri close $127.24, +0.17% — much smaller gap than ZS/ANT). Confirmations: Trend/State + Location = 2 of 5. RS vs. SPY: +4.1pp/5d, +11.4pp/10d. Two candidate stops: the barely-broken 1h level ($127.25, risk $0.21) fails `validate_stop_distance`'s `needs_structural_justification` flag (<0.5×1h-ATR) with no independently-verified structural basis beyond proximity; the better-justified pullback swing low ($124.37, risk $3.09, real support) gives ATR target $128.96 → reward $1.50 → **R:R 0.49:1 — fails.** **REJECTED, item 4** on the defensible stop; the tight stop is unresolved (not advanced on its own strength per the flag's own instruction).
+- **ANT**: live $98.33 (vs. Fri close $91.88, **+7.02%** — a large real gap, confirmed via a fresh 5-minute intraday pull showing the open itself at $96.71/+5.25% and an intraday high of $100.32/+9.2%, not a data artifact). Confirmations: Trend/State + Location + Volume (1h ratio 1.21 on the stale-anchor read) + Momentum = 4 of 5 on the Friday-anchored read. RS vs. SPY: +14.5pp/10d. Stop = broken 1h level $90.885 → risk $7.45 (7.6% of entry, now that live price has run so far past the breakout level). ATR target (1.5×1h-ATR $3.27) = $103.24 → reward $4.91 → **R:R 0.66:1 — fails.** Daily structural target ($115.10) was judged an unrealistic reach for a 2-15 session swing window and not used. **REJECTED, item 4** — same pattern as ZS: a real breakout, but price had already moved too far past it by the time this cycle could evaluate and act. No catalyst found via `get_news`/a web search specific to today's date for either ANT or ZS (web search returned no November-30-specific coverage; Robinhood's own tradability/price data, independently verified when ANT was added 2026-11-21, is trusted over the search engine's apparent lack of index coverage) — RS vs. SPY was the operative item-2 driver for all three regardless.
+- Earnings check (`get_earnings_calendar`, ZS/ANT/DIS, 10-day forward window): **no reports scheduled** — clear of §4's earnings-timing conflict for all three (moot given the R:R rejection, logged for completeness).
+
+**§18/§19 options sourcing (3a/3b)**: no Mode B candidate cleared this cycle to source an alternative options structure against. AMD (the only name independently flagged for LEAPS proactive sourcing per §19 item 2's own-terms test) re-checked: earnings-timing restriction confirmed **still clear** (no report in the next 14 days — ordinary re-evaluation, not a pending-eligibility matter; that restriction was already resolved 2026-11-19 per `near_miss_queue.md`). AMD's own technicals: daily EMA9($452)<EMA20($482)<EMA50($512) — a clean, **unambiguous** daily downtrend (unlike the leveraged-ETF ambiguity below) — fails §19 item 2's uptrend-or-basing research gate outright for a bullish LEAPS call; the 1h chart shows a breakout (above_sh: true) but in the wrong direction to pair with a bearish LEAPS put thesis. **REJECTED, item 2 (research gate)** for both directions.
+
+**§22 Leveraged/Inverse ETF mandatory screen (step 3c) — all 9 allowlist names + 3 underlyings not already in the main universe (SOXX; QQQ/SPY/IWM already covered above)**, same Robinhood-fallback daily+hourly pipeline:
+
+| Symbol | Direction needed | Own-chart hourly | Own-chart daily | Underlying (if inverse) | Outcome |
+|---|---|---|---|---|---|
+| TQQQ | leveraged-long | 1h breakout confirmed (stale Fri anchor) | Ambiguous (EMA9<20, RSI 46.3, MACD neg — no clean bullish role-group) | n/a | Live-price R:R recomputed: risk $1.90, ATR target reward $2.65 → **1.393:1, clears**. **Queued as near-miss — item 7 daily leg only** (see `near_miss_queue.md`) |
+| SPXL | leveraged-long | 1h breakout confirmed (stale Fri anchor) | Ambiguous (EMA9<20, RSI 45.8, MACD -1.82) | n/a | Live-price R:R: risk $4.23, reward $8.97 → **2.119:1, clears**. **Queued as near-miss — item 7 daily leg only** |
+| SOXL | leveraged-long | 1h breakout confirmed (stale Fri anchor) | Ambiguous, weaker than TQQQ/SPXL (RSI 44.4, below the 45 floor) | n/a | Live-price R:R: risk $4.17 (10.6% of entry — wide), reward $3.66 → **0.878:1, fails**. **REJECTED, item 4** |
+| AMDG | leveraged-long | 1h breakout confirmed (stale Fri anchor) | Ambiguous (RSI 47.3 daily, MACD -8.93) | n/a | Live-price R:R: risk $3.18, reward $3.97 → **1.246:1, fails (narrowly, just under 1.3:1)**. **REJECTED, item 4** |
+| SQQQ | inverse (needs bullish entry on own chart) | **Bearish breakdown** (below_sl: true) — wrong direction | n/a (own-chart entry only needs the hourly leg per §22 item 2) | QQQ: daily bearish trend but no confirmed hourly breakdown this read | **REJECTED, item 2's own-chart entry-timing leg** — SQQQ itself is falling, not rising; live quote confirms -2.1% today |
+| SOXS | inverse | **Bearish breakdown**, wrong direction | n/a | SOXX: daily bearish but mixed | **REJECTED**, live quote -6.9% today (SOXX chip rally is pulling SOXS down, the correct inverse relationship, just the wrong direction for a long SOXS entry) |
+| SPXU | inverse | **Bearish breakdown**, wrong direction | n/a | SPY: daily bearish-leaning, not confirmed | **REJECTED**, live -0.85% today |
+| TZA | inverse | **Bearish breakdown**, wrong direction | n/a | IWM: flat/bearish-leaning | **REJECTED**, live +0.46% (not a real breakout) |
+| TNA | leveraged-long | Ambiguous (daily above_sh true but EMA bearish-leaning; hourly breakout but live price now **below** Friday's close, -0.47% today) | Mixed/contradictory role-groups | n/a | **REJECTED, item 7/4** — live price moving against the stale breakout read, IWM itself flat-to-down today; not a confident setup |
+
+**Coverage check**: 9 of 9 §22 names accounted for (2 queued as near-miss, 7 rejected with evidence) — `coverage_complete: true`.
+
+**Near-miss queue (`near_miss_queue.md`)**: queue was **empty** at the start of this cycle (nothing to reassess) — **2 new entries added**: TQQQ and SPXL, both on the identical single-item gap (item 7's daily-chart-setup leg ambiguous; hourly leg, R:R, and stop all otherwise clear on fresh live pricing). Pending-eligibility table: empty (AMD's restriction already resolved 2026-11-19 — this cycle's AMD check was an ordinary ongoing re-evaluation, not a pending-eligibility matter). `near_miss_queue.md` and `trades_log.md` committed together this cycle.
+
+**MODE C**: today's own first hourly bar has not completed (market opened 14:30 UTC, first bar completes 15:30 UTC, check time ~15:06-15:15 UTC) — the VWAP-pullback/ORB/mean-reversion setups all require at least one completed bar of today's own session structure (an opening range, an intraday VWAP reclaim) that genuinely does not exist yet. **OBSERVE, no trade — not a tool failure or a block, a genuine timing gap that resolves itself by the next Fresh Candle cycle (16:00 UTC).** No Mode C position was open to manage (0 positions, confirmed above). No averaging down, no revenge-sizing — moot, no trades today yet.
+
+**No order was placed in Mode B or Mode C this cycle.**
+
+```json
+{
+  "cycle": "Mode B/C First Scan of Day",
+  "timestamp_utc": "2026-11-30T15:04:27Z",
+  "coverage_state": "EVALUATED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "same_day_2_stop_out_cooldown_cleared_this_cycle": "not_applicable",
+  "positions": {"mode_b_count": 0, "mode_c_count": 0},
+  "stop_audit": {"mode_b": {"checked": true, "missing_found": 0, "placed": 0}, "mode_c": {"checked": true, "missing_found": 0, "placed": 0}},
+  "options_stop_check": {"checked": true, "breached": 0, "exited": 0},
+  "coverage": {
+    "universe_size": 76,
+    "triaged": 76,
+    "full_gate_evaluated": 76,
+    "rejected_with_evidence": 73,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "new_entries_added": 2, "amd_pending_eligibility_status": "already resolved 2026-11-19, ordinary re-evaluation this cycle"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 2, "rejected_with_evidence": 7, "not_evaluated": [], "coverage_complete": true},
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 0,
+  "data_source": "robinhood_historicals_fallback (TradingView quota exhausted all day, confirmed via shared state before any call attempt)",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
