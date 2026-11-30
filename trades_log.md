@@ -90938,3 +90938,58 @@ All 8 pairs: **rejected — item 7 (no genuine 4H bullish setup on completed bar
 ```
 
 OBSERVE — no qualifying candidate. TradingView quota reset cleanly for the new UTC day (17/17 calls succeeded); every pair rejected on a genuine completed-bar basis — all 8 remain below their nearest recent 4h swing high, no bullish setup anywhere.
+
+---
+
+## 2026-11-30T01:37Z — AUTONOMOUS (Crypto 24/7 Scan, trigger_id trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Status gate**: §14 ACTIVE. Execution-origin validated. No kill phrase found in recent history. Robinhood MCP: OK — `get_accounts` confirms both accounts unchanged; `get_crypto_positions`: 0 positions, flat. Same-day stop-out count: 1 (LINK, from 2026-11-29), still below the §6 2-stop-out threshold — this cooldown carries over unchanged until the next "Mode B/C First Scan of Day" trigger fires (not yet today).
+
+**Data sourcing — mixed this cycle.** Stage A batch succeeded (8/8). Stage B: BTC's 4h+1h both succeeded cleanly on TradingView before the daily quota was hit (`TOOL_QUOTA_EXCEEDED`, 10-min cooldown) partway through ETH's 4h call. Recorded the quota_error immediately and routed every remaining pair (ETH, SOL, XRP, LINK, AAVE, HBAR, AVAX — 4h+1h) to the Kraken fallback: cache was stale for all 7, so fetched fresh from Kraken (`status: "OK"`, 720 completed bars each) and merged into cache. Also topped up BTC's own cache via Kraken (its 30-bar TradingView pull was too short for a reliable MACD read) purely for structure-computation depth — BTC's own gate rejection reason is unaffected either way. `calls_made_this_cycle: 17` (1 Stage A + 2 BTC TradingView successes + 14 quota-error attempts for the other 7 pairs). This is **not** a DATA_BLOCKED cycle — every pair got usable, fresh completed-bar structure from one source or the other.
+
+**Near-miss queue**: empty (every previously-queued pair was already removed in prior cycles — cleared, invalidated, or expired). No reassessment needed this cycle.
+
+**Full gate check, all 8 pairs, on completed bars (4h + 1h) via `tv_structure.py`:**
+- **BTC**: 4h close 59953.90, RSI14 48.6 (the only pair clearing the 45 Momentum floor), but no breakout (`current_above_prior_swing_high: False`) and no clean pullback-hold (depth 82%, a near-full retracement, not a shallow hold). **Rejected — item 2**: BTC has no RS-vs-BTC path (it is the benchmark) and no catalyst could be sourced this cycle (TradingView quota exhausted before a news check could run) — same standing disqualifier as every prior cycle this session.
+- **ETH**: 4h close 1654.33, RSI14 41.9 (<45), no breakout, pullback depth 78.45% (too deep to read as a healthy hold). **Rejected — item 7** (no confirmed 4H bullish setup).
+- **SOL**: 4h close 71.31, RSI14 42.5 (<45), no breakout, pullback depth 84.80%. **Rejected — item 7.**
+- **XRP**: 4h close 0.93844, RSI14 40.2 (<45), no breakout, pullback depth 85.33%. **Rejected — item 7.**
+- **LINK**: 4h close 9.14434, RSI14 41.1 (<45), no breakout, no pullback structure at all (`pullback_depth` returns None). **Rejected — item 7.**
+- **AAVE**: 4h close 91.60, RSI14 36.9 (<45), no breakout, pullback depth 92.48% (near-complete retracement). **Rejected — item 7.**
+- **HBAR**: 4h close 0.05210, RSI14 30.7 (<45), no breakout, pullback depth 90.32%. **Rejected — item 7.**
+- **AVAX**: 4h close 6.38400, RSI14 30.9 (<45), no breakout, no pullback structure (`pullback_depth` None). **Rejected — item 7.**
+
+All 8: **evaluated** (full Stage-2 gate check completed, cleared to nothing). No candidate reached stop-distance validation or R:R since no pair established a genuine 4H setup. No stop-audit needed (0 positions). Portfolio heat: $0 (flat). Circuit breakers: none newly triggered this cycle (same-day stop-out count unchanged at 1).
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-11-30T01:37:33Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": {"checked": true, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 8,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 17,
+  "data_source": "mixed (tradingview: BTC; kraken_fallback: ETH, SOL, XRP, LINK, AAVE, HBAR, AVAX)",
+  "tradingview_quota_status": "EXHAUSTED_2026-11-30",
+  "robinhood_mcp_connectivity": "OK",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
+
+OBSERVE — no qualifying candidate. BTC remains structurally excluded on item 2 (no RS benchmark/catalyst path); the other 7 pairs all show sub-45 4h RSI and no confirmed breakout — a uniformly bearish/neutral 4h momentum read consistent with Stage A's across-the-board StrongSell/Sell 4h ratings. TradingView's daily quota exhausted again partway through this cycle; Kraken fallback covered the remainder cleanly, so this was not a DATA_BLOCKED cycle.
