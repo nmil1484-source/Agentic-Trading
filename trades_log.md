@@ -90882,3 +90882,59 @@ OBSERVE — no qualifying candidate. Sharp broad reversal: every pair broke its 
 
 OBSERVE — no qualifying candidate. The reversal from last cycle continues (XRP/LINK/AAVE/HBAR/AVAX all confirm fresh breakdowns); no bullish setup anywhere.
 
+
+---
+
+## 2026-11-30T00:38Z — AUTONOMOUS (Crypto 24/7 Scan, trigger_id trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Status gate**: §14 ACTIVE. Execution-origin validated (genuine scheduled-trigger firing, trigger_id matches enabled trigger). Robinhood MCP: OK — `get_accounts` confirms both accounts unchanged (••••7533 retail excluded; ••••8058 Agentic active, limited_margin). `get_crypto_positions`: 0 positions, flat. Same-day stop-out count: 1 (LINK), below the 2-stop-out §6 threshold — this counter carries over from 2026-11-29 and resets only at the next "Mode B/C First Scan of Day" trigger (expected later today, 2026-11-30 being a Monday).
+
+**New UTC day — TradingView quota re-checked, not assumed.** `should_attempt_tradingview(state, "2026-11-30")` returned True (`UNTESTED_TODAY`, attempts=0). Made the real Stage A batch call — succeeded (8/8, no missing). Recorded success immediately via `record_tradingview_result()`/`save_state()` before proceeding, per protocol. Then ran full Stage B (gating-grade `get_ohlcv`, 4h + 1h, all 8 pairs — 16 calls) — all 16 succeeded cleanly on TradingView, no quota error. **`tvremix_consecutive_failed_cycles` resets to 0** this cycle (first clean TradingView cycle since the 2026-11-29 quota exhaustion run). `calls_made_this_cycle: 17` (1 Stage A + 16 Stage B).
+
+**Stage A (prioritization only, non-gating)**: MARating_4h bearish-to-neutral across the board — BTC/SOL "Sell", ETH/XRP/LINK/AAVE/HBAR/AVAX "StrongSell". MARating_1h mixed (BTC/SOL "StrongBuy", ETH "Buy", others Sell/StrongSell/Neutral) — consistent with the broad reversal/breakdown from the prior several cycles still unresolved, now showing early, inconsistent 1h bounce attempts not yet confirmed on 4h.
+
+**Stage B (gating-grade, completed bars only — current time 1795999091, both the raw last 4h bar [t=1795996800] and last 1h bar [t=1795996800] are still forming and excluded; most recent completed bars are the 4h bar at t=1795982400 and the 1h bar at t=1795993200 for all 8 pairs).** Checked every pair for a genuine 4H bullish setup (breakout past the nearest unbroken swing high, or a pullback-reclaim close) before any role-group/stop/R:R work:
+- **BTC**: completed 4h close 60013.02, below the most recent 4h swing high (~61000, t=1795968000). Consolidating in a range, not breaking out. RSI|240 50.82 (neutral), ADX|240 17.87 (weak/no trend) — no confirmed bullish setup.
+- **ETH**: completed 4h close 1656.21, well below any recent swing high (1681.43); still inside the broader decline off the 1845 high. RSI|240 46.81 (neutral-bearish). No setup.
+- **SOL**: completed 4h close 71.39, below the most recent 4h high (72.89). RSI|240 51.94 (neutral). No setup.
+- **XRP**: completed 4h close 0.9395, below the most recent 4h high (0.9558). RSI|240 48.15. No setup.
+- **LINK**: completed 4h close 9.156, below the most recent 4h high (9.369). RSI|240 48.33. No setup.
+- **AAVE**: completed 4h close 91.65, below the most recent 4h high (94.56). RSI|240 42.24 (bearish momentum). No setup.
+- **HBAR**: completed 4h close 0.05216, below the most recent 4h high (0.05316). RSI|240 44.42. No setup.
+- **AVAX**: completed 4h close 6.392, below the most recent 4h high (6.564). RSI|240 40.74 (bearish). No setup.
+
+All 8 pairs: **rejected — item 7 (no genuine 4H bullish setup on completed bars)**, consistent with Stage A's bearish/neutral MARating read, but verified independently from real completed-bar structure, not inferred from the non-gating Stage A snapshot alone. No candidate reached the confirmation-role-group, stop, or R:R steps since the structural precondition (a 4H setup) was never met for any pair.
+
+**Near-miss queue**: no changes — every rejection above is a flat "no setup," not a marginal R:R/confirmation miss. **Circuit breakers**: none active. Portfolio heat: $0 (flat, 0 positions). No stop-audit needed.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-11-30T00:38:11Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": {"checked": true, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 0,
+    "rejected_with_evidence": 8,
+    "not_evaluated": []
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 17,
+  "data_source": "tradingview",
+  "tradingview_quota_status": "AVAILABLE_2026-11-30",
+  "robinhood_mcp_connectivity": "OK",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
+
+OBSERVE — no qualifying candidate. TradingView quota reset cleanly for the new UTC day (17/17 calls succeeded); every pair rejected on a genuine completed-bar basis — all 8 remain below their nearest recent 4h swing high, no bullish setup anywhere.
