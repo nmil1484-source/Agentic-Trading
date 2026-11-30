@@ -92033,3 +92033,39 @@ OBSERVE — no qualifying candidate. Crypto remains soft/choppy while equities m
 ```
 
 OBSERVE — no trade. The afternoon melt-up paused this bar across the entire tracked set; no fresh breakout anywhere, volume still thin.
+
+### 2026-11-30T19:38:15Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Status gate**: §14 ACTIVE. Execution-origin validated. No kill phrase. Robinhood MCP: OK — accounts unchanged, `get_crypto_positions`: 0 positions, flat. Stop-out count 1, below threshold. Market-shock: SPY -0.14%, QQQ -0.06% — not triggered. Portfolio heat cap: $0, not binding. Near-miss queue (crypto): empty.
+
+**Data sourcing**: TradingView still `EXHAUSTED`, 0 calls, Kraken fallback (last completed 1h bar t=1796061600 = 19:00 UTC).
+
+**Full-allowlist screen (8/8 triaged, 8/8 evaluated)**: the soft/choppy crypto tone has turned into a real, volume-confirmed decline for two pairs — **BTC confirms a 1h breakdown** below its prior swing low ($58,378), close $58,225, volume 1.30x baseline, **RSI now deeply oversold at 20.45**; **HBAR also confirms a 1h breakdown** ($0.05052 vs. prior low $0.05058), volume 1.36x. ETH is soft but not yet broken (RSI 28, close $1627.13 still $9 above its own swing low $1618.32). No pair shows a bullish breakout anywhere. **Every pair rejected on item 7** — the two confirmed moves are bearish, and spot-long-only (§21 item 2) means no instrument exists to act on them regardless. Not a near-miss; logged as a real divergence from equities (still near highs) worth tracking.
+
+**Stop-audit**: N/A — no open positions.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-11-30T19:38:15Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": true, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "robinhood_mcp_connectivity": "OK",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
+
+OBSERVE — no qualifying candidate (no instrument for the bearish moves anyway). BTC and HBAR confirm real, volume-backed 1h breakdowns; BTC RSI deeply oversold at 20.45 — crypto now genuinely diverging bearish from the still-strong equity rally.
