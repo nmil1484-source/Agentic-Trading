@@ -92243,3 +92243,52 @@ No candidate clears. No near-miss added (every flagged name has 2+ unresolved it
 ```
 
 OBSERVE — no trade. Early 1h reversal attempts now showing in LINK/AAVE/AVAX (RSI crossing back above 45, MACD turning positive) within the broader bearish move, but none has a confirmed 4H setup or a fired 1H breakout trigger yet. BTC/ETH/SOL/XRP/HBAR remain cleanly bearish.
+
+### 2026-11-30T22:38:03Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0**: §14 ACTIVE. No kill phrase. Robinhood MCP: OK. 0 crypto positions (flat, unchanged). Circuit breakers: same-day stop-out count still 1 (LINK, 2026-11-29) — below the 2-threshold. Market-shock check: regular equity session now closed for the day (21:00Z close) — inapplicable, crypto trades 24/7 regardless. Portfolio heat cap: $0 committed, N/A.
+
+**TradingView quota**: still `EXHAUSTED` for 2026-11-30 — routed straight to Kraken, zero TradingView calls.
+
+**Kraken fallback**: 4h bars still cache-fresh for all 8 pairs (4h window hasn't closed yet). 1h bars freshly fetched for all 8 pairs — one new completed bar each, t=1796072400 (22:00Z close) — all `status: OK`.
+
+**Near-miss queue**: empty entering this cycle — nothing to reassess.
+
+**A real, confirmed breakout develops this cycle — AAVE and AVAX both broke above their prior 1h swing highs, continuing the early-reversal pattern flagged over the last two cycles:**
+
+- **AAVE — genuine single-item near-miss, queued.** 1h completed bar closed $94.10, confirming `current_above_prior_swing_high: True` against the prior 1h swing high $93.55 (Location/breakout confirmed). Trend/State confirmed (1h EMA9 92.86 > EMA20 92.57 > EMA50 92.50, clean bullish alignment — a real flip from last cycle's pre-cross reading). Momentum confirmed (RSI14(1h) 56.20, up sharply from 49.0 and clearly improving; MACD histogram(1h) +0.1071, positive and improving). Volume on the breakout bar itself is thin (1h ratio 1.05x, just under the 1.2x baseline) but the preceding 4h bar showed 3.09x. **Relative strength vs. BTC, computed fresh**: AAVE +3.81% vs. BTC -0.85% over the trailing 24 completed 1h bars = **+4.65pp** — a specific, checkable RS driver, clearing item 2 on its own (no catalyst needed). Stop placed just below the broken level ($93.50), per the breakout-continuation method — structurally justified, not just numerically close. `validate_stop_distance()` at the live ask ($95.3504917, bid $93.50987937, mark $94.430185535 — an unusually wide ~1.95% spread, flagged explicitly): distance $1.8505 = 1.94% of entry vs. a 2.5×ATR14(1h)=$2.79285 ceiling — **clears**, `needs_structural_justification: False`. **R:R is the one item that fails**: using a 1.5×ATR(1h) target ($97.026) against the live ask entry, R:R = **0.906:1**, below the 1.5:1 floor — the wide spread eats directly into the reward side. The identical setup at mark price would clear at 1.80:1, but the ask is the honest, actually-transactable price for a market buy and is the one used, per the no-flattering-price discipline (same principle as the 2026-11-12 AMDG stale-price correction — always use the real price, never the one that makes the trade look better). **Not traded this cycle — queued as a genuine near-miss** (every other item clears; only R:R falls short, and specifically because of spread, not technical weakness). Added to `near_miss_queue.md`.
+- **AVAX — rejected, not queued (two independent gaps, not one).** 1h completed bar closed $6.458, barely confirming `current_above_prior_swing_high: True` against $6.456 (a $0.002/0.03% break — a marginal, low-conviction breakout). RSI14(1h) 55.09 (>45, improving), MACD histogram(1h) +0.00626 (positive, improving) — Momentum confirms. But **volume on the breakout bar is thin (1h ratio 0.57x, well under the 1.2x baseline)** — a genuinely unconfirmed, low-participation breakout, a real quality concern independent of any numeric gate. RS vs. BTC +2.66pp (positive but weaker than AAVE's). Using the same 1.5×ATR(1h) target/ask-entry method, R:R also fails (≈0.93:1). Two independent problems (R:R + unconfirmed/thin-volume breakout), not the near-miss queue's single-item scope — rejected, not queued.
+- **BTC**: REJECTED — 1h RSI14 continuing to recover (25.82→41.25) but still <45; both tf bearish EMA alignment unchanged, 4h still `below_sl: true`.
+- **ETH**: REJECTED — 1h RSI14 43.14 (close to 45, not there), bearish EMA both tf, MACD histogram negative both tf.
+- **SOL**: REJECTED — 1h RSI14 now 47.30 (>45, Momentum confirms) but 4h RSI still 44.77(<45), EMA still bearish-aligned both tf (no Trend/State confirm), no breakout (`above_sh: false`). Only 1 role-group (Momentum) confirms; no 4H setup or 1H trigger — two unresolved items, not queued.
+- **XRP**: REJECTED — both tf bearish EMA alignment, RSI14 39.64/42.23, MACD histogram negative both tf.
+- **HBAR**: REJECTED — 1h RSI14 improving (35.08→43.54) but <45, 4h still `below_sl: true`, bearish EMA both tf, 1h volume thin (0.32x).
+
+No order placed this cycle — AAVE's near-miss was the closest real candidate but R:R falls short at the honest ask-based price. `near_miss_queue.md` updated (AAVE added).
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-11-30T22:38:03Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": true, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 7, "not_evaluated": [], "tool_failures": 0, "near_miss": 1},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 1},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "robinhood_mcp_connectivity": "OK",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
+
+OBSERVE — no trade. AAVE broke out above its 1h swing high with confirmed Trend/State, Location, and Momentum role-groups plus a real +4.65pp RS edge vs. BTC — but R:R falls to 0.91:1 at the live ask due to an unusually wide (~1.95%) bid/ask spread, just short of the 1.5:1 floor. Queued as a genuine near-miss for reassessment next cycle. AVAX also broke out but on thin volume with a similarly weak R:R — rejected outright, not queued.
