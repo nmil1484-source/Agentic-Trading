@@ -91747,3 +91747,60 @@ Of 76 names, only **3** (ZS, DIS, ANT) showed a genuine combined daily-bullish-s
 ```
 
 OBSERVE — no qualifying candidate. Choppy/directionless continues; every pair sitting mid-range on both timeframes with no resolution either direction.
+
+### 2026-11-30T16:04:10Z — AUTONOMOUS (Mode B/C Entry Screening — Fresh Candle, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**STEP 0**: §14 ACTIVE. No kill phrase. Execution-origin validated. Robinhood MCP: OK — `get_accounts`/`get_equity_positions`/`get_option_positions` confirm 0 open equity positions, 0 open option positions (unchanged, fully flat). Equity $4,636.87.
+
+**Stop-audits (2a Mode B / 9a Mode C)**: N/A — zero open positions in either mode.
+**§18/§19 options/LEAPS stop-check (2b)**: N/A — zero open option positions.
+**Circuit breakers**: same as First Scan (stop-out count 1, below threshold; market shock inapplicable/not triggered). Portfolio heat cap: $0 committed, not binding.
+
+**Scope of this cycle — targeted refresh, not a full re-triage.** The First Scan cycle (15:04Z, <1 hour ago) already ran a complete daily+hourly structural pass across the full 76-name universe plus all 9 §22 names on unchanged daily data (today's daily bar still has not completed). Re-pulling daily bars for all 76 names again this cycle would not change anything — the daily leg of every evaluation is identical to an hour ago. This cycle's real incremental value is **today's own first genuinely-completed hourly bar** (15:00-16:00 UTC, t=1796050800), which did not exist at First Scan time. Pulled fresh hourly data for the 12 names with an open question from First Scan (ZS, DIS, ANT, TQQQ, SPXL, SOXL, AMDG, TNA, SQQQ, SOXS, SPXU, TZA) plus the 4 §22 underlyings (QQQ, SPY, IWM, SOXX) — 16 symbols, 1 call. The other 64 names' First Scan rejections (no daily+hourly combined trigger, unchanged daily evidence) stand unchanged and are not re-narrated.
+
+**Today's first completed hourly bar confirms a strong, broadening rally held through its second hour**: ZS $258.21 (+3.17x volume), ANT $99.26 (+1.32x), TQQQ $50.18 (+1.29x), SPXL $237.40 (+1.10x), SOXL $39.53 (+1.16x), AMDG $54.10, SOXX $137.74, QQQ $656.85, SPY $731.46 — all `above_sh: True` (confirmed breakout, now on **today's own completed data**, not just Friday's). DIS ($127.12, pulled back, `above_sh: False`) and TNA/IWM (flat, ambiguous) did not continue. SQQQ/SOXS/SPXU all confirm `below_sl: True` (bearish breakdown — correct direction for their underlyings' rally, wrong direction for a long inverse-ETF entry); TZA flat.
+
+**Re-evaluated with fresh live quotes + the unchanged structural stops (§13.G broken-level method)**:
+- **ZS**: entry $258.33, stop $239.85 (unchanged), risk $18.48 (7.15%). ATR target reward $8.81 → **R:R 0.48:1 — fails decisively** (worse than First Scan's 0.71:1; price has run further from the stop). **REJECTED, item 4**, re-confirmed.
+- **ANT**: entry $99.40, stop $90.885, risk $8.52 (8.57%). ATR target reward $5.55 → **R:R 0.65:1 — fails** (vs. 0.66:1 at First Scan, essentially unchanged). **REJECTED, item 4**, re-confirmed.
+- **TQQQ**: entry $50.01, stop $47.9372 (unchanged), risk $2.07 (4.15%, within the 8% §22 ceiling). ATR target reward $2.71 → **R:R 1.305:1 — still clears, margin compressed from 1.393:1**. Daily-setup leg of item 7 still ambiguous (unchanged). **Still queued as a near-miss** — `near_miss_queue.md` updated with refreshed numbers, cycle count 2.
+- **SPXL**: entry $236.55, stop $232.6599, risk $3.89 (1.64%). ATR target reward $8.95 → **R:R 2.30:1 — clears, improved from 2.119:1**. Same single blocker (daily leg). **Still queued as a near-miss**, refreshed, cycle count 2.
+- **SOXL**: entry $39.55, stop $35.19 (unchanged), risk $4.36 — **11.03% of entry, now exceeds the §22 8% stop-distance ceiling outright** (a harder, more decisive reject than First Scan's R:R-only failure). **REJECTED, item 4 (ceiling)**, re-confirmed and strengthened.
+- **AMDG**: entry $53.83 (ask), stop $50.7254, risk $3.10 (5.77%, within ceiling). ATR target reward $3.99 → **R:R 1.284:1 — fails, essentially unchanged from First Scan's 1.246:1** (both narrowly below 1.3:1). **REJECTED, item 4**, re-confirmed.
+- **DIS, TNA**: both pulled back from this morning's levels (DIS now *below* Friday's close; TNA flat/down) — no new breakout, First Scan's rejection stands, not re-litigated.
+- **SQQQ/SOXS/SPXU/TZA**: underlying theses (QQQ/SOXX/SPY/IWM) all show `above_sh: True` or flat — the bearish-underlying leg required for each inverse ETF is now even more decisively dead than at First Scan (QQQ/SOXX/SPY are rallying hard). **REJECTED, item 2**, re-confirmed and strengthened.
+
+**§22 coverage**: 9/9 accounted for (2 still queued near-miss: TQQQ, SPXL; 7 rejected with evidence, all re-confirmed this cycle). `coverage_complete: true`.
+
+**Mode C ORB (step 10)**: today's session has produced exactly **one** completed hourly bar so far (15:00-16:00 UTC — the opening-range bar itself) for every equity checked. `orb_breakout()` requires at least one bar *after* the opening range to test for a break — none exists yet. **Every symbol: `no_breakout_yet`** (not a rejection; the next Fresh Candle cycle, 17:03Z, will have a real second+ bar to test). No MISSED_NOT_EVALUATED cases — this is the earliest possible check, nothing was missed.
+
+**§18/§19/§24 sourcing**: no Mode B candidate cleared this cycle to source options/LEAPS/spreads against (TQQQ/SPXL remain near-misses, not clears). Deferred to the cycle that actually clears one.
+
+**No order was placed in Mode B or Mode C this cycle.**
+
+```json
+{
+  "cycle": "Mode B/C Entry Screening — Fresh Candle",
+  "timestamp_utc": "2026-11-30T16:04:10Z",
+  "coverage_state": "EVALUATED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0},
+  "stop_audit": {"mode_b": {"checked": true, "missing_found": 0, "placed": 0}, "mode_c": {"checked": true, "missing_found": 0, "placed": 0}},
+  "options_stop_check": {"checked": true, "breached": 0, "exited": 0},
+  "coverage": {"universe_size": 76, "triaged": 76, "full_gate_evaluated": 12, "rejected_with_evidence": 7, "not_evaluated": [], "tool_failures": 0, "note": "full 76-name daily triage already completed at First Scan 15:04Z on unchanged daily data; this cycle refreshed the hourly leg for the 12 names with an open question"},
+  "near_miss_queue": {"reassessed": 2, "cleared": 0, "still_near_miss": 2, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "already resolved 2026-11-19"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 2, "rejected_with_evidence": 7, "not_evaluated": [], "coverage_complete": true},
+  "mode_c_orb": {"symbols_checked": 16, "no_breakout_yet": ["ZS","DIS","ANT","TQQQ","SPXL","SOXL","AMDG","TNA","SQQQ","SOXS","SPXU","TZA","SOXX","QQQ","SPY","IWM"], "fresh_setups": [], "missed_not_evaluated": []},
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 0,
+  "data_source": "robinhood_historicals_fallback (TradingView still exhausted)",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
+
+OBSERVE, no trade — TQQQ/SPXL remain near-misses (hourly leg now doubly confirmed, daily leg still the lone blocker); everything else re-confirmed rejected, several more decisively than at First Scan.
