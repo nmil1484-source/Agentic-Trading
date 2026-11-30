@@ -91557,3 +91557,65 @@ OBSERVE — no qualifying candidate, but a real volume-confirmed bounce has ever
 ```json
 {"cycle": "premarket_prep", "timestamp_utc": "2026-11-30T14:09:05Z", "read_only": true, "calls_made_this_cycle": 1, "coverage_state": "DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE", "candidates_found": 0, "watchlist_candidates": 0, "offwatchlist_research_only_candidates": 0, "tradingview_quota_status": "EXHAUSTED", "git_push": "pending"}
 ```
+
+### 2026-11-30T14:38:07Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Status gate**: §14 ACTIVE. Execution-origin validated (genuine scheduled-trigger firing, trigger_id matches enabled trigger). No kill phrase found in recent history. Robinhood MCP: **OK** — `get_accounts` confirms both accounts unchanged (••••7533 retail excluded; ••••8058 Agentic active, limited_margin, equity $4,636.87, 100% cash). `get_crypto_positions`: 0 positions, flat (unchanged). Same-day stop-out count: 1 (LINK, 2026-11-29) — still below the §6 2-stop-out threshold; this cooldown carries over unchanged until the next "Mode B/C First Scan of Day" trigger fires (not yet today).
+
+**Market-shock check (SPY/QQQ)**: `get_equity_quotes` — SPY $731.31 (+0.41% vs. 2026-11-27 close), QQQ $656.43 (+0.84% vs. 2026-11-27 close). Regular session just opened (~14:30 UTC / 9:30am ET); no prior intraday equity quote exists from an earlier cycle this session to compute a true cycle-over-cycle delta against — treated as **inapplicable this cycle** (first equity-hours reading of the day), not a breach. No other circuit breaker active.
+
+**Portfolio heat cap (§3)**: $0 committed across every mode (Mode B/C also flat per recent entries; crypto flat) — full 6%-of-equity headroom available, not a binding constraint this cycle.
+
+**Near-miss queue (§21)**: empty — no pair currently queued, nothing to reassess this cycle.
+
+**Data sourcing**: TradingView daily quota confirmed `EXHAUSTED` for 2026-11-30 before any call was attempted (`should_attempt_tradingview` → False, shared cross-trigger state, 3 prior attempts today) — routed directly to Kraken fallback per the 2026-11-17 policy, no TradingView calls spent this cycle. All 8 pairs: 4h bars served from a still-fresh cache (797 bars each, last completed bar t=1796025600); 1h bars freshly fetched from Kraken (720 bars each, last completed bar t=1796043600, `status: "OK"` for all 8 — full recovery-grade freshness, well within 2×interval of `now_epoch`).
+
+**Full-allowlist screen (8/8 triaged, 8/8 full-gate evaluated):**
+
+| Pair | 4h EMA9/20 | 4h RSI | 4h above swing high? | 1h below swing low? | 1h RSI | Verdict |
+|---|---|---|---|---|---|---|
+| BTC | 59,728/59,825 (price $59,312 below both) | 43.4 | No | No | 37.8 | **REJECTED** — item 3 (Trend/State bearish on 4h), item 7 (no 4h breakout or bullish pullback-reclaim; price below both EMAs) |
+| ETH | 1,658/1,663 (price $1,653 below both) | 45.8 | No | **Yes** (fresh 1h breakdown below $1,640.37) | 42.8 | **REJECTED** — item 3/7, plus fresh 1h breakdown (bearish, no instrument to express it) |
+| SOL | 71.35/71.24 (price $70.96 below) | 44.4 | No | **Yes** (below $70.65) | 41.9 | **REJECTED** — same, plus fresh 1h breakdown |
+| XRP | 0.940/0.941 (price $0.9355 below) | 40.5 | No | No | 45.2 | **REJECTED** — item 3/7 |
+| LINK | 9.147/9.160 (price $9.054 below) | 40.8 | No | No | 39.3 | **REJECTED** — item 3/7 |
+| AAVE | 92.39/92.95 (price $92.02 below) | 38.1 | No | No | 52.3 | **REJECTED** — item 3/7 (4h bearish alignment despite a firmer 1h RSI; no 4h setup to pair it with) |
+| HBAR | 0.0520/0.0523 (price $0.05142 below) | 30.0 | No | **Yes** (below $0.05117) | 39.3 | **REJECTED** — item 3/7, plus fresh 1h breakdown |
+| AVAX | 6.431/6.481 (price $6.397 below) | 35.5 | No | **Yes** (below $6.359) | 44.8 | **REJECTED** — item 3/7, plus fresh 1h breakdown |
+
+Every pair sits below its own 4h EMA9/EMA20 (bearish Trend/State alignment) with no 4h breakout above the prior swing high anywhere — the market has pulled back from the 13:37Z bounce (which brought every pair within 1% of its 1h swing high without breaking through) and 4 of 8 pairs (ETH/SOL/HBAR/AVAX) have now confirmed fresh 1h breakdowns below their own prior swing low. Spot-long-only (§21 item 2) means no instrument exists to act on the bearish reads. No candidate clears item 7 on either the breakout or pullback-reclaim method — this is a clean reject across the board, not a near-miss (no pair has exactly one failing item; all fail both Trend/State and the 4h-setup requirement together). Nothing added to `near_miss_queue.md` (unchanged this cycle).
+
+**Stop-audit**: N/A — no open crypto positions to audit.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-11-30T14:38:07Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": null, "mode_c_count": null, "crypto_count": 0},
+  "stop_audit": {"checked": true, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 8,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "robinhood_mcp_connectivity": "OK",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
+
+OBSERVE — no qualifying candidate. The 13:37Z bounce stalled and reversed; 4 of 8 pairs (ETH/SOL/HBAR/AVAX) have confirmed fresh 1h breakdowns, and every pair sits below its own 4h EMA9/20 with no breakout anywhere. Next cycle: watch whether this is a continuation of the broader pullback or another failed-bounce-then-recovery cycle (same pattern seen repeatedly this session).
