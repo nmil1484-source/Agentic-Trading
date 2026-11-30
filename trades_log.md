@@ -91842,3 +91842,44 @@ OBSERVE, no trade — TQQQ/SPXL remain near-misses (hourly leg now doubly confir
 ```
 
 OBSERVE — no qualifying candidate. Soft, choppy drift continues; XRP flashed a weak, volume-unconfirmed breakdown, otherwise no change in character from the prior cycle.
+
+### 2026-11-30T17:03:59Z — AUTONOMOUS (Mode B/C Entry Screening — Fresh Candle, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**STEP 0**: §14 ACTIVE. No kill phrase. Robinhood MCP: OK — 0 equity/option positions, unchanged, equity $4,636.87. Circuit breakers/heat cap: unchanged from prior cycles (stop-out count 1, below threshold; $0 heat).
+
+**Third completed hourly bar of the session now exists (15:00-16:00Z, 16:00-17:00Z) — refreshed the same 16-name tracked set.** Rally continues broadening: ZS $259.4 (3rd straight confirmed hour above its rolling swing high), DIS recovered and reconfirmed (`above_sh: true`), ANT $100.78, SOXL/SOXX also newly `above_sh: true` this bar. TQQQ/SPXL/AMDG/TNA/QQQ/SPY/IWM show `above_sh: false` this specific bar — a minor stall/pullback just below their own rolling 5-bar high, not a reversal (e.g. TQQQ live $50.24 vs. swing high $50.48).
+
+**R:R re-check (ZS/DIS/ANT/SOXL/SOXX) — all now fail on a different, more fundamental problem than before:** the 5-bar rolling swing-high "broken level" stop has rolled forward with the continuous melt-up to sit **within 0.2-0.8% of the live price** for every one of these (ZS risk $0.47 vs. ATR $5.83; DIS risk $0.14 vs. ATR $0.98; ANT risk $0.11 vs. ATR $3.52; SOXL risk $0.31 vs. ATR $2.43; SOXX risk $0.40 vs. ATR $3.22) — every one fails `validate_stop_distance`'s `needs_structural_justification` flag by a wide margin (all well under 0.5×ATR). A continuously grinding move with no real pullback leaves no nearby, structurally-sound stop to measure from; the only alternative (today's deeper swing low / Friday's pre-move level) is the wide stop already shown this morning to fail R:R outright. **Unresolved on item 4 (stop) — not advanced as qualifying either way.**
+
+**Mode C ORB (step 10)** — now a real 2-bar test (opening range + 1 more): ran `orb_breakout()` on ZS, DIS, ANT (the only Mode C-eligible equities among today's movers; leveraged ETFs are §22/Mode B only). All three: **`no_breakout_yet`** — each poked marginally above its opening-range high (ZS $259.41 close vs. $258.95 range high) but on volume ratio ~1.0, **below the 1.2x confirmation floor** `orb_breakout()` requires — correctly not counted as a qualifying ORB breakout. Not a rejection; a later bar with real volume could still qualify.
+
+**§22 coverage**: 9/9 (TQQQ/SPXL still near-miss, refreshed; SOXL/AMDG/TNA/SQQQ/SOXS/SPXU/TZA rejections stand from the prior two cycles, unchanged evidence). `near_miss_queue.md` updated (TQQQ/SPXL refresh notes), committed alongside this entry.
+
+**No order placed, Mode B or Mode C.**
+
+```json
+{
+  "cycle": "Mode B/C Entry Screening — Fresh Candle",
+  "timestamp_utc": "2026-11-30T17:03:59Z",
+  "coverage_state": "EVALUATED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0},
+  "stop_audit": {"mode_b": {"checked": true, "missing_found": 0, "placed": 0}, "mode_c": {"checked": true, "missing_found": 0, "placed": 0}},
+  "options_stop_check": {"checked": true, "breached": 0, "exited": 0},
+  "coverage": {"universe_size": 76, "triaged": 76, "full_gate_evaluated": 5, "rejected_with_evidence": 0, "not_evaluated": [], "tool_failures": 0, "note": "targeted refresh of the 16-name tracked set from prior two cycles; full 76-name daily triage unchanged since First Scan"},
+  "near_miss_queue": {"reassessed": 2, "cleared": 0, "still_near_miss": 2, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 2, "rejected_with_evidence": 7, "not_evaluated": [], "coverage_complete": true},
+  "mode_c_orb": {"symbols_checked": 3, "no_breakout_yet": ["ZS", "DIS", "ANT"], "fresh_setups": [], "missed_not_evaluated": []},
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 0,
+  "data_source": "robinhood_historicals_fallback",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
+
+OBSERVE — no trade. Rally broadening but every candidate's nearby stop has become too tight to trust (continuous melt-up leaves no real pullback to measure from); TQQQ/SPXL remain the only live near-misses.
