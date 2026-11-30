@@ -92193,3 +92193,53 @@ No new-entry screening performed this cycle, by design (protective-management/cl
 ```
 
 OBSERVE — account fully flat, nothing to protect or flatten. Quiet end-of-day cycle.
+
+### 2026-11-30T21:37:53Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0**: §14 ACTIVE. No kill phrase. Robinhood MCP: OK. 0 crypto positions (flat, unchanged). Circuit breakers: same-day stop-out count still 1 (LINK, 2026-11-29) — below the 2-threshold. Market-shock check: SPY $732.055 (regular close) vs. last cycle's $734.165 = -0.29%; QQQ $658.00 vs. $659.567 = -0.24% — both well under 1.5%, no shock pause. (Regular session has now closed for the day — 21:00Z/4pm ET — crypto trades 24/7 regardless.) Portfolio heat cap: $0 committed, N/A.
+
+**TradingView quota**: still `EXHAUSTED` for 2026-11-30 — `should_attempt_tradingview()` returned False, routed straight to Kraken, zero TradingView calls spent.
+
+**Kraken fallback**: 4h bars served from the shared candle cache (still fresh — the 4h candle window from last cycle hasn't closed yet) for all 8 pairs, no network call needed. 1h bars freshly fetched from Kraken for all 8 pairs (one new completed bar each, t=1796068800 / 21:00Z close) — all `status: OK`, merged into cache.
+
+**Near-miss queue**: still empty — nothing to reassess.
+
+**Full-allowlist gate screen — all 8 pairs evaluated, none clears. Early reversal attempts now visible in three names (LINK, AAVE, AVAX), but none yet confirms a genuine 4H setup or a confirmed 1H breakout trigger; four others (BTC, ETH, SOL, XRP, HBAR) remain cleanly bearish/rejected:**
+
+- **BTC**: REJECTED — 1h RSI ticked up slightly (20.65→25.82) but still deeply oversold/<45; both tf bearish EMA alignment unchanged, 4h still `below_sl: true`. No confirmation.
+- **ETH**: REJECTED — both tf bearish EMA alignment, RSI14 40.85/32.81, MACD histogram negative both tf.
+- **SOL**: REJECTED — both tf bearish EMA alignment, RSI14 44.77/36.90, MACD histogram negative both tf.
+- **XRP**: REJECTED — both tf bearish EMA alignment, RSI14 39.64/32.92, MACD histogram negative both tf.
+- **LINK**: REJECTED, but worth flagging — 1h RSI14 crossed to **46.90** (>45) and MACD histogram flipped to +0.00016 (from -0.00459), a real early Momentum improvement on the 1h chart, with 1h volume 1.79x baseline. **But the 4h "daily-setup" chart is still unconfirmed**: RSI14(4h) 41.57 (<45), MACD histogram(4h) -0.03366 (still negative), EMA9/20/50 mixed (not a clean bullish alignment). No 1h breakout above the prior 1h swing high ($9.15047, current close $9.076) — the 1h trigger itself hasn't fired either. Catalyst/RS not independently checked this cycle (moot — structure alone doesn't clear). Two independent gaps (4H setup unconfirmed + no 1H breakout trigger), not a single-item near-miss — not queued.
+- **AAVE**: REJECTED, same ongoing watch as last cycle — 1h RSI14 now 49.0 (>45), EMA9 1h now above EMA20/50 (early bullish cross), MACD histogram 1h +0.01845, but **1h volume on this up-move is thin (0.51x baseline)** — the one bar that would supply Volume confirmation on the reversal attempt itself doesn't show real participation. 4h chart still fully bearish-aligned (price below EMA9/20/50, RSI 44.11<45). No 4H confirmation, no breakout. Not queued (4H setup unresolved + the 1h bar's own volume undercuts the reversal read).
+- **HBAR**: REJECTED — both tf bearish EMA alignment, RSI14 26.75/35.08, 1h volume thin (0.69x). Continued breakdown theme, no reversal signs yet.
+- **AVAX**: REJECTED, early watch — 1h RSI14 now 46.14 (>45), MACD histogram 1h +0.00147 (flipped positive), 1h volume 1.77x (real participation, unlike AAVE). EMA9/20 on 1h nearly crossing (6.3865/6.3937) but not yet bullish. 4h chart still bearish-aligned, RSI 41.09<45. No 4H confirmation yet, no 1h breakout above the prior swing high ($6.456, current close $6.398). Not queued — 4H setup still the governing gap.
+
+No candidate clears. No near-miss added (every flagged name has 2+ unresolved items, not a clean single-item gap). `near_miss_queue.md` unchanged. **No order placed.**
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-11-30T21:37:53Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": true, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "robinhood_mcp_connectivity": "OK",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
+
+OBSERVE — no trade. Early 1h reversal attempts now showing in LINK/AAVE/AVAX (RSI crossing back above 45, MACD turning positive) within the broader bearish move, but none has a confirmed 4H setup or a fired 1H breakout trigger yet. BTC/ETH/SOL/XRP/HBAR remain cleanly bearish.
