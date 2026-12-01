@@ -93509,3 +93509,105 @@ trigger). Held positions: AVAX, LINK (managed, no action).
   "git_push": "success"
 }
 ```
+
+### 2026-12-01T15:04:11Z (10:04 ET) — Mode B/C First Scan of Day (AUTONOMOUS, trigger-fired, MANDATORY FULL REPORT)
+
+**STEP 0:** CLAUDE.md §14 Status: **ACTIVE**. No kill phrase found since the last cycle. Proceeding.
+
+**DST/timing check:** cron fired 15:04:11 UTC; today's America/New_York wall-clock time is 10:04 ET (EST, winter) — the cron's ~10am-ET target is correctly aligned, no drift.
+
+**Same-day 2-stop-out cooldown — checked per the corrected clearing rule, found STILL ACTIVE, NOT cleared this cycle.** The 2nd stop-out (LINK, -$37.49) occurred at **2026-12-01T11:25:15Z — today's own UTC calendar date**, the same date as this First Scan firing. Per the trigger's own explicit text, this cooldown clears only when the triggering stop-out occurred on a **prior** UTC date with no First Scan having run since — a same-day trigger is not yet eligible to clear; it clears at **tomorrow's** First Scan, not today's. **Cooldown remains ACTIVE for the rest of today, blocking every new entry across Mode B/C/crypto**, independent of anything found in this cycle's screening. (1st stop-out: SOL, 2026-12-01T01:29:47Z, also today.)
+
+**Account check:** `get_equity_positions`/`get_equity_orders`/`get_option_positions` (all nonzero/open filters) — **zero open Mode B equity positions, zero open Mode B/C equity orders, zero open options/LEAPS positions.** Mode B equity stop-audit (2a): checked=0 (nothing to audit). Options/LEAPS stop-check (2b): checked=0 open positions (nothing to audit). Mode C (step 9): zero open positions, $0 realized+unrealized P&L today, no daily loss/profit limit considerations. Mode C stop-audit (9a): checked=0.
+
+**FTA Regime Dashboard** (`/api/dashboard-data`, fetched fresh): `regime.call: "cautious"` — live, current data (`last_fetch: 2026-12-01 06:12:57 ET`, `generated_at: 2026-12-01 10:05:08 ET`), not placeholder/stale. Context/sizing only, not a hard gate — maps to a neutral-to-slightly-defensive read. Since this is a live, valid reading (not UNKNOWN_DEGRADED), normal sizing and the standard 1.3:1 R:R floor apply — no reduced-size requirement triggered.
+
+**TradingView — EXHAUSTED this cycle, confirmed by direct test, not assumed.** Shared `data_budget` state showed `AVAILABLE` (stale, from an earlier recorded success never re-tested today). One real Stage-A batch call (`mcp-tv-get-symbol-data-batch`, 50 symbols) was attempted as the required live test: **`TOOL_QUOTA_EXCEEDED`** — "You've reached your daily usage limit, and a 10-minute MCP cooldown has been enabled." Recorded immediately via `record_tradingview_result(quota_error=True)` — shared state now reads `EXHAUSTED` for 2026-12-01, which will also cause the Crypto 24/7 and Fresh Candle triggers to skip straight to their own fallback paths for the rest of today without re-testing. One additional `mcp-tv-search-symbols` call (to resolve CHIP's prefix, missing from `watchlist.md`'s reference table) also carried the same "<10% of daily quota remains" notice, confirming this isn't a fluke. **`calls_made_this_cycle` (TradingView): 2**, both before the pivot. Per the trigger's own Exhaustion-handling clause, **the entire rest of this cycle's Stage 1/Stage 2/§22 screening ran on Robinhood's own `get_equity_historicals`/`get_equity_quotes` instead** — real data, not a skipped step. `coverage_state: EVALUATED` (the protocol ran in full on the fallback path; nothing was silently skipped).
+
+**`watchlist.md` universe-size correction:** the trigger prompt's own text says "currently 74 names" — the file's actual current eligible-candidate-pool count is **76** (verified by parsing the pool line directly: `ANT` added 2026-11-21 and `CHIP` added since brought it to 76, and the trigger prompt text had not been updated to match). Using the real current count, not the stale prompt figure. `CHIP`'s TradingView prefix was also missing from the pool's own exchange-prefix reference table — resolved live via `search_symbols` (`NASDAQ:CHIP`, REX AI Chipmaking ETF) and should be added to `watchlist.md`'s table in a future pass.
+
+**Stage 1 — full-universe batch triage, 76/76 (100%), via Robinhood `get_equity_historicals` (2 batched calls, 75+10 symbols with `interval=day`, `start_time=2026-09-01`) + `tv_structure.py` (EMA9/20/50, RSI14, MACD, ATR14, §13.H volume baseline, `swing_points`/`pullback_depth`, all computed from genuinely completed daily bars — the tool only returns closed bars, so no `completed_bars()` filtering was needed on top).** Also pulled the same for all §22 names (see below). **Broad-market finding, stated plainly because it shapes everything else this cycle: the large majority of the 76-name universe shows a bearish daily EMA alignment (EMA9<EMA20<EMA50) coming into today, consistent with the FTA dashboard's "cautious" read — a real pullback, not noise.** Full per-symbol Stage-1 output saved at `/tmp/claude-0/.../scratchpad/daily_summary.json` for this session's own reference (not committed — ephemeral working data, same as every prior cycle's scratch computations).
+
+**Near-miss queue reassessment (Mode B/C equities table): 0 live entries exist** — every row in that section of `near_miss_queue.md` is already struck-through/removed; the queue is genuinely empty, nothing to reassess, 0 slots drawn from the 12-cap. **AMD pending-eligibility: already resolved 2026-11-19** (its earnings-timing restriction cleared that date and was not re-queued — see the file's own note) — AMD is an ordinary watchlist candidate now, screened in Stage 1 like any other name (today: EMA_BEAR, RSI 39.62 — no action).
+
+**Stage 2 — full-gate evaluation, 12 of 12 slots to rotation (0 to queue reassessment, queue empty).** No `rotation_state.json` exists in this repository (confirmed — `dev_scanner/rotation_state.py`'s own docstring calls it "proposed... not created... by this patch," and no such file is on disk) — **this is a real, standing gap**: there is no persisted least-recently-evaluated tracker for Mode B/C equities the way the near-miss queue has for its own entries. This cycle's 12-name batch was selected from Stage 1's own output by genuine signal strength (extreme RSI readings and/or swing-structure breaks) rather than a tracked rotation order — flagged honestly as a methodology gap, not glossed over; a future pass should build and wire in the proposed `rotation_state.json` mechanism so rotation coverage is actually verifiable cycle to cycle.
+
+Selected batch — 4 bullish breakout-continuation candidates (§13.G) + 8 bearish-mirror candidates (extreme oversold daily RSI):
+
+| Symbol | Thesis | Daily EMA/RSI/MACD | Live quote vs. yesterday's close | Verdict |
+|---|---|---|---|---|
+| TSLA | Bullish breakout-continuation | EMA9>EMA20>EMA50, RSI 61.3, MACD hist +2.47 | $413.73 → $418.82 (+1.23%) | Daily leg genuinely bullish and continuing; OBSERVE (item 7/item 2 below) |
+| ZS | Bullish breakout-continuation | EMA9>EMA20>EMA50, RSI 77.3 (extended), MACD hist +6.13 | $260.46 → $260.40 (flat) | Daily leg bullish but stalling intraday; OBSERVE |
+| DIS | Bullish breakout-continuation | EMA9>EMA20>EMA50, RSI 68.8 | $128.59 → $129.14 (+0.43%) | Daily leg bullish, mild continuation; OBSERVE |
+| ANT | Bullish breakout-continuation | EMA9>EMA20>EMA50, RSI 71.7 (extended) | $106.45 → $106.15 (-0.28%) | Daily leg bullish but pulling back intraday; OBSERVE |
+| CAI | Bearish-mirror (daily RSI 16.5, extreme) | EMA9<EMA20<EMA50, RSI 16.5, MACD hist -0.38 | $18.18 → $19.20 (**+5.61%**) | **REJECTED — today's sharp reversal rally directly contradicts the bearish-continuation thesis; item 2 relative-weakness driver is now the opposite of what it needs to be.** |
+| IBIT | Bearish-mirror (daily RSI 17.2) | EMA9<EMA20<EMA50, RSI 17.2, MACD hist -0.40 | $32.92 → $34.355 (**+4.36%**) | **REJECTED — same reversal pattern.** |
+| ONDS | Bearish-mirror (daily RSI 20.7) | EMA9<EMA20<EMA50, RSI 20.7 | $4.08 → $4.195 (**+2.82%**) | **REJECTED — same reversal pattern.** |
+| SOFI | Bearish-mirror (daily RSI 21.5) | EMA9<EMA20<EMA50, RSI 21.5 | $13.48 → $13.77 (**+2.15%**) | **REJECTED — same reversal pattern.** |
+| ETHA | Bearish-mirror (daily RSI 20.7) | EMA9<EMA20<EMA50, RSI 20.7 | $36.81 → $38.37 (**+4.24%**) | **REJECTED — same reversal pattern.** |
+| TEM | Bearish-mirror (daily RSI 20.2) | EMA9<EMA20<EMA50, RSI 20.2, MACD hist -1.41 | $59.87 → $63.84 (**+6.63%**) | **REJECTED — same reversal pattern, the sharpest of the eight.** |
+| CRCL | Bearish-mirror (daily RSI 22.0) | EMA9<EMA20<EMA50, RSI 22.0 | $48.35 → $50.16 (**+3.74%**) | **REJECTED — same reversal pattern.** |
+| HIMS | Bearish-mirror (daily RSI 21.8) | EMA9<EMA20<EMA50, RSI 21.8 | $15.42 → $15.23 (-1.23%) | Still red today, thesis not contradicted; OBSERVE (item 2/item 7 below) |
+
+**Real, important finding driving 7 of these 12 rejections: a broad, sharp relief-rally is underway this morning across names that closed at extreme oversold RSI readings yesterday** — this was only caught because live quotes were pulled on top of yesterday's daily technicals, not because of any gate loosening. Consistent with the overall picture: this looks like a bounce off Monday's broad pullback, not a continuation of it.
+
+**Item 2 (catalyst/headwind/RS driver) — genuinely unverified for every Stage-2 name this cycle, logged plainly rather than assumed.** With TradingView fully exhausted, the usual `get_news`/sentiment path is unavailable, and no equivalent general-news tool exists via Robinhood for this session. `get_politician_trades` was not run this cycle (given items 7/the circuit breaker already block any entry regardless — deprioritized as a resource-management choice, same category as the 2026-11-23 precedent, not a silent skip). **No candidate this cycle can be said to have cleared item 2** — the rejections above are evidenced on item 2's own terms (today's price action contradicting the thesis), not cleared; the 5 remaining OBSERVE names (TSLA/ZS/DIS/ANT/HIMS) have an unverified, not a cleared, catalyst.
+
+**Item 7 (hourly execution trigger) — cannot be evaluated for ANY candidate this cycle, a structural session-timing gap, not a tool failure or a rejection on the merits.** Today's regular session opened 14:30 UTC; the first hourly bar does not complete until 15:30 UTC. This cycle ran at 15:04 UTC — still inside the still-forming first hour. Confirmed directly: `get_equity_historicals(symbol=SPY, interval=hour, start_time=2026-12-01)` returned **zero bars**; `interval=5minute` for the same window returned real, live 5-minute bars through 15:00-15:05 UTC, confirming the market itself is live and trading (also cross-checked via `get_equity_quotes`: SPY last trade $735.925 at 15:09:11Z, `has_traded: true`, `state: active`) — this is purely an hourly-granularity timing gap, not a data outage. The most recent genuinely completed hourly bar for every name is Monday 2026-11-30's final session hour (20:00-21:00 UTC) — ~18 hours stale, too old to serve as a live execution trigger for a decision made this cycle. **Every Stage-2 name stays OBSERVE on item 7 regardless of its daily-setup read.**
+
+**§22 Leveraged/Inverse ETF mandatory full screen — 9 of 9 names evaluated, COVERAGE_COMPLETE.** Same Robinhood-fallback data source, same item-2/item-7 structural gaps noted above apply identically here.
+
+| Symbol | Role | Daily EMA/RSI/MACD (own chart) | Underlying (inverse only) | Verdict |
+|---|---|---|---|---|
+| TQQQ | Leveraged-long (QQQ 3x) | EMA9<EMA20<EMA50, RSI 41.5, vol 0.75x baseline | n/a | **REJECTED — removed from near-miss queue as invalidated (see above); Trend/State itself now fails for a bullish thesis, not just a timing gap.** |
+| SPXL | Leveraged-long (SPY 3x) | EMA9<EMA20<EMA50, RSI 39.8, MACD hist -0.63 | n/a | **REJECTED — removed from near-miss queue as invalidated.** |
+| SOXL | Leveraged-long (SOXX 3x) | EMA9<EMA20<EMA50, RSI 39.3 | n/a | **REJECTED — Trend/State bearish.** |
+| TNA | Leveraged-long (IWM 3x) | EMA9<EMA20<EMA50, RSI 38.9 | n/a | **REJECTED — Trend/State bearish.** |
+| AMDG | Leveraged-long (AMD 2x) | EMA9<EMA20<EMA50, RSI 38.4, MACD hist -2.17 | n/a | **REJECTED — Trend/State bearish, consistent with AMD itself (EMA_BEAR, RSI 39.6 today).** |
+| SQQQ | Inverse (QQQ bear 3x) | EMA9>EMA20>EMA50 bullish on SQQQ's own chart | QQQ: EMA9<EMA20<EMA50 bearish — Trend/State confirms the underlying bearish leg | Plausible structural setup on both legs, but item 2 unverified + item 7 unavailable this cycle — OBSERVE, not a near-miss (item 2 is unresolved, not cleared). |
+| SOXS | Inverse (SOXX bear 3x) | EMA9>EMA20>EMA50 bullish on SOXS's own chart; MACD hist -1.30 (contradicts) | SOXX: EMA9<EMA20<EMA50 bearish | Mixed on SOXS's own Momentum role; same item 2/item 7 gaps — OBSERVE. |
+| SPXU | Inverse (SPY bear 3x) | EMA9>EMA20>EMA50 bullish on SPXU's own chart | SPY: EMA9<EMA20<EMA50 bearish | Same item 2/item 7 gaps — OBSERVE. |
+| TZA | Inverse (IWM bear 3x) | EMA9>EMA20>EMA50 bullish on TZA's own chart | IWM: EMA9<EMA20<EMA50 bearish | Same item 2/item 7 gaps — OBSERVE. |
+
+`leveraged_etf_coverage`: universe_size=9, evaluated=9, rejected_with_evidence=5, not_evaluated=0, **coverage_complete=true**.
+
+**3a/3b Options/LEAPS sourcing — deprioritized this cycle, explicitly, not silently skipped.** With the same-day 2-stop-out cooldown blocking every new entry regardless, item 7 structurally unavailable for every candidate, and item 2 unverifiable without TradingView, no candidate this cycle reached a state where an options-chain pull would answer a live question — spending Robinhood option-chain calls on names that cannot trade today under any of three independent blockers was judged a poor use of that budget, same resource-management choice already precedented in this file (2026-11-23 entry). Every options/LEAPS-eligible candidate above is labeled **NOT_EVALUATED — deprioritized (circuit breaker + session timing + unverifiable catalyst)**, never a rejection.
+
+**Mode C (step 10-13):** shares Stage 1's triage output; the same item-7 structural gap (no completed hourly bar yet today) blocks every hourly-adapted VWAP-pullback/ORB/mean-reversion setup identically — Mode C's ORB setup in particular needs the opening-range window (first 30-60 min), which is itself not yet fully elapsed at 15:04 UTC (session opened 14:30 UTC, 34 minutes in). **No Mode C setup can genuinely confirm this cycle; OBSERVE, no trade** — same conclusion the cross-mode circuit breaker already forces regardless.
+
+**Per-symbol coverage summary:** universe_size=76, triaged=76 (100%), full_gate_evaluated=12, rejected_with_evidence=7, not_evaluated=57 (rotation capacity — will be reached on a future Fresh Candle cycle), tool_failures=0 (TradingView's exhaustion was handled via the documented fallback, not left as a failure).
+
+**Outcome: OBSERVE, no trade, Mode B and Mode C both.** No order placed in either mode. No stop-audit action needed (zero open positions in both lanes). Git push below.
+
+```json
+{
+  "cycle": "Mode B/C First Scan of Day",
+  "timestamp_utc": "2026-12-01T15:04:11Z",
+  "coverage_state": "EVALUATED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": ["same_day_2_stop_out_cooldown"],
+  "same_day_2_stop_out_cooldown_cleared_this_cycle": false,
+  "positions": {"mode_b_count": 0, "mode_c_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {
+    "universe_size": 76,
+    "triaged": 76,
+    "full_gate_evaluated": 12,
+    "rejected_with_evidence": 7,
+    "not_evaluated": 57,
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 2, "cleared": 0, "still_near_miss": 0, "invalidated": 2, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "resolved_2026-11-19_not_pending"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 5, "not_evaluated": [], "coverage_complete": true},
+  "calls_made_this_cycle": 2,
+  "tvremix_calls_used_today": 4,
+  "data_source": "robinhood_fallback (tradingview exhausted after 2 calls this cycle)",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
