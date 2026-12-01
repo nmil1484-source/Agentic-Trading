@@ -93246,3 +93246,71 @@ trigger). Held positions: AVAX, LINK (managed, no action).
   "git_push": "success"
 }
 ```
+
+### 2026-12-01T10:38:30Z — Crypto 24/7 Scan (AUTONOMOUS, trigger-fired)
+
+**STEP 0 gate check:** CLAUDE.md §14 Status: **ACTIVE**. No kill phrase found. Proceeding.
+
+**Account/connectivity:** retail (••••7533) excluded, unchanged. Agentic (••••8058) active. `robinhood_mcp_connectivity: live_confirmed`.
+
+**Positions (2 of 4 cap):**
+- **AVAX**: 209.1418 units, entry $6.59818471. Mark $6.645824. Stop resting GTC @ $6.45 (confirmed/open). +0.322R — below +1R, no breakeven action.
+- **LINK**: 146 units, entry $9.45424507. Mark $9.319053. Stop resting GTC @ $9.20 (confirmed/open). Still below entry, no action.
+- **Stop-audit**: checked=2, missing_found=0, placed=0.
+
+**Circuit breakers:** Same-day stop-out count = 1, cooldown not active. Market-shock: inapplicable (equity markets closed this hour).
+
+**Portfolio heat cap:** AVAX $40.96 + LINK $17.38 ≈ **$58.34** open risk vs. $275.90 cap (6% of $4,598.33 equity) — ample headroom.
+
+**Near-miss queue:** empty, no reassessment needed.
+
+**Data sourcing:** Kraken fallback again this cycle (deliberate, consistent choice) — 1h bars freshly fetched for all 8 pairs, 4h bars served from fresh cache (saved last cycle, still within window). `data_source: "kraken_fallback"`.
+
+**Full-allowlist screen (8/8 evaluated, 0 tool failures):**
+
+| Pair | 4H above swing-high? | 1H above swing-high? | Item 7 | Notes |
+|---|---|---|---|---|
+| BTC | True ($60626.9>$60547.7) | **False** ($60888.6<$60933.0, swing high recomputed higher) | Fails | 1H leg flipped false since last cycle; RSI14(1h) now 90.65 — extreme. Already independently rejected on item 2 (catalyst, see 09:41Z entry) and item 4 (R:R 0.721:1 last cycle); now item 7 fails too — triple failure. |
+| ETH | False | False | Fails | Pulling back |
+| SOL | False | False | Fails | Pulling back |
+| XRP | False | **True** ($0.95737>$0.95645) | Fails | **1H-only confirmation — 4H leg not established.** Checked anyway: live ask $0.9685665, stop just below broken 1h level ($0.95645), distance $0.0121165 (1.25% of entry, within 2.5×ATR ceiling $0.0205, above 0.5×ATR flag $0.0041 — no tight-stop flag). Target via 1.5×ATR(1h) $0.980883, reward $0.0123165 → **R:R 1.017:1 — fails the 1.5:1 floor.** Two independent failures (4H leg absent + R:R) — not a single-item near-miss, rejected with evidence. |
+| LINK | False | False | Fails | Below $9.44814 (4h)/$9.40648 (1h) — our own position |
+| AAVE | False | False | Fails | Below $97.79 (4h)/$97.83 (1h) |
+| HBAR | False | False | Fails | Below $0.05352 (4h)/$0.0533 (1h) |
+| AVAX | False | False | Fails | Below $6.707 (4h)/$6.692 (1h) — our own position |
+
+**Per-symbol coverage labels:** all 8 **evaluated**, all rejected with evidence, 0 tool failures, 0 not-evaluated.
+
+**Outcome: OBSERVE, no trade.** No order placed, no stop modified. AVAX/LINK unchanged, both stops confirmed resting, neither at +1R. No single-item near-miss found this cycle (XRP's one-sided 1H confirmation also fails R:R independently).
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-01T10:38:30Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 2, "crypto_cap": 4},
+  "stop_audit": {"checked": 2, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 8,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": null,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "AVAILABLE",
+  "robinhood_mcp_connectivity": "live_confirmed",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
