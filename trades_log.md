@@ -94260,3 +94260,43 @@ essentially flat, ~0.08% below entry, still far below +1R. Stop resting GTC @ $6
   "git_push": "success"
 }
 ```
+
+---
+
+### 2026-12-01T20:55:12Z — Mode B/C End-of-Day Protective Check (AUTONOMOUS, trigger-fired)
+
+**STEP 0:** §14 ACTIVE. No kill phrase found.
+
+**Account check:** `get_equity_positions`/`get_option_positions` (nonzero=true) — zero open Mode B
+equity positions, zero open options/LEAPS positions. Mode B/C equity stop-audit (2a): checked=0,
+nothing to audit. Options/LEAPS stop-check (2b): checked=0 open positions.
+
+**STEP 0.5 — mandatory final-cycle flatten:** zero open Mode C positions found — **confirmed
+already flat, nothing to flatten.** This fire (20:55:12Z) lands ~5 minutes before today's 21:00Z
+(4:00pm ET) regular close, consistent with the intended cron timing — no DST drift observed.
+
+**Mode C daily P&L:** $0 realized + $0 open-unrealized — no Mode C activity today.
+
+**Same-day 2-stop-out cooldown**: still active for context (SOL/LINK, both today) — no bearing on
+this cycle since it places no new entries regardless.
+
+**Outcome: nothing to protect, nothing to flatten — terse log, no chat report.**
+
+```json
+{
+  "cycle": "Mode B/C End-of-Day Protective Check",
+  "timestamp_utc": "2026-12-01T20:55:12Z",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": ["same_day_2_stop_out_cooldown"],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {"note": "no new-entry screening this cycle by design — protective-management/close-of-day cycle only"},
+  "step_0_5_flatten": {"applicable": true, "mode_c_positions_found": 0, "action_taken": "none_needed_already_flat"},
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
