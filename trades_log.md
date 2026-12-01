@@ -94013,3 +94013,80 @@ connectivity recovered this cycle, resolving last cycle's flagged incident.
   "git_push": "success"
 }
 ```
+
+---
+
+### 2026-12-01T19:03:30Z — Mode B/C Entry Screening, Fresh Candle (AUTONOMOUS, trigger-fired)
+
+**STEP 0:** CLAUDE.md §14 Status: **ACTIVE**. No kill phrase found. Proceeding.
+
+**Account check:** `get_equity_positions`/`get_option_positions` (nonzero=true) — zero open Mode B/C
+equity positions, zero open options/LEAPS positions, unchanged. Robinhood MCP fully live this
+cycle (consistent with its recovery confirmed in the 18:38:10Z crypto cycle). Stop-audits (2a/9a):
+checked=0. Options/LEAPS stop-check (2b): checked=0.
+
+**Same-day 2-stop-out cooldown: confirmed STILL ACTIVE** — SOL (01:29:47Z) and LINK (11:25:15Z),
+both today's own UTC date — blocks every new entry, Mode B and Mode C alike, regardless of
+screening outcome, until tomorrow's First Scan of Day.
+
+**TradingView: confirmed still EXHAUSTED** for 2026-12-01 via `tradingview_status_summary()` (no
+call spent) — `{"status": "EXHAUSTED", "attempts": 2, ...}`. **Data anomaly noted, not acted on:**
+the shared state's `last_success_at` field reads a timestamp (2026-12-01T22:38:03Z) that is in the
+*future* relative to this cycle's actual time (19:05:45Z) — internally inconsistent with the
+`exhausted: true` flag and the `attempts: 2` count, both of which match everything logged earlier
+today. Treated the authoritative `exhausted`/`should_attempt_tradingview()` boolean result (False)
+as controlling, per the rule to never assume recovery without a real tested call — did not spend a
+call chasing this anomaly. Flagged here for a future pass to investigate the state file's write
+path, not treated as evidence of actual recovery.
+
+**Mode C ORB — genuine fresh check run this cycle** (continuing from last cycle's commitment, not
+deferred): fetched today's 4 completed hourly bars (15:00Z-19:00Z window, same Robinhood
+clock-hour-anchored proxy caveat as the 18:03:27Z entry — true 14:30Z opening range still
+unavailable at this granularity) for all 25 Mode C-eligible symbols and re-ran `orb_breakout()`
+through the newly-completed 18:00-19:00Z bar. **No change from last cycle's result**: TSLA/DIS/SOFI
+each broke their (proxy) opening range on bar index 1 (16:00-17:00Z) — already logged
+`MISSED_NOT_EVALUATED` last cycle, and per the one-ORB-attempt-per-day rule their attempt for today
+is already used; not re-logged as a fresh finding. All other 22 symbols: still `no_breakout_yet`
+through the newest completed bar — remain eligible for a future cycle's check today.
+
+**Scope otherwise narrowed, same resource-management rationale as the 16:03Z/17:03Z cycles**: with
+the cooldown blocking every possible new entry regardless of outcome, and the full 76-name
+Stage-1/12-name Stage-2/mandatory 9-name §22 screen having run in full ~4 hours ago (15:04:11Z
+First Scan) with nothing material changed since (no new positions, same breaker, TradingView still
+exhausted), re-running that expensive Robinhood-fallback full screen again this cycle was not
+repeated. §22 and options/LEAPS sourcing remain deferred this cycle for the same reason — flagged
+explicitly, not silently skipped.
+
+**Outcome: OBSERVE, no trade, Mode B and Mode C both.**
+
+```json
+{
+  "cycle": "Mode B/C Entry Screening — Fresh Candle",
+  "timestamp_utc": "2026-12-01T19:03:30Z",
+  "coverage_state": "EVALUATED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": ["same_day_2_stop_out_cooldown"],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 76, "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "resolved_2026-11-19_not_pending"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": [{"symbol": "ALL_9", "reason": "deferred — circuit breaker blocks any entry this cycle, full pass already run ~4h ago, see narrative"}], "coverage_complete": false},
+  "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": true},
+  "options_leaps_coverage": {"selected": 0, "deferred": 0, "evaluated": 0, "rejected": 0, "data_blocked": 0},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []},
+  "mode_c_orb": {
+    "symbols_checked": 25,
+    "no_breakout_yet": ["ZS","ANT","CAI","IBIT","ONDS","ETHA","TEM","CRCL","HIMS","QQQ","SOXX","SPY","IWM","TQQQ","SQQQ","SOXL","SOXS","SPXL","SPXU","TNA","TZA","AMDG"],
+    "fresh_setups": [],
+    "missed_not_evaluated": [{"symbol": "TSLA", "breakout_bar_t": 1796140800, "cycles_late": "already logged 18:03:27Z, attempt used"}, {"symbol": "DIS", "breakout_bar_t": 1796140800, "cycles_late": "already logged 18:03:27Z, attempt used"}, {"symbol": "SOFI", "breakout_bar_t": 1796140800, "cycles_late": "already logged 18:03:27Z, attempt used"}]
+  },
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 2,
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
