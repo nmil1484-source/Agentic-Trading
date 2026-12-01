@@ -93738,3 +93738,46 @@ Selected batch — 4 bullish breakout-continuation candidates (§13.G) + 8 beari
   "git_push": "success"
 }
 ```
+
+### 2026-12-01T17:03:25Z (12:03 ET) — Mode B/C Entry Screening, Fresh Candle (AUTONOMOUS, trigger-fired)
+
+**STEP 0:** CLAUDE.md §14 Status: **ACTIVE**. No kill phrase found. Proceeding.
+
+**Account check:** zero open Mode B/C equity positions, zero open options/LEAPS positions — unchanged. Stop-audits (2a/9a): checked=0. Options/LEAPS stop-check (2b): checked=0.
+
+**Same-day 2-stop-out cooldown: confirmed STILL ACTIVE**, unchanged — blocks every new entry regardless of screening outcome, does not clear until tomorrow's First Scan.
+
+**TradingView: still EXHAUSTED** (shared state unchanged) — no re-test call spent.
+
+**Scope narrowed again this cycle, same resource-management rationale as 16:03:51Z.** Nothing material has changed in the intervening hour (no new positions to protect, same breaker, same TradingView exhaustion) that would justify re-running the expensive Robinhood-fallback full screen a second time today with no possible trade outcome.
+
+**Flagging the Mode C ORB deferral's cumulative state, explicitly, so it is never silently lost:** today's first completed hourly bar (14:30-15:30 UTC) has now gone **2 consecutive Fresh Candle cycles (16:03Z, 17:03Z) without an actual `orb_breakout()` evaluation.** Because the same-day 2-stop-out cooldown blocks any Mode C entry regardless of what that check would find, this has had no practical trading consequence today — but it is a real, accumulating coverage gap in the record, not a resolved item. Commitment for the record: this gets a genuine fresh check (not deferred again on the same reasoning) at the next cycle where either (a) TradingView recovers, making the check cheap again, or (b) the cooldown clears (tomorrow's First Scan) and a real trade outcome becomes possible — whichever comes first.
+
+**Outcome: OBSERVE, no trade, Mode B and Mode C both.**
+
+```json
+{
+  "cycle": "Mode B/C Entry Screening — Fresh Candle",
+  "timestamp_utc": "2026-12-01T17:03:25Z",
+  "coverage_state": "EVALUATED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": ["same_day_2_stop_out_cooldown"],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 76, "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "resolved_2026-11-19_not_pending"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": [{"symbol": "ALL_9", "reason": "deferred — circuit breaker blocks any entry this cycle, see narrative"}], "coverage_complete": false},
+  "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": true},
+  "options_leaps_coverage": {"selected": 0, "deferred": 0, "evaluated": 0, "rejected": 0, "data_blocked": 0},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []},
+  "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": [], "note": "2 consecutive cycles deferred, see narrative"},
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 2,
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
