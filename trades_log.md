@@ -93823,3 +93823,124 @@ Selected batch — 4 bullish breakout-continuation candidates (§13.G) + 8 beari
   "git_push": "success"
 }
 ```
+
+---
+
+## 2026-12-01T18:03:27Z — Mode B/C Entry Screening — Fresh Candle (trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**Opened per standing commitment from the 17:03:25Z entry**: "this gets a genuine fresh check (not
+deferred again on the same reasoning)" — the Mode C ORB check was actually run this cycle using the
+Robinhood-historicals fallback (TradingView still EXHAUSTED for 2026-12-01 per shared
+`data_budget_state.json`), rather than deferred a third time.
+
+**Steps completed before the connector access loss (below) interrupted the cycle:**
+1. `get_equity_positions` (••••8058): zero open Mode B equity positions.
+2. `get_portfolio` (••••8058): total_value $4,565.70, equity_value $0.00, crypto_value $1,375.07,
+   cash $3,190.63 (snapshot taken ~18:03Z, before this cycle's later crypto-side moves if any —
+   crypto is tracked by the separate Crypto 24/7 Scan trigger, not re-verified here).
+3. `get_equity_historicals` (interval=hour, start_time=2026-12-01, bounds=regular) for all 25
+   Mode C-eligible symbols (TSLA, ZS, DIS, ANT, CAI, IBIT, ONDS, SOFI, ETHA, TEM, CRCL, HIMS, QQQ,
+   SOXX, SPY, IWM, TQQQ, SQQQ, SOXL, SOXS, SPXL, SPXU, TNA, TZA, AMDG) — returned exactly 3
+   completed hourly bars per symbol: **15:00-16:00Z, 16:00-17:00Z, 17:00-18:00Z.**
+4. Ran `dev_scanner.tv_structure.orb_breakout()` on each symbol's 3-bar series
+   (`session_start_index=0, as_of_index=2`).
+
+**Data-source limitation, disclosed explicitly (new finding this cycle, not previously logged):**
+Robinhood's hourly-interval bars anchor to the top of each UTC clock hour (15:00Z, 16:00Z, 17:00Z),
+**not** to the literal 14:30Z regular-session open that §20 item 5's "first 30-60 minutes" opening
+range assumes. No 14:30-15:00Z bar is returned at this interval/granularity. This cycle used bar
+index 0 (15:00-16:00Z) as the best-available opening-range proxy — the actual opening 30 minutes
+(14:30-15:00Z) is not represented in this bar series at all. This is a real structural gap between
+the trigger's written protocol and what this data source actually returns at hourly granularity,
+flagged here rather than silently substituted. A finer interval (e.g. 5-minute bars, confirmed
+available in the prior First Scan cycle) would capture the true opening range if this matters
+enough to fix going forward.
+
+**ORB results (orb_breakout, opening range = bars[0], 15:00-16:00Z proxy):**
+- **TSLA**: breakout_bar_index=1 (16:00-17:00Z), direction=long, **is_fresh=False** — the breakout
+  occurred one bar ago, not this cycle.
+- **DIS**: breakout_bar_index=1 (16:00-17:00Z), direction=long, **is_fresh=False** — same.
+- **SOFI**: breakout_bar_index=1 (16:00-17:00Z), direction=long, **is_fresh=False** — same.
+- **All other 22 symbols** (ZS, ANT, CAI, IBIT, ONDS, ETHA, TEM, CRCL, HIMS, QQQ, SOXX, SPY, IWM,
+  TQQQ, SQQQ, SOXL, SOXS, SPXL, SPXU, TNA, TZA, AMDG): `no_breakout_yet=True` — price stayed inside
+  the (proxy) opening range through the most recent completed bar.
+
+**No fresh ORB setup this cycle for any symbol.** The three breakouts that did occur (TSLA/DIS/SOFI)
+fired on the prior bar, not this one — even setting aside the opening-range-anchoring caveat above,
+none qualifies as a fresh, actionable trigger at this cycle's as-of time. **Moot regardless**: the
+same-day 2-stop-out cross-mode circuit breaker (both stop-outs occurred earlier today,
+2026-12-01) remains active and blocks every new Mode B/C/crypto entry for the rest of this UTC
+calendar day — it does not clear until tomorrow's (2026-12-02) Mode B/C First Scan of Day cycle, per
+§6's own rule. No ORB outcome this cycle could have produced a trade regardless of setup quality.
+
+**OPERATIONAL INCIDENT — Robinhood MCP connector authentication lost mid-cycle.** After step 4
+above, the next planned step (confirming zero open Mode B options positions via
+`get_option_positions`, and re-verifying the resting AVAX crypto stop/equity order state via
+`get_equity_orders`) could not run: the session reports the `robinhood-trading` connector now
+**requires re-authentication** before any of its tools can be used. This is a session-level
+OAuth/connector-authorization loss, not a transient API error — consistent with a previously
+documented pattern in this account's history (see §12 change log, 2026-10-03, "a connector-session
+issue," resolved that time by the user reauthorizing via claude.ai → Settings → Connectors).
+
+**Effect, stated plainly:**
+- No further Robinhood MCP calls (equity, options, or crypto) can be made from this session until
+  the user reauthorizes the connector. This blocks order placement, position/order verification,
+  and quote/historicals access alike for every subsequent trigger firing — not just this one —
+  until resolved.
+- **No order was attempted or placed this cycle or as a result of this incident.** Per Universal
+  Safety Kernel item 7 (broker-verification before every order, no exceptions), no order-placing
+  action is possible or was taken without that verification — correctly blocked by the access loss
+  itself, not by a separate decision.
+- The account's one open position, **AVAX** (209.1418 units, cost basis $1,379.96, entry
+  $6.59818471), has a resting GTC protective stop already confirmed at the broker in a prior cycle
+  (order id `6b0e18d0-d262-4370-a45e-5c2ca8229120`, stop $6.45) — this is a broker-side resting
+  order that executes independently of this session's own connectivity, so it remains in force
+  through this access gap. **It cannot be independently re-verified as still resting until
+  Robinhood MCP access is restored** — this is a real, disclosed gap in this cycle's stop-audit
+  coverage, not a claim that the stop is confirmed current.
+- This also means the Crypto 24/7 Scan trigger's next scheduled firing, and any further Mode B/C
+  firing today, will hit the same wall until the connector is reauthorized.
+
+**Action required**: the user needs to reauthorize the Robinhood Agentic connector (claude.ai →
+Settings → Connectors → Robinhood Agentic) before autonomous trading/monitoring can resume normally.
+Reported to chat this cycle given the operational severity (loss of broker access entirely, not
+just a data-source quota).
+
+```json
+{
+  "cycle": "Mode B/C Entry Screening - Fresh Candle",
+  "timestamp_utc": "2026-12-01T18:03:27Z",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ROBINHOOD_MCP_AUTH_REQUIRED",
+  "circuit_breakers_active": ["same_day_2_stop_out_cooldown (clears 2026-12-02 First Scan)", "robinhood_mcp_connector_auth_required (new, this cycle)"],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0, "crypto_count": "unconfirmed_this_cycle_auth_blocked"},
+  "stop_audit": {"checked": false, "missing_found": null, "placed": null, "note": "AVAX resting stop not independently re-verified this cycle due to Robinhood MCP auth loss; stop was last confirmed resting in a prior cycle and executes broker-side independent of session connectivity"},
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending",
+  "mode_c_orb": {
+    "symbols_checked": 25,
+    "opening_range_proxy_bar": "15:00-16:00Z (true 14:30Z session-open bar not available at hourly granularity - data-source limitation, see narrative)",
+    "no_breakout_yet": ["ZS","ANT","CAI","IBIT","ONDS","ETHA","TEM","CRCL","HIMS","QQQ","SOXX","SPY","IWM","TQQQ","SQQQ","SOXL","SOXS","SPXL","SPXU","TNA","TZA","AMDG"],
+    "breakout_not_fresh": ["TSLA","DIS","SOFI"],
+    "fresh_setups": [],
+    "missed_not_evaluated": []
+  },
+  "coverage": {
+    "universe_size": 25,
+    "triaged": 25,
+    "full_gate_evaluated": 0,
+    "rejected_with_evidence": 0,
+    "not_evaluated": [{"symbol": "ALL_25", "reason": "same-day 2-stop-out cross-mode cooldown active for rest of UTC day - no new entry possible regardless of ORB outcome"}],
+    "tool_failures": 0,
+    "tvremix_calls_used_today": "exhausted_prior_cycle"
+  },
+  "incident": {
+    "type": "robinhood_mcp_connector_auth_required",
+    "discovered_utc": "2026-12-01T18:08:43Z",
+    "action_required": "user must reauthorize Robinhood Agentic connector via claude.ai Settings > Connectors",
+    "impact": "blocks all further Robinhood MCP calls (equity/options/crypto) across all triggers until resolved"
+  }
+}
+```
