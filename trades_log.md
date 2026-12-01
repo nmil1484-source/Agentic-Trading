@@ -93314,3 +93314,64 @@ trigger). Held positions: AVAX, LINK (managed, no action).
   "git_push": "success"
 }
 ```
+
+### 2026-12-01T11:38:50Z — Crypto 24/7 Scan (AUTONOMOUS, trigger-fired)
+
+**STEP 0 gate check:** CLAUDE.md §14 Status: **ACTIVE**. No kill phrase found. Proceeding.
+
+**Account/connectivity:** retail (••••7533) excluded, unchanged. Agentic (••••8058) active. `robinhood_mcp_connectivity: live_confirmed`.
+
+**Real exit discovered — LINK protective stop filled.** `get_crypto_positions` showed only AVAX open; LINK no longer present. `get_crypto_orders(order_id=6b0e5009-90bf-44bd-bbc1-63821d018c47)` confirmed: **state=filled**, average fill price **$9.19747201**, quantity 146 (full position), notional $1,342.83, execution timestamp **2026-12-01T06:25:15.236-05:00 = 2026-12-01T11:25:15Z**. Stop was resting GTC at $9.20 — fill came in $0.00252799/unit below the stop trigger (negligible slippage, 0.03%, consistent with a triggered market order).
+
+**TRADE CARD — CRYPTO — EXIT (protective stop)**
+- Pair: LINK-USD
+- Entry: $9.45424507 × 146 (2026-11-30, see 2026-12-01T00:38:03Z entry)
+- Exit: $9.19747201 × 146, stop order `6b0e5009-90bf-44bd-bbc1-63821d018c47`, filled 2026-12-01T11:25:15Z
+- Realized P&L: **-$37.49** (cost basis $1,380.32 → proceeds $1,342.83)
+- Reason: protective stop hit — same allowlist-wide pullback flagged in the 09:41Z/10:38Z cycles continued and took out LINK's stop
+
+**Circuit breaker — same-day 2-stop-out cooldown now ACTIVE (§6).** Stop-out #1 today: SOL, 2026-12-01T01:29:47Z (-$1,351.16→realized loss, see 2026-12-01T01:38:12Z entry). Stop-out #2 today: **LINK, 2026-12-01T11:25:15Z** (-$37.49, this entry). Per §6: **no new entries in any mode (Mode B/C/crypto) for the remainder of this UTC calendar day** — lifts only at tomorrow's "Mode B/C First Scan of Day" trigger, never automatically at UTC midnight. Existing protective stops/trailing remain fully active and unaffected.
+
+**Remaining position — AVAX (1 of 4 cap):**
+- 209.1418 units, entry $6.59818471. Mark $6.652843. Stop resting GTC @ $6.45 (confirmed/open via `get_crypto_orders`). +0.369R — below +1R, no breakeven action. No stop change.
+- **Stop-audit**: checked=1, missing_found=0, placed=0.
+
+**Portfolio heat cap:** AVAX only now — $0.202843×209.1418 ≈ **$42.43** open risk vs. $274.92 cap (6% of $4,582.02 equity). Ample headroom, though moot this cycle — new-entry screening is skipped under the active cooldown.
+
+**Near-miss queue:** empty, no reassessment.
+
+**Allowlist screen: skipped this cycle — circuit breaker active.** Per step 5's own text ("if capacity allows... no circuit breaker active"), the 2-stop-out cooldown blocks new-entry evaluation. All 8 pairs labeled **not evaluated — circuit breaker active (same-day 2-stop-out cooldown)**, not rejections.
+
+**Outcome: EXIT (real fill, protective stop), no new entries (cooldown active).**
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-01T11:38:50Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": ["same_day_2_stop_out_cooldown"],
+  "positions": {"crypto_count": 1, "crypto_cap": 4},
+  "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 0,
+    "full_gate_evaluated": 0,
+    "rejected_with_evidence": 0,
+    "not_evaluated": ["BTC","ETH","SOL","XRP","LINK","AAVE","HBAR","AVAX"],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": null,
+  "data_source": "none_needed_this_cycle",
+  "tradingview_quota_status": "AVAILABLE",
+  "robinhood_mcp_connectivity": "live_confirmed",
+  "exits": [{"symbol": "LINK", "reason": "protective_stop", "realized_pl": -37.49}],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
