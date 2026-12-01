@@ -93944,3 +93944,72 @@ just a data-source quota).
   }
 }
 ```
+
+---
+
+### 2026-12-01T18:38:10Z — Crypto 24/7 Scan (AUTONOMOUS, trigger-fired)
+
+**STEP 0:** §14 ACTIVE. No kill phrase found in session history. **Robinhood MCP connector:
+RECOVERED this cycle** — `get_accounts`/`get_portfolio`/`get_crypto_positions`/`get_crypto_quotes`/
+`get_crypto_orders` all returned live, successful data. This resolves the auth-required incident
+flagged in the prior Mode B/C Fresh Candle cycle (18:03:27Z, trades_log.md) — no action was needed
+beyond retrying; access came back on its own without any step taken from this side.
+
+**Circuit breaker still active:** same-day 2-stop-out cooldown (SOL 01:29:47Z, LINK 11:25:15Z, both
+today) — unchanged, does not clear until tomorrow's (2026-12-02) Mode B/C First Scan of Day. New
+crypto entry screening skipped this cycle as a result — moot regardless of any technical read.
+
+**TradingView:** still `EXHAUSTED` for 2026-12-01 (shared state, recorded earlier today) — no
+re-test call spent, consistent with every cycle since exhaustion.
+
+**Position (1 of 4 cap) — AVAX:** 209.1418 units, cost basis $1,379.96, entry $6.59818471.
+Current mark $6.58997618 (bid $6.52691913 / ask $6.65303323) — essentially flat, ~0.12% below
+entry, still has not reached +1R. No breakeven/trailing/peak-retracement action due.
+
+**Stop-audit:** `get_crypto_orders(state_group=open)` confirms the GTC stop order
+(`6b0e18d0-d262-4370-a45e-5c2ca8229120`, stop $6.45, side=sell, full quantity 209.1418) is still
+`state: confirmed`, `state_group: open` — resting exactly as expected. `quantity_held_for_sell`
+on the position (209.1418, equal to full quantity) corroborates the stop covers the entire
+position. checked=1, missing_found=0, placed=0.
+
+**Portfolio heat:** AVAX has not reached breakeven, so it still contributes its full planned risk:
+(entry $6.59818471 − stop $6.45) × 209.1418 ≈ $30.99, vs. 6% of $4,569.70 equity ≈ $274.18 cap —
+well within headroom, not binding (moot anyway given the active cooldown blocks any new entry).
+
+**Market-shock check (SPY/QQQ):** not computed this cycle — the same-day cooldown already blocks
+every new entry regardless of outcome, same treatment as every prior cycle since the cooldown
+activated. For the record: SPY last $738.03 (+0.70% vs. Friday's close), QQQ last $667.025
+(+1.35% vs. Friday's close) — both well under the 1.5% single-cycle-gap threshold even if it had
+been checked.
+
+**Outcome: OBSERVE, no trade.** Full allowlist screening skipped this cycle (cooldown active,
+same as every crypto cycle since 11:25:15Z) — reported to chat solely because Robinhood MCP
+connectivity recovered this cycle, resolving last cycle's flagged incident.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-01T18:38:10Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": ["same_day_2_stop_out_cooldown"],
+  "positions": {"crypto_count": 1, "crypto_cap": 4},
+  "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0,
+    "not_evaluated": ["BTC","ETH","SOL","XRP","LINK","AAVE","HBAR","AVAX"], "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 2,
+  "data_source": "none_needed_this_cycle",
+  "tradingview_quota_status": "EXHAUSTED",
+  "robinhood_mcp_connectivity": "recovered_this_cycle",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
