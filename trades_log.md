@@ -93096,3 +93096,80 @@ evidence — item 7 (BTC, ETH, XRP, AAVE, HBAR). Held positions: AVAX, LINK (man
   "git_push": "pending"
 }
 ```
+
+### 2026-12-01T08:37:39Z — Crypto 24/7 Scan (AUTONOMOUS, trigger-fired)
+
+**Cycle type:** Scheduled hourly crypto scan. §14 Status verified ACTIVE. No kill phrase found.
+Account check: ••••7533 excluded/untouched. ••••8058 confirmed active, live connectivity
+confirmed.
+
+**Positions (2 of 4 concurrent-position cap):**
+- **AVAX**: mark $6.623907815 → unrealized ≈ **+0.174R** (down from +0.298R). Below +1R
+  breakeven trigger — no stop move. Stop-audit: order `6b0e18d0-...` confirmed resting GTC $6.45.
+- **LINK**: mark $9.3389865 → unrealized ≈ **-0.453R** (down from -0.366R, still underwater).
+  Well above the stop — no action. Stop-audit: order `6b0e5009-...` confirmed resting GTC $9.20.
+
+Stop-audit clean, 2 checked, 0 missing. Portfolio heat: $68.12 of the $275.80 cap (6% of
+$4,596.62 equity) — $207.68 headroom.
+
+**Near-miss queue reassessment — SOL: REMOVED, invalidated.** The feature that made SOL a
+near-miss for the last 5 cycles — a confirmed 4H setup, waiting only on the 1H trigger — no
+longer holds. The 4H swing-high recomputed to $73.97 and the last completed 4h bar closed
+$73.10, below it (`above_sh: False` on both timeframes now). This is a structurally different,
+broader failure than the narrow 1H-timing gap this near-miss was tracking. Removed per protocol.
+
+**Full allowlist screen — a genuine structural pullback this cycle, not just a 1h pause.** Most
+pairs lost their 4H confirmation too, not only the 1H trigger:
+
+| Pair | 1h above_sh | 4h above_sh | 1h RSI | 1h Vol ratio |
+|---|---|---|---|---|
+| BTC | false | **true** (newly confirmed) | 71.60 | 0.64x |
+| ETH | false | false (lost) | 71.78 | 1.20x |
+| SOL | false | false (lost) | 67.77 | 0.25x |
+| XRP | false | false (lost) | 72.26 | 0.64x |
+| LINK (held) | false | false (lost) | 66.86 | **5.20x** |
+| AAVE | false | false (lost) | 74.86 | 0.86x |
+| HBAR | false | false (lost) | 65.00 | 1.42x |
+| AVAX (held) | false | false (lost) | 69.34 | 0.65x |
+
+BTC is now the only pair with a confirmed 4H setup (newly broke above $60,547.7), but it still
+fails item 2 (no RS-vs-self, no identified catalyst) and lacks a 1H trigger. No structural
+breakdowns anywhere (`below_sl` false across the board) — this reads as a broad cooling/pullback
+after the extended multi-hour rally, not a reversal. LINK's 1h volume spiked to 5.2x baseline on
+a pullback bar — notable but not itself gate-relevant without a confirmed setup to attach it to.
+
+**No new entries, no exits this cycle.** Per-symbol labels: rejected with evidence — item 7
+(ETH, SOL, XRP, AAVE, HBAR — both legs now fail); item 2+7 (BTC — no catalyst/RS, no 1h
+trigger). Held positions: AVAX, LINK (managed, no action).
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan (§21)",
+  "timestamp_utc": "2026-12-01T08:37:39Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0, "crypto_count": 2},
+  "stop_audit": {"checked": 2, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 0,
+    "rejected_with_evidence": 6,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": ["SOL"], "cleared": [], "still_near_miss": [], "invalidated": ["SOL"], "ineligible": [], "expired": []},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 1,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "available_not_used_this_cycle",
+  "robinhood_mcp_connectivity": "live_confirmed",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
