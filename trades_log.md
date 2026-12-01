@@ -93021,3 +93021,78 @@ action).
   "git_push": "pending"
 }
 ```
+
+### 2026-12-01T07:37:50Z — Crypto 24/7 Scan (AUTONOMOUS, trigger-fired)
+
+**Cycle type:** Scheduled hourly crypto scan. §14 Status verified ACTIVE. No kill phrase found.
+Account check: ••••7533 excluded/untouched. ••••8058 confirmed active, live connectivity
+confirmed.
+
+**Positions (2 of 4 concurrent-position cap):**
+- **AVAX**: mark $6.6424037 → unrealized ≈ **+0.298R** (recovering from +0.146R last cycle).
+  Below +1R breakeven trigger — no stop move. Stop-audit: order `6b0e18d0-...` confirmed resting
+  GTC $6.45.
+- **LINK**: mark $9.361246315 → unrealized ≈ **-0.366R** (recovering from -0.556R). Still
+  underwater but well above the stop. Stop-audit: order `6b0e5009-...` confirmed resting GTC
+  $9.20.
+
+Stop-audit clean, 2 checked, 0 missing. Portfolio heat: $68.12 of the $276.22 cap (6% of
+$4,603.59 equity) — $208.10 headroom.
+
+**Near-miss queue reassessment — SOL**: still a near-miss, same blocker (item 7) for the 5th
+consecutive cycle. Last completed 1h bar closed $73.01 — pulled back further despite elevated
+volume (3.54x baseline), still below the $73.97 confirmation level. No structural breakdown.
+Updated, stays queued.
+
+**Full allowlist screen — the allowlist-wide 1h pause continues for a second cycle. Not one pair
+confirmed a fresh 1h breakout.**
+
+| Pair | 1h above_sh | 4h above_sh | 1h RSI | 1h Vol ratio |
+|---|---|---|---|---|
+| BTC | false | false | 70.22 | 0.58x |
+| ETH | false | true | 72.60 | 0.61x |
+| SOL | false | true | 67.82 | 3.54x |
+| XRP | false | true | 70.52 | 0.39x |
+| LINK (held) | false | true | 68.17 | 1.66x |
+| AAVE | false | true | 74.80 | 0.93x |
+| HBAR | false | true | 62.81 | 1.14x |
+| AVAX (held) | false | true | 70.60 | 0.98x |
+
+Same pattern as last cycle: 4H setups remain broadly intact, but item 7's 1H trigger fails
+across the board. No candidate reaches a full R:R computation. No new entries possible despite
+2 open capacity slots.
+
+**No new entries, no exits this cycle.** Per-symbol labels: still-near-miss (SOL); rejected with
+evidence — item 7 (BTC, ETH, XRP, AAVE, HBAR). Held positions: AVAX, LINK (managed, no action).
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan (§21)",
+  "timestamp_utc": "2026-12-01T07:37:50Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0, "crypto_count": 2},
+  "stop_audit": {"checked": 2, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 0,
+    "rejected_with_evidence": 6,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": ["SOL"], "cleared": [], "still_near_miss": ["SOL"], "invalidated": [], "ineligible": [], "expired": []},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 1,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "available_not_used_this_cycle",
+  "robinhood_mcp_connectivity": "live_confirmed",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
