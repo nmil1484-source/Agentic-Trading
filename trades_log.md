@@ -92855,3 +92855,88 @@ established): SOL, AAVE. Held position (not a new-entry candidate): AVAX.
   "git_push": "pending"
 }
 ```
+
+### 2026-12-01T05:38:01Z — Crypto 24/7 Scan (AUTONOMOUS, trigger-fired)
+
+**Cycle type:** Scheduled hourly crypto scan. §14 Status verified ACTIVE. Account check:
+••••7533 excluded/untouched. ••••8058 confirmed active. No kill phrase found.
+
+**Positions (2 of 2 concurrent-position cap — AT CAPACITY):**
+- **AVAX**: 209.1418 units, cost basis $1,379.96. Mark $6.63411284 → unrealized ≈ **+0.2424R**
+  (down from +0.4246R last cycle, continued mild pullback). Below +1R breakeven trigger — no stop
+  move. Stop-audit: order `6b0e18d0-...` confirmed resting GTC $6.45.
+- **LINK**: 146 units, cost basis $1,380.32 (avg fill $9.45424507). Mark $9.327899195 → unrealized
+  ≈ **-0.4969R** (currently underwater, as expected given the as-executed stop was widened to
+  $9.20 last cycle). Well above the stop — no action, just monitoring. Stop-audit: order
+  `6b0e5009-...` confirmed resting GTC $9.20.
+
+Both stops verified resting via `get_crypto_orders` — stop-audit clean, 2 checked, 0 missing.
+
+**Circuit breakers:** Same-day stop-out count remains 1 (SOL, earlier today). Market-shock check
+inapplicable (overnight).
+
+**Near-miss queue reassessment:**
+- **SOL**: still a near-miss, same blocker as last cycle — item 7 (1h completed-bar confirmation)
+  still hasn't happened; price pulled back further ($73.44, below the $73.97 level), cooling off
+  (RSI 72.68, down from 78.85). No structural breakdown (`below_sl: False`). Updated, stays
+  queued (3 cycles checked).
+- **AAVE**: **removed as CLEARED** — fresh completed 1h bar confirmed above its swing high
+  ($97.80 > $97.79), giving a full-gate pass on paper (R:R 4.28:1, dual-timeframe confirmed, RS
+  still strong). **Not entered — capacity cap (2/2) blocks any new position this cycle.** Flagged
+  explicitly in the queue entry: this result rests on a sub-0.5×ATR stop, thin breakout-bar volume
+  (0.35x), and an extreme RSI (82.39) on a wide-spread pair — the same dynamic that degraded
+  LINK/SOL/AVAX's as-executed R:R this session. Must be re-evaluated completely fresh (no
+  fast-track) if a slot frees up.
+
+**Allowlist screen — not performed in full for new-entry purposes** (capacity already at cap
+after managing existing positions and the near-miss reassessment, which itself covers SOL/AAVE
+fully). Spot-checked the remaining pairs from the same Kraken pull used for reassessment, for
+completeness: BTC (no breakout, neither timeframe), ETH/XRP/HBAR (4H still confirmed, but each
+pulled back below its own 1h swing high this cycle — item 7 now unconfirmed on all three,
+consistent with the broader allowlist cooling off this hour). None added to the near-miss queue
+(item-7-only gaps weren't carried to a full R:R check given capacity was already exhausted — not
+a basis for queuing).
+
+**Portfolio heat cap**: not recomputed for a new entry (none possible this cycle) — AVAX+LINK
+combined open risk remains well under the 6% cap from last cycle's check.
+
+**No new entries, no exits this cycle.** Per-symbol labels: still-near-miss (SOL), cleared/
+capacity-blocked (AAVE), not evaluated — capacity cap reached (BTC, ETH, XRP, HBAR). Held
+positions: AVAX, LINK (managed, no action).
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan (§21)",
+  "timestamp_utc": "2026-12-01T05:38:01Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0, "crypto_count": 2},
+  "stop_audit": {"checked": 2, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 2,
+    "rejected_with_evidence": 0,
+    "not_evaluated": [
+      {"symbol": "BTC", "reason": "no breakout either timeframe; capacity cap reached"},
+      {"symbol": "ETH", "reason": "item 7 unconfirmed on 1h; capacity cap reached"},
+      {"symbol": "XRP", "reason": "item 7 unconfirmed on 1h; capacity cap reached"},
+      {"symbol": "HBAR", "reason": "item 7 unconfirmed on 1h; capacity cap reached"}
+    ],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": ["SOL", "AAVE"], "cleared": ["AAVE"], "still_near_miss": ["SOL"], "invalidated": [], "ineligible": [], "expired": []},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 1,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "available_not_used_this_cycle",
+  "robinhood_mcp_connectivity": "live_confirmed",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
