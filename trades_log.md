@@ -94348,3 +94348,77 @@ action due. Stop-audit: checked=1, missing_found=0, placed=0.
   "git_push": "success"
 }
 ```
+
+---
+
+### 2026-12-01T22:37:45Z — Crypto 24/7 Scan (AUTONOMOUS, trigger-fired) — STOP-OUT (AVAX)
+
+**STEP 0:** §14 ACTIVE. No kill phrase. Robinhood MCP: `live_confirmed`.
+
+**Real fill discovered, not a quiet cycle.** `get_crypto_positions` returned zero positions (AVAX
+gone); `get_portfolio` showed crypto_value $0, cash jumped to $4,539.24. Investigated via
+`get_crypto_orders(symbol=AVAX)`: the GTC stop order placed 2026-11-30 (`6b0e18d0-d262-4370-a45e-
+5c2ca8229120`, stop $6.45) **filled** at `2026-12-01T17:37:04.833721-05:00` = **2026-12-01T22:37:04Z**
+— essentially coincident with (41 seconds before) this cycle's own firing; the prior cycle
+(21:38:14Z) had still shown AVAX resting above the stop (mark $6.566), so this move happened in the
+intervening ~59 minutes and the stop executed on its own at the broker, exactly as designed.
+
+**Fill detail:** side=sell, type=stop_loss, quantity 209.1418 (full position), average_price
+**$6.4483046**, net executed notional **$1,348.61**. Entry was 2026-11-30 (market buy, 209.1418
+units @ avg $6.59818471, cost basis $1,379.96). **Realized loss: $31.35 (2.27% of entry cost)** —
+close to, and consistent with, the originally planned ~$30 risk at entry (stop distance
+$0.14818/unit × 209.1418 ≈ $31).
+
+**Trade Card — CRYPTO, EXIT:**
+- Pair: AVAX-USD
+- Entry: 2026-11-30, 209.1418 units @ $6.59818471 (cost basis $1,379.96)
+- Exit: 2026-12-01T22:37:04Z, stop-loss fill @ $6.4483046 (net proceeds $1,348.61)
+- Exit reason: resting GTC protective stop triggered — invalidation level hit, no discretionary
+  action, mechanism worked exactly as designed
+- Realized P&L: **-$31.35 (-2.27%)**
+- Stop order id: `6b0e18d0-d262-4370-a45e-5c2ca8229120` (filled, verified via order history)
+
+**Circuit breaker context:** this is the **3rd stop-out today** (SOL 01:29:47Z, LINK 11:25:15Z,
+now AVAX 22:37:04Z) — the same-day 2-stop-out cross-mode cooldown was already active from the
+first two; this third stop-out does not add a new or tighter breaker (§6's same-day cluster rule
+has no provision for escalating past 2) — it remains exactly what it already was: no new entries
+anywhere until tomorrow's First Scan. The separate 3-stop-outs-in-10-trading-day rule (§16 item
+10) is a Mode B/Tier-A/B mechanism; crypto's own exit mechanics (§21 item 5) don't carry an
+equivalent escalation, so none is being invented here.
+
+**Position count: 0 of 4 cap** (fully flat). **No new-entry screening this cycle** — cooldown still
+blocks any outcome regardless of position count. **Portfolio heat: $0** (no open positions, any
+mode).
+
+**TradingView:** still `EXHAUSTED` for 2026-12-01 — no call spent (not needed; no new-entry
+screening possible either way).
+
+**Outcome: STOP-OUT, full report to chat (mandatory per step 8 — real fill).**
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-01T22:37:45Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": ["same_day_2_stop_out_cooldown"],
+  "positions": {"crypto_count": 0, "crypto_cap": 4},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0, "note": "no open crypto positions remain after this fill"},
+  "coverage": {
+    "universe_size": 8, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0,
+    "not_evaluated": ["BTC","ETH","SOL","XRP","LINK","AAVE","HBAR","AVAX"], "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 2,
+  "data_source": "none_needed_this_cycle",
+  "tradingview_quota_status": "EXHAUSTED",
+  "robinhood_mcp_connectivity": "live_confirmed",
+  "exits": [{"symbol": "AVAX", "reason": "stop_loss_fill", "realized_pl": -31.35, "fill_price": 6.4483046, "quantity": 209.1418}],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
