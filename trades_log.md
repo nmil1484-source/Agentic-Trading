@@ -92437,3 +92437,63 @@ OBSERVE — no trade, but a notable cycle: a broad, allowlist-wide 1h breakout f
 ```
 
 **TRADE — first real crypto entries this session's current window.** Bought SOL and AVAX on a genuine dual-timeframe (4H+1H) confirmed breakout with positive RS vs. BTC. Both positions are protected with confirmed resting GTC stops. A real execution incident occurred and was fully resolved: the originally-planned stops were rejected by a fast-moving bid and had to widen, which drops the as-executed R:R on both trades below the 1.5:1 floor the entries were approved on — disclosed in full above, not hidden. Also caught and fixed a `time_in_force` default gap (GFD, not GTC) on crypto stop orders. No immediate flatten — existing exit mechanics will manage both positions going forward.
+
+### 2026-12-01T01:38:12Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv) — STOP-OUT (SOL)
+
+**STEP 0**: §14 ACTIVE. No kill phrase. Robinhood MCP: OK. Circuit breakers: same-day stop-out count going into this cycle = 0 (2026-12-01 UTC date); this cycle adds 1 (SOL, below).
+
+**Position check — a real stop-out discovered, not a quiet cycle.** `get_crypto_positions` showed only AVAX open; the SOL resting stop order was no longer in the open-orders list. Investigated via `get_crypto_orders(symbol=SOL)`: the GTC stop order placed last cycle (`6b0e18cf-213f-425c-9822-274506443ad7`, stop $71.25) **filled** at 2026-11-30T19:46:07-05:00 → 2026-11-30T20:29:47.45-05:00 (= **2026-12-01T01:29:47Z**), avg fill price **$71.24601873**, full quantity 18.9648 SOL, gross proceeds $1,351.16.
+
+#### TRADE CARD — SOL EXIT (CRYPTO, STOP-OUT)
+
+- Pair: SOL-USD. Entry: 18.9648 SOL @ avg $72.76337582 ($1,379.95), 2026-11-30T19:44:36Z.
+- Exit: full position, stop_loss order, avg fill $71.24601873, $1,351.16 gross proceeds, 2026-12-01T01:29:47Z.
+- **Realized loss: $28.79** (= $1,379.95 − $1,351.16), essentially matching the planned max loss of $28.70 computed at the (widened) stop placement last cycle — the stop executed almost exactly as designed once it was genuinely resting at $71.25.
+- Hold time: ~1 hour 45 minutes.
+- Exit rule triggered: ordinary protective stop (not breakeven/trailing/peak-retracement — position never reached +1R).
+- Same-day stop-out count (2026-12-01 UTC): **1** (this one). Below the 2-stop-out cross-mode cooldown threshold — not active.
+
+**AVAX position check**: still open, 209.1418 AVAX, cost basis $1,379.96. Current mark $6.53998 (bid $6.47717942/ask $6.60277839), down ~$0.0582/unit from entry ($6.59818471) — unrealized P&L ≈ **−$12.17** (~−0.39R, well short of the +1R breakeven trigger). No breakeven/trailing/peak-retracement action applicable yet. **Stop-audit**: resting GTC stop confirmed (`6b0e18d0-d262-4370-a45e-5c2ca8229120`, $6.45, state=confirmed) — unchanged, no action needed.
+
+**Near-miss queue reassessment**: HBAR (the one queued pair) — INVALIDATED. Fresh completed 1h bar closed $0.0517, below the freshly-recomputed prior 1h swing high ($0.05221) — the breakout that had kept it queued did not hold. Item 7 now blocks instead of item 4. Removed, not re-added.
+
+**Full-allowlist screen — a broad pullback hour, no breakout confirmed on any of the 8 pairs (consistent with SOL's own stop-out this same move):**
+- BTC: no 1h breakout (`above_sh: false`), RSI14(1h) 47.74, volume thin (0.55x). Rejected.
+- ETH: no breakout, RSI14(1h) 48.84, volume very thin (0.28x). Rejected.
+- SOL: no breakout (pulled back from the high that triggered its own stop this hour), RSI14(1h) 54.15, volume thin (0.52x). Rejected — also currently excluded from new entries regardless (just stopped out this same cycle; no same-day re-entry restriction exists in §21 the way §17 item 4 restricts Mode B, but there is no qualifying setup to re-enter on anyway).
+- XRP: no breakout, RSI14(1h) 46.99, volume thin (0.65x). Rejected.
+- LINK: no breakout, RSI14(1h) 55.42 (still the strongest momentum reading), volume thin (0.26x). Rejected.
+- AAVE: no breakout (prior swing high recomputed higher, $96.03, close $95.16), RSI14(1h) 64.82, volume very thin (0.13x). Rejected.
+- HBAR: no breakout (see near-miss removal above). Rejected.
+- AVAX: no breakout on this 1h bar either (already an open position; no new-entry question applies).
+
+No candidate clears. **Capacity note**: with SOL's exit, crypto position count is now 1 of the 2-concurrent cap — one new-entry slot is open, but nothing qualified this cycle to use it.
+
+**No order placed this cycle beyond the SOL stop fill itself** (which executed automatically at the broker, not via a new agent action this cycle — this cycle's own job was to discover, confirm, and log it).
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-01T01:38:12Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "TRADE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 1},
+  "stop_audit": {"checked": true, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 0, "invalidated": 1, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 17,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "AVAILABLE",
+  "robinhood_mcp_connectivity": "OK",
+  "exits": [{"symbol": "SOL", "reason": "stop_loss", "realized_pl": -28.79}],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
+
+**EXIT — SOL stopped out, realized loss $28.79 (same-day stop-out #1).** The stop placed last cycle (after the widening forced by the fast-moving bid) executed as designed. AVAX remains open, currently at a small unrealized loss (~−0.39R), stop confirmed resting unchanged. No new entries this cycle — a broad pullback hour across the whole allowlist, no breakout confirmed anywhere, HBAR removed from the near-miss queue as invalidated for the same reason.
