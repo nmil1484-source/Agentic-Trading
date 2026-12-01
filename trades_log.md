@@ -92679,3 +92679,179 @@ concurrent-position slots remains open.
   "git_push": "pending"
 }
 ```
+
+### 2026-12-01T04:38:06Z — Crypto 24/7 Scan (AUTONOMOUS, trigger-fired) — REAL TRADE: BOUGHT LINK
+
+**Cycle type:** Scheduled hourly crypto scan, trigger_id `trig_01UUXAtYHjn7nBgzkdvZU4Rv` (verified
+matching the enabled trigger per Universal Safety Kernel item 12). §14 Status verified ACTIVE.
+Account check: ••••7533 excluded/untouched. ••••8058 confirmed active, `agentic_allowed: true`.
+No kill phrase found in session history.
+
+**Existing position management (AVAX):** `get_crypto_positions` confirms 209.1418 units, cost
+basis $1,379.96. Fresh quote (mark $6.66110182) → unrealized ≈ **+0.4246R** (down slightly from
++0.6125R last cycle — part of the broader allowlist pullback this hour). Still below +1R
+breakeven trigger — no stop move. Stop-audit: `get_crypto_orders` confirms stop
+`6b0e18d0-d262-4370-a45e-5c2ca8229120` still resting GTC at $6.45, `state: confirmed` — clean. No
+peak-retracement or time-stop concern.
+
+**Circuit breakers:** Same-day stop-out count remains 1 (SOL, earlier today) — below the
+2-stop-out cooldown threshold. Market-shock check inapplicable (overnight, equities closed).
+
+**Data source:** Kraken fallback again this cycle (TradingView `AVAILABLE`, already recorded
+successful today — not re-tested, same transcription-risk reasoning as prior cycles). 16 Kraken
+calls made (8 pairs × 2 timeframes, cache partially stale from the prior cycle).
+
+**Near-miss queue reassessment (SOL, AAVE — both added last cycle 03:37:56Z):**
+- **SOL**: still a near-miss, but the blocking item flipped from item 4 (R:R) to item 7 (1H
+  confirmation) — live ask ($74.30389086) already trades above the recomputed 1h swing high
+  ($73.97), but the last **completed** 1h bar closed at $73.85, just below it. Per the
+  no-forming-candle/no-live-tick discipline, this does not count as confirmed. R:R at current
+  prices would clear emphatically (3.36:1) the moment a completed bar actually closes above
+  $73.97. Updated, stays queued (2 cycles checked).
+- **AAVE**: still a near-miss on item 4 (R:R) only, now 1.355:1 (up from 0.808:1) as entry has
+  converged toward the recalculated, higher broken level ($97.26, only $0.01 below live close).
+  RSI14(1h) now 81.88 (genuinely extreme) and volume flipped to strong (2.65x, from 0.70x) — real
+  acceleration, flagged as a reversal-risk concern worth watching even though not a formal
+  blocker. Updated, stays queued (2 cycles checked).
+
+**Full allowlist screen — fresh structure, all 8 pairs:**
+
+| Pair | 1h close | 1h above_sh | 4h above_sh | RSI(1h) | Vol ratio(1h) |
+|---|---|---|---|---|---|
+| BTC | 60490.80 | true | **false** (60561.2) | 67.12 | 0.77x |
+| ETH | 1704.10 | true | **true** (1689.0) | 74.59 | 0.55x |
+| SOL | 73.85 | **false** (73.97) | true | 78.85 | 0.79x |
+| XRP | 0.95596 | **false** (0.95642) | true | 71.46 | 0.46x |
+| LINK | 9.40198 | **true** (9.39872) | **true** (9.27194) | 73.41 | **1.83x** |
+| AAVE | 97.27 | true | true | 81.88 | 2.65x |
+| HBAR | 0.05332 | **false** (0.05334) | true | 71.09 | 0.46x |
+| AVAX (held) | 6.689 | **false** (6.699) | true | 78.08 | 0.51x |
+
+**LINK — full §21 item 3 gate evaluation, CLEARED, real trade placed.**
+- **Item 2 (RS vs. BTC, 24h):** BTC +0.21%, LINK +2.40% → **+2.19pp**, a specific, checkable
+  relative-strength driver. Clears.
+- **Item 3 (confirmations):** Trend/Momentum (RSI14(1h) 73.41, strongly improving), Volume
+  (1.83x the §13.H 3-bar baseline, confirming the breakout bar itself — materially stronger than
+  the sub-average readings seen on several other pairs this cycle), Location (breakout above both
+  the 1h swing high $9.39872 and the 4h swing high $9.27194). Multiple independent role-groups
+  confirm, well above the 1-of-6 floor.
+- **Item 7 (dual-timeframe):** 4H setup confirmed (above $9.27194, a real break, not a stale
+  level) AND 1H trigger confirmed (completed bar closed $9.40198, above $9.39872 — a genuine,
+  if thin, $0.00326 margin on a completed bar, not a live-tick artifact). Both legs clear.
+- **Item 4 (R:R), planned at gate-evaluation time:** Ask $9.45817806. Breakout-continuation stop
+  $9.385 (just below the broken 1h level $9.39872). Distance $0.07317806 (0.774% of entry).
+  `validate_stop_distance(ceiling_multiple=2.5)`: `exceeds_ceiling: False` (ceiling $0.2613),
+  `needs_structural_justification: False` (distance exceeds 0.5×ATR). Target $9.61496
+  (entry+1.5×ATR14(1h)=$0.10452). Reward $0.15678. **Planned R:R = 2.143:1** — clears the 1.5:1
+  floor comfortably.
+- **Items 5/6 (timing):** No scheduled CPI/FOMC/major print this hour; crypto has no
+  session-boundary blackout. Clear.
+
+**Sizing:** Base risk budget 0.75% of equity ($4,622.28 × 0.0075 = $34.667) — halved rate used per
+the insufficient-history default (no genuine round-trip-based trailing profit factor populated
+yet this session; treated as unverified/<1.0 per CLAUDE.md §16 item 16). Risk-budget-derived size
+(473.74 units) far exceeded the 30%-of-equity per-position cap ($1,386.68 notional → 146.6 units)
+— **the per-position cap was the binding constraint**, not the risk budget; actual planned risk at
+the capped size (~$10.73) came in well under budget. Rounded to 146 units. `preview_crypto_order`
+returned clean (no `customer_approval_required`, no alerts, notional $1,379.05).
+
+**Portfolio heat cap check (pre-trade):** AVAX's current open risk ≈ $31.00 (cost basis
+$1,379.96 − value at stop $1,348.96). Heat used $31.00 vs. the $277.337 cap (6% of $4,622.28) —
+$246.34 headroom, far more than needed. Clears without resizing.
+
+**Order placed**: `place_crypto_order` buy market, 146 LINK — **filled @ average $9.45424507**
+($1,380.32 total, incl. estimated taker spread vs. the quoted $9.45817806 ask — within normal
+market-order variance). `ref_id: crypto-link-20261201T043800Z-entry`, order id
+`6b0e4fef-7500-4c2b-805f-4b6aff950d98`.
+
+**Protective stop — applied the lesson learned from the 2026-12-01T00:38:03Z SOL/AVAX incident:
+re-fetched a FRESH quote immediately before placing the stop, rather than reusing the pre-fill
+ask.** Fresh bid came back at **$9.27908286** — already well below the originally-planned
+structural stop ($9.385), which would have been rejected again ("stop price above the current
+bid"). Set the stop at **$9.20** (a real buffer below the live bid, not just scraping it) and it
+was accepted cleanly on the first submission — no rejection, no cancel/resubmit cycle this time.
+`place_crypto_order` (type=stop_loss, side=sell, 146 units, `time_in_force: "gtc"` passed
+explicitly per the GFD-default lesson from the same prior incident). Verified resting via
+`get_crypto_orders`: order id `6b0e5009-90bf-44bd-bbc1-63821d018c47`, `state: confirmed`.
+
+**Disclosed plainly — same as the 2026-12-01T00:38:03Z incident, same root cause (the wide
+~1.9-2% bid-ask spread on these Market-Maker-routed pairs):** the as-executed stop distance
+($9.45424507 − $9.20 = $0.25425, 2.690% of entry) is **3.47x wider than the $0.07318 planned
+distance**, which drops the as-executed R:R to **0.632:1** — well below the 1.5:1 floor the entry
+decision was actually made on. The position is genuinely protected (Universal Safety Kernel item
+4 satisfied — a real, resting, structurally-reasoned stop exists) and the underlying technical
+thesis (confirmed dual-timeframe breakout, strong volume, positive RS) is unchanged; this is a
+real cost of this platform's spread dynamics on these pairs, not a reason to not protect the
+position. **Process note, now the second occurrence this session**: pre-fetching the bid
+immediately before stop placement (this cycle) avoided the rejection/cancel/resubmit churn seen
+last time, but did NOT avoid the R:R degradation itself — the spread moves fast enough that any
+stop genuinely "just below the structural level" computed from the ask-side entry will often sit
+above the bid by placement time on these particular pairs. Future cycles should treat the
+*planned* R:R on this allowlist as optimistic by a similar margin when the bid-ask spread is this
+wide, not just a planning input to be revisited only on rejection.
+
+**TRADE CARD — LINK**
+- STRATEGY: CRYPTO (§21)
+- Ticker/instrument: LINK-USD, spot long
+- Catalyst/RS: RS vs. BTC +2.19pp over 24h (specific, checkable)
+- Quantity/fill: 146 LINK @ avg $9.45424507 ($1,380.32 total)
+- Stop: $9.20 (as-executed; planned $9.385), GTC, order id `6b0e5009-...`, confirmed resting
+- Target: $9.61496 (1.5×ATR14(1h) from planned entry)
+- R:R: planned 2.143:1 at gate evaluation; **as-executed 0.632:1** (disclosed degradation above)
+- Confirmations: Trend/Momentum (RSI 73.41), Volume (1.83x), Location (dual-timeframe breakout)
+- Portfolio heat: $31.00 (AVAX) + ~$37.12 (LINK, as-executed) = $68.12 of $277.337 cap
+- Position count: 2 of 2 concurrent-position cap — **at capacity after this fill**
+
+**Remaining pairs — capacity-limited, not fully evaluated for entry (cap reached at 2/2 after
+LINK filled):**
+- **ETH**: genuinely dual-timeframe confirmed this cycle (4H above $1689.0, 1H above $1700.37)
+  with RS +1.65pp — structurally interesting, but 1h volume is thin (0.55x) and, more
+  importantly, **the concurrent-position cap was reached the moment LINK filled**, so ETH was not
+  taken to a full R:R computation this cycle. Not added to the near-miss queue (capacity, not a
+  single-gate-item gap) — worth a full look next cycle if a slot frees up.
+- **BTC**: rejected — item 2 (no RS-vs-self, no identified catalyst) AND item 7 (4h `above_sh:
+  false`) both fail.
+- **XRP, HBAR**: both show 4H confirmed but 1H not yet confirmed on the completed bar
+  (`above_sh: false` by a razor-thin margin on each) — item 7 fails; not fully evaluated for R:R
+  given capacity is already at cap.
+
+**Per-symbol labels**: Evaluated-cleared: LINK (real trade). Rejected with evidence: BTC (items
+2+7). Not evaluated (reason: capacity cap reached after LINK's fill, item 7 also unconfirmed):
+ETH, XRP, HBAR. Near-miss queue (reassessed, not newly evaluated for entry — items 2/3/7 already
+established): SOL, AAVE. Held position (not a new-entry candidate): AVAX.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan (§21)",
+  "timestamp_utc": "2026-12-01T04:38:06Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "TRADE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0, "crypto_count": 2},
+  "stop_audit": {"checked": 2, "missing_found": 0, "placed": 1},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 2,
+    "rejected_with_evidence": 1,
+    "not_evaluated": [
+      {"symbol": "ETH", "reason": "capacity cap reached (2/2) after LINK fill"},
+      {"symbol": "XRP", "reason": "item 7 unconfirmed on 1h; capacity cap reached"},
+      {"symbol": "HBAR", "reason": "item 7 unconfirmed on 1h; capacity cap reached"}
+    ],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": ["SOL", "AAVE"], "cleared": [], "still_near_miss": ["SOL", "AAVE"], "invalidated": [], "ineligible": [], "expired": []},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 1,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "available_not_used_this_cycle",
+  "robinhood_mcp_connectivity": "live_confirmed",
+  "exits": [],
+  "entries": [{"symbol": "LINK", "mode": "crypto", "qty": 146, "price": 9.45424507}],
+  "orders_placed": 2,
+  "git_push": "pending"
+}
+```
