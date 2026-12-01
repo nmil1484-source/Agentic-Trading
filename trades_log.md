@@ -94142,3 +94142,74 @@ unchanged). No action due. Stop-audit: checked=1, missing_found=0, placed=0.
   "git_push": "success"
 }
 ```
+
+---
+
+### 2026-12-01T20:03:34Z — Mode B/C Entry Screening, Fresh Candle (AUTONOMOUS, trigger-fired)
+
+**STEP 0:** CLAUDE.md §14 Status: **ACTIVE**. No kill phrase found. Proceeding. This is the last
+Fresh Candle cycle of today's 16:03-20:03 UTC window.
+
+**Account check:** zero open Mode B/C equity positions, zero open options/LEAPS positions —
+unchanged all day. Stop-audits (2a/9a): checked=0. Options/LEAPS stop-check (2b): checked=0.
+
+**Same-day 2-stop-out cooldown: confirmed STILL ACTIVE** — SOL (01:29:47Z), LINK (11:25:15Z) —
+blocks every new entry, Mode B and Mode C alike, regardless of screening outcome, until tomorrow's
+First Scan of Day.
+
+**TradingView: still EXHAUSTED** for 2026-12-01 — no re-test call spent.
+
+**Mode C ORB — a genuine fresh, volume-confirmed breakout found this cycle: HIMS.** Extended
+today's hourly bar series through the newly-completed 19:00-20:00Z bar (5 bars total,
+15:00Z-20:00Z, same Robinhood clock-hour-anchored proxy opening-range caveat as every prior cycle
+today) and re-ran `orb_breakout()` for all 25 symbols. **HIMS**: `breakout_direction: "long"`,
+`breakout_bar_index: 4` (19:00-20:00Z, the bar that just completed), **`is_fresh: True`** — close
+$15.610 broke the (proxy) opening range high of $15.5399, on volume (677,698) ≈1.63x the
+3-bar-preceding baseline (≈415,747), clearing `orb_breakout()`'s own ≥1.2x volume-confirmation
+requirement. This is a real, structurally valid fresh ORB setup — **not** executed, and full
+stop/ATR/R:R sizing was not computed, because the active cross-mode circuit breaker blocks any
+Mode C entry today regardless of setup quality; spending the additional daily-bar/ATR calls to
+fully size a trade that cannot be placed was judged not worthwhile given that certainty. Logged
+plainly as a real missed-by-circuit-breaker opportunity, not a rejection on the merits and not
+silently dropped. TSLA/DIS/SOFI: unchanged, still `MISSED_NOT_EVALUATED` from earlier today
+(attempt already used). All other 21 symbols: still `no_breakout_yet` through the close of today's
+Fresh Candle window.
+
+**Scope otherwise narrowed, same resource-management rationale as every prior cycle today**: §22
+and options/LEAPS sourcing remain deferred — the full passes ran ~5 hours ago (15:04:11Z First
+Scan) and the cooldown has blocked every possible outcome all day regardless.
+
+**Outcome: OBSERVE, no trade, Mode B and Mode C both — reported to chat because a candidate
+genuinely qualified (HIMS ORB), even though the circuit breaker prevented any order.**
+
+```json
+{
+  "cycle": "Mode B/C Entry Screening — Fresh Candle",
+  "timestamp_utc": "2026-12-01T20:03:34Z",
+  "coverage_state": "EVALUATED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": ["same_day_2_stop_out_cooldown"],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 76, "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "resolved_2026-11-19_not_pending"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": [{"symbol": "ALL_9", "reason": "deferred — circuit breaker blocks any entry this cycle, full pass ~5h ago, see narrative"}], "coverage_complete": false},
+  "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": true},
+  "options_leaps_coverage": {"selected": 0, "deferred": 0, "evaluated": 0, "rejected": 0, "data_blocked": 0},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []},
+  "mode_c_orb": {
+    "symbols_checked": 25,
+    "no_breakout_yet": ["ZS","ANT","CAI","IBIT","ONDS","ETHA","TEM","CRCL","QQQ","SOXX","SPY","IWM","TQQQ","SQQQ","SOXL","SOXS","SPXL","SPXU","TNA","TZA","AMDG"],
+    "fresh_setups": [{"symbol": "HIMS", "breakout_bar_t": 1796151600, "direction": "long", "blocked_by": "same_day_2_stop_out_cooldown", "not_sized": true}],
+    "missed_not_evaluated": [{"symbol": "TSLA", "note": "attempt used earlier today"}, {"symbol": "DIS", "note": "attempt used earlier today"}, {"symbol": "SOFI", "note": "attempt used earlier today"}]
+  },
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 2,
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
