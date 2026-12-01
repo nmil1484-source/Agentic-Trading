@@ -1,6 +1,6 @@
 # AGENTIC TRADING OPERATING RULES
 
-## EFFECTIVE POLICY — AUTHORITATIVE (EP-v2.1)
+## EFFECTIVE POLICY — AUTHORITATIVE (EP-v2.3)
 *(Header synced 2026-11-04 to match the "Policy version/date" bullet below, which already stated
 EP-v2.1 — the header itself had not been bumped along with it. See §12 change log.)*
 Added 2026-10-29, restructured 2026-11-02 at explicit user instruction to resolve a documented
@@ -109,7 +109,8 @@ parallel source of current authority, per Conflict Resolution item 3 below.
     and any active §6 circuit breaker — can still prohibit a new entry at any count below 8, same
     as it always could), 3-per-theme cap, **R:R ≥1.3:1** (mean-reversion target basis, §20 item 5).
   - **Crypto (§21):** 1.5%-of-equity per-trade risk (throttled to 0.75% on trailing-10-trade
-    profit factor <1.0), 30%-of-equity per-position cap, 2-concurrent-position cap, **R:R ≥1.5:1**
+    profit factor <1.0), 30%-of-equity per-position cap, **4-concurrent-position cap** (raised
+    2026-12-01 from 2, see §12 change log), **R:R ≥1.5:1**
     computed on the coin's own entry/stop/target, ≥1-of-6 confirmations.
   - **Leveraged/inverse ETFs (§22):** 1%-of-equity per-trade risk, 15%-of-equity per-position cap,
     8%-max stop distance (computed on the ETF's own price/ATR, never the underlying index's),
@@ -128,18 +129,20 @@ parallel source of current authority, per Conflict Resolution item 3 below.
   check (§18 item 4 / §19 item 3, formulas below), nor a crypto position, which uses
   `get_crypto_orders` (§21 item 5). See the Universal Safety Kernel and §16/§18/§19/§20/§21 for
   the full mechanics; this bullet exists only to keep the three audits from being conflated.
-- **Policy version/date:** EP-v2.2, 2026-11-11 — bumped from EP-v2.1 (2026-11-03) because this
-  pass adds the new §24 Vertical Debit Spread Policy (Mode B) and its matrix row/order-type/risk
-  bullets above, at the user's explicit, narrowly-scoped approval. **No existing number was
-  changed** — every pre-existing risk percentage, cap, floor, gate, account-firewall rule, and
-  circuit breaker is untouched; §24 reuses §18's existing 12%-of-equity cap and ≥1.5:1 R:R floor
-  rather than introducing new figures, and the new lane is explicitly research/paper-only (no live
-  order authority) until §24 item 7's connector-capability verification gate passes. EP-v2.1
-  (2026-11-03) fixed Mode C's daily-entry maximum (resolved to 8); EP-v2.0 (2026-11-02) itself
-  restructured this block from a non-authoritative "snapshot" into the authoritative source — see
-  the §12 change log for both. Bump this marker every time a future change edits a number or adds
-  a lane here — and edit the corresponding mode section in the same pass, per the authority rule
-  above.
+- **Policy version/date:** EP-v2.3, 2026-12-01 — bumped from EP-v2.2 (2026-11-11) because this
+  pass raises §21's crypto concurrent-position cap from 2 to 4, at explicit user instruction
+  ("open up to 4 position cap please"). **This is the only number changed by this pass** — every
+  other risk percentage, cap, floor, gate, account-firewall rule, and circuit breaker is
+  untouched; see §12 change log, "2026-12-01: Crypto concurrent-position cap raised to 4," for the
+  full before/after and the §21 item 4 text this syncs with. **Drive-by correction in the same
+  pass**: this header had drifted to "EP-v2.1" even after the version bullet itself moved to
+  EP-v2.2 on 2026-11-11 — the same kind of header/bullet desync already corrected once before
+  (2026-11-04, see §12 change log) — fixed here to match this bullet exactly, going forward.
+  EP-v2.2 (2026-11-11) added the §24 Vertical Debit Spread Policy; EP-v2.1 (2026-11-03) fixed Mode
+  C's daily-entry maximum (resolved to 8); EP-v2.0 (2026-11-02) itself restructured this block
+  from a non-authoritative "snapshot" into the authoritative source — see the §12 change log for
+  all three. Bump this marker every time a future change edits a number or adds a lane here — and
+  edit the corresponding mode section in the same pass, per the authority rule above.
 
 If any other part of this document appears to conflict with this section, **this section
 controls** — see Conflict Resolution below.
@@ -1151,6 +1154,33 @@ was moved — it was already written as a dated log; this makes its non-operativ
 rather than merely implied.
 
 ## 12. Change log
+- **2026-12-01: Crypto concurrent-position cap raised from 2 to 4, at explicit user instruction
+  ("open up to 4 position cap please").** Before: §21 item 4 capped simultaneous crypto positions
+  at 2 (set 2026-10-15, after the 2026-10-10 same-day 2→7→5→6 run-up, specifically because crypto
+  behaves as a single, highly-correlated macro asset class — correlations between major pairs
+  documented to rise, not fall, during stress events). After: the cap is **4**. Updated in the
+  same pass: §21 item 4's own text (full before/after and the unchanged correlation-risk
+  reasoning); the Effective Policy block's crypto risk-limits bullet; the Policy version/date
+  bullet (EP-v2.2 → EP-v2.3). **No other §21 number was touched** — risk-per-trade (1.5%/0.75%
+  throttled), the 30%-of-equity per-position cap, the 2.5×ATR stop-distance ceiling, the R:R floor
+  (≥1.5:1), and the ≥1-of-6 confirmation count are all unchanged. **Drive-by correction in the
+  same pass**: the Effective Policy header had drifted to "EP-v2.1" even after the version bullet
+  itself moved to EP-v2.2 on 2026-11-11 (the same kind of header/bullet desync already fixed once
+  before, 2026-11-04) — both now read EP-v2.3 consistently.
+
+  **Disclosed to the user at the time, not glossed over**: the underlying reason the cap was
+  lowered to 2 in the first place — crypto's documented behavior as a single correlated basket,
+  not 8 independent bets — is unchanged by this raise. Holding 4 of the 8 allowlisted pairs at
+  once is real additional concentration risk relative to 2, not a free increase in diversification;
+  the §3 portfolio heat cap (6% of equity) and the 30%-of-equity per-position cap are the
+  mitigants that still bound aggregate and single-position dollar risk regardless of count, and
+  they are doing more work now that twice as many positions can be open simultaneously. This
+  session's two live crypto positions at the time of this change (AVAX, LINK) are unaffected —
+  this edit only raises how many *more* can be opened going forward; it does not retroactively
+  resize or re-approve either existing position. No order was placed and no account setting was
+  changed to produce this entry — document edit only. The next scheduled Crypto 24/7 Scan cycle
+  will read this new cap fresh from CLAUDE.md, per its own standing instruction to never rely on
+  a cached/remembered number.
 - **2026-11-17: Kraken public-OHLC fallback enabled for §21 crypto data sourcing, at explicit user
   instruction, closing the gap left by TradingView's new daily MCP call quota.** TradingView
   introduced a daily call quota effective 2026-11-17 (`TOOL_QUOTA_EXCEEDED` once exhausted) —
@@ -5243,20 +5273,21 @@ halted on this account. `preview_crypto_order` confirmed the order-submission pa
    - **Per-position cap: 30% of Agentic Account equity** (unchanged from 2026-10-10) — still
      tighter than §3's general 40% cap, same pattern as every other asset-class carve-out in this
      document having its own tighter sub-cap (§15 Tier-B 20%, §18 options 12%, §19 LEAPS 6%).
-   - **Max 2 concurrent crypto positions** (lowered 2026-10-15 from 6, at explicit user
-     instruction following a deep-research pass — see §12 change log; reverses the entire
-     2026-10-10 run-up from 2→7→5→6 in one day). Crypto is well-documented to behave as a single,
-     highly-correlated macro asset class, with correlations between major pairs rising further,
-     not falling, during exactly the stress events a position-count cap is meant to protect
-     against (a real example: BTC-ETH and BTC-XRP correlations both rose over the eight days
-     following the October 2025 liquidation event). A 6-of-8-coin cap left too little real
-     concentration limit given that documented behavior; 2 restores the cap to treating the
-     allowlist as a correlated basket rather than 8 independent bets. Own small cap, separate from
-     Mode B's 15-position cap and Mode C's 12-position cap (corrected 2026-11-04 from a stale
-     "8-position" restatement — see §12 change log). The §3 portfolio heat cap (6% of
-     equity, aggregate across every mode) and the
-     30%-of-equity per-position cap both remain the hard ceilings on simultaneous dollar risk
-     regardless of how many positions are open; no further per-coin theme subdivision.
+   - **Max 4 concurrent crypto positions** (raised 2026-12-01 from 2, at explicit user
+     instruction — "open up to 4 position cap please" — see §12 change log). The prior 2-position
+     cap (set 2026-10-15, reversing the 2026-10-10 2→7→5→6 run-up) was adopted specifically
+     because crypto behaves as a single, highly-correlated macro asset class, with correlations
+     between major pairs rising further, not falling, during exactly the stress events a
+     position-count cap is meant to protect against (a real example: BTC-ETH and BTC-XRP
+     correlations both rose over the eight days following the October 2025 liquidation event).
+     **That underlying correlation risk is unchanged by this raise and was disclosed to the user
+     before this edit was made** — 4 concurrent positions out of the 8-pair allowlist still
+     carries real correlated-basket risk, not 4 independent bets, even more so than the 2-position
+     cap did. Own small cap, separate from Mode B's 15-position cap and Mode C's 12-position cap.
+     The §3 portfolio heat cap (6% of equity, aggregate across every mode) and the 30%-of-equity
+     per-position cap both remain the hard ceilings on simultaneous dollar risk regardless of how
+     many positions are open; no further per-coin theme subdivision — same mitigants as before,
+     now doing more work given twice the position count can be held at once.
    - Counts against the shared 90%-total-deployed/10%-cash ceiling (§3/§14 item 2) exactly like
      every other position — not an allowance on top of it.
    - Never average down — same principle as everywhere else in this document.
