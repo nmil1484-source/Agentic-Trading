@@ -93455,3 +93455,17 @@ trigger). Held positions: AVAX, LINK (managed, no action).
   "git_push": "success"
 }
 ```
+
+### 2026-12-01T14:09:54Z (06:09:54 PT) — Premarket Preparation Scan (AUTONOMOUS, trigger-fired, PREMARKET_PREP, read-only)
+
+**STEP 0:** CLAUDE.md §14 Status: ACTIVE. No kill phrase found. (Not a gate for this read-only trigger — logged for context only.)
+
+**STEP 1 — SPY freshness check (call 1 of 10):** `get_ohlcv(symbol="AMEX:SPY", interval="5m", count=3)`. Most recent bar: `t=1796072100` = **2026-11-30T20:55:00Z**, last_bar_volume 809,983 (real, non-zero) — but this is **~17 hours old** relative to now (2026-12-01T14:09:54Z), far outside the 15-20 minute freshness window the protocol requires. **Flagged for the record, not overridden**: the tool's own response `notice` field states intraday OHLCV bars here are "regular session only" — i.e., this specific tool/interval combination structurally does not carry premarket bars at all, which is the more likely explanation than an actual holiday (today, 2026-12-01, is an ordinary Tuesday with no major US market holiday) or a genuine data outage. Regardless of root cause, per this trigger's own explicit instruction ("a stale premarket read is worse than no read"), the check fails as written and the prescribed fallback is followed: no candidate is reported this cycle.
+
+**Additional note:** the TradingView connector returned a usage_notice this call — "Less than 10% of your daily tool-call quota remains." Relevant context for the Mode B/C/crypto triggers sharing this same daily quota later today.
+
+**Outcome: DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE.** Steps 2-7 (watchlist batch, screener, shortlist, catalyst checks, premarket_shortlist.md) skipped per protocol. `calls_made_this_cycle: 1` (well under the 10-call cap). No order-adjacent tool was ever called (read-only trigger, none exist in its call set). `premarket_shortlist.md` not modified.
+
+```json
+{"cycle": "premarket_prep", "timestamp_utc": "2026-12-01T14:09:54Z", "read_only": true, "calls_made_this_cycle": 1, "coverage_state": "DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE", "candidates_found": 0, "watchlist_candidates": 0, "offwatchlist_research_only_candidates": 0, "git_push": "success"}
+```
