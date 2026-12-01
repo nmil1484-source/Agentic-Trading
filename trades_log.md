@@ -92546,3 +92546,136 @@ No candidate clears. No order placed. Capacity: 1 of 2 concurrent slots open, no
 ```
 
 OBSERVE — no trade. AVAX now modestly profitable (+0.43R) but below the breakeven trigger. Continued broad consolidation, no breakout anywhere on the allowlist.
+
+### 2026-12-01T03:37:56Z — Crypto 24/7 Scan (AUTONOMOUS, trigger-fired)
+
+**Cycle type:** Scheduled hourly crypto scan. §14 Status verified ACTIVE this cycle. Account check:
+••••7533 (retail) excluded/untouched, confirmed `agentic_allowed: false`. ••••8058 (Agentic)
+confirmed `agentic_allowed: true`, active.
+
+**Open positions check:** AVAX only (209.1418 units, cost basis $1,379.96, entry $6.59818471).
+Stop-audit: `get_crypto_orders(state_group="open")` confirms stop `6b0e18d0-d262-4370-a45e-5c2ca8229120`
+still resting at $6.45, GTC, `state: confirmed` — clean, no action. Fresh quote (prior step, mark
+$6.688950395) → unrealized ≈ +0.6125R (initial risk $0.14818/unit). Still below the +1R breakeven-
+move trigger — no stop adjustment this cycle. No peak-retracement concern (never reached +1.5R).
+No time-stop concern (opened today).
+
+**Data source:** TradingView quota status `AVAILABLE` this UTC date (recorded success at
+00:38:03Z cycle) — but Kraken fallback pipeline used for actual Stage-B computation again this
+cycle (same transcription-risk reasoning logged at 00:38:03Z; no accuracy difference, zero
+transcription-error risk). `tvremix_calls_used_today` unchanged (no new TradingView call this
+cycle beyond the earlier Stage-A probe).
+
+**Stage 1 — full-allowlist 1h/4h structure (Kraken, all 8 pairs):** A major, broad development —
+**all 8 pairs now show a confirmed 1h breakout** (`current_above_prior_swing_high: true`):
+
+| Pair | 1h RSI | 1h Vol ratio | 1h above_sh | 4h above_sh | 4h RSI |
+|---|---|---|---|---|---|
+| BTC | 57.19 | 2.25x | true | **false** | 50.62 |
+| ETH | 60.80 | 1.37x | true | **false** | 53.81 |
+| SOL | 67.58 | 3.22x | true | **true** | 61.25 |
+| XRP | 58.85 | 3.60x | true | **false** | 50.26 |
+| LINK | 65.66 | 1.00x | true | **false** | 53.06 |
+| AAVE | 71.78 | **0.70x** | true | **true** | 61.86 |
+| HBAR | 62.24 | 6.87x | true | **false** (RSI 46.41) | 46.41 |
+| AVAX (held) | 68.92 | 3.57x | true | true | 57.57 |
+
+Only **SOL and AAVE** confirm the required dual-timeframe setup (§21 item 3's "4H chart
+establishes the setup, 1H chart supplies the trigger" — both legs required). The other five
+(BTC, ETH, XRP, LINK, HBAR) show only a 1H trigger with no confirmed 4H setup — item 7 fails for
+all five regardless of anything else.
+
+**RS vs. BTC (24h, 24 completed 1h bars), item 2:** BTC 24h -0.34%. ETH +1.42pp, SOL +2.81pp, XRP
++1.38pp, LINK +2.00pp, AAVE **+4.84pp** (strongest), HBAR +2.33pp, AVAX +3.78pp. Every non-BTC pair
+clears item 2's relative-strength-driver bar. **BTC itself has no RS-vs-self and no identified
+same-day catalyst — item 2 fails for BTC outright**, independent of its 4h/RSI read.
+
+**Stage 2 — full-gate evaluation, SOL and AAVE (the two dual-timeframe-confirmed candidates).**
+Used the honest **ask price** for entry (never mark/mid — the no-flattering-price discipline
+established after the 2026-11-12 AMDG stale-price incident, CLAUDE.md §12), and the
+breakout-continuation stop methodology (§13.G item 4: stop placed just beyond the broken 1h level,
+not an arbitrary tighter level), target = entry + 1.5×ATR(1h) per §13.F/§21's ATR-target extension:
+
+- **SOL**: ask $74.42345187. Broken 1h level (prior swing high) $72.76 → stop $72.75. Distance
+  $1.67345 (2.249% of entry) — within the 2.5×ATR(1h) ceiling ($0.83×2.5=$2.075, passes
+  `validate_stop_distance`). Target $74.42345+1.5×$0.83=$75.66845. Reward $1.245. **R:R =
+  0.744:1 — fails the 1.5:1 floor.** Item 2 ✓, item 3 ✓ (Trend/Momentum/Volume all confirm),
+  item 7 ✓ (dual-timeframe), **item 4 (R:R) ✗ — the only failing item.**
+- **AAVE**: ask $98.2167107. Broken 1h level $96.03 → stop $95.95. Distance $2.2667 (2.308% of
+  entry) — within ceiling ($1.2214×2.5=$3.0535, passes). Target $98.2167+1.5×$1.2214=$100.0488.
+  Reward $1.8321. **R:R = 0.808:1 — fails the 1.5:1 floor.** Item 2 ✓ (strongest RS of the
+  allowlist), item 3 ✓, item 7 ✓, **item 4 (R:R) ✗ — the only failing item.** Also flagged: the
+  1h breakout bar's own volume (0.70x the 3-bar baseline) is sub-average — a real quality concern
+  on the trigger bar itself, consistent with (though not formally bound by) the §13.E
+  extension-avoidance principle, on top of RSI 71.78 being notably more extended than SOL's 67.58.
+
+**Why both fail despite a strong structural breakout**: by this hourly cycle's observation point,
+price on both pairs had already run well past the broken 1h level before being evaluated — the
+stop (correctly placed at the breakout level itself, the level that actually invalidates the
+thesis) is now wide relative to a 1.5×ATR forward target. This is the classic
+already-extended-move problem, now showing up as a quantified R:R failure rather than a
+subjective "looks extended" call, specifically because the honest ask-based pricing discipline is
+being applied rigorously rather than using a more flattering mark/mid price.
+
+**Checked for completeness, both reject outright (not near-misses — more than one item fails):**
+- **BTC**: item 2 fails (no RS-vs-self, no identified catalyst) AND item 7 fails (4h not
+  confirmed, `above_sh: false`).
+- **ETH**: item 7 fails (4h `above_sh: false`); R:R also fails (ask $1717.397, stop $1671.0,
+  target $1746.897, R:R 0.636:1).
+- **XRP**: item 7 fails (4h `above_sh: false`); R:R also fails (ask $0.96277, stop $0.9455,
+  target $0.97672, R:R 0.808:1).
+- **LINK**: item 7 fails (4h `above_sh: false`); volume also thin (1.00x, barely at baseline);
+  R:R also fails (ask $9.50993, stop $9.265, target $9.66323, R:R 0.626:1).
+- **HBAR**: item 7 fails (4h `above_sh: false`, RSI 46.41 still neutral); **stop-distance ceiling
+  also exceeded** (ask $0.0538197, stop $0.05215, distance $0.0016697 > 2.5×ATR ceiling
+  $0.0015 — a geometry failure per the 2026-11-04 correction, never fixed by resizing) —
+  classify NO_TRADE for HBAR on this item independent of R:R.
+
+**Per-symbol labeling (§5B Screening Coverage methodology, applied to this lane):**
+- **Rejected with evidence, `reused_from_prior_cycle: false`**: SOL (item 4 — R:R 0.744:1 <
+  1.5:1), AAVE (item 4 — R:R 0.808:1 < 1.5:1), BTC (items 2+7), ETH (items 4+7), XRP (items 4+7),
+  LINK (items 4+7), HBAR (items 7 + stop-distance ceiling).
+- **Evaluated**: none cleared to a Trade Card this cycle.
+- AVAX: held position, not a new-entry candidate this cycle (stop-audit only, see above).
+
+**Near-miss queue update**: SOL and AAVE both genuinely qualify as near-misses under the
+single-failing-item definition (item 4/R:R only; items 2/3/7 all clear for both) — added to
+`near_miss_queue.md`. ETH/XRP/LINK/HBAR do **not** qualify as near-misses (each fails ≥2 items) —
+not queued.
+
+**No new entries this cycle — NO_TRADE for every candidate.** Circuit breakers: same-day
+stop-out count remains 1 (SOL, earlier today) — below the §6 2-stop-out cooldown threshold.
+Portfolio heat: AVAX only open position, well under the 6%-of-equity cap. 1 of 2 crypto
+concurrent-position slots remains open.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan (§21)",
+  "timestamp_utc": "2026-12-01T03:37:56Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "full_allowlist_stage1_and_stage2",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0, "crypto_count": 1},
+  "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 7,
+    "rejected_with_evidence": 7,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"added": ["SOL", "AAVE"], "updated": [], "invalidated": [], "removed": []},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 1,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "available_not_used_this_cycle",
+  "robinhood_mcp_connectivity": "live_confirmed",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
