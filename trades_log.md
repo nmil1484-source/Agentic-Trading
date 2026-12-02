@@ -95708,3 +95708,92 @@ instrument to express it. ETH/SOL/XRP/LINK/AAVE/AVAX all show deep 1h pullback r
   "git_push": "success"
 }
 ```
+
+---
+
+### 2026-12-02T18:04:08Z — Mode B/C Entry Screening, Fresh Candle (AUTONOMOUS, trigger-fired)
+
+**STEP 0:** §14 ACTIVE. No kill phrase. Robinhood MCP: `live_confirmed`. Account: $4,539.24,
+100% cash, 0 positions anywhere.
+
+**Circuit breakers:** cooldown cleared. No other breaker active. Portfolio heat: $0.
+
+**TradingView: still skipped per protocol** (`EXHAUSTED`). Robinhood `get_equity_historicals`
+fallback again. `coverage_state: EVALUATED`.
+
+**Stop-audits:** Mode B, Mode C, options/LEAPS — all 0/0 (0 positions).
+
+**Near-miss queue:** empty, 0 reassessed.
+
+**Stage 2 — new 12-name Mode B batch (continuing rotation, none repeated from prior cycles
+today):** RGTI, RDW, SOFI, TEM, AVAV, AMD, AAPL, TSM, NBIS, CRWV, ZS, UBER.
+
+- **RGTI shows a genuine 1h breakout** — close $10.065 > prior 1h swing high $9.98, confirming
+  the daily setup (also `above_sh: true` this morning, minimal daily pullback — a §13.G
+  breakout-continuation scenario). **Rejected anyway on §13.G item 2's mandatory volume
+  confirmation**: breakout-bar volume 0.73x of the §13.H baseline, well under the required 1.2x.
+  RSI14(1h) 85.9 — very extended, context only.
+- **All other 11: no confirmed 1h breakout** (item 7 fails structurally). RSI mostly elevated
+  (57-85) across the batch, same broad-rally context as prior cycles. AAPL is the one exception
+  with RSI 32.8/MACD -0.64 — genuinely weak momentum, but still no confirmed breakdown either
+  (`below_sl: false`).
+- **All 12: rejected with evidence.**
+
+**§22 mandatory 9-name screen — all 9 rejected, COVERAGE_COMPLETE, but two genuine breakouts
+surfaced on the underlying/leveraged side this cycle:**
+- **SPXL shows a genuine 1h breakout** (close $246.11 > prior 1h high $245.8617, daily also
+  `above_sh: true` this morning) — **rejected on the same §13.G volume failure**: breakout-bar
+  volume 0.47x of baseline.
+- **SPY (one of §22's bearish-thesis underlyings) also broke out this hour** — close $740.65 >
+  prior 1h high $740.49 — but on **0.36x volume** (thin) and a **slightly negative MACD
+  histogram** (-0.0274, momentum contradicting the breakout). This decisively confirms SPY's
+  underlying thesis is bullish, not bearish, so **SPXU** (SPY's inverse) fails item 2 outright —
+  and SPXU's own chart broke *down* this hour (`below_sl: true` at $36.97 vs. $37.01), the wrong
+  direction for an inverse-long entry regardless.
+- **TQQQ, SOXL, TNA, AMDG**: no confirmed 1h breakout (item 7 fails).
+- **SQQQ, SOXS, TZA**: no bullish trigger on their own charts (`above_sh: false` for all three)
+  and their required underlyings (QQQ, SOXX, IWM respectively) show no confirmed bearish break
+  either — item 2 and item 7 both fail.
+
+**Notable, logged for context even though no trade resulted:** three genuine breakouts this
+cycle (RGTI, SPXL, SPY) all on thin volume (0.36-0.73x baseline, all well under the 1.2x
+§13.G floor) — a real, if unexciting, pattern worth flagging: the broad market is pushing to
+marginal new highs without real participation behind it.
+
+**§18/§19/§24, Mode C ORB: not run this cycle** — same capacity reasoning as the prior two Fresh
+Candle cycles today (TradingView unavailable, budget prioritized to the mandatory §22 screen and
+Mode B rotation).
+
+**Outcome: OBSERVE, no trade in either mode. No chat report** — no candidate qualified (all three
+real breakouts failed the mandatory volume check), no fill, no exit.
+
+```json
+{
+  "cycle": "Mode B/C Entry Screening — Fresh Candle",
+  "timestamp_utc": "2026-12-02T18:04:08Z",
+  "coverage_state": "EVALUATED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {
+    "universe_size": 76, "triaged": 76, "full_gate_evaluated": 12, "rejected_with_evidence": 12,
+    "not_evaluated": [{"symbols": "remaining watchlist names not in this cycle's rotation slot", "reason": "rotation/capacity"}],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "resolved_2026-11-19_not_pending"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 9, "not_evaluated": [], "coverage_complete": true},
+  "scan_budget_allocation": {"data_source": "robinhood_fallback_tradingview_exhausted", "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_deferred": false, "options_leaps_deferred": true},
+  "options_leaps_coverage": {"selected": 0, "deferred": 0, "evaluated": 0, "rejected": 0, "data_blocked": 0},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []},
+  "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []},
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 31,
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
