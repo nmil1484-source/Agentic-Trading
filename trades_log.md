@@ -96009,3 +96009,67 @@ Options/LEAPS: 0 open positions, 0 checked, 0 breached, 0 exited.
   "git_push": "success"
 }
 ```
+
+---
+
+### 2026-12-02T19:37:58Z — Crypto 24/7 Scan (AUTONOMOUS, trigger-fired)
+
+**STEP 0:** §14 ACTIVE. No kill phrase. Robinhood MCP: working normally.
+
+**Account:** $4,536.80 total ($1,983.34 cash, $2,553.46 equity — the LMND Mode C position entered
+this hour via the other trigger). 0 crypto positions (0/4 cap). Portfolio heat: $20.74 (LMND's
+risk, 0.46% of equity) vs. the 6% cap ($272.21) — $251.47 headroom remains for any new crypto
+entry this cycle.
+
+**Circuit breakers:** same-day 2-stop-out cooldown — not active. Market-shock pause — not
+separately checked this cycle (no reported large SPY/QQQ move); treated as inapplicable.
+
+**Near-miss queue:** Crypto (§21) table — 0 live entries. Reassessed: 0.
+
+**Data sourcing:** TradingView still `EXHAUSTED` for today — skipped. All 8 pairs screened via
+Kraken (6 fresh-fetched on 1h, all 8 served fresh/cached on 4h).
+
+**Full-allowlist screen — none confirm a breakout, 6th consecutive consolidation cycle:**
+
+| Pair | 1h close vs. prior 1h SH | 4h close vs. prior 4h SH | RSI14(1h) |
+|---|---|---|---|
+| BTC | $59,340 < $60,112 | $59,643 < $61,078 | 34.8 |
+| ETH | $1,662.81 < $1,684.28 | $1,666.02 < $1,702.06 | 44.2 |
+| SOL | $71.95 < $72.80 | $72.18 < $73.90 | 36.9 |
+| XRP | $0.9333 < $0.943 | $0.93521 < $0.96103 (below 4h SL) | 27.0 |
+| LINK | $8.930 < $9.010 | $8.946 < $9.196 | 44.8 |
+| AAVE | $96.15 < $97.95 | $96.39 < $99.08 | 43.5 |
+| HBAR | $0.05016 < $0.05089 | $0.05027 < $0.05204 (below 4h SL) | 29.5 |
+| AVAX | $6.461 < $6.541 | $6.479 < $6.648 | 45.8 |
+
+All 8 pairs: **rejected with evidence, item 7** (no confirmed 1H breakout trigger on any pair).
+The allowlist has drifted slightly lower this cycle (BTC/XRP/HBAR RSI now in the 27-35 range) —
+a mild pullback, not a breakdown (only XRP/HBAR remain below their own 4h swing low, unchanged
+from the last cycle).
+
+**Stop-audit:** 0/0 (no open crypto positions).
+
+**Outcome: OBSERVE, no trade.** No chat report — routine no-trade cycle.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-02T19:37:58Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
