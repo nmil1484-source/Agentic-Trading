@@ -94469,3 +94469,60 @@ stop-audit applicable.
   "git_push": "success"
 }
 ```
+
+---
+
+### 2026-12-02T00:37:51Z — Crypto 24/7 Scan (AUTONOMOUS, trigger-fired)
+
+**STEP 0:** §14 ACTIVE. No kill phrase. Robinhood MCP: `live_confirmed`.
+
+**New UTC calendar date (2026-12-02) — cooldown correctly NOT self-cleared.** Per this trigger's
+own explicit reset-condition text: the same-day 2-stop-out cooldown (SOL 2026-12-01T01:29:47Z,
+LINK 2026-12-01T11:25:15Z, AVAX 2026-12-01T22:37:04Z — 3 stop-outs on 2026-12-01) lifts ONLY at the
+next "Mode B/C First Scan of Day" cycle (`trig_01RN6ZbtgxKpoDApzmGswWAs`, scheduled 15:00 UTC
+today, a weekday) — never automatically at UTC midnight, and never self-derived by this crypto
+trigger. **Checked `trades_log.md`: no First Scan entry has run since the stop-outs — cooldown
+remains ACTIVE.** New-entry screening skipped again this cycle for that reason.
+
+**TradingView: new date, correctly UNTESTED_TODAY** (`tradingview_status_summary()` confirms
+`attempts: 0` for 2026-12-02) — no test call spent this cycle, since no screening is happening
+anyway while the breaker is active; the mandatory one-real-attempt-per-day test is deferred to
+whenever screening actually resumes (this cycle or the First Scan), not spent speculatively on a
+cycle that can't act on the result either way.
+
+**Position: 0 of 4 cap — fully flat**, unchanged since yesterday's AVAX stop-out. `get_portfolio`
+confirms crypto_value $0, cash $4,539.24 (unchanged). No positions to manage, no stop-audit
+applicable.
+
+**Portfolio heat:** $0 — no open positions, any mode.
+
+**Outcome: OBSERVE, no trade (cooldown still active across the date boundary, flat — no chat
+report needed).**
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-02T00:37:51Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": ["same_day_2_stop_out_cooldown_carried_from_2026-12-01_not_yet_cleared"],
+  "positions": {"crypto_count": 0, "crypto_cap": 4},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0, "note": "no open positions"},
+  "coverage": {
+    "universe_size": 8, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0,
+    "not_evaluated": ["BTC","ETH","SOL","XRP","LINK","AAVE","HBAR","AVAX"], "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 0,
+  "data_source": "none_needed_this_cycle",
+  "tradingview_quota_status": "UNTESTED_TODAY",
+  "robinhood_mcp_connectivity": "live_confirmed",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
