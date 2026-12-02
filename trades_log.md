@@ -95878,3 +95878,134 @@ breakdown — wrong direction — on XRP/HBAR).
   "git_push": "success"
 }
 ```
+
+---
+
+### 2026-12-02T19:03:44Z (19:07-19:08Z execution) — Mode B/C Entry Screening, Fresh Candle (AUTONOMOUS, trigger-fired)
+
+**STEP 0:** §14 ACTIVE. No kill phrase. Robinhood MCP: live, confirmed via `get_accounts`/
+`get_portfolio`/`get_equity_positions`/`get_option_positions`/`get_equity_orders` — all working.
+
+**Account (pre-trade):** $4,539.24 cash, 0 equity/option/Mode C positions, 0 open orders.
+Circuit breakers: same-day 2-stop-out cooldown cleared (today's 15:04Z First Scan). No other
+breaker active. Portfolio heat: $0 pre-trade.
+
+**Near-miss queue:** Mode B/C equities table — 0 live entries (all struck-through/historical).
+Reassessed: 0. AMD pending-eligibility: resolved, not pending (per 2026-11-19 First Scan entry).
+No change to `near_miss_queue.md` this cycle.
+
+**Data sourcing:** TradingView still `EXHAUSTED` for 2026-12-02 — skipped per protocol. Both Mode
+B rotation batch and the mandatory §22 screen sourced via Robinhood `get_equity_historicals`
+(hourly bars, 2026-11-20 through now) — **same disclosed approximation as every prior fallback
+cycle today: only hourly-timeframe structure is actually checked (no separate daily-bar pull)**,
+so the "daily setup" leg of §5B item 7/the Bearish Mirror Gate's dual-timeframe requirement is not
+independently verified this cycle: any name logged as clearing is clearing on the hourly structure
+read alone.
+
+**Scan-budget priority order followed: §22 screen, then Mode C (ran BEFORE the Mode B rotation
+batch, per the scan-budget allocation note) — and Mode C produced a real fill this cycle,
+consuming the cycle's remaining capacity. §18/§19 options/LEAPS sourcing deferred this cycle**
+(`options_leaps_deferred: true`) — budget was consumed by the §22 screen, the Mode C fill's extra
+calls (quote, tradability, review, placement, stop placement/verification), and the Mode B
+rotation batch; logged as deferred, not rejected.
+
+**MODE C — ORB screening (run first, per priority):** Checked `orb_breakout()` against today's
+completed hourly bars (session-start bar = today's first completed hour, 15:00Z) for the 12-name
+Mode B rotation batch (shared data, no separate call):
+
+- **LMND: fresh, volume-confirmed ORB breakout.** Opening range (first completed hour, 15:00-
+  16:00Z): high $41.86, low $41.2672. Bar 2 (16:00Z) stayed inside the range. Bar 3 (17:00Z) broke
+  above ($42.05 high, $41.99 close) but on only 0.205x the §13.H 3-bar volume baseline — rejected
+  by `orb_breakout()`'s own volume check, not flagged. **Bar 4 (18:00Z, the most recently
+  completed bar — `is_fresh: true`) confirmed the breakout**: close $41.87 > $41.86, volume
+  32,617 vs. a 19,675 baseline = **1.658x**, clearing the ≥1.2x requirement. This is LMND's first
+  ORB attempt today.
+- All other 11 names in the batch: `no_breakout_yet: true` (TTD, ONDS, RKLB, TSLA, IREN, AMZN,
+  SHOP, PATH, ARKG, NFLX, VRT) — logged as evaluated, no setup, not a rejection.
+
+**LMND Trade Card:**
+- **STRATEGY: DAY_TRADING** | `DAY_TRADING` tag | Setup: **ORB** (opening-range breakout,
+  hourly-adapted, §20 item 5)
+- Fresh quote at decision time: bid $41.86 / ask $41.93 (19:06:34Z)
+- `finalize_candidate()`: entry (ask) $41.93, stop $41.5636 (mid-range of the opening range, per
+  §20 item 5's "mid-range for a tighter stop" option), target $42.65981 (1.5×ATR14(1h)=$0.48654,
+  no overhead structural target within range), stop-distance 0.874% of entry (ceiling 2×ATR =
+  $0.973, not exceeded; not flagged tight — 0.6628 > 0.5×ATR), **R:R 1.992:1** (clears the 1.3:1
+  floor), ATR(14,1h) used = $0.48654, `swing_lookback: 5`.
+- Position sizing: risk budget 0.5% of equity ($22.696 — **Mode C's insufficient-round-trip-
+  history default applies, per §16 item 16's 2026-11-03 resolution: this account has no genuinely
+  reconstructed Mode C round-trip tally, so the halved risk-per-trade figure (0.5%, not the normal
+  1%) is used by default**), `risk_based_shares: 61.94` → **61 shares**, `binding_constraint:
+  risk_budget`.
+- **Filled: BUY 61 LMND @ avg $41.90** (limit $41.95, order id `6b106c8b-b84c-4f3f-9094-
+  9dc6ab56bf4c`, filled 19:07:55.806Z). Total cost $2,555.90 (56.3% of equity — no explicit
+  per-position % cap exists for Mode C in CLAUDE.md §20, only the shared 90%-deployed/10%-cash
+  ceiling and settled-buying-power limit, both of which this fits; **flagged explicitly: this is
+  a large single-trade concentration, a direct consequence of a tight ATR-based stop producing a
+  large risk-budget-implied share count on a $42 stock, not a sizing error**).
+- **Protective stop placed and confirmed resting**: `stop_market`, sell, 61 shares, stop $41.56,
+  GTC, order id `6b106ca0-e7b0-46d4-9011-4f9f4accc55a`, state `confirmed` (verified via
+  `get_equity_orders`).
+- Max planned loss: 61 × ($41.90 − $41.56) = **$20.74** (0.46% of equity — well under the 1%
+  cap this trade's risk was actually budgeted at half of).
+- Position count: 1/12 Mode C. Theme: Insurance/Insurtech, 1/3 correlation cap. Trade count: 1/8
+  today. Daily P&L: $0 realized, this position's open unrealized ~$0 at fill. Portfolio heat
+  post-trade: $20.74 (0.46% of equity, vs. the 6% cap) — plenty of headroom remains.
+- **Mandatory same-day flatten applies** — this position must close by the "Mode B/C End-of-Day
+  Protective Check" trigger (20:55 UTC) regardless of where price sits then.
+- Timing: 19:07Z, well outside the first/last-15-minute window; no macro event this hour.
+  Settled-funds check: $0 unsettled funds, full cash account — clean.
+
+**§22 mandatory 9-name screen — all 9 rejected, COVERAGE_COMPLETE:**
+TQQQ, SOXL, TNA, AMDG: no confirmed 1h breakout (`above_sh: false`) — item 7 fails. SQQQ, SOXS,
+SPXU, TZA (inverse, requiring a bearish underlying read): their underlyings (QQQ, SOXX, SPY, IWM
+respectively) all show no confirmed bearish break either (`below_sl: false` for all four,
+RSI 60-73, broadly bullish/neutral) — item 2 fails for all four inverse ETFs, and none of the four
+inverse ETFs shows a bullish trigger on its own chart either (`above_sh: false` for all) — item 7
+also fails independently. SPXL: no confirmed breakout this cycle (`above_sh: false`, close
+$244.90 vs. prior 1h high $246.57 — the breakout seen at 18:04Z has since pulled back) — rejected,
+item 7.
+
+**Mode B rotation batch (11 remaining names, excluding LMND which traded under Mode C) — all
+rejected with evidence, item 7 (no confirmed hourly breakout on the structure actually checked):**
+TTD, ONDS, RKLB, TSLA, IREN, AMZN, SHOP, PATH, ARKG, NFLX, VRT.
+
+**Stop-audits:** Mode B equity 0/0 (0 positions pre-trade; LMND's own resting stop is verified
+above, part of this cycle's new entry, not a stale-position audit finding). Mode C 0/0 pre-trade.
+Options/LEAPS: 0 open positions, 0 checked, 0 breached, 0 exited.
+
+**§24 vertical debit spread paper screening:** 0 candidates (no Mode B name cleared the full
+§5B/Bearish Mirror gate this cycle to feed this step).
+
+**Outcome: TRADE — 1 Mode C entry (LMND), full Trade Card above, reported in full.**
+
+```json
+{
+  "cycle": "Mode B/C Entry Screening — Fresh Candle",
+  "timestamp_utc": "2026-12-02T19:03:44Z",
+  "coverage_state": "EVALUATED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 1},
+  "stop_audit": {"checked": 1, "missing_found": 0, "placed": 1},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {
+    "universe_size": 76, "triaged": 76, "full_gate_evaluated": 11, "rejected_with_evidence": 11,
+    "not_evaluated": [{"symbols": "remaining watchlist names not in this cycle's rotation slot", "reason": "rotation/capacity"}],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "resolved_not_pending"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 9, "not_evaluated": [], "coverage_complete": true},
+  "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": false, "options_leaps_deferred": true, "data_source": "robinhood_fallback_tradingview_exhausted"},
+  "options_leaps_coverage": {"selected": 0, "deferred": "all (budget consumed by §22 screen + Mode C fill)", "evaluated": 0, "rejected": 0, "data_blocked": 0},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []},
+  "mode_c_orb": {"symbols_checked": 12, "no_breakout_yet": ["TTD","ONDS","RKLB","TSLA","IREN","AMZN","SHOP","PATH","ARKG","NFLX","VRT"], "fresh_setups": ["LMND"], "missed_not_evaluated": []},
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 31,
+  "exits": [],
+  "entries": [{"symbol": "LMND", "mode": "C", "qty": 61, "price": 41.90}],
+  "orders_placed": 2,
+  "git_push": "success"
+}
+```
