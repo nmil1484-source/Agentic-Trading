@@ -96276,3 +96276,55 @@ entry) well before this trigger fired.
   "git_push": "success"
 }
 ```
+
+---
+
+### 2026-12-02T21:37:59Z — Crypto 24/7 Scan (AUTONOMOUS, trigger-fired)
+
+**STEP 0:** §14 ACTIVE. No kill phrase. Robinhood MCP working normally.
+
+**Account:** $4,517.22, 100% cash, 0 positions anywhere. Portfolio heat: $0. 1 stop-out today
+(LMND, Mode C) — below the 2-stop-out cooldown threshold (needs 2).
+
+**Near-miss queue:** 0 live entries, 0 reassessed.
+
+**Data sourcing:** TradingView still `EXHAUSTED` — Kraken fallback, 8/8 pairs.
+
+**Full-allowlist screen:**
+- **HBAR: a volume-confirmed 1H breakout, but no genuine 4H setup — correctly rejected.** 1h
+  close $0.05095 > prior 1h swing high $0.05061, volume 1.552x the baseline (clears ≥1.2x). But
+  **4h context is bearish**: close ($0.05037) sits below its own 4h EMA9 ($0.05101) < EMA20
+  ($0.05149) < EMA50 ($0.05223), and no 4h breakout exists either (`above_sh: false`, well under
+  the 4h prior swing high $0.05178) — same pattern as LINK two cycles ago. Item 7 fails: a 1H
+  trigger alone, with the 4H chart actually trending the opposite way, is not a qualifying setup.
+  **Rejected with evidence — item 7 (no genuine 4H setup corroborating the 1H trigger).**
+- **BTC, ETH, SOL, XRP, LINK, AAVE, AVAX: no breakout on either timeframe** — item 7 fails.
+
+All 8 pairs: rejected with evidence.
+
+**Stop-audit:** 0/0 (no crypto positions).
+
+**Outcome: OBSERVE, no trade.** No chat report — routine no-trade cycle.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-02T21:37:59Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
