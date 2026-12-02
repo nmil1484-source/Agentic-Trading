@@ -96073,3 +96073,100 @@ from the last cycle).
   "git_push": "success"
 }
 ```
+
+---
+
+### 2026-12-02T20:04:02Z — Mode B/C Entry Screening, Fresh Candle (AUTONOMOUS, trigger-fired)
+
+**STEP 0:** §14 ACTIVE. No kill phrase. Robinhood MCP working normally.
+
+**Account:** $4,536.80ish total, 1 open Mode C position (LMND, from the 19:03Z cycle). 0 Mode B
+positions. 0 options/LEAPS positions.
+
+**LMND position management (step 12):** Current quote $41.70 last / $41.66 bid (20:04:11Z), vs.
+entry $41.90 — position is currently at a small unrealized loss (−$0.20/share, −$12.20 total),
+has never reached +1R, so breakeven/peak-retracement/trailing rules don't apply yet. **Stop-audit:
+confirmed resting**, `stop_market` sell, 61 shares, $41.56, order id `6b106ca0-...`, state
+`confirmed` — no action needed. Mandatory same-day flatten still applies at the 20:55Z End-of-Day
+Protective Check trigger regardless of where price sits then.
+
+**Circuit breakers:** cooldown cleared. No other breaker active. Portfolio heat: $20.74 (LMND's
+risk) vs. the $272.21 cap — ample headroom.
+
+**Near-miss queue:** 0 live entries, 0 reassessed.
+
+**Data sourcing:** TradingView still `EXHAUSTED` — Robinhood fallback again, hourly bars.
+
+**Mode C ORB screening (priority, run first) — 12-name batch (PLAB, HIMS, GOOG, RUN, MU, ASTS,
+KTOS, AVA, STM, DUOL, PLTR, OSCR), shared with Mode B rotation:**
+- **PLAB: fresh, volume-confirmed breakout — but fails the R:R floor, genuine NO_TRADE.**
+  Opening range (15:00Z bar): high $27.10, low $26.39. Two intermediate bars (17:00Z, 18:00Z)
+  closed above $27.10 but both failed the §13.H volume-baseline check (0.44x, 0.73x). The most
+  recent completed bar (19:00Z) confirmed: close $27.285, volume 49,942 vs. a 31,695 baseline =
+  **1.576x**, clearing ≥1.2x. Fresh quote (20:05:48Z): ask $27.37. `finalize_candidate()` with the
+  mid-range stop ($26.745, per §20 item 5's "mid-range for a tighter stop" option): stop-distance
+  $0.625 (2.28% of entry, under the 2×ATR=$0.996 ceiling, not exceeded, not flagged tight), target
+  $28.117 (1.5×ATR), **R:R 1.195:1 — below the 1.3:1 floor.** `status: NO_TRADE, reason:
+  risk_reward_below_floor`. The wider opposite-side-of-range stop ($26.39) is worse (R:R 0.76:1).
+  No qualifying stop placement exists for this setup at the current price — logged as a genuine,
+  structurally-real near-miss, not pursued further this cycle (not re-tried against a later quote
+  per protocol; PLAB's one ORB attempt for today is now used).
+- **DUOL: breakout confirmed but non-actionable direction.** Breakout bar (18:00Z, t=1796230800,
+  **not** the most recent bar — `is_fresh: false`) broke the opening range to the **downside**
+  (`breakout_direction: "short"`). Short selling is banned outright (§1/§2/§20) — no instrument
+  exists to act on this. Logged as `MISSED_NOT_EVALUATED` would be the wrong label here (that's
+  for a missed *actionable* breakout); this is evaluated-and-non-actionable instead. DUOL's one
+  ORB attempt for today is used.
+- **All other 10 (HIMS, GOOG, RUN, MU, ASTS, KTOS, AVA, STM, PLTR, OSCR): `no_breakout_yet: true`**
+  — evaluated, no setup, not a rejection.
+
+**Mode B rotation (same 12-name batch) — all rejected with evidence, item 7** (no name shows a
+confirmed hourly breakout under the §5B/Bearish-Mirror structural test — PLAB's ORB breakout is a
+Mode C-specific method, not independently re-checked as a Mode B swing candidate this cycle since
+it already failed on economics).
+
+**§22 mandatory 9-name screen — all 9 rejected, COVERAGE_COMPLETE:** TQQQ, SOXL, SPXL, TNA, AMDG
+(leveraged-long): no confirmed breakout (`above_sh: false` for all five, TNA closest at $54.81 vs.
+$54.88). SQQQ, SOXS, SPXU, TZA (inverse): underlyings QQQ/SOXX/SPY/IWM all show no bearish break
+(`below_sl: false`, broadly bullish RSI 59-70) — item 2 fails for all four; none of the four
+inverse ETFs shows a bullish trigger on its own chart either (`above_sh: false`) — item 7 also
+fails independently.
+
+**Stop-audits:** Mode B 0/0. Mode C 1/1 checked, 0 missing (LMND's stop confirmed resting).
+Options/LEAPS: 0 positions.
+
+**Outcome: OBSERVE, no new trade this cycle** (LMND, entered last cycle, continues to be held
+and monitored). No chat report needed for a no-new-trade outcome, but PLAB's near-miss is
+noted here for the record — a real, volume-confirmed breakout that simply didn't clear the R:R
+floor at any permitted stop placement.
+
+```json
+{
+  "cycle": "Mode B/C Entry Screening — Fresh Candle",
+  "timestamp_utc": "2026-12-02T20:04:02Z",
+  "coverage_state": "EVALUATED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 1},
+  "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {
+    "universe_size": 76, "triaged": 76, "full_gate_evaluated": 12, "rejected_with_evidence": 12,
+    "not_evaluated": [{"symbols": "remaining watchlist names not in this cycle's rotation slot", "reason": "rotation/capacity"}],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "resolved_not_pending"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 9, "not_evaluated": [], "coverage_complete": true},
+  "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": false, "options_leaps_deferred": true, "data_source": "robinhood_fallback_tradingview_exhausted"},
+  "options_leaps_coverage": {"selected": 0, "deferred": "all", "evaluated": 0, "rejected": 0, "data_blocked": 0},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []},
+  "mode_c_orb": {"symbols_checked": 12, "no_breakout_yet": ["HIMS","GOOG","RUN","MU","ASTS","KTOS","AVA","STM","PLTR","OSCR"], "fresh_setups": [], "missed_not_evaluated": [], "near_miss_rr_fail": ["PLAB"], "non_actionable_direction": ["DUOL"]},
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 31,
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
