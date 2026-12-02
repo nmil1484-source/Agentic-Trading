@@ -95575,3 +95575,83 @@ either timeframe).** 0 tool failures.
   "git_push": "success"
 }
 ```
+
+---
+
+### 2026-12-02T17:03:56Z — Mode B/C Entry Screening, Fresh Candle (AUTONOMOUS, trigger-fired)
+
+**STEP 0:** §14 ACTIVE. No kill phrase. Robinhood MCP: `live_confirmed`. Account: $4,539.24,
+100% cash, 0 positions anywhere.
+
+**Circuit breakers:** cooldown cleared (since 15:04:06Z). No other breaker active. Portfolio
+heat: $0.
+
+**TradingView: still skipped per protocol** (`EXHAUSTED` for today). Fell back to Robinhood's
+own `get_equity_historicals` again — logged explicitly. `coverage_state: EVALUATED`.
+
+**Stop-audits:** Mode B, Mode C, options/LEAPS — all 0 checked/0 missing (0 positions).
+
+**Near-miss queue:** empty, 0 reassessed.
+
+**Stage 2 — new 12-name Mode B rotation batch (hourly `get_equity_historicals`, continuing from
+this morning's daily Stage-1 pool, none repeated from the 16:03Z cycle's batch):** TSLA, ARKG,
+PLAB, DUOL, PLTR, OKLO, ZETA, HOOD, IWM, TPST, ANT, CHIP.
+
+- **All 12: no confirmed 1h breakout** (`current_above_prior_swing_high: False` for every name) —
+  item 7 fails across the board. **TPST and ANT additionally closed BELOW their own 1h prior
+  swing low** ($0.4422 vs. $0.445; $108.295 vs. $108.90) — an active intrahour reversal against
+  the daily bullish thesis both were screened on, not merely an unconfirmed breakout. RSI14(1h)
+  is elevated across nearly the whole batch (68-86) — consistent with the broad recent rally
+  already noted in the last two cycles' lookback window, not independently disqualifying.
+- **All 12: rejected with evidence** (item 7 structural absence; TPST/ANT additionally show an
+  active reversal).
+
+**§22 mandatory 9-name screen — all 9 again rejected, COVERAGE_COMPLETE:**
+- **TQQQ, SOXL, SPXL, TNA, AMDG** (leveraged-long): no confirmed 1h breakout on any of the five
+  (`above_sh: False` across the board) — item 7 fails.
+- **SQQQ, SOXS, SPXU, TZA** (inverse): double rejection for all four — **no bearish thesis
+  established on the required underlying** (QQQ/SOXX/SPY/IWM all show `above_sh: False` but none
+  shows a confirmed bearish break either — MACD mixed, mostly still mildly positive, IWM the lone
+  mild negative at -0.22 — no clean bearish structural read on any of the four), **and** none of
+  the four inverse ETFs' own charts shows a bullish breakout trigger either (`above_sh: False` for
+  SQQQ/SOXS/SPXU/TZA too) — item 2 and item 7 both fail independently.
+
+**§18/§19/§24: not run this cycle** — same reason as last cycle (TradingView unavailable; budget
+went to the mandatory §22 screen and Mode B rotation). **Mode C:** no dedicated ORB scan run this
+cycle either — same capacity note as last cycle; the broad market pullback evident across nearly
+every underlying screened today (SPY/QQQ/IWM all showing RSI 68-81 but no fresh breakout, several
+reversing) does not suggest an obviously missed intraday opportunity, but this is not a substitute
+for a real per-candidate ORB scan next cycle.
+
+**Outcome: OBSERVE, no trade in either mode. No chat report** — no candidate qualified, no event.
+
+```json
+{
+  "cycle": "Mode B/C Entry Screening — Fresh Candle",
+  "timestamp_utc": "2026-12-02T17:03:56Z",
+  "coverage_state": "EVALUATED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {
+    "universe_size": 76, "triaged": 76, "full_gate_evaluated": 12, "rejected_with_evidence": 12,
+    "not_evaluated": [{"symbols": "remaining watchlist names not in this cycle's rotation slot", "reason": "rotation/capacity"}],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "resolved_2026-11-19_not_pending"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 9, "not_evaluated": [], "coverage_complete": true},
+  "scan_budget_allocation": {"data_source": "robinhood_fallback_tradingview_exhausted", "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_deferred": false, "options_leaps_deferred": true},
+  "options_leaps_coverage": {"selected": 0, "deferred": 0, "evaluated": 0, "rejected": 0, "data_blocked": 0},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []},
+  "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []},
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 31,
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
