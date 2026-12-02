@@ -96170,3 +96170,71 @@ floor at any permitted stop placement.
   "git_push": "success"
 }
 ```
+
+---
+
+### 2026-12-02T20:38:35Z — Crypto 24/7 Scan (AUTONOMOUS, trigger-fired)
+
+**STEP 0:** §14 ACTIVE. No kill phrase. Robinhood MCP working normally.
+
+**REAL FILL DISCOVERED THIS CYCLE (Mode C, not crypto — reported here since this is the first
+cycle to observe it): LMND stopped out.** The resting protective stop (order id `6b106ca0-e7b0-
+46d4-9011-4f9f4accc55a`, placed 19:08:16Z) triggered and filled on its own at the broker, between
+scheduled cycles — **SELL 61 LMND @ avg $41.54** (stop $41.56), filled 20:32:37Z, fees $0.06.
+Realized loss: 61 × ($41.90 − $41.54) + $0.06 fees = **−$22.02** (0.49% of equity). This is the
+Mode C position entered at 19:03Z Fresh Candle (ORB breakout) and already disclosed as holding at
+a small unrealized loss in the 20:03Z Fresh Candle entry — the stop simply did its job once price
+kept drifting down after that check. **This is the first stop-out of the day** — the same-day
+2-stop-out cooldown is NOT triggered (needs 2). Account now 100% cash ($4,517.22), 0 positions
+anywhere.
+
+**Portfolio heat:** $0 post-exit (down from $20.74).
+
+**Circuit breakers:** 1 stop-out today (LMND) — below the 2-stop-out cooldown threshold. No other
+breaker active.
+
+**Near-miss queue:** Crypto (§21) table — 0 live entries, 0 reassessed.
+
+**Data sourcing:** TradingView still `EXHAUSTED` — Kraken fallback, 8/8 pairs.
+
+**Full-allowlist screen:**
+- **LINK: a weak 1H breakout, correctly rejected.** 1h close $9.00184 > prior 1h swing high
+  $8.98928 (`above_sh: true`) — but **4H context is actually bearish**, not a genuine setup:
+  price ($9.00184) sits below its own 4h EMA9 ($9.018) < EMA20 ($9.077) < EMA50 ($9.101), a
+  bearish alignment, and no 4h breakout/pullback-to-uptrend structure exists to corroborate the
+  1H move (4h `above_sh: false`, close well under the 4h prior swing high $9.133). Item 7 fails —
+  a 1H trigger with no genuine, independently-confirmed 4H setup behind it is insufficient by its
+  own terms. **Additionally, the 1H breakout bar's own volume (0.352x the baseline) fails the
+  Volume confirmation outright** — a second, independent reason to reject even setting item 7
+  aside. **Rejected with evidence — item 7 (no genuine 4H setup) and item 3 (Volume 0.352x).**
+- **BTC, ETH, SOL, XRP, AAVE, HBAR, AVAX: no breakout on either timeframe** — item 7 fails.
+
+All 8 pairs: rejected with evidence.
+
+**Stop-audit:** 0/0 (no crypto positions).
+
+**Outcome: OBSERVE for crypto; one real Mode C exit reported above (first visibility this
+cycle).** Chat report warranted for the LMND stop-out (real fill).
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-02T20:38:35Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [{"symbol": "LMND", "mode": "C", "qty": 61, "price": 41.54, "realized_pl": -22.02, "reason": "protective_stop_triggered"}],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
