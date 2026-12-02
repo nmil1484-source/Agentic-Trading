@@ -435,6 +435,13 @@ assume the table is wrong about everything else.
 | ETHA | NASDAQ:ETHA | CORZ | NASDAQ:CORZ | CAI | NASDAQ:CAI |
 | AMDG | NASDAQ:AMDG | SE | NYSE:SE | SPCX | NASDAQ:SPCX |
 | LLY | NYSE:LLY | XLI | AMEX:XLI¹ | ANT | NASDAQ:ANT² |
+| CHIP | NASDAQ:CHIP³ | | | | |
+
+³ CHIP's prefix resolved 2026-12-02 (First Scan of Day) via `search_symbols` — the quota
+exhaustion noted when CHIP was added 2026-11-30 had prevented resolving it then. Confirmed
+single unambiguous match: `NASDAQ:CHIP` (REX AI Chipmaking ETF), matching the name's own
+2026-11-30 identification via `get_equity_tradability`. This brings the table's coverage to all
+76 of the pool's 76 names.
 
 ¹ XLI's prefix was missing from this table since it was added (gap found and fixed 2026-11-04,
 read-only diagnostic) — added now and independently verified via `search_symbols` (2026-11-04),
