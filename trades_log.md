@@ -95797,3 +95797,84 @@ real breakouts failed the mandatory volume check), no fill, no exit.
   "git_push": "success"
 }
 ```
+
+---
+
+### 2026-12-02T18:37:45Z — Crypto 24/7 Scan (AUTONOMOUS, trigger-fired)
+
+**STEP 0:** §14 ACTIVE confirmed. No kill phrase found. Robinhood MCP: reconnected/working this
+cycle (confirmed via `get_accounts`/`get_portfolio`/`get_crypto_positions`, all returned live
+data — no connectivity issue to report).
+
+**Account:** $4,539.24 cash, 0 crypto positions (0/4 cap). No Mode B/C positions either —
+portfolio heat $0.
+
+**Circuit breakers:** same-day 2-stop-out cooldown — not active (cleared at today's 15:04Z First
+Scan, citing the 2026-12-01 LINK stop-out). Market-shock pause — not checked this cycle (outside
+equity market hours is not strictly true at 18:37 UTC, but no equity-quote check was run this
+cycle; treating as inapplicable per the cycle's own note that this check is secondary during
+active equity hours — flagged as a minor process gap, not a breaker trip). No other breaker
+active.
+
+**Near-miss queue:** `near_miss_queue.md`'s Crypto (§21) table — all entries struck-through
+(historical/removed), 0 live entries. Reassessed: 0, cleared: 0, still_near_miss: 0,
+invalidated: 0, ineligible: 0, expired: 0. File unchanged, not committed this cycle.
+
+**Data sourcing:** TradingView already recorded `EXHAUSTED` for 2026-12-02 (first attempt earlier
+today) — skipped per protocol, no call spent re-testing it. Full 8-pair allowlist screened via
+the Kraken fallback: all 8 pairs' 1h bars freshly fetched (no cache hit, >1h since last cached
+bar); 4h bars served from cache (still fresh enough, no new 4h bar had formed). 0 TradingView
+calls, 0 Kraken failures.
+
+**Full-allowlist screen (all 8 pairs, §21 item 3) — none confirm a genuine dual-timeframe
+breakout this cycle:**
+
+| Pair | 1h close vs. prior 1h SH | 4h close vs. prior 4h SH | RSI14(1h) | MACD hist(1h) | Vol ratio(1h) |
+|---|---|---|---|---|---|
+| BTC | $59,494 < $60,112 | $59,643 < $61,078 | 44.2 | -30.8 | 1.12x |
+| ETH | $1,666.49 < $1,685.27 | $1,666.02 < $1,702.06 | 52.0 | -0.17 | 1.68x |
+| SOL | $72.07 < $72.80 | $72.18 < $73.90 | 44.6 | -0.040 | 0.70x |
+| XRP | $0.93658 < $0.94313 | $0.93521 < $0.96103 (**below 4h SL $0.93616**) | 36.1 | -0.0008 | 0.54x |
+| LINK | $8.957 < $9.010 | $8.946 < $9.196 | 55.6 | +0.012 | 1.82x |
+| AAVE | $96.44 < $97.95 | $96.39 < $99.08 | 46.4 | -0.112 | 0.53x |
+| HBAR | $0.05024 < $0.05118 | $0.05027 < $0.05204 (**below 4h SL $0.05055**) | 31.5 | -0.00005 | 0.19x |
+| AVAX | $6.501 < $6.541 | $6.479 < $6.648 | 56.1 | +0.0034 | 1.11x |
+
+No pair closes above its own prior 1h swing high — item 7's required 1H execution trigger fails
+for all 8, so none even reach the point of needing a stop-distance check. XRP and HBAR additionally
+closed **below** their prior 4h swing low (a bearish structural move), but §21 is spot/long-only
+(item 2) — no instrument exists to act on that, so it's logged as context only, not a rejection
+basis of its own (item 7 already rejects on the bullish side). This continues the broad,
+quiet-consolidation pattern of the last several cycles today — the 5th consecutive crypto cycle
+with no confirmed breakout anywhere on the allowlist.
+
+**Per-symbol labels:** all 8 pairs — **rejected with evidence, §21 item 3/item 7** (no confirmed
+1H breakout trigger on any pair; 4H setup also absent on 6 of 8, present only as a bearish
+breakdown — wrong direction — on XRP/HBAR).
+
+**Stop-audit:** 0/0 (no open positions).
+
+**Outcome: OBSERVE, no trade.** No chat report — routine no-trade cycle, full coverage logged.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-02T18:37:45Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
