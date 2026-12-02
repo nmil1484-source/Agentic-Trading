@@ -95516,3 +95516,62 @@ just not from TradingView).
   "git_push": "success"
 }
 ```
+
+---
+
+### 2026-12-02T16:37:51Z — Crypto 24/7 Scan (AUTONOMOUS, trigger-fired)
+
+**STEP 0:** §14 ACTIVE. No kill phrase. Robinhood MCP: `live_confirmed`.
+
+**Cooldown: cleared** (since 15:04:06Z First Scan). No circuit breaker active. Position: 0 of 4
+cap. Portfolio heat: $0 committed.
+
+**TradingView: skipped per protocol** (`should_attempt_tradingview()` False, still `EXHAUSTED`
+for today). Kraken fallback for all 8 pairs, both timeframes — 16 fresh fetches, all `status:
+"OK"`, clean and current.
+
+**Near-miss queue:** empty — 0 reassessed.
+
+**Full-allowlist screen:** **all 8 pairs again show no confirmed breakout on either timeframe**
+(`current_above_prior_swing_high: False` everywhere) — the same consolidation this allowlist has
+shown for the last several cycles continues. XRP and HBAR both additionally closed **below**
+their own prior 4h swing low ($0.9352 vs. $0.93616; $0.0503 vs. $0.05055) — a real bearish
+structural signal, but §21 is spot/long-only with no instrument to express it; this is a
+disqualifying condition, not an opportunity. ETH/LINK/AVAX show deep (87-95%) pullback
+retracements — still overextended, not a healthy reclaim setup. RSI/MACD mixed and unremarkable
+across the board (all pairs 35-66 RSI, roughly neutral).
+
+**Per-symbol labels: all 8 — rejected with evidence (item 3/7, no breakout/healthy-pullback on
+either timeframe).** 0 tool failures.
+
+**Stop-audit:** 0 open positions, 0 checked.
+
+**Outcome: OBSERVE, no trade — no chat report needed.**
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-02T16:37:51Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0, "crypto_cap": 4},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8,
+    "not_evaluated": [], "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 16,
+  "tvremix_calls_used_today": 31,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "robinhood_mcp_connectivity": "live_confirmed",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
