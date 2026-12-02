@@ -95291,3 +95291,89 @@ mandatory-every-firing requirement.**
   "git_push": "success"
 }
 ```
+
+---
+
+### 2026-12-02T15:38:19Z — Crypto 24/7 Scan (AUTONOMOUS, trigger-fired)
+
+**STEP 0:** §14 ACTIVE. No kill phrase. Robinhood MCP: `live_confirmed`.
+
+**Same-day 2-stop-out cooldown: CLEARED** (per the 15:04:06Z First Scan of Day earlier this
+cycle-hour — see that entry). No other circuit breaker active. Position: 0 of 4 cap. Portfolio
+heat cap: $0 committed, full headroom.
+
+**TradingView: skipped per protocol** — `should_attempt_tradingview()` returned False (recorded
+`EXHAUSTED` for 2026-12-02 at the First Scan cycle, ~15:04Z, after a `TOOL_QUOTA_EXCEEDED`
+1-minute rate limit). Went straight to the **Kraken fallback path** for all 8 allowlisted pairs,
+both timeframes (16 real network calls, no cache hits — nothing cached yet today) — all 16
+returned `status: "OK"`, clean and fresh (`last_t` within one interval of now for both 4h and 1h
+on every pair). This is a full recovery for this cycle under the Outage-reporting rules — Kraken
+alone supplied clean, fresh, in-budget data for every pair, so this was never a DATA_BLOCKED
+cycle; `tvremix_consecutive_failed_cycles` stays 0.
+
+**Near-miss queue:** `near_miss_queue.md`'s Crypto (§21) table is empty (last live rows removed
+2026-12-01) — 0 reassessed, 0 cleared, 0 still-near-miss, 0 invalidated, 0 ineligible, 0 expired.
+
+**Full-allowlist Stage-B screen, real `tv_structure.py` computation on completed Kraken bars (809
+completed 4h bars, 1078 completed 1h bars per pair):**
+
+**Decisive, allowlist-wide finding: every one of the 8 pairs fails the Location/structural-setup
+requirement on BOTH timeframes — a genuine, consistent market-wide consolidation, not 8
+independent coincidences.** `swing_points()` shows `current_above_prior_swing_high: False` AND
+`current_below_prior_swing_low: False` for every pair on both 4h and 1h — price is sitting inside
+its recent range everywhere, neither confirming a fresh breakout nor a breakdown. `pullback_depth()`
+on every pair that returns a non-null result shows a **74-96% retracement** of the recent impulse
+leg (BTC 4h 96.0%, LINK 4h 90.6%/1h 92.6%, HBAR 4h 96.0%, AAVE 4h 88.3%, AVAX 4h 87.4%, SOL 4h
+86.8%) — a healthy, tradeable pullback is conventionally 38-62%; a 75%+ retracement is overextended,
+not a clean reclaim setup. Several pairs (BTC 1h, ETH 1h/4h-null-on-1h, XRP both, HBAR 1h) show no
+pullback structure at all (`null`) alongside no breakout either — a flat structural absence. **No
+pair has either a confirmed breakout/retest (§21 item 3 Location, breakout branch) or a genuine
+healthy pullback (Location, pullback branch) on either timeframe — item 3/item 7 fail for all 8,
+consistently, before reaching R:R or catalyst/RS evaluation.** This is consistent with
+`near_miss_queue.md`'s own recent history (SOL's near-miss was invalidated 2026-12-01 for the
+identical "4H setup itself is now gone" reason, alongside a broad allowlist-wide pullback that
+cycle).
+
+Per-pair technical context (RSI14/MACD histogram, for the record, not independently
+gate-qualifying given the Location failure above): BTC (4h RSI 47.3, MACD hist +30.7, 1h RSI 44.7,
+MACD hist -31.0 — mixed/rolling over), ETH (4h RSI 51.6, 1h RSI 52.6 — neutral), SOL (4h RSI 53.1,
+1h RSI 44.4 — neutral/mild momentum loss), XRP (4h RSI 48.8, 1h RSI 37.1 — weakening), LINK (4h
+RSI 41.1, 1h RSI 55.9 — mixed), AAVE (4h RSI 70.5, 1h RSI 57.3 — extended on 4h), HBAR (4h RSI
+46.3, 1h RSI 35.5 — weakening), AVAX (4h RSI 54.1, 1h RSI 57.1 — neutral).
+
+**Per-symbol labels: all 8 — Rejected with evidence (§21 item 3 Location / item 7 — no confirmed
+breakout on either timeframe, no healthy pullback structure; see above).** 0 tool failures, 0
+not-evaluated.
+
+**Stop-audit:** 0 open positions, 0 checked, 0 missing.
+
+**Outcome: OBSERVE, no trade — no chat report needed** (routine no-trade cycle, full allowlist
+genuinely checked).
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-02T15:38:19Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0, "crypto_cap": 4},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8,
+    "not_evaluated": [], "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 16,
+  "tvremix_calls_used_today": 31,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "robinhood_mcp_connectivity": "live_confirmed",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
