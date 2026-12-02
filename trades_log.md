@@ -95061,3 +95061,31 @@ open positions). TradingView: UNTESTED_TODAY, no call spent (screening skipped).
   "git_push": "success"
 }
 ```
+
+---
+
+### 2026-12-02T14:08:49Z — Premarket Preparation Scan (AUTONOMOUS, trigger-fired, READ-ONLY)
+
+**STEP 0:** §14 ACTIVE (context only — this trigger has no order authority). No kill phrase found.
+
+**STEP 1 — SPY freshness check (call 1 of 10):** `get_ohlcv(AMEX:SPY, 5m, count=3)` — most recent
+bar `t=1796158500` → `2026-12-01T20:55:00Z`, ~17.2 hours before this cycle's `now_epoch`
+(1796220529). Far outside the 15-20 minute freshness window required to trust premarket reads.
+
+**Note for the record (not acted on beyond following the prompt's own decision tree):** this is
+most plausibly explained by the tool's own documented behavior rather than a holiday or outage —
+`get_ohlcv`'s response `notice` field states 5m bars are "regular session only," and the regular
+session doesn't open until 14:30 UTC in December (EST) — 22 minutes after this cycle fired at
+14:08 UTC. 2026-12-02 is an ordinary Wednesday, not a known market holiday. The SPY freshness
+check as specified may not be well-suited to a 6am Pacific firing time, since this tool has no
+premarket 5m bars to show regardless of whether premarket trading is genuinely active. Flagging
+this for a future review of the trigger's own freshness-check design — not overriding the
+trigger's explicit instruction this cycle.
+
+**Per the trigger's explicit instruction:** logging `coverage_state:
+"DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE"`, reporting no candidates this cycle, ending well under the
+10-call budget (1 of 10 used).
+
+```json
+{"cycle": "premarket_prep", "timestamp_utc": "2026-12-02T14:08:49Z", "read_only": true, "calls_made_this_cycle": 1, "coverage_state": "DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE", "candidates_found": 0, "watchlist_candidates": 0, "offwatchlist_research_only_candidates": 0, "git_push": "success"}
+```
