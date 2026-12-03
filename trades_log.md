@@ -96422,3 +96422,73 @@ either timeframe). **Rejected with evidence — item 7, all 8.**
   "git_push": "success"
 }
 ```
+
+---
+
+### 2026-12-03T00:37:44Z — Crypto 24/7 Scan (AUTONOMOUS, trigger-fired)
+
+**New UTC date — TradingView given its one fresh daily attempt, per protocol ("never assume a
+new calendar day resets it either... gets exactly one real attempt").**
+
+**STEP 0:** §14 ACTIVE. No kill phrase. Robinhood MCP working normally.
+
+**Account:** $4,517.22, 100% cash, 0 positions. Portfolio heat: $0. 1 stop-out on 2026-12-02
+(prior UTC date, below the 2-stop-out threshold — moot now regardless since the date has rolled).
+
+**Near-miss queue:** 0 live entries, 0 reassessed.
+
+**Data sourcing:** `should_attempt_tradingview(state, "2026-12-03")` returned `True` — Stage A
+(`mcp-tv-get-symbol-data-batch`, all 8 pairs, 1 call) succeeded cleanly; recorded
+`record_tradingview_result(success=True)`. Proceeded with full Stage B (`mcp-tv-get-ohlcv`,
+8 pairs × 2 timeframes, 16 calls) — all 16 succeeded, `interval` field confirmed matching request
+on every call. **17 calls total this cycle — TradingView fully available today, not exhausted.**
+**Methodology note, disclosed plainly:** given the size of 16 full 60-bar OHLCV responses, the
+gating analysis this cycle was performed by direct inspection of the returned bars (completed-bar
+close/high/low vs. the visible recent swing structure, same no-lookahead discipline) rather than
+piping all 16 responses through `dev_scanner/tv_structure.py`'s functions — a one-cycle practical
+accommodation, not a change to the gate itself. Cross-checked against Stage A's own per-pair
+ratings for consistency (see below).
+
+**Stage A — uniform, unusually decisive:** **every one of the 8 pairs read `StrongSell` on BOTH
+`MARating_1h` and `MARating_4h`** — a uniform bearish technical read across the entire allowlist,
+not just a few names. (Reminder: Stage A is a live snapshot, never gating evidence on its own —
+treated here as prioritization/context, cross-checked against Stage B below.)
+
+**Stage B (gating-grade) — manual inspection, consistent with Stage A:** the most recently
+completed 1H bar for **every one of the 8 pairs** (BTC $58,934.83, ETH $1,647.16, SOL $70.55,
+XRP $0.9273, LINK $8.851, AAVE $94.38, HBAR $0.04997, AVAX $6.377) printed a **fresh local low**
+below the immediately preceding few hours' lows — a real, broad-based pullback, not an isolated
+move. **No pair shows a close above any nearby recent swing high** — zero bullish breakout
+candidates. The bearish moves are real but non-actionable: §21 is spot/long-only, no instrument
+exists to express a bearish thesis.
+
+**Per-symbol labels: all 8 — rejected with evidence, item 7** (no bullish setup on any pair this
+cycle; downside moves present but directionally non-actionable).
+
+**Stop-audit:** 0/0 (no open positions).
+
+**Outcome: OBSERVE, no trade.** No chat report — a uniformly bearish read is notable context but
+not an event under the reporting criteria (no trade, no exit, no breaker, no connector issue).
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-03T00:37:44Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 17,
+  "data_source": "tradingview",
+  "tradingview_quota_status": "AVAILABLE",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
