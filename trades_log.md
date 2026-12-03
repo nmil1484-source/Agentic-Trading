@@ -97179,3 +97179,54 @@ No breakout above a swing high anywhere.
   "git_push": "success"
 }
 ```
+
+### 2026-12-03T14:09:18Z — Premarket Preparation Scan (AUTONOMOUS, trigger-fired, READ-ONLY)
+
+**PREMARKET_PREP.** No order-adjacent tool called this cycle, per this trigger's own scope limit.
+`calls_made_this_cycle: 10` (at the hard cap).
+
+**§14 status:** LIVE/ACTIVE (CLAUDE.md line 29). No kill phrase found.
+
+**SPY freshness check — result and correction noted:** the specified `get_ohlcv(AMEX:SPY,
+interval="5m", count=3)` call returned a last bar ~16+ hours stale (last regular-session bar,
+t=1796244900) — but this tool's own response `notice` field states its bars are **"regular
+session only,"** meaning during premarket hours it will always look stale by this exact check,
+regardless of whether premarket trading is genuinely live. This is a mismatch in the trigger's
+own Step 1 instructions, not a sign of a holiday or outage (today, 2026-12-03, is an ordinary
+Thursday). Used the Step 2 batch pull's own `premarket_volume`/`premarket_close` fields as the
+real evidence instead — SPY itself showed clearly live, non-zero premarket activity
+(premarket_volume 1,234,713, premarket_close $733.74, -0.69% from prior close), as did most other
+names pulled. Treated as a genuine live-premarket cycle; **not** logged as
+DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE. Flagging this for a future correction to the trigger prompt's
+Step 1 text.
+
+**Liquidity floor used:** `volume >= 500,000` (screener query) plus a `close >= $5` floor applied
+at shortlist-selection time, to actually exclude penny/micro noise per the step's stated intent
+(the volume-only floor alone passed several sub-$3 names with huge relative volume).
+
+**Shortlist (5):** ARQQ +42.96% (off-watchlist, verified catalyst — quantum-sector rally + own
+PQC partnership news + SEC investigation closed without enforcement), JEM -34.56% (off-watchlist,
+verified context — pullback off a prior MOU/pilot-driven 7x+ surge, not a fresh negative
+catalyst), MSTU -28.37% (off-watchlist, unverified — no news found, leveraged MSTR-tracking ETF),
+MSTZ +28.32% (off-watchlist, unverified — catalyst check skipped, budget exhausted), BBW -25.74%
+(off-watchlist, verified catalyst — today's Q3 earnings miss/guidance cut).
+
+**Bonus flag:** IBIT (on-watchlist) premarket -10.85%, the largest on-watchlist mover this cycle,
+tracking the broad BTC selloff already being monitored on the Crypto 24/7 lane — not independently
+news-checked (budget fully used on the top-5 shortlist); directional context only.
+
+`premarket_shortlist.md` updated (overwritten) with today's date and the full table above.
+
+```json
+{
+  "cycle": "premarket_prep",
+  "timestamp_utc": "2026-12-03T14:09:18Z",
+  "read_only": true,
+  "calls_made_this_cycle": 10,
+  "coverage_state": "EVALUATED",
+  "candidates_found": 6,
+  "watchlist_candidates": 1,
+  "offwatchlist_research_only_candidates": 5,
+  "git_push": "success"
+}
+```
