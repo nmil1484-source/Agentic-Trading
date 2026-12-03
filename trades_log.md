@@ -96554,3 +96554,54 @@ issue (the data-sourcing note above is a disclosed efficiency choice, not an out
   "git_push": "success"
 }
 ```
+
+---
+
+### 2026-12-03T02:37:58Z — Crypto 24/7 Scan (AUTONOMOUS, trigger-fired)
+
+**STEP 0:** §14 ACTIVE. No kill phrase. Robinhood MCP working normally.
+
+**Account:** $4,517.22, 100% cash, 0 positions. Portfolio heat: $0. No circuit breaker active.
+
+**Near-miss queue:** 0 live entries, 0 reassessed.
+
+**Data sourcing:** same hybrid approach as last cycle — Stage A via TradingView (1 call, success,
+recorded `AVAILABLE`), Stage B via Kraken fallback (disclosed context-budget choice, not an
+outage). 4h bars unchanged from last cycle (cache still fresh, no new 4h candle has formed yet);
+1h bars refreshed.
+
+**Stage A:** mostly unchanged — 7 of 8 pairs still `StrongSell` on both timeframes; **AAVE's 4h
+rating eased slightly to `Sell`** (from `StrongSell`), the only shift this cycle.
+
+**Stage B:** no pair shows a breakout. **BTC, ETH, SOL, XRP, LINK, AAVE, AVAX (same 7 of 8)
+remain below their own 4h prior swing low** — unchanged from last cycle (no new 4h bar yet to
+re-test it). HBAR still has not broken its 4h swing low.
+
+**Per-symbol labels: all 8 — rejected with evidence, item 7.**
+
+**Stop-audit:** 0/0.
+
+**Outcome: OBSERVE, no trade.** No chat report.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-03T02:37:58Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 1,
+  "data_source": "mixed (stage_a:tradingview, stage_b:kraken_fallback - context-budget choice)",
+  "tradingview_quota_status": "AVAILABLE",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
