@@ -97814,3 +97814,77 @@ reasoning.
   "git_push": "success"
 }
 ```
+
+### 2026-12-03T17:37:27Z — Crypto 24/7 Scan (AUTONOMOUS, trigger-fired, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0:** §14 ACTIVE. No kill phrase.
+
+**STOP-OUT DETECTED — HBAR, discovered via this cycle's position check.** `get_crypto_positions`
+returned 0 crypto positions; `get_crypto_orders` on the resting stop (id
+6b119b7d-f3fd-4291-917a-ee862ed4d43f) confirms it filled at 2026-12-03T16:54:14.754Z (11:54:14 ET)
+— between the last cycle (16:37:38Z) and this one. The broad crypto bounce this session faded;
+HBAR gave back its breakout and traded through the $0.0507 stop.
+
+**Trade Card — CRYPTO EXIT**
+- Pair: HBAR-USD
+- Rule triggered: protective stop (resting `stop_loss`, placed 2026-12-03T16:40:30Z)
+- Entry: 26,152.46 HBAR @ avg $0.0518456 ($1,355.89 total, 2026-12-03T16:39:58Z)
+- Exit: 26,152.46 HBAR @ avg $0.0506895 ($1,325.66 total, 2026-12-03T16:54:14.754Z)
+- Planned loss: ≈$29.97 (per the entry cycle's as-executed-stop calculation)
+- **Actual loss: $30.23** — slippage ≈$0.26 beyond the planned figure, consistent with the stop's
+  own stated trigger price ($0.0507) vs. its average fill ($0.0506895, effectively in-line, the
+  small residual gap is the stop_loss order's own market-order-at-trigger mechanics, not a data
+  error)
+- Holding time: ≈14 minutes
+- This is the account's **1st stop-out today** (LMND, Mode C, was yesterday 12/2) — the cross-mode
+  2-stop-out cooldown is NOT triggered.
+
+**Account post-exit:** $4,507.51 equity (DELL $1,547ish + SOXL marked, cash $2,290.22 — reflects
+HBAR's proceeds returning to cash). 0 crypto positions. Portfolio heat: DELL ≈$39.30 + SOXL ≈$15.66
+≈ $54.96 (HBAR's risk removed with the position) — well under the $270.45 (6%) cap. Market-shock
+check: SPY +0.12%, QQQ +1.17% — neither near 1.5%.
+
+**Near-miss queue:** 0 live entries.
+
+**Data sourcing:** TradingView still `EXHAUSTED`. 4h cache fresh for all 8 (unchanged since last
+cycle — no new 4h bar yet); fetched fresh 1h Kraken bars for all 8, all `status: "OK"`.
+
+**Stage B — the broad 1h bounce has faded; every pair pulled back inside its own recent range.**
+BTC $53,996 (1h), down slightly from $54,618 last cycle. Per-pair breakout check:
+- **BTC, ETH, XRP, LINK, AAVE, AVAX** — inside range on both 1h and 4h (no breakout either
+  timeframe) — **rejected with evidence, item 7**.
+- **SOL** — 1h confirms a marginal fresh high ($68.41 > $68.29), but 4h still below its own prior
+  swing high — **rejected with evidence, item 7** (no 4H setup to pair with the 1H trigger).
+- **HBAR** — the pair that stopped out this cycle: 1h has now pulled back inside its own range
+  (no longer above the 1h prior swing high); 4h still shows the stale above-prior-high reading
+  from before the pullback (4h bar hasn't rolled since) — with the 1h leg lost, the dual-timeframe
+  requirement no longer holds — **rejected with evidence, item 7**. Not re-entered same-cycle (no
+  rule requires a crypto cooldown after a stop-out the way §17 item 4 does for Mode B equities,
+  but the setup itself no longer qualifies regardless).
+
+**Stop-audit:** 0/0 (no open positions to audit after the HBAR exit).
+
+**Outcome: TRADE (exit only — a stop-out, not a new entry).**
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-03T17:37:27Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "TRADE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [{"symbol": "HBAR", "qty": 26152.46, "price": 0.0506895, "reason": "protective_stop", "realized_pl": -30.23}],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
