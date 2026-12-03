@@ -195,21 +195,22 @@ specific evidence that qualified this near-miss (fresh sequential highs on both 
 on volume) no longer holds — there is no fresh high to even check volume on this morning. Removed
 as invalidated rather than left queued on a technicality.
 
-**SOXL/SOXX — added 2026-12-03T16:03:52Z (Fresh Candle), flagged watch item, §22 table.** A broad
-semiconductor rally today (AMD +7.2%, STM +5.6% on the main pool, both confirming a genuine sector
-tailwind/RS driver) — SOXX broke above its 12/1 high ($145.72) to a first-hour high of $146.73;
-SOXL (3x leveraged) amplified this to a first-hour range of $44.26-$47.12 (close $47.03), clearing
-its own 12/1 high ($46.395). Confirmation role-groups (Location, Momentum) plausible; Trend/State
-and Volume NOT yet independently checked — the §13.H volume baseline needs yesterday's final-3-hours
-data, not yet pulled this cycle (capacity spent on the DELL trade). Not advanced to a trade this
-cycle; priority re-check at the 17:03Z Fresh Candle with the volume baseline actually computed.
+~~SOXL/SOXX~~ — **REMOVED 2026-12-03T17:03:20Z (Fresh Candle) — CLEARED into a real live trade.**
+Second completed hourly bar confirmed the continuation (SOXL close $47.75, high $48.67; SOXX close
+$147.46, high $148.45 — both fresh highs beyond bar1's already-broken level). §13.H volume baseline
+computed from 12/2's final 3 hours (avg 8.55M) — bar1 19.9M (2.33x), bar2 21.2M (2.48x), both
+confirming. R:R at fill ≈2.20:1. Bought 14 shares @ avg fill $47.8183 ($669.46 total — sized by
+the §22 15%-of-equity per-position cap, not the 1% risk budget). Protective GTC stop_market placed
+and confirmed resting at $46.70. See trades_log.md's 2026-12-03T17:03:20Z entry for the full Trade
+Card.
 
-**AMDG — added 2026-12-03T16:03:52Z (Fresh Candle), flagged watch item, §22 table.** Fresh
-continuation after First Scan's "stale breakout" rejection: live price $68.69 (+14.4% vs. prior
-close $60.05), already well above both the 12/1 high ($62.40) and 12/2's intraday high ($63.23).
-Tracks AMD, itself up +7.2% today — same sector-tailwind RS driver as SOXL. Not evaluated against
-the full gate (stop placement, R:R, volume baseline) this cycle — same capacity reasoning as SOXL.
-Priority re-check at the 17:03Z Fresh Candle.
+**AMDG — carried forward 2026-12-03T17:03:20Z (Fresh Candle), still a watch item, not advanced.**
+Continuation holds (live $68.65-68.80, +14%+), but AMDG trades only ~2,000-5,000 shares/hour —
+real liquidity risk at any meaningful size, and the §22 15%-of-equity cap would still require a
+position larger than this name's thin book comfortably absorbs without material slippage.
+Deliberately not sized into a trade this cycle for that reason, not a gate failure. Re-assess next
+cycle; if liquidity remains this thin, treat as structurally unsuitable for this instrument rather
+than keep re-flagging indefinitely.
 
 **TNA, SPXL, SPXU, TZA — REMOVED 2026-11-06T20:03:47Z, invalidated (not merely reassessed).** The
 persistent "insufficient bars (0)" tool failure these four carried for 3 consecutive cycles is

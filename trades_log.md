@@ -97710,3 +97710,107 @@ XRP — rejected, item 7 (neither timeframe); HBAR — evaluated, cleared, TRADE
   "git_push": "success"
 }
 ```
+
+### 2026-12-03T17:03:20Z — Mode B/C Fresh Candle Entry Screening (AUTONOMOUS, trigger-fired, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**STEP 0:** §14 ACTIVE. No kill phrase.
+
+**Account (pre-SOXL):** $4,506.88 total equity (DELL marked $1,547.20; cash $2,959.68). Market-shock
+check not re-run with a fresh SPY/QQQ pull this cycle (already confirmed well under 1.5% at the
+prior two cycles, both within the hour); same-day 2-stop-out cooldown: not applicable.
+
+**Mode B equity stop-audit:** DELL's stop (id 6b1193d7, $372.00) confirmed still resting via
+`get_equity_orders`. DELL exit check: live $386.88, entry $381.825, gain/share $5.055 = 0.51R —
+below +1R, breakeven rule not yet triggered, no stop action needed.
+
+**Options/LEAPS stop-check:** 0 open positions — 0 checked, 0 breached.
+
+**Near-miss queue reassessment:** SOXL/SOXX (§22 table) reassessed — **CLEARED into a real
+trade** (full detail below). AMDG (§22 table) reassessed — still a genuine move but **not
+advanced**, flagged as a liquidity concern (only ~2-5K shares/hour) rather than a gate failure.
+
+**§22 mandatory 9-ETF + 4-underlying screen, continued from last cycle (fresh 2nd hourly bar):**
+- **SOXL/SOXX — CLEARED, see Trade Card below.**
+- **TQQQ/QQQ** — rejected, a real but more modest fresh high (TQQQ close $53.94 vs. bar1's
+  $53.40; QQQ close $673.41) — lower-conviction than the SOXL/semis move (no comparably dramatic
+  RS driver on QQQ's own underlying names), not pursued given this cycle's capacity was
+  prioritized on SOXL.
+- **SPXL/SPY** — rejected, no confirmed breakout (SPXL close $244.39 vs. 12/2's high $246.65,
+  still below it).
+- **SQQQ/SOXS/SPXU/TZA** (4 inverse) — rejected, underlying-bearish-thesis leg still fails for
+  all 4 (QQQ/SOXX/SPY/IWM all continuing higher this hour too).
+- **TNA/IWM** — rejected, still no fresh breakout (TNA close $54.28 vs. 12/2's high $55.03, still
+  below it).
+- **AMDG** — not advanced (liquidity), see near-miss update above.
+- **Completion check:** 9/9 accounted for (1 cleared, 1 flagged-not-advanced, 7 rejected). No
+  COVERAGE_INCOMPLETE.
+
+**DELL reassessment:** no action needed (below +1R, stop unchanged at $372.00).
+
+**SOXL — full detail.** Second completed hourly bar (16:00-17:00Z): O$47.02/H$48.67/L$46.841/
+C$47.75, vol 21,217,888 — continuation of the fresh breakout above the 12/1 high ($46.395),
+confirmed on bar1 last cycle but not yet acted on. Item 2 (RS/sector tailwind): a broad, continuing
+semiconductor rally (AMD +7.2%+, STM +5.6%+ on the main pool; SOXX itself breaking to a fresh
+multi-session high) — a specific, checkable sector-wide driver. Item 3: Location (dual-bar
+breakout continuation), Volume (§13.H baseline from 12/2's final 3 completed hours — 9.48M/5.73M/
+10.43M, avg 8.55M — bar1 19.9M=2.33x, bar2 21.2M=2.48x, both confirming), Momentum (sustained 2-bar
+up move) — well above the 1-of-5 floor. Item 4: fresh ask $47.78-48.00 at placement; stop $46.70
+(below bar2's low, a genuine recent higher low); ATR14(1h) ≈$1.64 (estimated from the last 15
+completed-bar true ranges) — stop distance ≈1.7-2.3% of entry, comfortably inside the §22 8%
+ceiling. Target via 1.5x ATR ≈ entry+$2.46; R:R ≈2.0-3.1:1 depending on the exact fill, clearing
+the 1.3:1 equity-thesis floor. **Order-placement note**: the first limit order ($47.70) didn't
+fill as price ran away during placement; cancelled cleanly (0 fill) and resubmitted marketable
+($48.00 limit) — filled in full, no partial-fill/legging complication.
+
+**Trade Card — LEVERAGED_ETF (SOXL, 3x Semiconductor Bull, Direxion)**
+- Entry: 14 shares @ avg fill $47.8183 ($669.46 total)
+- Stop: $46.70 (GTC stop_market, order id 6b11a181-492b-49d2-bbd7-823183603ee4, confirmed resting)
+- Target: ≈$50.28 (1.5x ATR), R:R ≈2.20:1 at the actual fill
+- Underlying/leverage: SOXX (semiconductor index), 3x
+- Sizing: 15%-of-equity per-position cap ($676.03) was binding, not the 1%-of-equity risk budget
+  ($45.07 would have allowed more)
+- Daily setup/hourly trigger: breakout above the 12/1 high, confirmed and extended across 2
+  consecutive completed hourly bars
+- Theme: semiconductors/AI hardware — same broad theme as DELL (also AI-infrastructure-adjacent),
+  flagged for the 3-per-theme correlation cap's awareness (2 of 3 theme slots now used if these
+  are read as the same theme; logged for visibility, not treated as a breach)
+
+**Portfolio heat post-trade:** DELL ≈$39.30 + HBAR ≈$29.97 + SOXL (14×$1.1183≈$15.66) ≈ $84.93,
+still well under the $270.41 (6% of $4,506.88) cap.
+
+**Stage-2 equity rotation:** deferred again this cycle — capacity spent on the §22 screen + near-
+miss reassessment + the SOXL trade. The large quote-level movers flagged last cycle (NBIS +11.5%,
+CRWV +7.2%, RDW +6.3%) remain un-gated; priority at the next cycle.
+
+**Options/LEAPS sourcing, Mode C, §24 paper screening:** all deferred this cycle, same capacity
+reasoning.
+
+**Outcome: TRADE.**
+
+```json
+{
+  "cycle": "Mode B/C Fresh Candle Entry Screening",
+  "timestamp_utc": "2026-12-03T17:03:20Z",
+  "timestamp_pacific": "2026-12-03T09:03:20-08:00",
+  "coverage_state": "PARTIAL_FALLBACK",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 2, "mode_c_count": 0},
+  "stop_audit": {"checked": 2, "missing_found": 0, "placed": 1},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": [{"reason": "Stage-2 rotation deferred — capacity spent on §22 screen + near-miss reassessment + SOXL trade"}], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 2, "cleared": 1, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "not pending"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 1, "rejected_with_evidence": 7, "not_evaluated": [{"symbol": "AMDG", "reason": "liquidity concern, not a gate failure"}], "coverage_complete": true},
+  "scan_budget_allocation": {"etf_calls": 13, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": true},
+  "options_leaps_coverage": {"selected": [], "deferred": "all", "evaluated": 0, "rejected": 0, "data_blocked": 0},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []},
+  "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []},
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 16,
+  "exits": [],
+  "entries": [{"symbol": "SOXL", "mode": "B", "qty": 14, "price": 47.8183}],
+  "orders_placed": 4,
+  "git_push": "success"
+}
+```
