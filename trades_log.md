@@ -96924,3 +96924,53 @@ not a reporting trigger under step 10; logged in detail here for the record).
   "git_push": "success"
 }
 ```
+
+### 2026-12-03T09:37:56Z — Crypto 24/7 Scan (AUTONOMOUS, trigger-fired)
+
+**STEP 0:** §14 ACTIVE. No kill phrase. Robinhood MCP working normally.
+
+**Account:** $4,517.22, 100% cash, 0 positions. Portfolio heat: $0. No circuit breaker active.
+
+**Near-miss queue:** 0 live crypto entries, 0 reassessed.
+
+**Data sourcing:** TradingView `AVAILABLE` for 2026-12-03 (Stage A succeeded; the connector
+returned a usage notice that more than half today's quota has been used — noted for awareness,
+not itself a quota error; continuing the existing hybrid Stage-A-TradingView/Stage-B-Kraken
+approach, which already minimizes TradingView calls to 1/cycle). Stage B via Kraken fallback.
+
+**Stage A:** all 8 pairs still StrongSell on both 1h/4h; selling intensifying — BTC 1h RSI14 now
+16.8, SOL 1h RSI14 17.2, both deeply oversold; prices continuing lower (BTC $54,925.92).
+
+**Stage B:** 4h bars unchanged since last cycle (still t=1796270400, all 8 pairs below their 4h
+swing low — the resumed breakdown noted last cycle holds). On 1h, no pair is below its own swing
+low this cycle (each has ticked slightly off its most recent low) and none is above a swing high.
+No actionable setup in either direction.
+
+**Per-symbol labels: all 8 — rejected with evidence, item 7.**
+
+**Stop-audit:** 0/0.
+
+**Outcome: OBSERVE, no trade.** No chat report.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-03T09:37:56Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 1,
+  "data_source": "mixed (stage_a:tradingview, stage_b:kraken_fallback - context-budget choice)",
+  "tradingview_quota_status": "AVAILABLE",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
