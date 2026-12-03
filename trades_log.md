@@ -97888,3 +97888,57 @@ BTC $53,996 (1h), down slightly from $54,618 last cycle. Per-pair breakout check
   "git_push": "success"
 }
 ```
+
+### 2026-12-03T18:03:29Z — Mode B/C Fresh Candle Entry Screening (AUTONOMOUS, trigger-fired, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**STEP 0:** §14 ACTIVE. No kill phrase. Quiet cycle — terse log only (no trade/exit/coverage issue).
+
+**Account:** $4,495.70 equity (DELL + SOXL open). Stop-audit: DELL ($372.00) and SOXL ($46.70)
+both confirmed still resting via `get_equity_orders`. Options/LEAPS stop-check: 0 positions.
+Market-shock: SPY +0.15%, QQQ +1.15% — not triggered. Same-day 2-stop-out cooldown: not
+applicable (1 crypto stop-out today, needs 2 cross-mode).
+
+**DELL exit check:** $384.98, +0.32R — below breakeven trigger, stop unchanged.
+**SOXL exit check:** $47.54, essentially flat/slightly below entry — stop unchanged at $46.70, well
+clear of the current price.
+
+**§22 mandatory 9-ETF screen (3rd completed hourly bar):** TQQQ (close $54.02, marginal
+continuation, lower-conviction than SOXL's move, not pursued), SPXL (close $244.94, approaching
+but still below 12/2's high $246.65), SOXS/SQQQ/SPXU/TZA (inverse, underlyings still not bearish),
+TNA (close $54.32, still below 12/2's high $55.03) — all **rejected with evidence**. SOXL/AMDG:
+both pulled back slightly this bar (SOXL $47.63, AMDG $68.25) — existing SOXL position unaffected
+(stop far below); AMDG still not advanced (liquidity). 9/9 accounted for, no COVERAGE_INCOMPLETE.
+
+**Stage-2 rotation:** deferred again — NBIS (+12.8%) and CRWV (+7.4%) remain flagged at quote-level
+only for a third consecutive cycle; genuinely overdue for a real gate evaluation next cycle.
+
+**Options/LEAPS sourcing, Mode C, §24 paper screening:** deferred, same capacity reasoning.
+
+**Outcome: OBSERVE, no new trade.**
+
+```json
+{
+  "cycle": "Mode B/C Fresh Candle Entry Screening",
+  "timestamp_utc": "2026-12-03T18:03:29Z",
+  "coverage_state": "EVALUATED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 2, "mode_c_count": 0},
+  "stop_audit": {"checked": 2, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": [{"reason": "Stage-2 rotation deferred — NBIS/CRWV overdue, 3rd consecutive cycle"}], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "not pending"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 7, "not_evaluated": [{"symbol": "AMDG", "reason": "liquidity concern"}], "coverage_complete": true},
+  "scan_budget_allocation": {"etf_calls": 7, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": true},
+  "options_leaps_coverage": {"selected": [], "deferred": "all", "evaluated": 0, "rejected": 0, "data_blocked": 0},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []},
+  "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []},
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 16,
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
