@@ -98212,3 +98212,37 @@ screen skipped again (same precedent as the two prior cycles). Market-shock chec
   "git_push": "pending"
 }
 ```
+
+### 2026-12-03T20:55:18Z — Mode B/C End-of-Day Protective Check (AUTONOMOUS, trigger-fired, trig_01PpS6WWjQ6Wxdpa2sSuLsm2)
+
+**STEP 0:** §14 ACTIVE. No kill phrase.
+
+**Account:** total_value $4,450.36, cash $2,943.86.
+
+**Mode B equity stop-audit:** DELL — stop `6b1193d7...` at $372.00, `state: confirmed`, resting.
+Current $376.59, below entry $381.825 — not at breakeven, no §16 exit condition triggered, no
+action needed. **Options/LEAPS stop-check:** 0 open positions, nothing to check.
+
+**STEP 0.5 — mandatory flatten:** 0 Mode C positions open — **confirmed already flat**, no
+flatten action needed.
+
+**Outcome: no exits, no modifications. DELL remains open overnight by design (Mode B).**
+
+```json
+{
+  "cycle": "Mode B/C End-of-Day Protective Check",
+  "timestamp_utc": "2026-12-03T20:55:18Z",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": ["same_day_2_stop_out_cooldown"],
+  "positions": {"mode_b_count": 1, "mode_c_count": 0},
+  "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {"note": "no new-entry screening this cycle by design - protective-management/close-of-day cycle only"},
+  "step_0_5_flatten": {"applicable": true, "mode_c_positions_found": 0, "action_taken": "none - already flat"},
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
