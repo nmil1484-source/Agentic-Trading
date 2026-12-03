@@ -97984,3 +97984,102 @@ dual-timeframe setup anywhere this cycle).
   "git_push": "success"
 }
 ```
+
+### 2026-12-03T19:03:16Z — Mode B/C Fresh Candle Entry Screening (AUTONOMOUS, trigger-fired, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**STEP 0:** §14 ACTIVE. No kill phrase in recent log history.
+
+**Account:** total_value $4,459.62, equity_value $1,515.76, cash $2,943.86, buying_power $2,943.86.
+
+**Stop-audit / position check — real exit discovered mid-check, not triggered by this cycle's own action:**
+- **SOXL — STOPPED OUT.** `get_equity_orders(SOXL)` shows the resting stop (id `6b11a181...`,
+  stop $46.70) triggered and filled as a market sell, 14 shares @ avg **$46.6900**, fees $0.02,
+  executed **2026-12-03T18:19:12Z** — between the 18:03:29Z and this 19:03:16Z cycle, so this is
+  the first cycle to observe and log it. `get_equity_positions` confirms SOXL is fully closed (not
+  in the position list). Entry was 14 sh @ $47.8183 (2026-12-03T17:05:42Z, this same day — the
+  §13.G breakout-continuation trade from the 17:03:20Z cycle). Planned risk: (47.8183-46.70)×14 =
+  $15.66. Realized loss: (47.8183-46.69)×14 + $0.02 fee = **$15.82** (-2.36% on the position) — in
+  line with the planned stop, no abnormal slippage. **§17 item 4 applies: SOXL is not re-entered
+  for the remainder of today** (no same-day loss re-entry on the same ticker) — relevant since
+  SOXL/SOXS both still show elevated % moves today in the §22 screen below.
+- **DELL — still open, stop confirmed resting.** 4 sh @ avg $381.825, stop order id `6b1193d7...`
+  at $372.00, `state: confirmed`, unfilled. Current price $379.10 (bid $378.74/ask $379.09) — below
+  entry, not yet at breakeven (+1R would be ~$391.65). No action needed.
+- Options/LEAPS positions: 0 (`get_option_positions` empty). Crypto: 0 (`get_crypto_positions`
+  empty, consistent with HBAR's earlier stop-out this window).
+
+**Portfolio heat:** DELL only, not at breakeven → full planned risk $39.30 contributes.
+$39.30 / $4,459.62 = **0.88%** of equity, well inside the 6% cap. No resize needed for a
+hypothetical new entry.
+
+**Circuit breakers:** SPY $738.41 (-0.06%), QQQ $671.26 (+0.75%) — no market-shock trigger. Two
+same-day stop-outs across modes today (HBAR crypto + SOXL equity) — **cooldown check: exactly 2**,
+which is the Universal Safety Kernel item 6 same-day-stop-out-cluster threshold ("after two
+stop-outs across Mode B/C/§21 combined within one calendar day, no new entries in any mode for the
+remainder of that day"). **This triggers the cooldown as of this cycle — no new entries in any
+mode for the rest of 2026-12-03, effective immediately.** Existing protective exits (DELL's resting
+stop) remain fully active; scanning/logging continue. This auto-lifts at tomorrow's first-scan
+cycle per §6, no manual phrase needed.
+
+**Data sourcing:** TradingView confirmed `EXHAUSTED` today (16 attempts, last success before
+exhaustion). Used Robinhood-native `get_equity_historicals`/quotes fallback for the §22 screen and
+the NBIS/CRWV Stage-2 evaluation below.
+
+**§22 Leveraged/Inverse ETF screen (mandatory, full 9-name allowlist) — Stage 1 only, no Stage-2
+needed:** TQQQ +2.23%, SQQQ -2.20%, SOXL +9.85% (today's realized trade, now closed, §17 item 4
+excludes re-entry), SOXS -9.78%, SPXL -0.15%, SPXU +0.20%, TNA -0.59%, TZA +0.65%, AMDG +10.59%
+(still the known thin-liquidity near-miss, carried forward unresolved in `near_miss_queue.md`, no
+re-evaluation this cycle). No new qualifying setup, and the stop-out cooldown above blocks any new
+entry regardless.
+
+**Mode B equity Stage-2 — NBIS and CRWV evaluated this cycle (overdue 3+ cycles, priority
+rotation slot):** Computed via `dev_scanner/tv_structure.py` (`ema`, `rsi14`, `swing_points`,
+`volume_baseline_13h`) against Robinhood hourly bars (MACD not computable — insufficient bar
+history for the slow+signal window via this fallback source).
+- **NBIS**: EMA9 $109.55 > EMA20 $104.54 (Trend/State confirms, 1 of 5 role-groups — item 3
+  satisfied). RSI14 61.0, down from 64.9 prior bar — above 45 but **not improving**, so Momentum
+  does not independently confirm. Price $113.90 is **below** the prior-5-bar swing high ($116.93)
+  — today's intraday high was $116.93 (16:00 bar) and price has pulled back since, on **0.66x**
+  of the 3-prior-bar volume baseline (below normal, not a confirming breakout bar). **No hourly
+  execution trigger present** — this is a fading pullback-in-progress, not a confirmed
+  reclaim-after-pullback (§5B) or a volume-confirmed breakout (§13.G). **Rejected — §5B item 7**
+  (`reused_from_prior_cycle: false`, genuine fresh evaluation this cycle).
+- **CRWV**: Same pattern. EMA9 $54.05 > EMA20 $51.65 (Trend/State confirms). RSI14 64.0, down from
+  71.8 — not improving. Price $55.03 below the prior swing high $56.93, volume 0.68x baseline.
+  **Rejected — §5B item 7**, same reasoning (`reused_from_prior_cycle: false`).
+  Both names also carry the §8 item 11 AI-financing/credit-exposure soft-caution flag
+  (AI-datacenter capex names) — noted as additional scrutiny context, not the deciding factor;
+  the hourly-trigger failure alone is sufficient grounds for OBSERVE.
+
+**Mode C:** 0 open positions, no new entries possible this cycle regardless given the stop-out
+cooldown above.
+
+**Outcome: one real exit reported (SOXL stop-out), no new trades.** Same-day 2-stop-out cooldown
+now active for the remainder of today across all modes.
+
+```json
+{
+  "cycle": "Mode B/C Fresh Candle Entry Screening",
+  "timestamp_utc": "2026-12-03T19:03:16Z",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": ["same_day_2_stop_out_cooldown"],
+  "positions": {"mode_b_count": 1, "mode_c_count": 0},
+  "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 2, "rejected_with_evidence": 2, "not_evaluated": [{"reason": "cooldown active after this cycle's 2nd same-day stop-out; remaining rotation deferred"}], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 8, "not_evaluated": [{"symbol": "AMDG", "reason": "liquidity concern, carried forward"}], "coverage_complete": true},
+  "scan_budget_allocation": {"etf_calls": 9, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 2},
+  "options_leaps_coverage": {"selected": [], "deferred": "all", "evaluated": 0, "rejected": 0, "data_blocked": 0},
+  "portfolio_heat_pct": 0.88,
+  "same_day_stop_outs": 2,
+  "data_source": "robinhood_historicals_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "calls_made_this_cycle": 0,
+  "exits": [{"symbol": "SOXL", "reason": "stop_loss_hit", "realized_pl": -15.82}],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
