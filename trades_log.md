@@ -97426,3 +97426,68 @@ as if it ran unblocked.
   "git_push": "success"
 }
 ```
+
+### 2026-12-03T15:37:59Z — Crypto 24/7 Scan (AUTONOMOUS, trigger-fired, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0:** §14 ACTIVE. No kill phrase found in recent history.
+
+**Account:** $4,517.22, 100% cash, 0 crypto positions. Portfolio heat: $0 (nothing open across any
+mode). Same-day 2-stop-out cooldown: not applicable (only 1 stop-out yesterday, 12/2, LMND/Mode C
+— confirmed at this morning's First Scan). Market-shock check: SPY $734.96 (-0.53% vs. prior
+close), QQQ $667.50 (+0.19%) — neither near the 1.5% cycle-over-cycle threshold; not triggered.
+
+**Near-miss queue:** 0 live crypto entries — nothing to reassess.
+
+**Data sourcing:** TradingView recorded `EXHAUSTED` for 2026-12-03 (from this morning's First Scan
+quota hit) — skipped straight to Kraken fallback per protocol, no TradingView calls attempted this
+cycle. 4h cache was already fresh for all 8 pairs (no fetch needed); fetched fresh 1h bars for all
+8 pairs via Kraken (`fetch_kraken_ohlc`), all `status: "OK"`, 720 bars each, merged into cache.
+
+**Stage B (completed bars, via `tv_structure.py` on Kraken-sourced bars) — broad, severe
+crypto-wide decline continuing, deepening since the last cycle.** All 8 pairs: **4h
+`current_below_prior_swing_low: true`** (a fresh breakdown below the prior confirmed 4h swing low,
+on every single pair) with bearish EMA9<20<50 alignment and 4h RSI14 in the 10-21 range (BTC 14.6,
+ETH 17.4, SOL 15.8, XRP 10.3, LINK 12.4, AAVE 21.8, HBAR 12.5, AVAX 11.7) — no bullish 4H setup
+exists anywhere on the allowlist. 1h: BTC/ETH/SOL/XRP/AAVE/AVAX still inside their recent range
+(`current_above_prior_swing_high: false`, `current_below_prior_swing_low: false`); **LINK and HBAR
+each show a confirmed fresh 1h breakout** (LINK $8.55348 > prior 1h swing high $8.54546; HBAR
+$0.05095 > prior 1h swing high $0.05008) — but §21 item 3's own text requires BOTH a genuine 4H
+setup AND a shorter-timeframe (1H) trigger; neither LINK nor HBAR has a bullish 4H setup to pair
+with its 1h breakout (both still show the same bearish 4h breakdown structure as the other 6
+pairs), so the dual-timeframe requirement fails for both despite the 1h-only confirmation.
+BTC $52,757 (1h), down from $53,627 last cycle (14:37Z) — the bounce noted last cycle has faded
+and the broader decline has resumed.
+
+**Per-symbol labels: all 8 — rejected with evidence, item 3** (no bullish 4H setup confirmed on
+any pair; the 2 pairs with a confirmed 1h breakout, LINK and HBAR, still fail the mandatory
+4H-setup-plus-1H-trigger pairing). Spot-only, long-only (§21 item 2) — no instrument exists to
+express the clearly-forming bearish thesis even if it were independently gated, same structural
+limitation as every prior crypto-wide decline this session.
+
+**Stop-audit:** 0/0 (no open positions).
+
+**Outcome: OBSERVE, no trade.** No chat report (routine no-trade cycle, no circuit breaker, no
+DATA_BLOCKED threshold reached — Kraken fully covered every pair).
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-03T15:37:59Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
