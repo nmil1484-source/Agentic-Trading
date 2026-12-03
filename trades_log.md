@@ -98125,3 +98125,53 @@ gate finding.**
   "git_push": "pending"
 }
 ```
+
+### 2026-12-03T20:03:24Z — Mode B/C Fresh Candle Entry Screening (AUTONOMOUS, trigger-fired, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**STEP 0:** §14 ACTIVE. No kill phrase.
+
+**Account:** total_value $4,459.46, cash $2,943.86, buying_power $2,943.86.
+
+**Stop-audit (Mode B):** DELL — stop order `6b1193d7...` at $372.00, `state: confirmed`, unfilled.
+Current price $378.90 (12:03pm PT), below entry $381.825, not yet at breakeven. No action needed.
+**Options/LEAPS stop-check (§18/§19):** 0 open positions (`get_option_positions` empty) — nothing
+to check. **Mode C:** 0 open positions.
+
+**Cross-mode circuit breaker:** same-day 2-stop-out cooldown (HBAR + SOXL, both today) **still
+active** — unchanged from the 19:03:16Z and 19:37:47Z cycles; per the standing 2026-11-23
+enforcement correction, this lifts only at tomorrow's First Scan of Day cycle, never mid-day.
+**No new entries possible in Mode B or Mode C this cycle regardless of screen outcome** — the
+broad watchlist Stage-2 rotation, the §18/§19 sourcing, and the mandatory §22 9-ETF screen are
+all skipped this cycle rather than spending the TradingView/Robinhood call budget on a screen that
+cannot lead to a trade under an active circuit breaker, same precedent set on the 19:37:47Z crypto
+cycle. Market-shock check run for the record: SPY $738.03 (-0.11%), QQQ $670.89 (+0.70%) — not
+triggered either.
+
+**Outcome: OBSERVE, no trade — blocked by the active same-day stop-out cooldown.**
+
+```json
+{
+  "cycle": "Mode B/C Fresh Candle Entry Screening",
+  "timestamp_utc": "2026-12-03T20:03:24Z",
+  "coverage_state": "OBSERVE",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": ["same_day_2_stop_out_cooldown"],
+  "positions": {"mode_b_count": 1, "mode_c_count": 0},
+  "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {"universe_size": 74, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": [{"reason": "same-day 2-stop-out cooldown active; screen skipped, no entry possible regardless"}], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "not pending"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": [{"symbol": "ALL_9", "reason": "cooldown active; screen skipped, no entry possible regardless"}], "coverage_complete": false},
+  "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": true},
+  "options_leaps_coverage": {"selected": [], "deferred": "all", "evaluated": 0, "rejected": 0, "data_blocked": 0},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []},
+  "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []},
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 16,
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
