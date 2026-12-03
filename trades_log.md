@@ -96766,3 +96766,58 @@ either side; net picture is continued consolidation, not a fresh breakout/breakd
   "git_push": "success"
 }
 ```
+
+### 2026-12-03T06:37:28Z — Crypto 24/7 Scan (AUTONOMOUS, trigger-fired)
+
+**STEP 0:** §14 ACTIVE. No kill phrase. Robinhood MCP working normally.
+
+**Account:** $4,517.22, 100% cash, 0 positions. Portfolio heat: $0. No circuit breaker active.
+
+**Near-miss queue:** 0 live crypto entries, 0 reassessed.
+
+**Data sourcing:** TradingView `AVAILABLE` for 2026-12-03 (Stage A succeeded again). Hybrid
+approach: Stage A via TradingView (1 call), Stage B via Kraken fallback.
+
+**Stage A:** all 8 pairs StrongSell on both 1h/4h — unchanged from last cycle.
+
+**Stage B — a real change: a fresh broad 1h breakdown across the entire allowlist.** All 8 pairs
+(BTC, ETH, SOL, XRP, LINK, AAVE, HBAR, AVAX) now show `below_swing_low: true` on the 1h timeframe
+— a new local low confirmed on the most recent completed hourly bar for every single pair. The 4h
+picture is unchanged from last cycle: **no pair is below its 4h prior swing low** (all `false`),
+so this reads as a fresh leg of intrahour selling within the still-stabilized 4h range, not a
+renewed 4h structural breakdown — worth watching whether it carries through to the next 4h candle.
+No pair shows a breakout above its swing high on either timeframe. Not actionable regardless of
+direction: no bullish setup exists anywhere, and crypto under §21 is spot/long-only with no
+instrument to express a bearish thesis even where one might be forming.
+
+**Per-symbol labels: all 8 — rejected with evidence, item 7** (no 4H setup + 1H bullish trigger on
+any pair; the one real structural event this cycle — an 8-for-8 1h breakdown — has no tradeable
+direction under this policy's long-only constraint).
+
+**Stop-audit:** 0/0 (no open positions).
+
+**Outcome: OBSERVE, no trade.** No chat report (no fill, no circuit breaker, no DATA_BLOCKED
+threshold — a broad market move with no actionable instrument is not itself a reporting trigger).
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-03T06:37:28Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 1,
+  "data_source": "mixed (stage_a:tradingview, stage_b:kraken_fallback - context-budget choice)",
+  "tradingview_quota_status": "AVAILABLE",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
