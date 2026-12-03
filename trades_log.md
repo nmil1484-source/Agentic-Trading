@@ -98083,3 +98083,45 @@ now active for the remainder of today across all modes.
   "git_push": "pending"
 }
 ```
+
+### 2026-12-03T19:37:47Z — Crypto 24/7 Scan (AUTONOMOUS, trigger-fired, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0:** §14 ACTIVE. No kill phrase.
+
+**Account/positions:** 0 crypto positions (confirmed via `get_crypto_positions`, empty). Stop-audit:
+0/0 — nothing to audit. Near-miss queue (§21 table): still "no live entries," unchanged.
+
+**Cross-mode circuit breaker check:** the same-day 2-stop-out cooldown logged ACTIVE at the
+19:03:16Z Fresh Candle cycle (HBAR + SOXL, both today) is **still active this cycle** — per the
+2026-11-23 enforcement correction, this lifts only at tomorrow's "Mode B/C First Scan of Day"
+cycle, never mid-day and never re-derived by this trigger. **No new crypto entries this cycle,
+full stop — step 5's own precondition ("no circuit breaker active") is not met, so the full
+allowlist Stage A/B screen is skipped entirely this cycle rather than spending TradingView/Kraken
+calls on a screen whose result cannot lead to a trade regardless of outcome.** Market-shock check
+run anyway for the record: SPY $738.04 (-0.11%), QQQ $670.87 (+0.69%) — not triggered either.
+
+**Outcome: OBSERVE, no trade — blocked by the active same-day stop-out cooldown, not a data or
+gate finding.**
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-03T19:37:47Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": ["same_day_2_stop_out_cooldown"],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": [{"reason": "same-day 2-stop-out cooldown active; screen skipped, no entry possible regardless"}], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "none_needed",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
