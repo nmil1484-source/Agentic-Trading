@@ -97083,3 +97083,51 @@ pair yet; still no instrument to act on the bearish side).
   "git_push": "success"
 }
 ```
+
+### 2026-12-03T12:38:02Z — Crypto 24/7 Scan (AUTONOMOUS, trigger-fired)
+
+**STEP 0:** §14 ACTIVE. No kill phrase. Robinhood MCP working normally.
+
+**Account:** $4,517.22, 100% cash, 0 positions. Portfolio heat: $0. No circuit breaker active.
+
+**Near-miss queue:** 0 live crypto entries, 0 reassessed.
+
+**Data sourcing:** TradingView `AVAILABLE` for 2026-12-03. Hybrid: Stage A via TradingView
+(1 call), Stage B via Kraken fallback.
+
+**Stage A:** all 8 pairs still StrongSell on both 1h/4h; decline resumed (BTC $51,929, 1h RSI14
+10.8 — the most oversold reading of this episode).
+
+**Stage B:** a new 4h candle formed this cycle and all 8 pairs remain below their 4h prior swing
+low — the broader breakdown continues uninterrupted. On 1h, BTC and XRP made fresh lows again;
+the other six have not broken further but show no reclaim either. No breakout above any swing
+high anywhere.
+
+**Per-symbol labels: all 8 — rejected with evidence, item 7.**
+
+**Stop-audit:** 0/0.
+
+**Outcome: OBSERVE, no trade.** No chat report.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-03T12:38:02Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 1,
+  "data_source": "mixed (stage_a:tradingview, stage_b:kraken_fallback - context-budget choice)",
+  "tradingview_quota_status": "AVAILABLE",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
