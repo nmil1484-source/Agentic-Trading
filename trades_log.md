@@ -97618,3 +97618,95 @@ to full gate evaluation — logged honestly as deferred, not as rejected.
   "git_push": "success"
 }
 ```
+
+### 2026-12-03T16:37:38Z — Crypto 24/7 Scan (AUTONOMOUS, trigger-fired, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0:** §14 ACTIVE. No kill phrase.
+
+**Account:** $4,520.86 total equity (1 open Mode B position, DELL, marked at $1,530.94; cash
+$2,989.92). 0 crypto positions pre-trade. Market-shock check: SPY -0.02% vs. prior close, QQQ
++1.01% — neither near 1.5%. Same-day 2-stop-out cooldown: not applicable. Portfolio heat pre-trade:
+$39.30 (DELL's real open risk) — well under the $271.25 (6%) cap, ample headroom.
+
+**Near-miss queue:** 0 live entries — nothing to reassess.
+
+**Data sourcing:** TradingView `EXHAUSTED` (confirmed). Both 1h and 4h caches were stale (a new 4h
+bar completed at 16:00Z) — fetched fresh Kraken bars for all 8 pairs, both timeframes, all
+`status: "OK"`, merged into cache.
+
+**Stage B — a broad bounce continuing from the last cycle, strengthening on 1h across most of the
+allowlist, but the 4H leg still bearish almost everywhere.** BTC $54,617.80 (1h), up from $52,757
+last cycle (+3.5%); 24h(6×4h-bar) change -8.43% — still net down sharply over the day despite the
+bounce. Per-pair 1h/4h breakout check (`swing_points().current_above_prior_swing_high`):
+- **BTC, ETH, SOL, LINK, AAVE, AVAX** — 1h confirms a fresh breakout above the prior 1h swing high;
+  **4h does NOT** (all 6 remain below their own 4h prior swing high, 4h RSI14 still in the 27-38
+  range, bearish EMA alignment) — **rejected with evidence, item 7** (no genuine 4H setup to pair
+  with the confirmed 1H trigger, same gap as the First Scan/Fresh Candle cycles found on the
+  equity side this morning).
+- **XRP** — no breakout on either timeframe — **rejected with evidence, item 7** (no setup on
+  either leg).
+- **HBAR — CLEARS the full gate.** 1h close $0.05212 above the 1h prior swing high ($0.0512);
+  **4h close $0.05212 ALSO above the 4h prior swing high ($0.05109)** — the only pair this cycle
+  with a genuine dual-timeframe confirmation. Item 2 (RS vs. BTC): HBAR +3.68% vs. BTC -8.43% over
+  the trailing 24h (6×4h bars) — a specific, checkable **+12.11pp outperformance**. Item 3
+  (confirmation role-groups): Location (dual-timeframe breakout, strongest signal), Volume (4h
+  ratio 3.51x baseline, 1h ratio 1.09x), Momentum (1h RSI 60.6 >45 and improving, 1h MACD hist
+  positive) — well above the 1-of-6 floor. Item 4: `validate_stop_distance` at the fresh ask
+  ($0.0519153, stop $0.0511 just below the broken 1h level) — distance 0.652×ATR14(1h)=$0.00125,
+  inside the 2-2.5x ceiling and above the 0.5x tight-stop flag (structurally justified: the broken
+  swing-high level, a genuine confirmed pivot). R:R at the planned stop: **2.30:1**, clearing
+  1.5:1. **Disclosed plainly, same incident pattern as the 2026-12-01 SOL/AVAX entries**: the
+  initial stop preview at $0.0511 was rejected — the live bid had already dropped to $0.05083 in
+  the few seconds between the buy fill and the stop preview — widened to $0.0507 to clear the bid.
+  **As-executed R:R at the final stop: ~1.64:1** (still clears the 1.5:1 floor, with materially less
+  margin than the 2.30:1 the entry decision was made on).
+
+**Sizing:** base risk-per-trade throttled to 0.75% (trailing crypto profit factor history mixed/
+unverified) = $33.91; per-position cap (30% of equity) = $1,356.26 — the binding constraint at
+HBAR's price, not the risk budget. Bought $1,356 notional → 26,152.46 HBAR @ avg fill $0.0518456
+($1,355.89 total). Real risk at the as-executed stop: 26,152.46 × $0.0011456 ≈ **$29.97** — within
+the 0.75% throttled budget despite the widened stop. Portfolio heat post-trade: $39.30 (DELL) +
+$29.97 (HBAR) ≈ $69.27, still well under the $271.25 cap.
+
+**Trade Card — CRYPTO**
+- Pair: HBAR-USD
+- Quantity/fill: 26,152.46 HBAR @ avg $0.0518456 ($1,355.89 total)
+- Stop order: GTC stop_loss, id 6b119b7d-f3fd-4291-917a-ee862ed4d43f, stop $0.0507, confirmed
+  resting
+- 4H setup: fresh breakout above the 4h prior swing high ($0.05109)
+- 1H trigger: fresh breakout above the 1h prior swing high ($0.0512)
+- Catalyst/RS: RS vs. BTC +12.11pp over the trailing 24h (no specific news catalyst checked —
+  TradingView news unavailable)
+- Max planned loss: ≈$29.97 (0.66% of equity, under the 0.75% throttled budget)
+- R:R at fill: 2.30:1 planned / ~1.64:1 as-executed (stop widened for the moving bid)
+- Peak-retracement tracking: not yet active (position just opened, no +1.5R yet)
+
+**Per-symbol labels: BTC/ETH/SOL/LINK/AAVE/AVAX — rejected, item 7 (1h confirms, 4h doesn't);
+XRP — rejected, item 7 (neither timeframe); HBAR — evaluated, cleared, TRADE.**
+
+**Stop-audit:** 1/1 (HBAR's new stop placed and confirmed this cycle; 0 prior positions to audit).
+
+**Outcome: TRADE.**
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-03T16:37:38Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "TRADE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 1},
+  "stop_audit": {"checked": 1, "missing_found": 0, "placed": 1},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 7, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [{"symbol": "HBAR", "qty": 26152.46, "price": 0.0518456}],
+  "orders_placed": 2,
+  "git_push": "success"
+}
+```

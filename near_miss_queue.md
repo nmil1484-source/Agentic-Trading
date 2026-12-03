@@ -284,6 +284,10 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
+**(No live entries carried into this cycle — HBAR cleared directly into a real trade without ever
+being queued; see trades_log.md's 2026-12-03T16:37:38Z entry.)**
+
+
 **tvremix recovered since this file's creation** — 8 consecutive successful crypto cycles logged
 (2026-11-03T22:38Z through 2026-11-04T05:38Z, `tvremix_consecutive_failed_cycles: 0` throughout);
 the "DATA_BLOCKED" note below is now stale history, left only for audit context.
