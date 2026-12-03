@@ -97285,3 +97285,144 @@ to confirm or deny this bounce).
   "git_push": "success"
 }
 ```
+
+### 2026-12-03T15:04:18Z — Mode B/C First Scan of Day (AUTONOMOUS, trigger-fired, trig_01RN6ZbtgxKpoDApzmGswWAs)
+
+**MANDATORY FULL CHAT REPORT CYCLE.**
+
+**STEP 0:** CLAUDE.md §14 Status: LIVE, Mode B AUTONOMOUS_EXECUTE ACTIVE, Mode C live. No kill phrase.
+
+**Account:** `get_accounts`/`get_portfolio`: $4,517.22 equity, 100% cash. `get_equity_positions`: 0.
+`get_option_positions(nonzero=true)`: 0. `get_equity_orders`: 97 historical orders, 0 open/resting
+— account fully flat, nothing to stop-audit in Mode B, Mode C, or options/LEAPS this cycle.
+
+**FTA Regime Dashboard:** `regime.call: "cautious"`, `generated_at: "2026-12-03 10:05:06 ET"` — live
+and valid, NOT UNKNOWN_DEGRADED. Normal (non-reduced) Mode B sizing applies.
+
+**Same-day 2-stop-out cooldown:** NOT APPLICABLE. Reviewed 2026-12-02's log — only 1 stop-out
+(LMND, Mode C) that day, never reaching the 2-stop-out threshold.
+
+**Near-miss queue:** Mode B/C equities and §22 tables both at 0 live entries entering this cycle.
+Options/LEAPS Sourcing Queue: 1 prior row (AVAV, rejected on R:R, 2026-11-19). Pending-eligibility
+table: empty (AMD resolved 2026-11-19, not pending).
+
+**Stage 1 — full-universe batch triage.** 2 TradingView `mcp-tv-get-symbol-data-batch` calls
+covering all 76 `watchlist.md` pool names + the 9 §22 allowlist names + the SOXX underlying (86
+symbols total). Note: the `|1D`-suffixed RSI/ADX/MACD columns returned `null` for every symbol in
+batch mode this cycle — only `MARating_1D`, `MARating_1h`, `RSI|60`, `change`, `volume` were
+usable; triage relied on those plus the subsequent Stage-B/Robinhood-fallback data.
+
+**Stage 2 — rotation batch (12 names), least-recently-fully-evaluated-first proxy** (no persisted
+equity-pool rotation file exists yet, unlike the Options/LEAPS queue; used a grep-based mention-count
+proxy across 2026-12-01/12-02 First-Scan/Fresh-Candle log entries — the 12 zero-mention names):
+**BMNR, CORZ, CVX, DELL, FIG, GDX, GLD, HPE, IGV, KEEL, LLY, NOW.**
+
+**TradingView quota exhaustion mid-cycle.** After 7 successful Stage-B `get_ohlcv` calls (BMNR
+1D+1h, CORZ 1D+1h, CVX 1D+1h, DELL 1D), the 8th call (DELL 1h) and all 16 remaining calls failed
+with `TOOL_QUOTA_EXCEEDED` ("daily usage limit... 10-minute MCP cooldown"). Recorded via
+`data_budget.record_tradingview_result('2026-12-03', success=False, quota_error=True)` —
+TradingView now `EXHAUSTED` for the remainder of 2026-12-03 for all three triggers (First Scan,
+Fresh Candle, Crypto 24/7). **Fell back to Robinhood `get_equity_historicals`/
+`get_equity_technical_indicators` for the rest of Stage 2 and the full §22 screen, per the First
+Scan trigger's own exhaustion-handling protocol — never silently skipped.**
+
+**Stage-2 per-symbol results:**
+- **BMNR** — rejected with evidence, structural absence (ranging, no clean break of a confirmed
+  swing level on the last completed daily bar). TradingView.
+- **CORZ** — rejected with evidence, structural absence (mid-range, no fresh breakdown/breakout).
+  TradingView.
+- **CVX** — rejected with evidence, no setup either direction (quiet, low-volume pullback day).
+  TradingView.
+- **DELL** — **near-miss, item 7 only (structural, not a data failure)**. Genuine fresh daily
+  breakout (~$265 low 11/13 → $374.21 close 12/2, accelerating). No completed hourly bar exists
+  yet this session (15:04:18Z is 34 min after the 9:30am ET open; first hour completes 15:30Z) —
+  confirmed via Robinhood hourly fallback that the latest completed 1h bar is yesterday's
+  2026-12-02T20:00:00Z close ($357.335). Catalyst not yet verified — TradingView news tool blocked
+  by the same quota cooldown. Added to `near_miss_queue.md`; priority re-check at 16:03Z Fresh
+  Candle. Robinhood (1D) + Robinhood (1h, fallback).
+- **FIG** — rejected with evidence, structural absence (chopping in a 3-month range $16-19, no
+  breakout/breakdown through a confirmed swing point). Robinhood fallback.
+- **GDX** — rejected with evidence, no completed breakout yet (basing/consolidating $78-80 after
+  a severe decline-then-recovery; today's live +3.5%/StrongBuy noted but not usable per the
+  no-forming-candle rule). Robinhood fallback.
+- **GLD** — rejected with evidence, §13.G item 2 volume confirmation fails (fresh local high on
+  12/2 at 0.X relative volume, below the ≥1.2x floor). Robinhood fallback.
+- **HPE** — rejected with evidence, item 7 unresolved pending today's first completed hour (same
+  structural timing issue as DELL); daily setup plausible (bullish reversal off a severe selloff
+  low, 5 of last 6 sessions up) but not confirmed. Not added to the near-miss queue this cycle
+  (lower conviction than DELL — yesterday was a pullback day within the bounce, not a fresh high);
+  will get ordinary Stage-2 rotation coverage again at a future cycle. Robinhood fallback.
+- **IGV** — rejected with evidence, §13.G item 2 volume confirmation fails (fresh local high on
+  12/2 at 0.62x a real 3-bar baseline). Robinhood fallback.
+- **KEEL** — rejected with evidence, no qualifying structure; today's -5.01% reverses the modest
+  prior bounce. Robinhood fallback.
+- **LLY** — rejected with evidence, choppy range-bound action ($1350-1420 for 2 weeks), no clean
+  breakout/pullback-reclaim confirmed. Robinhood fallback.
+- **NOW** — rejected with evidence (already fully resolved NO_TRADE 2026-11-17 on instrument-fit
+  economics); today's live snapshot shows a fresh leg down (-5.08%, below the 11/20 swing low on a
+  forming/live basis only, not a completed bar) — flagged in `near_miss_queue.md` as a bearish
+  watch item for the next Fresh Candle, not re-tested against §18/§24 economics this cycle
+  (TradingView quota exhausted). Robinhood fallback.
+
+**§22 mandatory 9-ETF + 4-underlying screen (TQQQ, SQQQ, SOXL, SOXS, SPXL, SPXU, TNA, TZA, AMDG +
+QQQ, SOXX, SPY, IWM) — via Robinhood `get_equity_historicals` (daily, 3mo), TradingView exhausted:**
+- **QQQ/TQQQ** — rejected, pullback day (12/2 close $666.26/$52.27, down from 12/1), no fresh
+  breakout.
+- **SQQQ** — rejected, both legs fail (QQQ not confirming bearish; SQQQ's own chart shows no clear
+  reclaim trigger).
+- **SOXX/SOXL** — rejected, pullback day, no fresh breakout.
+- **SOXS** — rejected, underlying-bearish-thesis leg fails (SOXX is recovering, not breaking down).
+- **SPY/SPXL** — rejected, §13.G volume confirmation fails on the marginal fresh high (0.68x
+  baseline).
+- **SPXU** — rejected, underlying-bearish-thesis leg fails (SPY in a steady recovery).
+- **IWM/TNA** — **near-miss, §13.G volume confirmation only.** Orderly recovery, 4 of last 5
+  sessions up, fresh sequential local highs on both IWM and TNA through 12/2 — but volume on the
+  breakout day (TNA 0.80x, IWM 0.90x of a real 3-bar baseline) doesn't confirm. Added to
+  `near_miss_queue.md`.
+- **TZA** — rejected, underlying-bearish-thesis leg fails (IWM recovering, not breaking down).
+- **AMDG** — rejected, breakout bar is stale (the +16.7% move occurred 12/1, two sessions ago;
+  12/2 was already a pullback) — no fresh trigger available even setting aside the hourly-timing
+  issue.
+
+**Options/LEAPS:** 0 open positions account-wide — stop-check trivial (0 checked, 0 breached).
+Candidate sourcing (§18 item 11/§19 item 8) deferred this cycle given the TradingView exhaustion
+already consumed the available research budget on the equity/§22 screens; Options/LEAPS Sourcing
+Queue rotation unchanged (AVAV remains the only row, not re-touched).
+
+**Mode C:** shares Stage 1 triage; blocked by the identical structural hourly-timing issue (no
+completed hourly bar exists yet this session) — no VWAP-pullback/ORB/mean-reversion setup can be
+confirmed this cycle regardless of daily-level readings. 0 entries.
+
+**Portfolio heat:** $0 (0 open positions, nothing to aggregate).
+
+**Outcome: OBSERVE, no trade.** 2 genuine near-misses added (DELL — item 7, structural timing;
+TNA — §13.G volume confirmation), both flagged for priority reassessment at the 16:03Z Fresh
+Candle cycle, by which point today's first completed hourly bar will exist. NOW flagged as a
+bearish watch item (live-only breakdown signal, not yet on a completed bar). TradingView quota
+exhaustion disclosed plainly — this cycle's Stage-2 rotation batch and the §22 screen used a mixed
+TradingView(partial)/Robinhood-fallback coverage, not a full normal-source screen; never presented
+as if it ran unblocked.
+
+```json
+{
+  "cycle": "Mode B/C First Scan of Day",
+  "timestamp_utc": "2026-12-03T15:04:18Z",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "PARTIAL_FALLBACK",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "leveraged_etf_coverage": {"universe_size": 9, "triaged": 9, "full_gate_evaluated": 9, "rejected_with_evidence": 7, "near_miss": 1, "not_evaluated": []},
+  "coverage": {"universe_size": 86, "triaged": 86, "full_gate_evaluated": 12, "rejected_with_evidence": 10, "not_evaluated": [{"symbol": "options_leaps_sourcing", "reason": "deferred — budget consumed by equity/§22 screens under TradingView quota exhaustion"}], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 2, "invalidated": 0, "ineligible": 0, "expired": 0, "added": ["DELL", "TNA"]},
+  "tvremix_consecutive_failed_cycles": 1,
+  "calls_made_this_cycle": 9,
+  "data_source": "mixed (tradingview:7 calls succeeded then TOOL_QUOTA_EXCEEDED, robinhood_fallback: remainder)",
+  "tradingview_quota_status": "EXHAUSTED for 2026-12-03",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```

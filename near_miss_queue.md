@@ -152,7 +152,37 @@ gave each of these a genuine fresh read rather than a repeat of stale data:
   absence rather than an unresolved pending state. **Rejected with evidence — no computable entry
   under any currently-permitted Mode B method (checked twice, two different candles).**
 
+**DELL — added 2026-12-03T15:04:18Z (First Scan of Day).** Genuine fresh daily breakout: rally
+from ~$265 low (11/13) to $374.21 close (12/2), accelerating (+~14% in the 12/2 daily bar alone),
+on real volume (Stage-1 1h MARating StrongBuy). Blocked solely by item 7 (hourly execution
+trigger) — **structural, not a data failure**: this cycle fires at 15:04:18Z (~10:04am ET), before
+the session's first hourly bar (9:30-10:30am ET) has completed, so no fresh hourly confirmation
+can exist yet for any candidate today. Confirmed via Robinhood `get_equity_historicals(interval=
+"hour", span="week")` that the most recent *completed* hourly bar is yesterday's 2026-12-02T20:00:00Z
+close ($357.335) — today's forming bar correctly excluded. Catalyst not yet verified (TradingView
+news tool unavailable this cycle, `TOOL_QUOTA_EXCEEDED`). Priority re-check at the 16:03Z Fresh
+Candle cycle once today's first hourly bar exists.
+
+**NOW — added 2026-12-03T15:04:18Z (First Scan of Day), bearish re-confirmation, not a fresh
+candidate.** Already fully cleared the Bearish Mirror Gate and resolved NO_TRADE on 2026-11-17
+(no instrument — put or spread — cleared economics; see the removed NOW entry below). Today's
+Stage-1 snapshot shows a fresh leg down (-5.08% intraday, StrongSell/StrongSell, live price
+$85.47) — below the 11/20 swing low ($87.61) on an intraday basis, but this is live/forming data,
+not a completed-bar confirmation (no-forming-candle rule), and the last *completed* daily bar
+(12/2, close $90.04) still sits above that swing low. Flagged as a live watch item for the next
+Fresh Candle cycle; the prior instrument-fit NO_TRADE conclusion (no put/spread clears §18/§24
+economics) likely still applies and was not re-tested this cycle given the TradingView quota
+exhaustion.
+
 ## Current queue — §22 leveraged/inverse ETFs (tracked for history only — already re-screened every cycle via the existing mandatory §22 step; no separate reserved slot needed)
+
+**TNA — added 2026-12-03T15:04:18Z (First Scan of Day), tracked for history.** IWM (underlying)
+in an orderly recovery off its 11/20 low (256.61), 4 of last 5 sessions up, closing 12/2 at a
+fresh sequential local high (276.97). TNA itself also printed a fresh local high (12/2 close
+$54.54, high $55.03 vs. 12/1's $54.367 high) — a plausible bullish continuation structure on both
+legs. Blocked on §13.G's mandatory volume confirmation: TNA's 12/2 volume (2,698,852) = 0.80x a
+real 3-bar baseline (~3.39M); IWM's own volume similarly 0.90x baseline. Neither confirms. No
+qualifying trade. Watch for a volume-confirmed continuation at the next Fresh Candle cycle.
 
 **TNA, SPXL, SPXU, TZA — REMOVED 2026-11-06T20:03:47Z, invalidated (not merely reassessed).** The
 persistent "insufficient bars (0)" tool failure these four carried for 3 consecutive cycles is
