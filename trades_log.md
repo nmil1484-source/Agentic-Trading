@@ -96871,3 +96871,56 @@ direction.
   "git_push": "success"
 }
 ```
+
+### 2026-12-03T08:37:36Z — Crypto 24/7 Scan (AUTONOMOUS, trigger-fired)
+
+**STEP 0:** §14 ACTIVE. No kill phrase. Robinhood MCP working normally.
+
+**Account:** $4,517.22, 100% cash, 0 positions. Portfolio heat: $0. No circuit breaker active.
+
+**Near-miss queue:** 0 live crypto entries, 0 reassessed.
+
+**Data sourcing:** TradingView `AVAILABLE` for 2026-12-03. Hybrid: Stage A via TradingView
+(1 call), Stage B via Kraken fallback.
+
+**Stage A:** all 8 pairs StrongSell on both 1h/4h, unchanged. Prices continuing to grind lower
+across the board (BTC $56,110, ETH $1,571, AAVE's 1h RSI 27.9 — getting more oversold).
+
+**Stage B — a real change: the 4h breakdown has resumed.** A new 4h candle formed this cycle
+(t=1796270400) and **all 8 pairs are now below their 4h prior swing low again** — the
+stabilization/consolidation noted across the 04:38:07Z-07:38:01Z cycles has reversed; this is a
+fresh, broader leg down confirmed on the 4h timeframe for the entire allowlist, not just the 1h
+noise seen last cycle. No pair shows a breakout above any swing high on either timeframe. Still
+not actionable: no bullish setup exists, and crypto under §21 is spot/long-only with no instrument
+to express the bearish move even though it is now 4h-confirmed across the board.
+
+**Per-symbol labels: all 8 — rejected with evidence, item 7** (no bullish 4H setup + 1H trigger
+on any pair; the broad bearish move has no tradeable instrument under long-only §21).
+
+**Stop-audit:** 0/0.
+
+**Outcome: OBSERVE, no trade.** No chat report (a market move with no actionable instrument is
+not a reporting trigger under step 10; logged in detail here for the record).
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-03T08:37:36Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 1,
+  "data_source": "mixed (stage_a:tradingview, stage_b:kraken_fallback - context-budget choice)",
+  "tradingview_quota_status": "AVAILABLE",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
