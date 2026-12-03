@@ -96974,3 +96974,62 @@ No actionable setup in either direction.
   "git_push": "success"
 }
 ```
+
+### 2026-12-03T10:37:41Z — Crypto 24/7 Scan (AUTONOMOUS, trigger-fired)
+
+**STEP 0:** §14 ACTIVE. No kill phrase. Robinhood MCP working normally.
+
+**Account:** $4,517.22, 100% cash, 0 positions. Portfolio heat: $0. No circuit breaker active (no
+open positions to stop out; the 2-stop-out cooldown and 3%-equity-decline breaker are both
+inapplicable with zero exposure).
+
+**Near-miss queue:** 0 live crypto entries, 0 reassessed.
+
+**Data sourcing:** TradingView `AVAILABLE` for 2026-12-03. Hybrid: Stage A via TradingView
+(1 call), Stage B via Kraken fallback.
+
+**Stage A:** all 8 pairs still StrongSell on both 1h/4h. Selling has accelerated sharply this
+hour — BTC $53,215 (down from $54,925 last cycle, -3.1% in one hour), 1h RSI14 14.9 (deeply
+oversold). All 8 pairs showing similar acceleration.
+
+**Stage B — a real, decisive move: all 8 pairs now below BOTH their 1h and 4h prior swing lows.**
+BTC's last completed 1h bar closed $52,993.5 (down from $55,805 two cycles ago, -5.0% in two
+hours) — a sharp, broad selloff across the entire allowlist, not a slow drift. This is the
+clearest, most unambiguous bearish confirmation seen this session: every pair, every timeframe,
+confirmed below structure. **Still not actionable**: no bullish setup exists anywhere (the only
+instrument §21 permits), and this account has zero open crypto positions to protect or exit, so
+there is nothing to manage on the downside either. No equity-market-shock breaker applies (SPY/QQQ
+don't trade at this hour; this is a crypto-specific move, not an equity one) and no crypto-specific
+circuit breaker in §21 triggers purely from price action with no position open.
+
+**Per-symbol labels: all 8 — rejected with evidence, item 7** (no bullish setup on any pair; the
+broad, now 4h+1h-confirmed bearish move has no instrument under long-only §21).
+
+**Stop-audit:** 0/0 (no open positions).
+
+**Outcome: OBSERVE, no trade.** No chat report (no fill, no circuit breaker, no DATA_BLOCKED
+threshold, no position to manage — a sharp but unprotectable/untradeable market move is not a
+step-10 reporting trigger; logged in full detail here for the record).
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-03T10:37:41Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 1,
+  "data_source": "mixed (stage_a:tradingview, stage_b:kraken_fallback - context-budget choice)",
+  "tradingview_quota_status": "AVAILABLE",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
