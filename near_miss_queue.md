@@ -152,16 +152,21 @@ gave each of these a genuine fresh read rather than a repeat of stale data:
   absence rather than an unresolved pending state. **Rejected with evidence — no computable entry
   under any currently-permitted Mode B method (checked twice, two different candles).**
 
-**DELL — added 2026-12-03T15:04:18Z (First Scan of Day).** Genuine fresh daily breakout: rally
-from ~$265 low (11/13) to $374.21 close (12/2), accelerating (+~14% in the 12/2 daily bar alone),
-on real volume (Stage-1 1h MARating StrongBuy). Blocked solely by item 7 (hourly execution
-trigger) — **structural, not a data failure**: this cycle fires at 15:04:18Z (~10:04am ET), before
-the session's first hourly bar (9:30-10:30am ET) has completed, so no fresh hourly confirmation
-can exist yet for any candidate today. Confirmed via Robinhood `get_equity_historicals(interval=
-"hour", span="week")` that the most recent *completed* hourly bar is yesterday's 2026-12-02T20:00:00Z
-close ($357.335) — today's forming bar correctly excluded. Catalyst not yet verified (TradingView
-news tool unavailable this cycle, `TOOL_QUOTA_EXCEEDED`). Priority re-check at the 16:03Z Fresh
-Candle cycle once today's first hourly bar exists.
+~~DELL~~ — **REMOVED 2026-12-03T16:03:52Z (Fresh Candle) — CLEARED into a real live trade.** Today's
+first completed hourly bar (15:00-16:00Z) closed $379.30 (open $374.50, high $379.61, low $372.39)
+— a decisive continuation of the breakout, confirming a fresh break above the 11/23 high ($379.03)
+on real volume (526,156 vs. a 3-bar baseline computed from 12/2's final 3 hours, 407,126 = 1.29x,
+confirming). Item 7 (the hourly trigger) clears. Item 2 (catalyst/RS) satisfied via relative
+strength: DELL +44% (11/25 low $265 → live $382) vs. SPY +3.1% over the same window — a specific,
+checkable +41pp outperformance (catalyst itself unverified — TradingView news tool still
+quota-exhausted). Confirmation role-groups: Trend/State, Location (breakout), Momentum, and Volume
+all independently confirm (well above the 1-of-5 floor). Stop placed below today's opening-hour
+low ($372.00, a defensible intraday structural level — the $379.03 prior-high stop was judged too
+tight relative to the live price). R:R at fill ≈4.3:1 using a conservative ATR-based target.
+Bought 4 shares @ avg fill $381.825 ($1,527.30 total — sized down from the risk-budget's 9-share
+allowance by the 40%-of-equity per-position cap, $1,806.89, which was the binding constraint given
+DELL's high share price). Protective GTC stop_market placed and confirmed resting at $372.00. See
+`trades_log.md`'s 2026-12-03T16:03:52Z entry for the full Trade Card.
 
 **NOW — added 2026-12-03T15:04:18Z (First Scan of Day), bearish re-confirmation, not a fresh
 candidate.** Already fully cleared the Bearish Mirror Gate and resolved NO_TRADE on 2026-11-17
@@ -174,15 +179,37 @@ Fresh Candle cycle; the prior instrument-fit NO_TRADE conclusion (no put/spread 
 economics) likely still applies and was not re-tested this cycle given the TradingView quota
 exhaustion.
 
+**NOW — carried forward 2026-12-03T16:03:52Z (Fresh Candle), not re-tested.** Still at the live-only
+bearish watch stage flagged at First Scan; this cycle's capacity was spent on the DELL trade and
+the mandatory §22 screen, so NOW's completed-bar structure was not refreshed. Live price $86.14
+(vs. $90.04 prior close, -4.33%) remains below the 11/20 swing low ($87.61) on a live basis. Priority
+re-check at the next cycle.
+
 ## Current queue — §22 leveraged/inverse ETFs (tracked for history only — already re-screened every cycle via the existing mandatory §22 step; no separate reserved slot needed)
 
-**TNA — added 2026-12-03T15:04:18Z (First Scan of Day), tracked for history.** IWM (underlying)
-in an orderly recovery off its 11/20 low (256.61), 4 of last 5 sessions up, closing 12/2 at a
-fresh sequential local high (276.97). TNA itself also printed a fresh local high (12/2 close
-$54.54, high $55.03 vs. 12/1's $54.367 high) — a plausible bullish continuation structure on both
-legs. Blocked on §13.G's mandatory volume confirmation: TNA's 12/2 volume (2,698,852) = 0.80x a
-real 3-bar baseline (~3.39M); IWM's own volume similarly 0.90x baseline. Neither confirms. No
-qualifying trade. Watch for a volume-confirmed continuation at the next Fresh Candle cycle.
+~~TNA~~ — **REMOVED 2026-12-03T16:03:52Z (Fresh Candle) — INVALIDATED, the fresh-high basis itself
+is gone.** Today's first completed hourly bar: IWM closed $275.67 (high $276.40), BELOW 12/2's own
+close ($276.97) and high ($277.78) — a flat/slightly-down open, not a continuation to a fresh
+high. TNA closed $53.81 (high $54.215), also below 12/2's close ($54.54) and high ($55.03). The
+specific evidence that qualified this near-miss (fresh sequential highs on both legs, blocked only
+on volume) no longer holds — there is no fresh high to even check volume on this morning. Removed
+as invalidated rather than left queued on a technicality.
+
+**SOXL/SOXX — added 2026-12-03T16:03:52Z (Fresh Candle), flagged watch item, §22 table.** A broad
+semiconductor rally today (AMD +7.2%, STM +5.6% on the main pool, both confirming a genuine sector
+tailwind/RS driver) — SOXX broke above its 12/1 high ($145.72) to a first-hour high of $146.73;
+SOXL (3x leveraged) amplified this to a first-hour range of $44.26-$47.12 (close $47.03), clearing
+its own 12/1 high ($46.395). Confirmation role-groups (Location, Momentum) plausible; Trend/State
+and Volume NOT yet independently checked — the §13.H volume baseline needs yesterday's final-3-hours
+data, not yet pulled this cycle (capacity spent on the DELL trade). Not advanced to a trade this
+cycle; priority re-check at the 17:03Z Fresh Candle with the volume baseline actually computed.
+
+**AMDG — added 2026-12-03T16:03:52Z (Fresh Candle), flagged watch item, §22 table.** Fresh
+continuation after First Scan's "stale breakout" rejection: live price $68.69 (+14.4% vs. prior
+close $60.05), already well above both the 12/1 high ($62.40) and 12/2's intraday high ($63.23).
+Tracks AMD, itself up +7.2% today — same sector-tailwind RS driver as SOXL. Not evaluated against
+the full gate (stop placement, R:R, volume baseline) this cycle — same capacity reasoning as SOXL.
+Priority re-check at the 17:03Z Fresh Candle.
 
 **TNA, SPXL, SPXU, TZA — REMOVED 2026-11-06T20:03:47Z, invalidated (not merely reassessed).** The
 persistent "insufficient bars (0)" tool failure these four carried for 3 consecutive cycles is

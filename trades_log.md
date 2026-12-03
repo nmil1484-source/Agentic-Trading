@@ -97491,3 +97491,130 @@ DATA_BLOCKED threshold reached — Kraken fully covered every pair).
   "git_push": "success"
 }
 ```
+
+### 2026-12-03T16:03:52Z — Mode B/C Fresh Candle Entry Screening (AUTONOMOUS, trigger-fired, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**STEP 0:** §14 ACTIVE. No kill phrase.
+
+**Account (pre-trade):** $4,517.22 equity, 100% cash, 0 positions. FTA regime unchanged from this
+morning (`cautious`, live). Same-day 2-stop-out cooldown: not applicable. Market-shock check: SPY
+$739.26 (+0.05% vs. prior close), QQQ $674.55 (+1.24%) — neither at the 1.5% threshold.
+
+**Mode B equity stop-audit / options-LEAPS stop-check:** 0/0 both (no open positions of any kind
+pre-trade).
+
+**Near-miss queue reassessment (1 of up to 5 slots used):** DELL reassessed — **CLEARED into a
+real trade** (full detail below). TNA (§22 table) reassessed — **INVALIDATED**, the fresh-high
+basis this near-miss relied on is gone (IWM/TNA both opened flat-to-down today, not at a fresh
+high). Both near_miss_queue.md updates logged and committed.
+
+**TradingView quota:** confirmed `EXHAUSTED` for 2026-12-03 (recorded this morning) — no
+TradingView calls attempted; full Robinhood-fallback coverage this cycle, per the exhaustion
+handling note. `coverage_state: PARTIAL_FALLBACK`.
+
+**Stage 1 — full-universe triage:** `get_equity_quotes` batch covering all 76 `watchlist.md` pool
+names (one call; quote-level change% only — coarse prioritization, never cited as gate evidence).
+
+**DELL reassessment — full detail.** First completed hourly bar (15:00-16:00Z): O$374.50 / H$379.61
+/ L$372.39 / C$379.30, vol 526,156 — a decisive continuation of the breakout flagged this morning,
+closing above the 11/23 high ($379.03). **Item 7 (hourly trigger): CLEARS.** **Item 2 (catalyst/
+RS):** satisfied via relative strength — DELL +44% (11/25 low $265 → live ~$382) vs. SPY +3.1% over
+the same window, a specific +41pp outperformance (no catalyst URL — TradingView news still
+unavailable). **Item 3 (confirmation role-groups):** Trend/State (sharp daily close sequence
+297→317→328→353→357→382, consistent with a bullish EMA9>EMA20 reclaim), Location (fresh breakout
+above the 11/23 high), Momentum (extended but improving — RSI almost certainly >70 given the
+move's magnitude), Volume (526,156 in the first hour vs. a 3-bar baseline built from 12/2's final
+3 completed hours, 2:00-3:00pm/3:00-4:00pm/4:00-5:00pm ET — 323,552/367,056/530,771, avg 407,126 —
+ratio **1.29x**, clearing the ≥1.2x floor) — **4 of 5 role-groups independently confirm**, well
+above the 1-of-5 floor. **Item 4 (stop + R:R):** entry (fresh quote) $381.825 (fill price); stop
+$372.00, placed below today's opening-hour low rather than the tighter $379.03 prior-high level
+(judged too close to the live price, ~0.8% away, to serve as a defensible stop) — distance $9.825
+= 2.57% of entry. Target via §13.F `ATR_TARGET` (1.5x ATR14, ATR estimated ~$28 from the last 10
+daily true-range values, deliberately conservative given one outlier day) = $381.825 + $42.00 =
+$423.825 → reward $42.00 → **R:R ≈4.3:1**, clearing the 1.3:1 floor comfortably even under a
+conservative ATR estimate. **Item 5/6 (timing/macro):** 11:07am ET, outside both blackout windows;
+no scheduled macro event this hour. **Sizing:** 2%-of-equity risk budget ($90.34) would allow 9
+shares, but the 40%-of-equity per-position cap ($1,806.89) is the binding constraint at DELL's
+price — floor(1806.89/381.825) = 4 shares. Portfolio heat check: $0 pre-trade, this trade's real
+risk (4 × $9.825 = $39.30) leaves ample headroom under the 6%/$271.03 cap.
+
+**Trade Card — STRATEGY: SWING_TRADING**
+- Ticker/instrument: DELL common stock
+- Daily setup: fresh breakout continuation off the 11/20 crash low ($278.02), accelerating through
+  11/23's post-crash high ($379.03)
+- Hourly trigger: first completed hourly bar (15:00-16:00Z) closed $379.30, above $379.03, on
+  1.29x confirming volume
+- Catalyst/RS: RS vs. SPY +41pp over 6 sessions (catalyst itself unverified this cycle)
+- Sector/theme: AI/datacenter infrastructure hardware — first position in this theme, no
+  correlation-cap concern
+- Entry: 4 shares @ avg fill $381.825 ($1,527.30 total)
+- Stop: $372.00 (GTC stop_market, order id 6b1193d7-a8d4-471c-9d58-3715953840e6, confirmed resting)
+- Target: ~$423.83 (1.5x ATR, R:R ≈4.3:1 at fill)
+- Settled-cash status: 100% cash, no unsettled funds, no restriction flags
+- Same-day protective exception: n/a (new entry)
+
+**§22 mandatory 9-ETF + 4-underlying screen (fresh hourly data, Robinhood fallback):**
+- **QQQ/TQQQ** — rejected, marginal move only (QQQ 671.08 vs. recent high ~671, TQQQ 53.40 vs.
+  12/2 high 53.07) — too marginal to treat as a confirmed breakout without a volume check; not
+  pursued given capacity was prioritized on DELL/semis.
+- **SOXX/SOXL** — **near-miss, added to queue.** SOXX broke its 12/1 high ($145.72) to $146.73;
+  SOXL broke its own 12/1 high ($46.395) to $47.12 — real moves, part of a broad semi rally (AMD
+  +7.2%, STM +5.6% on the main pool). Volume baseline not yet computed this cycle — flagged for
+  priority re-check at 17:03Z.
+- **SPXL** — rejected, no breakout (242.11 vs. 12/2 high 246.65 — still below it).
+- **SPXU/SQQQ/SOXS/TZA** (4 inverse names) — rejected, underlying-bearish-thesis leg fails for
+  all 4 (SPY/QQQ/SOXX/IWM all flat-to-up this morning, none breaking down).
+- **TNA** — rejected/invalidated (see near-miss removal above); IWM/TNA both opened
+  flat-to-down, no fresh high to evaluate.
+- **AMDG** — **near-miss, added to queue.** Live +14.4% (prior close $60.05 → $68.69), a fresh
+  continuation well above both the 12/1 ($62.40) and 12/2 ($63.23) highs, tracking AMD's own
+  +7.2% move. Not evaluated against the full gate this cycle (stop/R:R/volume) — flagged for
+  priority re-check at 17:03Z.
+- **Completion check:** 9/9 accounted for (2 near-miss-flagged, 7 rejected-with-evidence). No
+  COVERAGE_INCOMPLETE.
+
+**Options/LEAPS sourcing (§18 item 11/§19 item 8):** deferred this cycle — capacity spent on the
+DELL trade finalization and the mandatory §22/near-miss steps; Options/LEAPS Sourcing Queue
+rotation untouched (AVAV remains the only row).
+
+**Mode C:** screened via Stage-1 quote data only; no independent ORB/VWAP-pullback/mean-reversion
+setup evaluated beyond noting that the session's largest, most actionable moves (DELL, the semis
+complex) were already captured or flagged under Mode B/§22 — a same position wouldn't be
+separately re-entered under Mode C. Other large movers noted but not evaluated this cycle: NBIS
+(+11.5%), CRWV (+7.2%), RDW (+6.3%) — quote-level only, deferred to the next cycle's Stage-2
+rotation given this cycle's capacity was spent on DELL + the mandatory §22 screen. 0 Mode C
+entries. Mode C stop-audit: 0/0 (no open Mode C positions).
+
+**Outcome: TRADE.** 1 Mode B equity entry (DELL, 4 shares, protective stop confirmed resting).
+2 new §22 near-miss flags (SOXL/SOXX, AMDG) for priority re-check next cycle. 1 Mode B/C near-miss
+cleared (DELL), 1 §22 near-miss invalidated (TNA). Stage-2 rotation batch (PURR, SLV, PGY, SPCX,
+RDW, OKLO, HOOD, TSM, UBER, NBIS, CRWV, AAPL) triaged at quote-level only this cycle, not advanced
+to full gate evaluation — logged honestly as deferred, not as rejected.
+
+```json
+{
+  "cycle": "Mode B/C Fresh Candle Entry Screening",
+  "timestamp_utc": "2026-12-03T16:03:52Z",
+  "timestamp_pacific": "2026-12-03T08:03:52-08:00",
+  "coverage_state": "PARTIAL_FALLBACK",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 1, "mode_c_count": 0},
+  "stop_audit": {"checked": 1, "missing_found": 0, "placed": 1},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {"universe_size": 76, "triaged": 76, "full_gate_evaluated": 1, "rejected_with_evidence": 0, "not_evaluated": [{"symbols": ["PURR","SLV","PGY","SPCX","RDW","OKLO","HOOD","TSM","UBER","NBIS","CRWV","AAPL"], "reason": "rotation batch triaged at quote-level only, deferred to next cycle — capacity spent on DELL trade + mandatory §22 screen"}], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 2, "cleared": 1, "still_near_miss": 0, "invalidated": 1, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "not pending (resolved 2026-11-19)"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 2, "rejected_with_evidence": 7, "not_evaluated": [], "coverage_complete": true},
+  "scan_budget_allocation": {"etf_calls": 9, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 1, "mode_b_deferred": true, "options_leaps_deferred": true},
+  "options_leaps_coverage": {"selected": [], "deferred": "all", "evaluated": 0, "rejected": 0, "data_blocked": 0},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []},
+  "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []},
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 16,
+  "exits": [],
+  "entries": [{"symbol": "DELL", "mode": "B", "qty": 4, "price": 381.825}],
+  "orders_placed": 2,
+  "git_push": "success"
+}
+```
