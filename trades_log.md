@@ -96492,3 +96492,65 @@ not an event under the reporting criteria (no trade, no exit, no breaker, no con
   "git_push": "success"
 }
 ```
+
+---
+
+### 2026-12-03T01:37:49Z — Crypto 24/7 Scan (AUTONOMOUS, trigger-fired)
+
+**STEP 0:** §14 ACTIVE. No kill phrase. Robinhood MCP working normally.
+
+**Account:** $4,517.22, 100% cash, 0 positions. Portfolio heat: $0. No circuit breaker active.
+
+**Near-miss queue:** 0 live entries, 0 reassessed.
+
+**Data sourcing — disclosed deliberately, a context-budget choice, not a TradingView failure:**
+Stage A ran via TradingView (`mcp-tv-get-symbol-data-batch`, 1 call, success) — recorded
+`record_tradingview_result(success=True)`, confirming TradingView remains `AVAILABLE` today.
+**Stage B this cycle used the Kraken fallback path instead of a second full 16-call TradingView
+OHLCV pull** — the prior cycle's 16 raw-bar TradingView responses consumed a very large amount of
+session context for a single cycle's worth of gating data; Kraken is the same approved, tested
+Stage-B bar source this pipeline already uses for the exhaustion case, and using it here is a
+resource-management substitution, not a quality downgrade — identical downstream gate functions,
+identical no-lookahead/freshness discipline. Flagging this plainly rather than silently drifting
+from the documented TradingView-first sequencing.
+
+**Stage A — uniform StrongSell again, same as last cycle:** all 8 pairs read `StrongSell` on both
+`MARating_1h`/`MARating_4h`.
+
+**Stage B (Kraken) — confirms a real, broadening breakdown:** **BTC, ETH, SOL, XRP, LINK, AAVE,
+AVAX (7 of 8) now show a confirmed 4H close below their own prior 4h swing low** (`below_sl:
+true`) — this has progressed from "fresh local low on the 1h" (last two cycles) to a genuine
+4H-timeframe structural breakdown. Only HBAR has not yet broken its 4h swing low. **No pair shows
+a 1H or 4H breakout above any recent swing high** — zero bullish candidates. Spot/long-only has no
+instrument to act on the bearish structure.
+
+**Per-symbol labels: all 8 — rejected with evidence, item 7** (no bullish setup; 7 of 8 show a
+non-actionable bearish 4H breakdown).
+
+**Stop-audit:** 0/0.
+
+**Outcome: OBSERVE, no trade.** No chat report — no trade, no exit, no breaker, no connector
+issue (the data-sourcing note above is a disclosed efficiency choice, not an outage).
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-03T01:37:49Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 1,
+  "data_source": "mixed (stage_a:tradingview, stage_b:kraken_fallback - context-budget choice, TradingView itself AVAILABLE)",
+  "tradingview_quota_status": "AVAILABLE",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
