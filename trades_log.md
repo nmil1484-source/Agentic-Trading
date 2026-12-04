@@ -99493,3 +99493,59 @@ dropped.
   "git_push": "pending"
 }
 ```
+
+### 2026-12-04T19:37:36Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0:** §14 ACTIVE. No kill phrase.
+
+**Account:** 0 open crypto positions — nothing to manage/stop-audit this cycle.
+
+**Market-shock breaker:** SPY $729.48 vs. the 19:03Z cycle's $728.56 (+0.13%); QQQ $657.397 vs.
+that cycle's $655.58 (+0.28%) — not active.
+
+**TradingView call-budget — proactively routed to Kraken fallback this cycle.**
+`should_attempt_tradingview()` still reports AVAILABLE in the shared `data_budget` state (no
+hard `TOOL_QUOTA_EXCEEDED` has actually been returned today), but the Mode B/C Fresh Candle
+trigger logged a materially more serious usage notice at 19:03Z ("less than 10% of your daily
+quota remains") — that budget is shared account-wide across all three triggers, not
+per-trigger. Rather than spend more of it on a routine no-position crypto cycle, used the
+**Kraken public-OHLC fallback** (`dev_scanner/kraken_fallback.py`) for all 8 pairs this cycle —
+a disclosed, proactive conservation choice, not a response to an actual TradingView failure.
+
+**Full allowlist screen — all 8 pairs, real Kraken 4H bars + `tv_structure.py` computations
+(no TradingView calls spent).** Every pair confirms **EMA9 < EMA20 (bearish Trend/State)** on
+real completed 4H bars: BTC (RSI 25.6), ETH (RSI 37.9), SOL (RSI 31.9, price below its prior
+swing low), XRP (RSI 16.1, below prior swing low), LINK (RSI 35.7, below prior swing low), AAVE
+(RSI 33.8, below prior swing low), HBAR (RSI 38.0, below prior swing low), AVAX (RSI 35.9). **All
+8 REJECTED — §21 item 3** (no qualifying bullish Trend/State or Location confirmation on any
+pair; several are now breaking below their prior confirmed swing low, extending the breakdown
+flagged last cycle, not reversing it). No 1H pull needed — the 4H structure fails outright.
+
+**Near-miss queue:** Crypto (§21) table empty — 0 to reassess. Portfolio heat: $0.
+`calls_made_this_cycle`: 0 TradingView (16 Kraken fetches: 8 pairs × 2 timeframes, though only
+4H was used for computation this cycle — 1H fetched but not needed given the 4H rejection).
+
+**Outcome: no trade. Full, real coverage achieved with zero TradingView spend.**
+
+```json
+{
+  "cycle": "Autonomous Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-04T19:37:36Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "AVAILABLE",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
