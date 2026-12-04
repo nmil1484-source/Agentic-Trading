@@ -98872,3 +98872,39 @@ cycle well under the call cap (1 of 10 used).** `premarket_shortlist.md` not tou
 ```json
 {"cycle": "premarket_prep", "timestamp_utc": "2026-12-04T14:07:55Z", "read_only": true, "calls_made_this_cycle": 1, "coverage_state": "DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE", "candidates_found": 0, "watchlist_candidates": 0, "offwatchlist_research_only_candidates": 0, "git_push": "pending"}
 ```
+
+### 2026-12-04T14:37:22Z — Crypto 24/7 Scan (AUTONOMOUS, trigger-fired, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0:** §14 ACTIVE. No kill phrase.
+
+**Account/positions:** 0 crypto positions. Robinhood connectivity OK. Stop-audit: 0/0. Near-miss
+queue: unchanged.
+
+**Cross-mode circuit breaker:** cooldown from 2026-12-03's stop-outs still active — First Scan of
+Day (15:00 UTC) hasn't fired yet (23 minutes out). No new entries possible; screen skipped.
+
+**Outcome: OBSERVE, no trade.**
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-04T14:37:22Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": ["same_day_2_stop_out_cooldown"],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": [{"reason": "cooldown active, lifts only at next First Scan of Day"}], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "none_needed",
+  "tradingview_quota_status": "UNTESTED_TODAY",
+  "robinhood_connectivity": "ok",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
