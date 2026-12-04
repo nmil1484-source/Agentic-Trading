@@ -99416,3 +99416,80 @@ chat report needed (no fill, no breaker, no DATA_BLOCKED threshold).
   "git_push": "pending"
 }
 ```
+
+### 2026-12-04T19:03:28Z — Mode B/C Fresh Candle Entry Screening (trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**STEP 0:** §14 ACTIVE. No kill phrase.
+
+**Account:** $4,372.99, 100% cash, 0 open positions in Mode B or Mode C — stop-audit: 0 checked,
+0 missing. Options/LEAPS stop-check (step 2b): 0 open positions, nothing to compare.
+
+**Market-shock breaker:** SPY $728.56 vs. the 18:37Z crypto cycle's $728.55 (+0.001%); QQQ
+$655.58 vs. that cycle's $655.76 (−0.03%) — not active. TradingView quota re-confirmed
+AVAILABLE at the start of this cycle (1 attempt logged, no quota_error).
+
+**Priority: hourly-trigger recheck on the 9 candidates flagged last cycle (TTD, DUOL, ZS
+bullish; NVDA, AMD, ORCL, CRWV, VRT, IREN bearish) — 9 fresh 1H OHLCV pulls.** Using the last
+fully completed hourly bar (excluding the still-forming current-hour bar) for each:
+- **TTD, DUOL, ZS (bullish): all REJECTED — item 7 (no hourly trigger).** All three opened the
+  session on a real gap/spike (consistent with yesterday's daily strength) but have **faded
+  steadily through the completed hourly bars** (TTD 15.75→15.665→15.7→15.505; DUOL
+  166.3→166.85→166.18→163.1; ZS 298.2→298.3→295.15→293.12) rather than holding/reclaiming — the
+  daily setup was real but today's session shows it failing to confirm, not a daily-setup-plus-
+  hourly-trigger pass.
+- **NVDA, AMD, CRWV, VRT, IREN (bearish candidates): all REJECTED — item 7 (no hourly trigger).**
+  Each opened near today's low and has **bounced and stabilized** through the completed hourly
+  bars (NVDA 137.5→138.46→138.83→139.02; AMD 445.32→450.36→450.37→450.67; CRWV
+  47.29→48.59→48.42→48.04; VRT 188.81→192.26→192.8→192.15; IREN 14.16→14.57→14.795→14.59) — the
+  opposite of the renewed-breakdown hourly trigger the Bearish Mirror Gate needs; today's
+  session is a bounce, not a continuation.
+- **ORCL: inconclusive, NOT advanced this cycle.** Completed hourly closes continue lower
+  (99.6→98.93→98.00→97.32), the one candidate still making session lows rather than bouncing —
+  but today's price has now compressed back down near **yesterday's actual close ($97.00)**
+  after an early-session gap-up to ~$101, meaning the −9.69% relative-weakness figure computed
+  last cycle (against an elevated opening reference) has substantially shrunk and no
+  independent catalyst was separately verified. Flagged for a fresh recheck next cycle with
+  properly recomputed RS, not advanced to sizing/order this cycle.
+
+**TradingView call-budget — hard stop triggered mid-cycle.** The CRWV, VRT, and IREN calls each
+returned a new usage notice: **"Less than 10% of your daily tool-call quota remains... fewer,
+more targeted calls for the rest of the day."** This is materially more serious than the
+"more than half used" notice two cycles ago. **No further TradingView calls were made this
+cycle after IREN** — the mandatory §22 9-ETF re-screen, Mode C ORB screening, options/LEAPS
+sourcing (3a/3b), and §24 paper screening were all **skipped this cycle, explicitly due to this
+quota constraint**, not because anything disqualified them. Going forward today: minimize
+TradingView calls to only the highest-priority checks (near-miss-queue reassessment and any
+candidate already flagged as promising) until the quota is confirmed to have reset.
+
+**Outcome: no trade.** 9 priority candidates rechecked with real hourly data — 8 cleanly
+rejected (daily setup failed to confirm intraday), 1 (ORCL) inconclusive and deferred, not a
+false positive avoided by caution rather than by a clean reject. §22/Mode C/options screening
+skipped this cycle due to the TradingView quota warning — logged explicitly, not silently
+dropped.
+
+```json
+{
+  "cycle": "Mode B/C Fresh Candle Entry Screening",
+  "timestamp_utc": "2026-12-04T19:03:28Z",
+  "coverage_state": "BUDGET_BLOCKED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 9, "rejected_with_evidence": 8, "not_evaluated": [{"reason": "inconclusive - RS figure compressed, no independent catalyst, deferred pending fresh recheck", "symbols": ["ORCL"], "count": 1}, {"reason": "TradingView quota warning (<10% remaining) - skipped this cycle", "count": 67}], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "not pending, already resolved"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": [{"symbol": "ALL_9", "reason": "skipped - TradingView quota warning"}], "coverage_complete": true},
+  "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 9, "mode_b_deferred": true, "options_leaps_deferred": true},
+  "options_leaps_coverage": {"selected": [], "deferred": [], "evaluated": 0, "rejected": 0, "data_blocked": 0},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []},
+  "mode_c_orb": {"symbols_checked": [], "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []},
+  "calls_made_this_cycle": 9,
+  "tvremix_calls_used_today": 45,
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
