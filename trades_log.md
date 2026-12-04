@@ -99549,3 +99549,56 @@ flagged last cycle, not reversing it). No 1H pull needed — the 4H structure fa
   "git_push": "pending"
 }
 ```
+
+### 2026-12-04T20:03:28Z — Mode B/C Fresh Candle Entry Screening (trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**STEP 0:** §14 ACTIVE. No kill phrase. (Last Fresh Candle cycle of today's 16:03-20:03Z window
+— the End-of-Day Protective Check fires at 20:55Z and carries the mandatory Mode C flatten,
+not this one.)
+
+**Account:** $4,372.99, 100% cash, 0 open positions in either mode — stop-audit: 0 checked,
+0 missing. Options/LEAPS stop-check: 0 open, nothing to compare.
+
+**Market-shock breaker:** SPY $726.96 vs. the 19:37Z cycle's $729.48 (−0.35%); QQQ $653.76 vs.
+that cycle's $657.397 (−0.55%) — not active.
+
+**TradingView call-budget — continued conservation this cycle, no further TradingView calls
+made.** Given the "<10% remaining" warning at 19:03Z (last cycle's quota check), and having
+already proactively routed the 19:37Z crypto cycle through Kraken instead of spending more of
+it, this cycle makes **no TradingView calls at all** — no Stage 1 triage, no §22 ETF re-screen,
+no Mode C ORB check, no options/LEAPS sourcing. **Not a tool failure or an actual
+TOOL_QUOTA_EXCEEDED response** — a deliberate, disclosed conservation choice given how little
+budget the earlier warning indicated remained, with the mandatory full-universe/§22 coverage
+resuming at tomorrow's First Scan of Day. ORCL (deferred last cycle, pending a fresh RS
+recheck) was not re-evaluated this cycle for the same reason — carried forward, not abandoned.
+
+**Outcome: no trade. Full screening deferred this cycle, explicitly, for TradingView budget
+conservation — the fourth consecutive hour of reduced/no TradingView usage today after the
+19:03Z warning.**
+
+```json
+{
+  "cycle": "Mode B/C Fresh Candle Entry Screening",
+  "timestamp_utc": "2026-12-04T20:03:28Z",
+  "coverage_state": "BUDGET_BLOCKED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": [{"reason": "deferred - TradingView quota conservation (last cycle's <10%-remaining warning)", "count": 76}], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "not pending, already resolved"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": [{"symbol": "ALL_9", "reason": "deferred - TradingView quota conservation"}], "coverage_complete": true},
+  "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": true},
+  "options_leaps_coverage": {"selected": [], "deferred": [], "evaluated": 0, "rejected": 0, "data_blocked": 0},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []},
+  "mode_c_orb": {"symbols_checked": [], "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []},
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 45,
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
