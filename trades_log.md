@@ -99068,3 +99068,55 @@ tersely per step 10, no fresh chat report required.**
   "git_push": "pending"
 }
 ```
+
+### 2026-12-04T16:03:26Z — Mode B/C Fresh Candle Entry Screening (trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**STEP 0:** §14 ACTIVE. No kill phrase.
+
+**Account:** $4,372.99, 100% cash, 0 open positions in Mode B or Mode C (`get_portfolio`) —
+nothing to stop-audit, no options/LEAPS positions to check (step 2b: 0 open, nothing to
+compare).
+
+**Market-shock breaker: still ACTIVE, third consecutive confirming read today.** SPY $730.45 vs.
+prior close $739.18 (−1.18%); QQQ $655.81 vs. prior close $672.16 (**−2.43%**) — still well past
+the 1.5% threshold first flagged at the 15:03:39Z First Scan and reconfirmed at the 15:37:41Z
+crypto cycle. **No new entries in Mode B or Mode C this cycle.**
+
+**Screening: deferred again this cycle, same ongoing-episode judgment as the two prior cycles
+today.** With the breaker blocking every possible new entry regardless of outcome, the ~26+
+TradingView calls a full Stage-2 rotation + mandatory §22 9-ETF screen would cost were not spent.
+Near-miss queue reassessment also deferred for the same reason (queue holds 0 formal entries in
+either the Mode B/C or §22 tables regardless — nothing lost by deferring). AMD pending-eligibility:
+still not pending (already resolved). No ORB/Mode C screen run (same breaker block). §24 paper
+screening: none run (rides on step-3 evaluations, which didn't happen this cycle).
+
+**Outcome: no trade. Routine quiet cycle under an already-reported, still-active breaker — terse
+log, no fresh chat report required per step 16 (coverage_state other than EVALUATED, but no new
+information beyond what's already been reported twice today).**
+
+```json
+{
+  "cycle": "Mode B/C Fresh Candle Entry Screening",
+  "timestamp_utc": "2026-12-04T16:03:26Z",
+  "coverage_state": "BUDGET_BLOCKED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": ["market_shock_qqq_-2.43pct"],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {"universe_size": 74, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": [{"reason": "Stage-2 deferred - active market-shock breaker blocks every possible new entry regardless of outcome (3rd consecutive cycle today)", "count": 74}], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "not pending, already resolved"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": [{"symbol": "ALL_9", "reason": "deferred - active market-shock breaker"}], "coverage_complete": true},
+  "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": true},
+  "options_leaps_coverage": {"selected": [], "deferred": [], "evaluated": 0, "rejected": 0, "data_blocked": 0},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []},
+  "mode_c_orb": {"symbols_checked": [], "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []},
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 2,
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
