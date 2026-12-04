@@ -98908,3 +98908,111 @@ Day (15:00 UTC) hasn't fired yet (23 minutes out). No new entries possible; scre
   "git_push": "pending"
 }
 ```
+
+### 2026-12-04T15:03:39Z — Mode B/C First Scan of Day (AUTONOMOUS, trigger-fired, trig_01RN6ZbtgxKpoDApzmGswWAs)
+
+**STEP 0:** §14 ACTIVE. No kill phrase. Timing check: cron fired ~15:03 UTC / 10:03am ET — ~3
+minutes past the intended 10:00am ET target, within normal scheduling jitter, no DST drift.
+
+**Account:** total_value $4,372.99, 100% cash, 0 open positions in any mode (equities, options,
+crypto). Buying power $4,372.99.
+
+**Mode B equity stop-audit — real gap-rule exit discovered, not triggered by this cycle's own
+action:**
+- **DELL — GAP-RULE STOP-OUT.** Resting stop (order `6b1193d7...`, stop $372.00) triggered as a
+  market sell at today's open and filled well below the stop price: 4 sh @ avg **$357.29**, fees
+  $0.03, timestamp **2026-12-04T14:30:46.644Z** (right at the 14:30 UTC regular-session open).
+  Entry was 4 sh @ $381.825 (2026-12-03T16:07:27Z). **Planned risk**: (381.825−372.00)×4 = $39.30.
+  **Realized loss**: 1,527.30 − (1,429.16 − 0.03) = **$98.17** (−6.43% on the position) — roughly
+  **2.5× the planned risk**, consistent with §16 item 4's gap rule (price gapped through the stop
+  before the market could fill at the documented level; the position was closed at the earliest
+  available execution rather than waiting for a better price, exactly as the rule requires). No
+  catalyst/news check was run for the gap itself — not required to log the exit, and not invented
+  here. This is DELL's second stop-out in two days under this same policy framework (first SOXL on
+  12/3, now DELL on 12/4) — flagged for the record, not a pattern that triggers any additional
+  breaker on its own (§16 item 10's 3-stop-outs-in-10-trading-days threshold counts Mode B
+  Tier-A/Tier-B stop-outs only: SOXL §22/12-3 + DELL Mode-B/12-4 = 2 so far, not yet 3).
+- **Options/LEAPS stop-check:** 0 open positions (`get_option_positions` empty) — nothing to check.
+
+**Cross-mode circuit breakers:**
+- **Same-day 2-stop-out cooldown: CLEARED this cycle.** The cooldown was triggered 2026-12-03 by
+  HBAR (crypto, stopped out ~16:37Z-17:37Z) and SOXL (Mode B/§22, stopped out ~18:19Z) — two
+  stop-outs on that calendar date. This is the first First Scan of Day cycle since then, so per
+  §6's own text ("lifts automatically at the next day's first-scan cycle") this is the formal
+  clearing point. **Clearing this one cooldown touches nothing else** — it does not affect today's
+  own (2026-12-04) stop-out count, which currently stands at 1 (DELL, above), nor any other
+  breaker.
+- **Market-shock breaker: ACTIVE this cycle.** QQQ **−2.35%** vs. prior close, SPY **−1.09%** —
+  QQQ's move exceeds the >1.5% threshold. **No new entries in any mode this cycle, in Mode B or
+  Mode C, regardless of what screening finds** — existing protective exits/stops remain unaffected
+  (none are currently open). This is independent of, and arrived at the same time as, the 2-stop-out
+  cooldown's clearing above — the two breakers are unrelated; this one is freshly active on its own
+  terms today.
+- Portfolio heat: $0 (no open positions in any mode).
+
+**FTA Regime Dashboard (context only):** `/api/dashboard-data` reachable and current
+(`last_fetch: 2026-12-04 06:12:54`, `generated_at: 2026-12-04 10:04:21 ET`) — live, not
+UNKNOWN_DEGRADED. Macro context: CFNAI −0.06 (slightly negative), GDPNow 3.10, HY OAS 3.48,
+core CPI YoY 2.87%. No regime `call` field surfaced in this pull; logged for context only, not a
+gate.
+
+**Near-miss queue reassessment:** the Mode B/C equities table currently holds **0 formal
+near-miss rows** (every prior entry has been removed/resolved) — nothing to reassess this cycle.
+One live watch item (NOW, carried forward from 12/3, not a formal near-miss — flagged for a
+completed-bar re-check) was **not** re-tested this cycle given the active market-shock breaker
+below (no new entry could follow regardless of the result). §22 queue: 0 formal near-miss rows;
+AMDG's thin-liquidity watch note carried forward unchanged. Crypto queue: empty (not this
+trigger's lane). **AMD pending-eligibility: not pending** (already resolved 2026-11-19 — AMD
+still doesn't clear §19 item 2's research gate on its own merits, unrelated to timing).
+`near_miss_queue.md` unchanged this cycle — no commit needed for it.
+
+**Stage 1 — full-universe batch triage, complete.** Two `mcp-tv-get-symbol-data-batch` calls
+(50 + 35 symbols) covered the entire current universe: all 76 `watchlist.md` names plus the full
+§22 9-name allowlist plus the SOXX underlying (85 symbols total, 0 missing). **Broad, sharp
+risk-off move across nearly every name** — the vast majority show StrongSell/Sell 1h ratings and
+negative daily change (AMD −8.97%, NBIS −12.67%, CRWV −12.67%, IREN −11.32%, NVDA −8.06%,
+VRT −8.51%, ASTS −8.39%, AMDG −17.28%, SOXL −19.91%, TQQQ −7.17%, ORCL −7.40%, MU −6.39%, among
+many others), consistent with the QQQ/SPY market-shock move above. A small number of names (TTD
++7.58% StrongBuy/StrongBuy, DUOL +5.80% StrongBuy/StrongBuy, SQQQ/SOXS/SPXU — the inverse ETFs —
+up on the broad selloff) stand out as bullish-aligned, but see below.
+
+**Stage 2 — deferred in full this cycle, same resource-management precedent as the 2026-11-23
+First Scan cycle under an identical active breaker.** With the market-shock breaker blocking
+every possible new entry this cycle regardless of outcome, spending the ~24+ further TradingView
+calls a 12-name Stage-2 rotation batch would cost (plus §18/§19/§22 Stage-B pulls) was judged a
+poor use of that budget — flagged here explicitly as a deliberate choice, not a silent gap. **All
+85 universe names (76 watchlist + 9 §22) are labeled NOT_EVALUATED — Stage-2 deferred, active
+market-shock breaker** this cycle; none are rejected-with-evidence or evaluated-and-cleared,
+since no full gate check was actually run. §22 completion check: 0 evaluated + 0 rejected + 9
+NOT_EVALUATED = 9 — **coverage_complete: true** (every allowlist name accounted for, even though
+none got a full Stage-2 dive). Options/LEAPS sourcing (§18 item 11/§19 item 8): deferred for the
+same reason — no candidate can trade today regardless of chain economics. Mode C: same
+market-shock block applies; 0 positions open, no new entries possible.
+
+**Outcome: no trades placed in either mode. One real exit (DELL gap stop-out) discovered and
+reported in full. Same-day 2-stop-out cooldown formally cleared; market-shock breaker newly
+active, blocking all new entries this cycle.**
+
+```json
+{
+  "cycle": "Mode B/C First Scan of Day",
+  "timestamp_utc": "2026-12-04T15:03:39Z",
+  "coverage_state": "EVALUATED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": ["market_shock_qqq_-2.35pct"],
+  "same_day_2_stop_out_cooldown_cleared_this_cycle": true,
+  "positions": {"mode_b_count": 0, "mode_c_count": 0},
+  "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {"universe_size": 85, "triaged": 85, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": [{"reason": "Stage-2 deferred this cycle - active market-shock breaker blocks every possible new entry regardless of outcome", "count": 85}], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "not pending, already resolved"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": [{"symbol": "ALL_9", "reason": "Stage-2 deferred, active market-shock breaker"}], "coverage_complete": true},
+  "calls_made_this_cycle": 2,
+  "tvremix_calls_used_today": 2,
+  "exits": [{"symbol": "DELL", "reason": "gap_rule_stop_out", "realized_pl": -98.17}],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
