@@ -98851,3 +98851,24 @@ Day (15:00 UTC) hasn't fired yet. No new entries possible; screen skipped.
   "git_push": "pending"
 }
 ```
+
+### 2026-12-04T14:07:55Z — Premarket Preparation Scan (READ-ONLY, trigger-fired, trig_01FRC5Yt8UVcGH8GxcAURYXX)
+
+**STEP 0:** §14 Status: LIVE/ACTIVE (context only — this trigger has no order authority to gate).
+
+**STEP 1 — SPY freshness check (call 1 of 10):** `get_ohlcv(AMEX:SPY, 5m, count=3)` — most recent
+bar `t=1796331300` → **2026-12-03T20:55:00Z**, ~17.2 hours old as of this cycle (2026-12-04T14:07:55Z).
+Well outside the ~15-20 minute freshness window the protocol requires. The tool's own notice states
+these intraday bars are "regular session only" — today (Friday 2026-12-04, no US market holiday)
+the regular session hasn't opened yet (opens 14:30 UTC / 6:30am PT), so this is the last bar from
+*yesterday's* regular close, not evidence of a holiday or a degraded connector specifically — but
+per this trigger's own literal freshness test, a stale SPY bar is logged as
+`DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE` regardless of which of those two causes applies, and no
+candidate is reported this cycle on the strength of unverified premarket data.
+
+**Outcome: coverage_state DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE — no candidates reported. Ending
+cycle well under the call cap (1 of 10 used).** `premarket_shortlist.md` not touched this cycle.
+
+```json
+{"cycle": "premarket_prep", "timestamp_utc": "2026-12-04T14:07:55Z", "read_only": true, "calls_made_this_cycle": 1, "coverage_state": "DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE", "candidates_found": 0, "watchlist_candidates": 0, "offwatchlist_research_only_candidates": 0, "git_push": "pending"}
+```
