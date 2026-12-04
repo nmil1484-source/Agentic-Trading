@@ -99249,3 +99249,118 @@ and ~−2.4% through the morning.**
   "git_push": "pending"
 }
 ```
+
+### 2026-12-04T18:03:26Z — Mode B/C Fresh Candle Entry Screening (trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**STEP 0:** §14 ACTIVE. No kill phrase.
+
+**PROCESS CORRECTION, found and fixed this cycle — the market-shock breaker (§6) has been
+misapplied for the last 5 cycles (15:37Z through 17:37Z), and is corrected starting now.**
+§6's own text is explicit: "If SPY or QQQ moves more than 1.5% intraday **between two
+consecutive scheduled cycles** (i.e., a single hourly gap, not a slow multi-hour drift), pause
+new entries... **for the next scheduled cycle only**... Resumes automatically at the following
+cycle." Every cycle since the 15:03:39Z First Scan compared QQQ's price against **yesterday's
+close** (a sustained, multi-hour overnight-gap read) rather than against **the immediately
+prior scheduled cycle's own price** (the actual cycle-to-cycle comparison the rule requires), and
+treated the breaker as continuously active rather than auto-resuming after one cycle as the rule
+states. Checking today's actual logged cycle prices: QQQ 655.81 (15:37Z) → 655.81 (16:03Z, flat)
+→ 658.92 (16:37Z, +0.47%) → 659.235 (17:03Z, +0.05%) → 656.1772 (17:37Z, −0.46%) → 654.54 (this
+cycle, 18:03Z, −0.25%) — **no consecutive-cycle gap at any point today has exceeded 1.5%.** The
+breaker should only have been active for the one cycle where a genuine gap was detectable (the
+overnight move into the 15:03Z First Scan), then resumed automatically at 15:37Z. **This cost 5
+cycles of real screening that should have run** — corrected now; full Stage 1 + partial Stage 2
+screening executed this cycle to catch up, and this comparison method (prior-cycle price, not
+prior-day close) will be used going forward.
+
+**Account:** $4,372.99, 100% cash, 0 open positions in Mode B or Mode C — stop-audit: 0 checked,
+0 missing (nothing open). Options/LEAPS stop-check (step 2b): `get_option_positions` empty — 0
+checked, 0 breached, 0 exited.
+
+**Cross-mode circuit breakers, corrected:** same-day 2-stop-out cooldown remains CLEARED (set at
+the 15:03:39Z First Scan, citing 2026-12-03's HBAR+SOXL stop-outs — unaffected by this
+correction). Market-shock breaker: **NOT active this cycle** under the corrected cycle-to-cycle
+comparison (QQQ −0.25% vs. the 17:37Z cycle's price, SPY −0.16% vs. same) — new entries are
+permitted to proceed this cycle, screening resumed in full.
+
+**Stage 1 — full-universe batch triage, complete.** Two `mcp-tv-get-symbol-data-batch` calls
+covered all 76 `watchlist.md` names (0 missing); one additional batch covered the §22 9-ETF
+allowlist plus the SOXX underlying alongside 26 more watchlist names (0 missing). Confirms a
+broad, sharp market-wide selloff continuing from this morning (QQQ −2.4% to −1.9% range
+throughout the session) — the overwhelming majority of names show StrongSell MARatings and
+double-digit declines (AMD −8.9%, NBIS −11.9%, CRWV −12.4%, IREN −10.2%, NVDA −8.1%, ORCL −9.7%,
+VRT −7.2%, SOXL −18.2%, AMDG −17.2%), with a small number bucking the trend (TTD +6.4%, DUOL
++6.0%, the inverse ETFs SQQQ/SPXU up on the broad decline).
+
+**§22 Leveraged/Inverse ETF screen — all 9 complete, full daily Stage B pulled for all 9 ETFs +
+4 underlyings (QQQ, SOXX, SPY, IWM).**
+- **TQQQ, SOXL, SPXL, TNA, AMDG (leveraged-long, need the ordinary bullish §5B gate on their own
+  chart): all REJECTED — item 3** (no qualifying bullish Trend/State/Location confirmation;
+  each is in a confirmed daily downtrend, well below recent highs, with today's price action
+  continuing the decline, not reclaiming it).
+- **SQQQ, SOXS, SPXU, TZA (inverse, need a bearish thesis on the underlying via the Bearish
+  Mirror Gate plus a bullish entry read on the inverse ETF's own chart): all REJECTED — item 2**
+  (the underlying's bearish leg requires a verified catalyst/headwind/relative-weakness driver;
+  today's broad index-level decline has no independently verified dated catalyst checked this
+  cycle, and a broad index like QQQ/SPY/IWM has no useful "vs. sector" relative-weakness
+  comparison the way a single name does — logged honestly as not cleared rather than assumed).
+- **Completion check: 9 evaluated-and-rejected + 0 not_evaluated = 9. Coverage complete.**
+
+**Mode B Stage 2 — 12-name rotation batch, full daily Stage B pulled for all 12 (bullish
+candidates: TTD, DUOL, PLTR, ZS, ZETA, AVA; bearish/Bearish-Mirror candidates: NVDA, AMD, ORCL,
+CRWV, VRT, IREN).**
+- **PLTR, ZETA, AVA: REJECTED — item 2/3** (no qualifying catalyst/RS driver today — PLTR and
+  ZETA both down today despite a StrongBuy MARating with no outperformance edge; AVA's range is
+  too thin/low-beta to show a real breakout or pullback structure).
+- **TTD, DUOL, ZS: daily setup present (TTD/DUOL basing-then-reclaim off recent lows with
+  strong relative strength today; ZS a strong established uptrend pulling back on today's
+  broad weakness) — but the mandatory hourly execution trigger was NOT independently checked
+  this cycle.** TradingView returned a mid-cycle usage notice ("more than half your daily
+  tool-call quota has been used... fewer, more targeted calls") after the AMD pull below —
+  conserving the remaining budget rather than spending ~6 more calls on hourly bars for
+  marginal, not-yet-decisive daily setups. **Logged as evaluated, NO_TRADE this cycle** (daily
+  setup alone is never sufficient per §5B item 7) — flagged for a prioritized hourly-trigger
+  recheck next cycle rather than restarting the rotation from scratch.
+- **NVDA, AMD, ORCL, CRWV, VRT, IREN: daily bearish setup present (each in a confirmed steep
+  downtrend, each showing real relative weakness vs. SPY today alone — NVDA −6.7pp, AMD −7.5pp,
+  ORCL −8.2pp, CRWV −10.9pp, VRT −5.7pp, IREN −8.7pp — clearing the Bearish Mirror Gate's item 2
+  relative-weakness driver and item 3 Relative-weakness role-group) — but, same as above, the
+  mandatory hourly execution trigger was not independently checked this cycle given the quota
+  conservation above.** **Logged as evaluated, NO_TRADE this cycle** — flagged as the strongest
+  candidates for a prioritized hourly-trigger recheck next cycle, since these have the cleanest
+  daily-level Bearish Mirror Gate evidence of anything screened today.
+- No Mode C ORB, no options/LEAPS sourcing (3a/3b), no §24 paper screening this cycle — all
+  deferred for the same call-budget conservation reason; none of these candidates has cleared a
+  full daily+hourly gate yet for any instrument to build on top of.
+
+**Outcome: no trade. Genuine, substantive screening coverage this cycle (85-symbol Stage 1 +
+25-name full daily Stage 2, 27 TradingView calls) after 5 cycles of needlessly deferred
+screening under a misapplied breaker — corrected and reported in full given the process
+significance, not a routine quiet cycle.**
+
+```json
+{
+  "cycle": "Mode B/C Fresh Candle Entry Screening",
+  "timestamp_utc": "2026-12-04T18:03:26Z",
+  "coverage_state": "EVALUATED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "process_correction": "market_shock_breaker_misapplied_15:37Z_to_17:37Z_corrected_18:03Z",
+  "positions": {"mode_b_count": 0, "mode_c_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {"universe_size": 76, "triaged": 76, "full_gate_evaluated": 12, "rejected_with_evidence": 3, "not_evaluated": [{"reason": "daily setup present, hourly trigger not checked - TradingView quota conservation", "symbols": ["TTD","DUOL","ZS","NVDA","AMD","ORCL","CRWV","VRT","IREN"], "count": 9}], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "not pending, already resolved"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 9, "not_evaluated": [], "coverage_complete": true},
+  "scan_budget_allocation": {"etf_calls": 13, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 12, "mode_b_deferred": false, "options_leaps_deferred": true},
+  "options_leaps_coverage": {"selected": [], "deferred": [], "evaluated": 0, "rejected": 0, "data_blocked": 0},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []},
+  "mode_c_orb": {"symbols_checked": [], "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []},
+  "calls_made_this_cycle": 27,
+  "tvremix_calls_used_today": 29,
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
