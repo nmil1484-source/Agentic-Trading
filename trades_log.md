@@ -101433,3 +101433,103 @@ the $251.36 (6%) cap — not a binding constraint on sizing this cycle.
   "git_push": "pending"
 }
 ```
+
+### 2026-12-06T17:37:32Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0:** §14 ACTIVE. No kill phrase. **Account:** $4,144.95 equity, Robinhood MCP fully
+reachable. **Circuit breakers:** same-day 2-stop-out cooldown — **1 stop-out today** (AAVE, this
+cycle, see below) — below the 2-stop-out threshold, cooldown not yet triggered; market-shock
+pause — inapplicable (Sunday). **Near-miss queue:** 3 entries (BTC, ETH, LINK) entering this
+cycle.
+
+**EXIT — AAVE stopped out since the last cycle.** The resting protective stop (order
+`6b158ff5-d129-485e-b02f-bcf9d657b6de`, placed last cycle at $82.59) triggered and filled at
+**2026-12-06T17:16:56.816Z** — roughly 40 minutes after entry, well before this cycle's own
+check, exactly as the mandatory-resting-stop mechanism is designed to work (no cycle
+intervention needed for the stop itself to fire).
+
+**TRADE CARD — CRYPTO — AAVE — EXIT (stop-out)**
+- Entry (last cycle, 2026-12-06T16:37:50Z): 11.24103 AAVE @ avg $85.29756642, cost $958.83.
+- Exit: `stop_loss` sell, full position (11.24103 AAVE), triggered at stop $82.59, filled @ avg
+  **$82.58438842** — order id `6b158ff5-d129-485e-b02f-bcf9d657b6de`, state `filled`, proceeds
+  **$928.33** (incl. $0 fee).
+- **Realized P&L: −$30.50** (−3.18% on cost) — matches the planned risk ($30.43) almost exactly;
+  normal stop-order slippage of $0.00562/unit between the $82.59 trigger and the $82.58438842
+  average fill. This is a correctly-executed outcome of the entry gate accepting a trade that
+  didn't work out, not a process failure — the resting stop did exactly what it was placed to do.
+- Account impact: equity $4,189.26 (last cycle) → $4,144.95 this cycle, consistent with this
+  realized loss plus ordinary mark-to-market movement on the still-open HBAR/XRP positions.
+- Circuit-breaker check: this is stop-out #1 today across all modes — the §6 same-day
+  2-stop-out cooldown requires 2; not triggered.
+
+**Position management — HBAR, XRP: no action needed.** HBAR mark $0.051338 (entry $0.05129233,
++1R at $0.05428) — still below breakeven. XRP mark $0.776890 (entry $0.774401802, +1R at
+$0.80980) — still below breakeven. Both stops verified resting (`6b155a7b...`, `6b1565ec...`,
+confirmed).
+
+**Data source:** TradingView still `EXHAUSTED`. 4H cache fresh (same bar, t=1796558400; next
+closes 20:00Z). 1H cache stale — fetched via Kraken (8 calls, all `status: OK`).
+
+**1H structure — fresh bar (t=1796572800, 16:00-17:00Z): still consolidating within the 4H
+breakout**, all 8 pairs' closes remain above their own rising EMA9 — the pullback-hold trigger
+continues to hold for every pair.
+
+**Near-miss queue reassessment + full 8-pair screen — price pulled back toward the unchanged 4H
+breakout stops this cycle, tightening R:R across the board (several pairs now carry a
+stop-distance inside 0.5×ATR, flagged and resolved — every flagged stop sits exactly at a
+confirmed swing-high-turned-support pivot, not an arbitrary tight placement). Every pair's R:R
+now clears comfortably; the entire cycle's outcome hinges on item 2 (RS vs BTC), and BTC itself
+led this leg of the move, leaving nothing with a genuine idiosyncratic edge over it:**
+
+| Pair | R:R this cycle | R:R last cycle | RS vs BTC | Verdict |
+|---|---|---|---|---|
+| BTC | 2.448:1 | 2.043:1 | N/A | Still a near-miss — item 2 only (structurally can't clear). Cycle 2. |
+| ETH | 3.254:1 | 2.270:1 | +1.93pp (noise) | Still a near-miss — item 2 only. Cycle 6. |
+| SOL | **2.035:1 (passes, new)** | 1.442:1 | +2.58pp (noise) | **Re-added — item 2 only** (re-qualifies after invalidation 2 cycles ago). |
+| XRP | 1.867:1 | 1.538:1 | -3.08pp (negative) | Rejected — item 2 only; existing position, no add. |
+| LINK | 4.298:1 | 2.420:1 | -3.86pp (negative) | Still a near-miss — item 2 only. Cycle 2. |
+| AAVE | 4.392:1 (just stopped out) | 2.444:1 (at fill) | +3.40pp (fell below the bar) | **Re-added — item 2 only**, ~1hr after this exact ticker's stop-out (flagged explicitly in the queue). |
+| AVAX | **1.954:1 (passes, new)** | 1.453:1 | -0.62pp (negative) | **Re-added — item 2 only** (re-qualifies after invalidation 2 cycles ago). |
+| HBAR | n/a (existing position) | — | — | No add — not yet at breakeven. |
+
+No pair clears item 2 this cycle — no new entry. Every pair's R:R now comfortably clears (1.87:1
+to 4.39:1); the sole universal blocker is relative strength, since BTC itself drove this leg of
+the rally.
+
+**Per-symbol coverage labels, this cycle:**
+- **Rejected with evidence (not queued):** XRP (item 2 — existing position, informational).
+- **Rejected with evidence, near-miss queue (single-item failures):** BTC (cycle 2), ETH (cycle
+  6), LINK (cycle 2) — carried forward; SOL, AVAX, AAVE — newly re-added.
+- **No action (existing position, add blocked):** HBAR.
+- Not evaluated: none — full 8-pair coverage this cycle.
+
+**Near-miss queue: 3 added/re-added (SOL, AVAX, AAVE), 0 removed, 3 still-near-miss (BTC, ETH,
+LINK), 0 invalidated, 0 ineligible, 0 expired.**
+
+**Stop-audit:** 2 checked (HBAR, XRP), 0 missing, 0 placed — both unchanged, confirmed resting.
+AAVE's stop is no longer open (filled as the protective exit itself — correctly closed, not an
+audit failure). **Portfolio heat cap:** $67.05 used (1.62% of $4,144.95 equity, HBAR+XRP only —
+AAVE's risk dropped off on closing), well under the $248.70 (6%) cap.
+
+```json
+{
+  "cycle": "Autonomous Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-06T17:37:32Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "TRADE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 2},
+  "stop_audit": {"checked": 2, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 7, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 3, "cleared": 0, "still_near_miss": 3, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 3},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 8,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [{"symbol": "AAVE", "mode": "crypto", "qty": "11.24103", "price": "82.58438842", "reason": "stop_loss", "realized_pl": -30.50}],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
