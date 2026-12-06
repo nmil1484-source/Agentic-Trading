@@ -100435,3 +100435,87 @@ queue:** 0 changes.
   "git_push": "pending"
 }
 ```
+
+### 2026-12-06T04:37:29Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0:** §14 ACTIVE. No kill phrase. **Account:** 0 open crypto positions, $4,172.99 equity
+(100% cash), Robinhood MCP fully reachable. **Circuit breakers:** inapplicable (nothing open/
+closed today; equities closed). **Portfolio heat:** $0, full headroom. **Near-miss queue:**
+empty, nothing to reassess.
+
+**Data source: TradingView confirmed EXHAUSTED for today** (`should_attempt_tradingview` →
+False, per the prior cycle's quota error) — skipped TradingView entirely, went straight to the
+Kraken fallback path for all 8 pairs/both timeframes, per protocol. All 8 pairs' cache was stale
+(last refreshed pre-exhaustion), so all 16 pair/timeframe combinations hit Kraken directly — **0
+TradingView calls, 16 Kraken calls, all `status: OK`.** Every result passed the freshness check
+(`t >= now_epoch - 2×interval_seconds`) — a full data recovery this cycle under the updated
+DATA_BLOCKED definition (Kraken alone covering every pair cleanly is not a failed cycle).
+
+**A new 4H candle has closed this cycle** (t=1796515200, the 00:00–04:00Z bar) — the first fresh
+4H bar in four consecutive cycles. Full re-computation, all 8 pairs:
+
+| Pair | 4H EMA9 vs EMA20 | 4H RSI14 | 4H MACD hist | 4H close vs. prior swing high | 1H close vs. prior 1H swing high |
+|---|---|---|---|---|---|
+| BTC | 44980<48570 (bearish) | 28.39 | -440.46 | below (45362.7) | **above** (43968.6) |
+| ETH | 1391.2<1468.4 (bearish) | 34.07 | -15.46 | below (1421.85) | **above** (1372.47) |
+| SOL | 58.45<61.88 (bearish) | 35.51 | -0.461 | **above** (58.05) | below (59.71) |
+| XRP | 0.7501<0.7950 (bearish) | 28.23 | -0.00393 | below (0.76263) | below (0.74823) |
+| LINK | 7.514<7.930 (bearish) | 31.94 | -0.0728 | below (7.63988) | **above** (7.41946) |
+| AAVE | 78.36<82.99 (bearish) | 33.92 | -0.822 | below (78.35) | below (78.2) |
+| HBAR | 0.04766<0.04805 (bearish) | 50.94 | +0.000469 | below (0.0537) | below (0.05525) |
+| AVAX | 5.481<5.746 (bearish) | 34.15 | -0.0405 | below (5.526) | **above** (5.463) |
+
+**SOL — closest candidate this cycle, checked in full, correctly rejected (not a near-miss).**
+SOL's fresh 4H bar genuinely closed above its prior confirmed 4H swing high ($59.13 vs $58.05 —
+Location/breakout confirmed) with a real, checkable RS edge vs. BTC this bar (+4.56% vs. BTC's
++2.48% = +2.08pp) — on its own this would clear item 3's 1-of-6 confirmation floor and the
+catalyst/RS-driver requirement. **But it does not qualify as a near-miss**, because more than
+one item genuinely blocks it: (1) the 1H execution trigger fails (fresh 1H close $59.13 still
+below the prior 1H swing high $59.71 — no reclaim yet), **and independently** (2) the only
+structurally valid stop available (below the prior confirmed 4H swing low, $52.99) sits 10.38% of
+entry away — `validate_stop_distance()` confirms this **exceeds** the current 2.5×ATR(1h) ceiling
+($3.34, i.e. ~5.66% of entry) outright, so even a cleared 1H trigger would still fail the
+stop-distance check. (3) Volume on the breakout bar (273,492) is also below the §13.H 3-bar
+baseline (307,073) — no Volume role-group confirmation either. Logged as an ordinary rejection
+with full evidence, not queued — a single genuinely-blocking item would warrant a near-miss entry;
+this has at least two independent ones.
+
+**HBAR — the breakout has now visibly faded on the 4H chart too**, not just the 1H (consistent
+with the 01:37Z/02:37Z cycles' read). The new 4H bar closed $0.04973, giving back below the
+breakout bar's own high ($0.0537) — Location no longer confirms on 4H either. Momentum still
+clears (RSI 50.94, MACD hist positive) but that alone isn't enough with Location and Trend/State
+both failing and the 1H still unreclaimed. Rejected, not re-queued.
+
+**BTC/ETH/LINK/AVAX**: fresh 1H reclaim continues to firm (all four now closing above their
+immediate prior 1H swing high), but 4H Trend/State and Momentum remain solidly bearish on all
+four (RSI14 28-34, MACD hist meaningfully negative) and none has a 4H Location/breakout
+confirmation either — no qualifying 4H setup behind the 1H move. Rejected with evidence.
+
+**XRP/AAVE**: no confirmation on either timeframe this cycle. Rejected with evidence.
+
+**All 8 pairs: rejected with evidence, §21 item 3.** No order placed. **Stop-audit:** 0 checked,
+0 missing. **Portfolio heat cap:** $0, not invoked. **Near-miss queue:** 0 changes (SOL
+considered and correctly not added, per the multi-item-block reasoning above).
+
+```json
+{
+  "cycle": "Autonomous Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-06T04:37:29Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 16,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
