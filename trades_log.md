@@ -100668,3 +100668,63 @@ near-miss.
   "git_push": "pending"
 }
 ```
+
+### 2026-12-06T08:37:34Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0:** §14 ACTIVE. No kill phrase. **Account:** 0 open crypto positions, $4,172.99 equity
+(100% cash), Robinhood MCP fully reachable. **Circuit breakers:** inapplicable. **Portfolio
+heat:** $0. **Near-miss queue:** empty.
+
+**Data source:** TradingView still `EXHAUSTED` — skipped entirely. Both 4H and 1H cache were
+stale this cycle for all 8 pairs (4H candle just rolled over) — fetched via Kraken (`status: OK`
+all 16). **0 TradingView calls, 16 Kraken calls this cycle.**
+
+**A new 4H candle has closed** (t=1796529600, the 04:00–08:00Z bar — the first fresh 4H bar since
+the 04:37Z cycle). Key change: **SOL's 4H Location/breakout confirmation, which had persisted for
+two consecutive cycles, has now faded.** The new bar closed $59.22 — below the freshly
+recalculated prior 4H swing high ($59.73, itself the prior bar's own high) — `current_above_
+prior_swing_high: False`. SOL's RSI14(4H) also weakened further (29.35, down from 35.51).
+Combined with the already-identified stop-distance problem from the 05:37Z cycle, SOL no longer
+has any standing confirmation on the 4H chart at all.
+
+**Full 4H re-screen, all 8 pairs:** BTC/ETH/SOL/XRP/LINK/AAVE/AVAX all show EMA9<EMA20 (bearish
+Trend/State) and RSI14 21-29 (well under 45, Momentum fails) — BTC's RSI14(4H) in particular
+dropped to 21.17, the most oversold read of this entire session. None show a confirmed Location/
+breakout. HBAR remains the lone pair with any 4H confirmation: RSI14 46.75 (just over the 45
+Momentum threshold) and MACD hist +0.000477 — but EMA9 (0.047819) is still (barely) below EMA20
+(0.048085), and Location fails (close $0.04846 well below the $0.05525 prior swing high, the
+breakout's fade continuing).
+
+**1H structure — fresh bar (t=1796540400, 07:00–08:00Z):** no pair shows a confirming 1H trigger.
+RSI14(1H) has cooled substantially from the earlier bounce's overbought extremes into a 45-65
+range across the board — the bounce is fully unwound at this point.
+
+**All 8 pairs: rejected with evidence, §21 item 3.** No order placed. No near-miss additions —
+SOL's one remaining confirmation just faded rather than strengthening into a cleaner single-item
+case.
+
+**Stop-audit:** 0 checked, 0 missing. **Portfolio heat cap:** $0, not invoked. **Near-miss
+queue:** 0 changes.
+
+```json
+{
+  "cycle": "Autonomous Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-06T08:37:34Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 16,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
