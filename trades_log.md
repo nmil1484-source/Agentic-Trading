@@ -101657,3 +101657,144 @@ cap was the binding constraint on this trade's size instead.
   "git_push": "pending"
 }
 ```
+
+---
+
+## 2026-12-06T19:37:43Z — AUTONOMOUS (trigger-fired: Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0 — Gate check.** §14 confirmed "Mode B AUTONOMOUS_EXECUTE Authority — ACTIVE as of
+2026-08-14" (CLAUDE.md line 3718). No `STOP AUTONOMOUS EXECUTION`/`PAUSE AUTONOMOUS TRADING`
+phrase found in recent history. Proceeding under standing autonomous authority (§21).
+
+**Account state.** `get_portfolio`: equity $4,111.19319387781, crypto_value
+$1,303.11319387781, cash $2,808.08.
+
+**Resting-stop audit.** `get_crypto_orders(state_group=open)` returned only two open stop
+orders: XRP (`6b1565ec-d8c3-4997-9076-e5def0e15374`, stop $0.739, confirmed) and HBAR
+(`6b155a7b-6073-4acf-a23a-273d61221cfd`, stop $0.0483, confirmed). **AAVE's stop was absent** —
+investigated immediately rather than assumed missing-in-error.
+
+### EXIT — AAVE second same-day stop-out (full Trade Card, §21 item 9)
+
+- **STRATEGY:** SWING_TRADING (Mode — crypto, §21) | **Tag:** `CRYPTO`
+- **Pair:** AAVE-USD, spot long
+- **Stop order:** `6b15ac00-3918-4367-9f1f-1a82363ba68a` (placed 18:37:42Z at $82.40, confirmed
+  resting at the time)
+- **Triggered/filled:** 2026-12-06T13:45:33.829-05:00 = **2026-12-06T18:45:33.829Z**, avg fill
+  $82.38062602, 14.76135 units
+- **Entry (this re-entry leg):** avg $84.17859334, 14.76135 units, notional
+  $1,242.589678799409 (18:37:42Z)
+- **Exit notional:** $1,216.049253900327
+- **Realized P&L:** **-$26.54** (close to the planned risk of ~$26.26 at this position's sizing
+  — ordinary slippage, not a methodology failure)
+- **Confirmed via:** `get_crypto_orders(order_id=...)` directly (order absent from the
+  `state_group=open` listing was the first signal), cross-checked against `get_crypto_positions`
+  — AAVE confirmed fully closed; only HBAR and XRP remain open positions.
+- **Context:** this was the re-entry placed ~1h20m after this same ticker's first same-day
+  stop-out (16:37:50Z entry → 17:16:56.816Z stop-out, -$30.50), itself flagged explicitly at the
+  time as proceeding under §21's lack of a same-day-after-a-loss restriction. The re-entry's
+  thesis (RS vs BTC recovering above the real-driver bar) held for only ~8 minutes before price
+  reversed back through the $82.40 stop — a short, sharp round-trip, not a slow bleed.
+- **Combined AAVE result today:** two round-trips, **-$30.50** and **-$26.54** = **-$57.04**
+  combined realized loss on this one pair today.
+
+### §6 CIRCUIT BREAKER — same-day 2-stop-out cooldown now ACTIVE
+
+This is the account's **second stop-out of the calendar day, across Mode B/C/crypto combined**
+(both this cycle's and the prior cycle's exits were AAVE, but the rule is cross-mode and
+cross-ticker by its own text). Per CLAUDE.md §6: *"After two stop-outs across Mode B/C/§21
+combined within one calendar day, no new entries in any mode for the remainder of that day...
+lifts automatically at the next day's first-scan cycle with no manual phrase needed."*
+
+**Declared ACTIVE as of this cycle.** Existing protective stops (XRP, HBAR) remain fully active
+— this breaker only suspends new entries, not exit management. It **lifts only when the "Mode
+B/C First Scan of Day" trigger (`trig_01RN6ZbtgxKpoDApzmGswWAs`) next fires and explicitly clears
+it** — today is Sunday 2026-12-06, so that trigger will not fire until Monday; **the breaker does
+NOT lift automatically at UTC midnight**. Every subsequent crypto cycle today must check for and
+honor this breaker before considering any new entry, regardless of what the screen finds.
+
+**No new entry is possible this cycle as a direct consequence** — the queue reassessment below
+is informational only.
+
+### Position management — existing holdings (HBAR, XRP)
+
+- **HBAR:** mark $0.051446105 (quote ~19:39Z) — still below +1R ($0.05428); no breakeven move
+  due. Stop $0.0483 confirmed resting.
+- **XRP:** mark $0.767555325 (quote ~19:39Z) — still below +1R ($0.80980); no breakeven move
+  due. Stop $0.739 confirmed resting.
+
+### Data sourcing
+
+TradingView remained `EXHAUSTED` (`should_attempt_tradingview()` → False, unchanged all
+session). Routed to Kraken fallback: fetched fresh 1H bars for all 8 allowlisted pairs (8 calls,
+all `status: OK`), latest completed bar t=1796580000 (18:00:00Z). 4H cache remains the same bar
+used since 16:37:50Z (next 4H bar closes 20:00Z). 0 TradingView calls this cycle.
+
+### Near-miss queue reassessment (informational only — entry blocked by the active breaker above)
+
+Fresh 1H pullback-hold check (`close > EMA9`) on the new bar: **all 8 pairs still show
+`close>EMA9=True`** — the 1H trigger condition continues to hold broadly. Fresh quotes pulled
+for the five queued pairs (BTC, ETH, SOL, LINK, AVAX); RS vs BTC recomputed against today's
+`open_price` basis (BTC +4.66% since today's open as of ~19:39Z):
+
+| Symbol | RS vs BTC (today) | Item 2 read | Other items |
+|---|---|---|---|
+| BTC | n/a (benchmark) | n/a | unchanged, still queued |
+| ETH | ≈ -1.2pp | fails (negative) | items 1/3/4/5/6/7 all still clear |
+| SOL | ≈ +0.6pp | fails (noise band) | items 1/3/4/5/6/7 all still clear |
+| LINK | ≈ -2.8pp | fails (negative) | items 1/3/4/5/6/7 all still clear |
+| AVAX | ≈ +0.2pp | fails (noise band) | items 1/3/4/5/6/7 all still clear |
+
+None crossed the ~4-5pp real-driver bar this cycle. Even if one had, **no entry would be placed
+this cycle** — the §6 breaker above is the controlling constraint regardless of gate outcome.
+`near_miss_queue.md` updated: all five rows refreshed with current distances/timestamps and an
+explicit note that entry is blocked this cycle by the active breaker; cycle counts incremented.
+
+### Coverage (§5B/§20/§21 Screening Coverage Methodology)
+
+- **Universe:** 8/8 allowlisted pairs triaged this cycle (Stage 1, full coverage).
+- **Full-gate evaluated:** 5 (BTC, ETH, SOL, LINK, AVAX — the queued near-misses, reassessed
+  against fresh data). HBAR and XRP are existing positions, not re-screened as new candidates
+  this cycle (per standard practice — managed under position-management section above instead).
+- **Rejected with evidence:** 5 (all five fail item 2 — catalyst/RS driver — on fresh data;
+  `reused_from_prior_cycle: false` for all five, genuine fresh reassessment this cycle).
+- **Not evaluated:** 0.
+- **Tool failures:** 0.
+
+### Stop-audit
+
+Checked at cycle start: XRP and HBAR both confirmed resting and correct. AAVE's stop was
+confirmed as already-triggered-and-filled (not missing-in-error) — no corrective action needed
+beyond logging the exit above. `missing_found: 0` (AAVE's absence from the open-orders list was
+explained by a genuine fill, not a dropped/rejected stop).
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-06T19:37:43Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": ["same_day_2_stop_out_cooldown"],
+  "coverage_state": "TRADE",
+  "positions": {"crypto_count": 2},
+  "stop_audit": {"checked": 2, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 5,
+    "rejected_with_evidence": 5,
+    "not_evaluated": 0,
+    "tool_failures": 0,
+    "tvremix_calls_used_today": 0
+  },
+  "near_miss_queue": {"reassessed": 5, "cleared": 0, "still_near_miss": 5, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": null,
+  "calls_made_this_cycle": {"tradingview": 0, "kraken": 8},
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "exhausted",
+  "exits": [{"symbol": "AAVE", "reason": "stop_loss_triggered", "realized_pl": -26.54}],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
