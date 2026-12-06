@@ -287,8 +287,36 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 | Symbol | Instrument | Failed item (exact) | Other items' status | Data timestamp used | Added | Cycles checked | Expires (10 days) |
 |---|---|---|---|---|---|---|---|
-| SOL | spot long | **Item 2 (catalyst/RS) only, still — RS vs BTC +1.80pp (SOL +17.88% vs BTC +16.09%)**, still within the noise band. | Item 1 ✓; Item 3 (role-groups: Location/breakout ✓ (unchanged), Momentum ✓ — 2 of 5) ✓; Item 4 (stop $59.73 unchanged, entry ask $62.46697, distance 4.38% of entry; target $66.481 unchanged, **R:R 1.660:1**) ✓; Item 5/6 ✓; Item 7 (1H fresh bar t=1796565600: close above EMA9 ($61.04 vs its own EMA9), pullback holding) ✓ | 4H bar t=1796544000 (unchanged, next closes 16:00Z); 1H bar t=1796565600; live ask $62.46697 (2026-12-06T15:38Z) | 2026-12-06T12:37:48Z (Crypto 24/7 Scan) | 4 | 2026-12-16 |
-| ETH | spot long | **Item 2 (catalyst/RS) only, still — RS vs BTC +1.26pp (ETH +17.35% vs BTC +16.09%)**, still within the noise band. | Item 1 ✓; Item 3 (role-groups: Momentum ✓ — 1 of 5) ✓; Item 4 (stop $1,386.75 unchanged, entry ask $1,455.15025, distance 4.70% of entry; target $1,549.46 unchanged, **R:R 1.595:1**) ✓; Item 5/6 ✓; Item 7 (1H fresh bar t=1796565600: close above EMA9, pullback holding) ✓ | 4H bar t=1796544000; 1H bar t=1796565600; live ask $1,455.15025 (2026-12-06T15:38Z) | 2026-12-06T12:37:48Z (Crypto 24/7 Scan) | 4 | 2026-12-16 |
+| ETH | spot long | **Item 2 (catalyst/RS) only, still — RS vs BTC +2.30pp (ETH +18.49% vs BTC +16.19%)**, still within the noise band. Stop/target now reset to the fresh 12:00-16:00Z 4H bar's own structure (prior bar's structure is superseded); R:R improved to **2.270:1** on the new, tighter breakout-level stop ($1,421.58, just below the newly broken level). | Item 1 ✓; Item 3 (role-groups: Location/breakout ✓ (new — close $1,435.08 > prior 4H swing high $1,421.58), Volume 1.20x baseline ✓ — 2 of 5, up from 1) ✓; Item 4 (stop $1,421.58, entry ask $1,469.33986, distance 3.25% of entry; target $1,577.98, **R:R 2.270:1**) ✓; Item 5/6 ✓; Item 7 (1H fresh bar t=1796569200: close above EMA9, pullback holding — no fresh 1H high this bar) ✓ | 4H bar t=1796558400 (fresh, 12:00-16:00Z just closed); 1H bar t=1796569200; live ask $1,469.33986 (2026-12-06T16:39Z) | 2026-12-06T12:37:48Z (Crypto 24/7 Scan) | 5 | 2026-12-16 |
+| BTC | spot long | **Item 2 (catalyst/RS) only — newly queued this cycle, first time BTC has ever been a single-item near-miss.** No relative-strength comparison is possible against BTC for BTC itself, and no catalyst has been checked (TradingView news exhausted) — item 2 structurally cannot clear for this pair without a real catalyst. Every other item now clears for the first time, on the fresh 12:00-16:00Z 4H breakout bar. | Item 1 ✓; Item 3 (role-groups: Location/breakout ✓ (close $46,376.2 > prior 4H swing high $45,345.6), Volume 2.02x baseline ✓ — 2 of 5, previously 0) ✓; Item 4 (stop $45,345.6, entry ask $47,293.20690144, distance 4.12% of entry; target $51,271.4, **R:R 2.043:1**) ✓; Item 5/6 ✓; Item 7 (1H fresh bar t=1796569200: close above EMA9, pullback holding) ✓ | 4H bar t=1796558400 (fresh, 12:00-16:00Z just closed); 1H bar t=1796569200; live ask $47,293.20690144 (2026-12-06T16:39Z) | 2026-12-06T16:37:50Z (Crypto 24/7 Scan) | 1 | 2026-12-16 |
+| LINK | spot long | **Item 2 (catalyst/RS) only — re-added after invalidation one cycle ago.** RS vs BTC remains negative (-3.03pp, essentially unchanged from -3.76pp), still the item blocking. But R:R recovered strongly on the fresh, much closer breakout-level stop ($7.49694 vs the old, stale $7.32373): 1.419:1 (fails, last cycle) → **2.420:1**. | Item 1 ✓; Item 3 (role-groups: Location/breakout ✓ (new — close $7.61893 > prior 4H swing high $7.49694), Volume 4.68x baseline ✓ — 2 of 5) ✓; Item 4 (stop $7.49694, entry ask $7.75156995, distance 3.28% of entry; target $8.113, **R:R 2.420:1**) ✓; Item 5/6 ✓; Item 7 (1H fresh bar t=1796569200: close above EMA9, pullback holding) ✓ | 4H bar t=1796558400 (fresh, 12:00-16:00Z just closed); 1H bar t=1796569200; live ask $7.75156995 (2026-12-06T16:39Z) | 2026-12-06T16:37:50Z (Crypto 24/7 Scan) | 1 | 2026-12-16 |
+
+**AAVE — never re-queued, CLEARED INTO A REAL TRADE this cycle (2026-12-06T16:37:50Z).** On
+the fresh 12:00-16:00Z 4H bar (a broad breakout across nearly the entire allowlist), AAVE's
+stop reset to the newly-broken level ($82.59, much closer to live price than the stale $79.17
+used the last 3 cycles) — R:R recovered to **2.367:1**. RS vs BTC +4.43pp, above the real-driver
+bar — item 2 clears too. Every item now passes: item 1 ✓, item 2 (+4.43pp) ✓, item 3
+(Location/breakout + Volume, 2.05x baseline — 2 of 5) ✓, item 4 (stop $82.59, R:R 2.367:1,
+distance 3.27% clean) ✓, item 5/6 ✓, item 7 (1H pullback holding EMA9) ✓. Bought 11.24103 AAVE
+@ avg $85.29756642 ($958.84), stop placed and confirmed resting at $82.59. See `trades_log.md`'s
+2026-12-06T16:37:50Z entry for the full Trade Card.
+
+**Removed 2026-12-06T16:37:50Z — SOL, reassessed and invalidated.** The fresh 12:00-16:00Z 4H
+bar reset SOL's stop to the newly-broken level ($60.26, closer than the stale $59.73) — but R:R
+still fell below the floor: 1.660:1 → **1.442:1** (entry ask $63.44352314, distance 5.02% of
+entry). RS vs BTC +3.54pp, still below the ~4pp real-driver bar — item 2 fails too. Two items
+now fail simultaneously (item 2 and item 4), where previously only item 2 did. Removed as
+invalidated.
+
+**XRP — existing position, re-screened as if fresh (informational only, no add).** On the new
+4H bar, R:R barely clears (1.538:1, stop reset to $0.75499), but RS vs BTC is now negative
+(-2.96pp) — item 2 fails. Consistent with not adding to the existing position (not yet at
+breakeven either). Not queued — this ticker already has a real position; the near-miss queue
+tracks unentered candidates only.
+
+**AVAX — rechecked, still an ordinary reject, not queued.** R:R 1.453:1 (fails) and RS -0.02pp
+(essentially flat/negative) — two failures, same as last cycle's invalidation. Remains out of
+the queue.
 
 **Removed 2026-12-06T15:37:48Z — AAVE, reassessed and invalidated after 3 consecutive
 single-item cycles.** Price extended further (live ask $84.64665, up from $84.23804 last cycle)

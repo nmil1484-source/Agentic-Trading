@@ -101310,3 +101310,126 @@ not a binding constraint this cycle (no new entry attempted).
   "git_push": "pending"
 }
 ```
+
+### 2026-12-06T16:37:50Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0:** §14 ACTIVE. No kill phrase. **Account:** 2 open crypto positions (HBAR, XRP) before
+this cycle's new entry, $4,189.26 equity, Robinhood MCP fully reachable. **Circuit breakers:**
+inapplicable (0 stop-outs today; Sunday). **Near-miss queue:** 2 entries (ETH, SOL) entering
+this cycle.
+
+**Position management — HBAR, XRP: no action needed.** HBAR mark $0.051934 (entry $0.05129233,
++1R at $0.05428) — still below breakeven. XRP mark $0.783977 (entry $0.774401802, +1R at
+$0.80980) — still below breakeven. Both stops verified resting (`6b155a7b...`, `6b1565ec...`,
+confirmed).
+
+**Data source:** TradingView still `EXHAUSTED`. **This cycle both the 4H and 1H caches were
+stale** (the 08:00-12:00Z 4H bar finally closed, rolling to the fresh 12:00-16:00Z bar) —
+fetched fresh via Kraken for all 8 pairs × both timeframes. **0 TradingView calls, 16 Kraken
+calls this cycle.**
+
+**4H structure — the fresh bar (t=1796558400, 12:00-16:00Z) shows a broad, strongly-confirmed
+breakout across nearly the entire allowlist:**
+
+| Pair | Trend | Location | Volume (vs §13.H baseline) | Momentum | Role-groups |
+|---|---|---|---|---|---|
+| BTC | fail | **confirmed — close $46,376.2 > prior high $45,345.6** | **2.02x, confirmed** | RSI 36.5 fail | **2 of 5** |
+| ETH | fail | **confirmed** ($1,435.08 > $1,421.58) | **1.20x, confirmed** | RSI 38.8 fail | **2 of 5** |
+| SOL | fail | **confirmed** ($61.69 > $60.26) | **1.70x, confirmed** | RSI 39.0 fail | **2 of 5** |
+| XRP | fail | **confirmed** ($0.77759 > $0.75499) | **2.34x, confirmed** | RSI 39.6 fail | **2 of 5** |
+| LINK | fail | **confirmed** ($7.61893 > $7.49694) | **4.68x, confirmed** | RSI 34.0 fail | **2 of 5** |
+| AAVE | fail | **confirmed** ($83.76 > $82.59) | **2.05x, confirmed** | RSI 42.2 fail | **2 of 5** |
+| AVAX | fail | **confirmed** ($5.696 > $5.541) | **2.06x, confirmed** | RSI 40.6 fail | **2 of 5** |
+| HBAR | **confirmed (bullish align)** | fail (no breakout) | 1.18x, fail | **RSI 55.3 > 45, confirmed** | **2 of 5** |
+
+Every pair clears item 3's ≥1-of-5 floor comfortably on this bar — 7 of 8 via a genuine
+Location+Volume breakout, HBAR via Trend+Momentum. **1H structure (fresh bar t=1796569200,
+15:00-16:00Z): no pair made a fresh 1H high this bar**, but all 8 still close above their own
+rising EMA9 — the item 7 trigger holds via the pullback-hold method for the 7 breakout pairs.
+
+**Full 8-pair screen + near-miss queue reassessment — stops reset to the fresh 4H bar's own
+structure for every pair (superseding the stale 08:00-12:00Z levels used the last 3 cycles):**
+
+| Pair | R:R this cycle | RS vs BTC | Verdict |
+|---|---|---|---|
+| BTC | 2.043:1 (passes, first time) | N/A (benchmark) | **New single-item near-miss — item 2 only.** Added to queue, first time ever. |
+| ETH | 2.270:1 (improved) | +2.30pp (noise) | Still a near-miss — item 2 only. Cycle 5. |
+| SOL | 1.442:1 (fails, new) | +3.54pp (below bar) | **Invalidated — item 4 now also fails.** Removed. |
+| XRP | 1.538:1 (barely passes) | -2.96pp (negative) | Rejected — item 2 only; existing position, no add (not at breakeven either). |
+| LINK | 2.420:1 (recovered strongly) | -3.03pp (negative) | **Re-added — item 2 only** (re-qualifies after last cycle's invalidation). |
+| AAVE | **2.367:1 (passes)** | **+4.43pp (passes)** | **CLEARS IN FULL — real trade placed.** |
+| AVAX | 1.453:1 (fails) | -0.02pp (negative) | Still rejected — two failures, not queued. |
+| HBAR | n/a (existing position) | — | No add — not yet at breakeven. |
+
+**TRADE CARD — CRYPTO — AAVE — REAL FILL**
+- STRATEGY: Crypto (§21), autonomous, scheduled-trigger authority (Universal Safety Kernel item
+  12: verified scheduled firing of trig_01UUXAtYHjn7nBgzkdvZU4Rv).
+- Instrument: AAVE-USD, spot long.
+- Catalyst/RS: RS vs BTC +4.43pp over the 40h bounce window (AAVE +20.62% off its own low vs.
+  BTC +16.19% off its own low) — above the real-driver threshold this file has applied all
+  session. No dated news catalyst checked (TradingView news exhausted).
+- Confirmation role-groups: Location/breakout (4H close $83.76 > prior swing high $82.59) +
+  Volume (2.05x the §13.H 3-bar baseline) — 2 of 5, clears the floor.
+- 4H setup: breakout, per `swing_points()` on the fresh 12:00-16:00Z bar. 1H execution trigger:
+  close above the rising EMA9 (pullback-hold method — no fresh 1H high this bar).
+- Order: market buy, quantity 11.24103 AAVE. **Filled** — order id
+  `6b158fe7-ec96-435c-8e63-7ba22fb7a414`, avg fill price **$85.29756642**, total notional
+  **$958.84** (incl. $0 fee).
+- Planned entry used for sizing: live ask $85.38506577 at preview time (minor favorable
+  slippage on the actual fill).
+- Protective stop: `stop_loss` sell, quantity 11.24103, stop price **$82.59** (the broken 4H
+  level, already a round 2-decimal increment, no rounding needed). **Placed and verified
+  resting** — order id `6b158ff5-d129-485e-b02f-bcf9d657b6de`, `state: confirmed`,
+  `state_group: open`, `time_in_force: gtc`.
+- Risk at actual fill: $85.29756642 − $82.59 = $2.70756642/unit × 11.24103 = **$30.43** = 0.727%
+  of equity (slightly under the 0.75% throttled target due to favorable fill slippage).
+- R:R recomputed at actual fill: target $85.29756642 + 1.5×$4.4107142857142865 = $91.91364,
+  reward $6.61607, risk $2.70757 → **R:R 2.444:1** — comfortably clears the 1.5:1 floor.
+- Position value: $958.84 = 22.90% of equity — under the 30%-of-equity per-position cap
+  ($1,256.78).
+- Portfolio heat after this trade: $33.57 (HBAR) + $33.48 (XRP) + $30.43 (AAVE) = **$97.48 =
+  2.33% of equity** — well under the 6% cross-mode cap ($251.36).
+- Position count after this trade: **3 of 4** (max concurrent crypto positions).
+- No averaging down — fresh entry, no existing AAVE position (the prior AAVE holding this
+  session was never entered; every earlier evaluation this session was a near-miss or
+  invalidation, never a fill).
+
+**Per-symbol coverage labels, this cycle:**
+- **Evaluated (cleared):** AAVE.
+- **Rejected with evidence (not queued):** XRP (item 2 — existing position, informational),
+  AVAX (items 2 & 4 — two failures).
+- **Rejected with evidence, near-miss queue (single-item failures):** BTC (item 2, new), ETH
+  (item 2, cycle 5), LINK (item 2, re-added).
+- **Rejected with evidence, removed from queue (invalidated):** SOL (items 2 & 4).
+- **No action (existing position, add blocked):** HBAR.
+- Not evaluated: none — full 8-pair coverage this cycle.
+
+**Near-miss queue: 2 added (BTC, LINK), 1 removed (SOL, invalidated), 1 still-near-miss (ETH),
+0 ineligible, 0 expired.**
+
+**Stop-audit:** 3 checked (HBAR, XRP existing + AAVE new), 0 missing, 1 placed (AAVE) + 2
+verified unchanged. **Portfolio heat cap:** $97.48 used (2.33% of $4,189.26 equity), well under
+the $251.36 (6%) cap — not a binding constraint on sizing this cycle.
+
+```json
+{
+  "cycle": "Autonomous Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-06T16:37:50Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "TRADE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 3},
+  "stop_audit": {"checked": 3, "missing_found": 0, "placed": 1},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 7, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 2, "cleared": 0, "still_near_miss": 1, "invalidated": 1, "ineligible": 0, "expired": 0, "added": 2},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 16,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [{"symbol": "AAVE", "mode": "crypto", "qty": "11.24103", "price": "85.29756642"}],
+  "orders_placed": 2,
+  "git_push": "pending"
+}
+```
