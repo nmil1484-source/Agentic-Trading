@@ -100519,3 +100519,59 @@ considered and correctly not added, per the multi-item-block reasoning above).
   "git_push": "pending"
 }
 ```
+
+### 2026-12-06T05:37:16Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0:** §14 ACTIVE. No kill phrase. **Account:** 0 open crypto positions, $4,172.99 equity
+(100% cash), Robinhood MCP fully reachable. **Circuit breakers:** inapplicable. **Portfolio
+heat:** $0. **Near-miss queue:** empty.
+
+**Data source:** TradingView still `EXHAUSTED` for today (confirmed via `should_attempt_tradingview`
+→ False) — skipped entirely. 4H candle cache was still fresh for all 8 pairs (same forming bar as
+last cycle, cache age <2×14400s) — no network call needed there. 1H cache was stale for all 8 —
+fetched fresh via Kraken (`status: OK` all 8). **0 TradingView calls, 8 Kraken calls this cycle.**
+
+**4H structure: unchanged** (still the same forming bar, t=1796515200 — doesn't close until
+08:00Z). Same picture as last cycle: BTC/ETH/XRP/LINK/AAVE/AVAX bearish Trend/State+Momentum, no
+Location confirm; SOL still shows a confirmed 4H Location/breakout (close $59.13 above prior
+swing high $58.05) but Momentum still fails and the stop-distance problem identified last cycle
+is unchanged; HBAR Momentum-only (Location faded last cycle, unchanged).
+
+**1H structure — fresh bar this cycle (t=1796529600, 04:00–05:00Z): the brief bounce has
+reversed.** Every one of the 8 pairs' fresh 1H close is now *below* its immediate prior 1H swing
+high — BTC ($43,989.1 vs. $44,516.4), ETH ($1,390.04 vs. $1,405.44), SOL ($58.64 vs. $59.73, now
+further from reclaiming than last cycle's $59.13 vs. $59.71), LINK ($7.390 vs. $7.486), AVAX
+($5.431 vs. $5.517) — the four that had reclaimed their 1H swing high the last two cycles have
+all given it back this hour. No pair shows a confirming 1H trigger this cycle, in either
+direction.
+
+**All 8 pairs: rejected with evidence, §21 item 3** (no pair clears both the 4H setup and 1H
+trigger together; the four majors that were closest have moved further away, not closer). No
+order placed. No near-miss additions — nothing presents a single, cleanly isolated blocking item
+this cycle.
+
+**Stop-audit:** 0 checked, 0 missing. **Portfolio heat cap:** $0, not invoked. **Near-miss
+queue:** 0 changes.
+
+```json
+{
+  "cycle": "Autonomous Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-06T05:37:16Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 8,
+  "data_source": "mixed (cache for 4H, kraken_fallback for 1H)",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
