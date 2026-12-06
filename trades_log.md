@@ -100308,3 +100308,67 @@ cleared/still-near-miss/ineligible/expired. Robinhood MCP fully reachable throug
   "git_push": "pending"
 }
 ```
+
+### 2026-12-06T02:37:32Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0:** §14 ACTIVE. No kill phrase. **Account:** 0 open crypto positions, $4,172.99 equity
+(100% cash), Robinhood MCP fully reachable. **Circuit breakers:** 2-stop-out cooldown
+inapplicable (nothing open/closed today). Market-shock pause inapplicable (equities closed,
+Sunday). **Portfolio heat:** $0, full headroom. **Near-miss queue:** empty (HBAR removed last
+cycle) — nothing to reassess this step.
+
+**Data source:** `should_attempt_tradingview` → True. Stage A batch succeeded, recorded. Full
+Stage B pipeline (16 calls, 4h+1h × 8 pairs) succeeded — **17 TradingView calls this cycle, 0
+Kraken fallback needed.** One response (XRP 1h) carried a connector `usage_notice`: "More than
+half of your daily tool-call quota has been used" — informational only, not a `TOOL_QUOTA_EXCEEDED`
+error; the call still returned real data. Noted for awareness, not treated as exhaustion.
+
+**4H structure — unchanged from the prior two cycles** (the last completed 4H bar is still
+t=1796500800 / 20:00Z 12/5; the next 4H bar won't close until 04:00Z, still ~1.4 hours out).
+Reusing the full-history EMA9/EMA20/RSI14/MACD computation already done this session for that same
+bar (unchanged since the underlying completed-bar series hasn't moved) — BTC/ETH/SOL/XRP/LINK/
+AAVE/AVAX: EMA9 < EMA20 (bearish Trend/State), RSI14 all <40 (Momentum fails), no close above the
+confirmed prior 4H swing high. HBAR: EMA9 < EMA20 still fails Trend/State, RSI14 52.76 clears
+Momentum, close above prior 4H swing high ($0.04718) — unchanged 4H picture from last cycle.
+
+**1H structure — fresh completed bar this cycle (t=1796518800, 01:00Z), real new information:**
+BTC, ETH, SOL, XRP, LINK, and AVAX all show their fresh 1H close **above** their immediate prior
+1H swing high — a genuine short-term reclaim/bounce is underway across several majors after the
+multi-day selloff. **This does not clear item 3 for any of them**: a 1H trigger alone, with no
+qualifying 4H setup behind it (4H EMA9 still far below EMA20, 4H RSI still deeply sub-45 on all
+six), is not sufficient — §21 item 3 requires both a genuine 4H setup *and* a confirming 1H
+trigger, not either alone. Logged as a developing bounce worth watching on a future cycle if the
+4H structure starts to turn, not a qualifying setup today. AAVE and HBAR's fresh 1H bars both
+closed *below* their immediate prior 1H swing high (continued pullback/cooling, consistent with
+HBAR's invalidation last cycle).
+
+**Per-symbol labels — all 8 rejected with evidence, §21 item 3** (no pair achieves both a
+qualifying 4H setup and a confirming 1H trigger together, on top of the confirmation-count/R:R
+requirements not even being reached). No order placed.
+
+**Stop-audit:** 0 checked, 0 missing (no open positions). **Portfolio heat cap:** $0, full
+headroom, not invoked. **Near-miss queue:** 0 reassessed/cleared/still-near-miss/invalidated/
+ineligible/expired (queue empty this cycle, no changes to `near_miss_queue.md`).
+
+```json
+{
+  "cycle": "Autonomous Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-06T02:37:32Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 17,
+  "data_source": "tradingview",
+  "tradingview_quota_status": "AVAILABLE",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
