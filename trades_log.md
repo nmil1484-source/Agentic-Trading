@@ -100143,3 +100143,81 @@ empty. Portfolio heat $0. Kraken-only, 0 TradingView calls. **No trade.**
 ```json
 {"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T23:37:29Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+### 2026-12-06T00:37:31Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0:** §14 ACTIVE. No kill phrase. **Account:** 0 open crypto positions (confirmed via
+`get_crypto_positions`), $4,172.99 equity (100% cash, confirmed via `get_portfolio`), Robinhood
+MCP reachable. **Market-shock:** inapplicable (equity market closed). **Portfolio heat:** $0 (no
+open positions in any mode) — full headroom.
+
+**Screen: new completed 4H candle (t=1796500800, the 00:00Z bar).** A sharp breakout on **HBAR**
+this cycle — full workup below. The other 7 pairs show no material change: BTC $43,027.70, ETH
+$1,328.03, SOL $56.56, XRP $0.73715, LINK $7.27260, AAVE $76.35, AVAX $5.35100 — all still bearish
+Trend/State (EMA9<EMA20), RSI14 in the 19-28 range, no breakout confirmation. **REJECTED — §21
+item 3** (no qualifying bullish confirmation).
+
+**HBAR — full gate evaluation (near-miss, not a trade):**
+- 4H close $0.05326 (prior close $0.04533, +17.5% in one 4H bar) vs. prior 4H confirmed swing high
+  $0.04709 → **Location/breakout confirmed** on the 4H setup timeframe.
+- 1H close $0.05326 vs. prior 1H confirmed swing high $0.05179 → **1H execution trigger
+  confirmed**.
+- RSI14(4H) 52.7, up from 41.9 last cycle (above 45 and improving) → **Momentum confirmed**; MACD
+  histogram also turned positive (+0.000328).
+- 4H breakout-bar volume 42,928,419 vs. the §13.H 3-bar baseline (avg of the 3 preceding completed
+  4H bars) 19,566,576 = **2.19x baseline → Volume confirmed**.
+- RS vs. BTC this 4H bar: HBAR +17.50% vs. BTC -0.29% = **+17.79pp outperformance → Relative
+  Strength confirmed** (also serves as the catalyst/RS-driver requirement — no separate news
+  catalyst checked this cycle, not needed since the RS leg alone satisfies item 2).
+- Trend/State: 4H EMA9 (0.047141) still < EMA20 (0.047882) → **fails** — the only role-group that
+  doesn't clear. 4 of 5 role-groups confirmed, well above the current confirmation-count floor.
+- **Stop placement**: just below the broken 1H prior swing high, $0.05179 → stop set at $0.0515 (a
+  genuine confirmed pivot, independently verified, not an arbitrary tight placement).
+- **Stop-distance validation** (live ask $0.0552594): distance $0.0037594. ATR14(1h) = 0.0018014;
+  2.5×ATR ceiling = $0.0045035 → distance does **not exceed** the ceiling (passes). 0.5×ATR =
+  $0.0009007 → distance is well clear of the tight-stop flag too (no structural-justification
+  caveat triggered).
+- **Reward-to-risk**: standard 1.5×ATR(4H) target = entry + $0.0044925 = $0.0597519 → reward
+  $0.0044925 → **R:R = 1.195:1 — fails the ≥1.5:1 floor.**
+- **2x-ATR exception explicitly considered and NOT invoked**: condition (a) RS≥5pp is met
+  (+17.79pp), but condition (b) — the broken level must show ≥2 confirmed prior rejections before
+  this attempt — is not met; the visible 4H structure shows a steady grind higher into one clean
+  breakout, not a multi-rejection base. Using the 2x target anyway would have produced R:R
+  1.593:1 (clearing the floor), but invoking the exception without both conditions genuinely met
+  would be rule-shopping to force a pass, not an independently justified call — **not done.**
+- **Chasing-risk disclosure**: the live quote at evaluation time (ask $0.0552594, mark
+  $0.05470245) was already above the 4H bar's own close ($0.05326), confirming the move was still
+  extending, not reversing — real continuation risk on an already-large single-bar gain, not a
+  reason to force the entry.
+- **Outcome: NO_TRADE for HBAR — classified as a single-item near-miss (item 4, reward-to-risk)
+  and added to `near_miss_queue.md`'s Crypto table** for reassessment on the next fresh completed
+  bar, per the standing near-miss-queue protocol. No order placed.
+
+**Coverage**: all 8 pairs evaluated (7 rejected with evidence, 1 — HBAR — evaluated and queued as
+a near-miss, not logged as a bare rejection). Stop-audit: 0 checked, 0 missing (no open positions).
+Portfolio heat cap: $0, full headroom, not a factor this cycle. Near-miss queue: 1 added (HBAR), 0
+reassessed/cleared/invalidated/ineligible/expired (queue was previously empty). Kraken-only, 0
+TradingView calls.
+
+```json
+{
+  "cycle": "Autonomous Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-06T00:37:31Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 7, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 1},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "UNTESTED_TODAY",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```

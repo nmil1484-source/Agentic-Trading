@@ -285,8 +285,9 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
-**(No live entries carried into this cycle — HBAR cleared directly into a real trade without ever
-being queued; see trades_log.md's 2026-12-03T16:37:38Z entry.)**
+| Symbol | Instrument | Failed item (exact) | Other items' status | Data timestamp used | Added | Cycles checked | Expires (10 days) |
+|---|---|---|---|---|---|---|---|
+| HBAR | spot | §21 item 3 — reward-to-risk <1.5:1 (computed 1.195:1) using a structurally valid stop just below the broken 1H prior swing high ($0.05179) and the standard 1.5×ATR(4H) target. A real, sharp breakout: 4H close $0.05326 (t=1796500800) vs. prior 4H swing high $0.04709 (confirmed Location/breakout ✓), 1H close vs. prior 1H swing high $0.05179 (confirmed 1H trigger ✓), RSI14(4H) 52.7 and improving from 41.9 (Momentum ✓), 4H breakout-bar volume 42.93M vs. 3-bar §13.H baseline 19.57M = 2.19x (Volume ✓), RS vs. BTC this 4H bar +17.8pp (HBAR +17.5% vs. BTC -0.3%) — only Trend/State (4H EMA9 0.047141 < EMA20 0.047882) still fails. Stop-distance ceiling check passed (distance $0.0037594 vs. 2.5×ATR(1h) ceiling $0.0045035 — does not exceed; also clear of the 0.5×ATR tight-stop flag). **The 2x-ATR target exception was considered and explicitly NOT invoked**: condition (a) RS≥5pp is met (+17.8pp), but condition (b) — the broken level must show ≥2 confirmed prior rejections — is not met from the visible 4H structure (a steady grind-up into a single clean breakout, not a multi-rejection base); using the 2x target anyway would have cleared R:R (1.593:1) but was rejected as rule-shopping rather than an independently justified call. Live quote at evaluation time (ask $0.0552594, mark $0.05470245) showed the move continuing past the bar close, not reversing — chasing risk is real and disclosed. | Confirmation/Location/Volume/Momentum/RS: all clear (4 of 5 role-groups). Trend/State: fails (4H). Stop-distance ceiling: passes. Catalyst/RS driver: satisfied via RS vs. BTC (no separate news catalyst checked this cycle). | 2026-12-06T00:37:31Z cycle (4H bar t=1796500800, 1H bar t=1796511600) | 2026-12-06T00:37:31Z | 1 | 2026-12-16 |
 
 
 **tvremix recovered since this file's creation** — 8 consecutive successful crypto cycles logged
