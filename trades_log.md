@@ -101231,3 +101231,82 @@ not a binding constraint this cycle (no new entry attempted).
   "git_push": "pending"
 }
 ```
+
+### 2026-12-06T15:37:48Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0:** §14 ACTIVE. No kill phrase. **Account:** 2 open crypto positions (HBAR, XRP),
+$4,184.31 equity, Robinhood MCP fully reachable. **Circuit breakers:** inapplicable (0 stop-outs
+today; Sunday). **Near-miss queue:** 4 entries (ETH, SOL, LINK, AAVE) entering this cycle.
+
+**Position management — both existing positions, no action needed.** HBAR: mark $0.051581
+(entry $0.05129233, stop $0.0483) — still below the +1R breakeven level ($0.05428); unrealized
+gain modest (+0.56R). XRP: mark $0.782581 (entry $0.774401802, stop $0.739) — still below +1R
+($0.80980), unrealized gain ~0.23R. Both stops verified resting (`6b155a7b...`, `6b1565ec...`,
+both confirmed). No breakeven move, peak-retracement, or time-stop condition on either.
+
+**Data source:** TradingView still `EXHAUSTED` — skipped. 4H cache fresh (same bar, t=1796544000;
+next closes 16:00Z — the imminent next cycle). 1H cache stale — fetched via Kraken (8 calls, all
+`status: OK`).
+
+**1H structure — fresh bar (t=1796565600, 14:00-15:00Z): still consolidating, no fresh highs on
+any pair**, same as last cycle. All 8 closes remain above their own rising EMA9 — the pullback
+continues to hold, not break down.
+
+**Near-miss queue reassessment + full 8-pair screen — price has extended further against the
+fixed 4H stops this cycle, degrading R:R across the board while BTC's own rise kept pace with
+most alts, narrowing RS gaps too. Two of four queued pairs invalidated this cycle (first time
+either has shown two simultaneous failures):**
+
+| Pair | R:R this cycle | R:R last cycle | RS vs BTC | Verdict |
+|---|---|---|---|---|
+| BTC | 1.098:1 (worse) | 1.316:1 | N/A | Still rejected — items 2, 3 & 4 all fail. |
+| ETH | 1.595:1 | 1.799:1 | +1.26pp (noise) | Still a near-miss — item 2 only. Cycle 4. |
+| SOL | 1.660:1 | 2.476:1 | +1.80pp (noise) | Still a near-miss — item 2 only. Cycle 4. |
+| LINK | **1.419:1 (fails, new)** | 1.729:1 | -3.76pp (still negative) | **Invalidated — item 4 now also fails.** Removed. |
+| AAVE | **1.188:1 (fails again)** | 1.284:1 | +3.49pp (fell back below the real-driver bar) | **Invalidated — item 2 AND item 4 both fail for the first time in 4 cycles.** Removed. |
+| HBAR | n/a (existing position) | — | — | No add — not yet at breakeven. |
+| XRP | n/a (existing position) | — | — | No add — not yet at breakeven. |
+
+The broader pattern this cycle: every pair's stop distance widened as price extended further
+from the fixed 4H structural levels (set at the 08:00-12:00Z bar, now 3+ hours stale), while the
+unchanged 1.5×ATR target did not scale with it — the same "price outrunning the stop" dynamic
+first seen with AAVE two cycles ago, now spreading to LINK and AAVE simultaneously. ETH and SOL
+still clear R:R comfortably (1.595:1, 1.660:1) but remain blocked on RS alone.
+
+**Per-symbol coverage labels, this cycle:**
+- **Rejected with evidence (not queued):** BTC (items 2, 3 & 4 — three failures).
+- **Rejected with evidence, still in near-miss queue:** ETH, SOL (item 2, cycle 4).
+- **Rejected with evidence, removed from queue (invalidated):** LINK (items 2 & 4), AAVE (items
+  2 & 4 — first double-failure after 3 single-item cycles).
+- **No action (existing positions, neither at breakeven):** HBAR, XRP.
+- Not evaluated: none — full 8-pair coverage this cycle.
+
+**Near-miss queue: 0 added, 2 removed (LINK, AAVE — both invalidated), 2 still-near-miss (ETH,
+SOL), 0 ineligible, 0 expired.**
+
+**Stop-audit:** 2 checked (HBAR, XRP), 0 missing, 0 placed (both already resting, unchanged).
+**Portfolio heat cap:** $67.05 used (1.60% of $4,184.31 equity), well under the $251.06 (6%) cap —
+not a binding constraint this cycle (no new entry attempted).
+
+```json
+{
+  "cycle": "Autonomous Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-06T15:37:48Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 2},
+  "stop_audit": {"checked": 2, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 6, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 4, "cleared": 0, "still_near_miss": 2, "invalidated": 2, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 8,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
