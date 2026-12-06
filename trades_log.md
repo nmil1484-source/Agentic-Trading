@@ -100372,3 +100372,66 @@ ineligible/expired (queue empty this cycle, no changes to `near_miss_queue.md`).
   "git_push": "pending"
 }
 ```
+
+### 2026-12-06T03:37:20Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0:** §14 ACTIVE. No kill phrase. **Account:** 0 open crypto positions, $4,172.99 equity
+(100% cash), Robinhood MCP fully reachable. **Circuit breakers:** inapplicable (nothing open/
+closed today; equities closed). **Portfolio heat:** $0, full headroom. **Near-miss queue:**
+empty, nothing to reassess.
+
+**Data source — TradingView quota exhausted mid-cycle, Kraken fallback used for the one
+affected pair/timeframe.** Stage A batch succeeded. Fetched fresh Stage B bars (4h+1h) for all
+8 pairs; 15 of 16 calls succeeded. The 16th (AVAX 1h) failed with `TOOL_QUOTA_EXCEEDED` —
+recorded `quota_error=True` in the shared budget state (now `EXHAUSTED` for the rest of today).
+Per protocol, fell back to Kraken for AVAX 1h only (`fetch_kraken_ohlc` → `status: OK`, 720 bars,
+last completed bar t=1796522400 close $5.44 — consistent direction with AVAX's own TradingView 4H
+read); merged into the shared candle cache. **16 TradingView calls + 1 Kraken call this cycle
+(17 total attempts).** Every other pair/timeframe this cycle came from TradingView.
+
+**4H structure — unchanged for the 4th consecutive cycle** (last completed 4H bar still
+t=1796500800 / 20:00Z 12/5; the next 4H bar closes 04:00Z, now very close). BTC/ETH/SOL/XRP/LINK/
+AAVE/AVAX: 4H RSI14 (from this cycle's Stage A snapshot, corroborating the unchanged completed
+bar) all still <41 — BTC 30.08, ETH 38.87, SOL 40.96, XRP 32.21, LINK 35.87, AAVE 38.61, AVAX
+38.59 — Momentum still fails; MARating_4h still StrongSell on all seven. HBAR: EMA9 (0.04717) <
+prior EMA20 read (bearish Trend/State still fails), RSI14 52.76 (Momentum clears), close above
+the confirmed prior 4H swing high $0.04718 (Location clears) — same picture as the last two
+cycles, 2 of 5 role-groups.
+
+**1H structure — fresh completed bar this cycle (t=1796522400, 02:00Z):** HBAR's fresh 1H bar
+closed $0.05017, RSI14(1H) 73.48 (cooling from 78.70 last cycle, still overbought) — still
+**below** the dominant prior 1H swing high ($0.05537, the absolute post-breakout peak); no
+reclaim, no fresh execution trigger. Consistent with last cycle's invalidation call, not a new
+near-miss — item 3 still fails on the 1H-trigger requirement even though the 4H Location/
+Momentum confirmations remain intact. The six majors showing a 1H bounce last cycle (BTC/ETH/
+SOL/XRP/LINK/AVAX) continue to firm on the 1H (all fresh 1H closes higher again) but still have
+no qualifying 4H setup behind them — logged as a developing, not yet qualifying, bounce.
+
+**Per-symbol labels:** all 8 rejected with evidence, §21 item 3 (no pair clears both the 4H setup
+and 1H trigger together). No order placed.
+
+**Stop-audit:** 0 checked, 0 missing. **Portfolio heat cap:** $0, not invoked. **Near-miss
+queue:** 0 changes.
+
+```json
+{
+  "cycle": "Autonomous Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-06T03:37:20Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 17,
+  "data_source": "mixed (tradingview + kraken_fallback for AVAX 1h)",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
