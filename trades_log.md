@@ -101025,3 +101025,127 @@ not a binding constraint, no resizing needed.
   "git_push": "pending"
 }
 ```
+
+### 2026-12-06T13:37:47Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0:** §14 ACTIVE. No kill phrase. **Account:** 1 open crypto position (HBAR) before this
+cycle's new entry, $4,158.71 equity, Robinhood MCP fully reachable. **Circuit breakers:**
+same-day 2-stop-out cooldown — 0 stop-outs today, inapplicable; market-shock pause — inapplicable
+(Sunday). **Near-miss queue:** 4 entries (ETH, SOL, LINK, AAVE), carried from last cycle.
+
+**Position management — HBAR (existing):** fresh quote (mark $0.050086, ask $0.050593) — still
+below the $0.05428 breakeven-at-+1R level (entry $0.05129233), no breakeven move due. No
+peak-retracement trigger (never reached +1.5R). Time-stop not due (position <1 hour old).
+**Stop-audit:** verified resting via `get_crypto_orders` — order `6b155a7b...`, `state: confirmed`,
+unchanged at $0.0483. No action needed.
+
+**Data source:** TradingView still `EXHAUSTED` — skipped entirely. 4H cache fresh for all 8 pairs
+(same bar, t=1796544000, 08:00-12:00Z — next bar completes 16:00Z). 1H cache stale for all 8 —
+fetched via Kraken (`status: OK` all 8). **0 TradingView calls, 8 Kraken calls this cycle.**
+
+**4H structure: unchanged** (same bar as last cycle) — role-group tally unchanged: BTC 0/5, ETH
+1/5, SOL 2/5, XRP 1/5, LINK 1/5, AAVE 3/5, HBAR 1/5, AVAX 1/5.
+
+**1H structure — fresh bar (t=1796558400, 12:00-13:00Z): a sharp, broad melt-up, now already
+fading on the live tape.** Every one of the 8 pairs' completed 1H bar closed above its own prior
+1H swing high (a clean breakout on all 8), with extreme RSI14(1h) readings — BTC 88.3, ETH 89.8,
+SOL 85.7, XRP 78.2, LINK 76.7, AAVE 96.4, AVAX 86.1, HBAR 42.6 (the one exception — HBAR's bar
+was comparatively flat). **Live quotes taken moments later already sit below that bar's close for
+every pair** (e.g. BTC bar close $46,441.6 vs. live mark $45,843.8; AAVE bar close $84.28 vs.
+live mark $82.44) — a real, already-underway pullback from the blow-off bar, not a data artifact.
+This pullback is what moved several pairs' R:R from failing to passing this cycle: live entries
+sit closer to each pair's unchanged 4H-based stop than the bar's own high did, narrowing the
+stop-distance side of the ratio while the ATR target (projected from the lower live price) stayed
+effectively unchanged.
+
+**Near-miss queue reassessment (full current gate, all 4 queued pairs) + full 8-pair screen —
+R:R recomputed at fresh live quotes, 4H stop levels unchanged:**
+
+| Pair | R:R this cycle | R:R last cycle | RS vs BTC (40h window) | Verdict |
+|---|---|---|---|---|
+| BTC | 1.501:1 (now passes) | 1.041:1 | N/A (benchmark) | **Still rejected — item 3 (0/5 role-groups) AND item 2 (no RS-vs-self possible) both fail.** Not queued. |
+| ETH | 2.852:1 | 1.556:1 | +1.19pp (noise) | **Still a near-miss — item 2 only.** Queue updated, cycle 2. |
+| SOL | 4.028:1 (tight-stop flag — resolved, $59.73 is a genuine confirmed swing-high pivot) | 2.057:1 | +1.13pp (noise) | **Still a near-miss — item 2 only.** Queue updated, cycle 2. |
+| XRP | 1.671:1 (now passes) | 1.242:1 | **+4.88pp** | **CLEARS IN FULL — real trade placed.** |
+| LINK | 2.927:1 | 1.533:1 | -4.28pp (negative) | **Still a near-miss — item 2 only.** Queue updated, cycle 2. |
+| AAVE | 1.589:1 (now passes) | 0.918:1 | +3.83pp (narrowed from +5.18pp, now below the real-driver bar) | **Still a near-miss — item flips from item 4 to item 2.** Queue updated, cycle 2. |
+| HBAR | n/a (existing position, below breakeven) | — | +13.72pp | No add — §21 item 7's no-averaging-down rule blocks (position not yet profitable). |
+| AVAX | 1.883:1 (now passes) | 1.369:1 | -1.13pp (negative) | **Newly a near-miss — item 2 only** (last cycle failed both item 2 and item 4). Added to queue. |
+
+**RS-vs-BTC "real driver" threshold applied consistently across both cycles**: gaps at or below
+~1.5pp (ETH, SOL) are treated as noise/beta-to-BTC; gaps at or above ~4pp (XRP +4.88pp this
+cycle, AAVE +5.18pp last cycle) are treated as a real, specific, checkable driver satisfying item
+2; AAVE's own +3.83pp this cycle falls just below that line — a different outcome for the same
+pair across cycles, driven by BTC's own rise narrowing the relative gap, not a shifted standard.
+
+**TRADE CARD — CRYPTO — XRP — REAL FILL**
+- STRATEGY: Crypto (§21), autonomous, scheduled-trigger authority (Universal Safety Kernel item
+  12: verified scheduled firing of trig_01UUXAtYHjn7nBgzkdvZU4Rv).
+- Instrument: XRP-USD, spot long.
+- Catalyst/RS: RS vs BTC +4.88pp over the 40h bounce window (XRP +17.51% off its own $0.65 low
+  vs. BTC +12.63% off its own $40,702.6 low). No dated news catalyst checked (TradingView news
+  exhausted).
+- Confirmation role-groups: Momentum (4H MACD hist -0.00108 → +0.00113, improving and now
+  positive) — 1 of 5, clears the floor.
+- 4H setup: pullback structure (`pullback_depth`, swing_lookback 5). 1H execution trigger: fresh
+  1H bar (t=1796558400) closed above the prior 1H swing high ($0.75499), bullish EMA9>EMA20
+  reclaim, RSI14(1h) 78.2 (hot but not extreme).
+- Order: market buy, quantity 945.654 XRP. **Filled** — order id
+  `6b1565dd-e6b2-43a6-a15b-e9e7bdf89212`, avg fill price **$0.774401802**, total notional
+  **$732.32** (incl. $0 fee).
+- Planned entry used for sizing: live ask $0.7712128 at preview time (minor slippage to actual
+  fill, typical for a fast-moving market).
+- Protective stop: `stop_loss` sell, quantity 945.654, stop price **$0.739** (rounded up from the
+  planned $0.73823 to the $0.001 price increment — tightens protection slightly). **Placed and
+  verified resting** — order id `6b1565ec-d8c3-4997-9076-e5def0e15374`, `state: confirmed`,
+  `state_group: open`, `time_in_force: gtc`.
+- Risk at actual fill: $0.774401802 − $0.739 = $0.035401802/unit × 945.654 = **$33.48** = 0.805%
+  of equity (throttled 0.75% base rate, modest fill-price slippage over the planned figure).
+- R:R recomputed at actual fill: target $0.774401802 + 1.5×$0.036742857 = $0.829516, reward
+  $0.055114, risk $0.035402 → **R:R 1.557:1** — still clears the 1.5:1 floor at the real fill.
+- Position value: $732.32 = 17.6% of equity — under the 30%-of-equity per-position cap.
+- Portfolio heat after this trade: $33.57 (HBAR, unchanged) + $33.48 (XRP) = **$67.05 = 1.61% of
+  equity** — well under the 6% cross-mode cap ($249.52).
+- Position count after this trade: **2 of 4** (max concurrent crypto positions).
+- No averaging down — fresh entry, no existing XRP position.
+
+**Per-symbol coverage labels, this cycle:**
+- **Evaluated (cleared):** XRP.
+- **Rejected with evidence (not queued):** BTC (items 2 & 4 — two failures).
+- **Rejected with evidence, near-miss queue (single-item failures):** ETH, SOL, LINK (item 2,
+  carried from last cycle), AAVE (item 2, flipped from item 4), AVAX (item 2, newly queued).
+- **No action (existing position, add blocked by no-averaging-down):** HBAR.
+- Not evaluated: none — full 8-pair coverage this cycle.
+
+**Near-miss queue: 1 added (AVAX), 0 removed, 4 still-near-miss (ETH/SOL/LINK carried; AAVE's
+failing item updated in place), 0 invalidated, 0 ineligible, 0 expired.** See
+`near_miss_queue.md`'s Crypto (§21) table for full per-pair evidence; XRP's clearance and BTC's
+recheck are logged there as narrative notes (not queue rows, since XRP cleared and BTC still has
+two failing items).
+
+**Stop-audit:** 2 checked (HBAR existing + XRP new), 0 missing, 1 placed (XRP) + 1 verified
+unchanged (HBAR). **Portfolio heat cap:** $67.05 used (1.61%), well under the $249.52 (6%) cap —
+not a binding constraint this cycle.
+
+```json
+{
+  "cycle": "Autonomous Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-06T13:37:47Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "TRADE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 2},
+  "stop_audit": {"checked": 2, "missing_found": 0, "placed": 1},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 7, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 4, "cleared": 0, "still_near_miss": 4, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 1},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 8,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [{"symbol": "XRP", "mode": "crypto", "qty": "945.654", "price": "0.774401802"}],
+  "orders_placed": 2,
+  "git_push": "pending"
+}
+```
