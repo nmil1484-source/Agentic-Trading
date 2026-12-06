@@ -100575,3 +100575,51 @@ queue:** 0 changes.
   "git_push": "pending"
 }
 ```
+
+### 2026-12-06T06:37:25Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0:** §14 ACTIVE. No kill phrase. **Account:** 0 open crypto positions, $4,172.99 equity
+(100% cash). A stale "unauthenticated" system warning appeared for the Robinhood connector
+pre-call, but `get_accounts`/`get_portfolio`/`get_crypto_positions` all succeeded cleanly with
+real data — same known false-alarm pattern observed earlier this session; connectivity confirmed
+fine. **Circuit breakers:** inapplicable. **Portfolio heat:** $0. **Near-miss queue:** empty.
+
+**Data source:** TradingView still `EXHAUSTED` for today — skipped entirely. 4H cache still fresh
+for all 8 pairs (same forming bar, unchanged). 1H cache stale for all 8 — fetched via Kraken
+(`status: OK` all 8). **0 TradingView calls, 8 Kraken calls this cycle.**
+
+**4H structure: unchanged**, same forming bar (t=1796515200, closes 08:00Z). Same picture as the
+last two cycles.
+
+**1H structure — fresh bar (t=1796533200, 05:00–06:00Z): continued decline, no reversal.** All 8
+pairs' fresh 1H close sits further below their respective prior 1H swing highs than last cycle —
+BTC $43,927.0 (vs. prior cycle's $43,989.1), ETH $1,387.38, SOL $58.69, XRP $0.74019, LINK $7.359,
+AAVE $77.74, HBAR $0.0485, AVAX $5.409 — every pair's RSI14(1H) is still elevated (63-75, a
+lagging artifact of the prior bounce) but price itself keeps drifting down. No pair confirms a 1H
+trigger. No new near-miss — nothing isolates to a single blocking item this cycle.
+
+**All 8 pairs: rejected with evidence, §21 item 3.** No order placed. **Stop-audit:** 0 checked,
+0 missing. **Portfolio heat cap:** $0, not invoked. **Near-miss queue:** 0 changes.
+
+```json
+{
+  "cycle": "Autonomous Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-06T06:37:25Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 8,
+  "data_source": "mixed (cache for 4H, kraken_fallback for 1H)",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
