@@ -100221,3 +100221,90 @@ TradingView calls.
   "git_push": "pending"
 }
 ```
+
+### 2026-12-06T01:37:33Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0:** §14 "Mode B AUTONOMOUS_EXECUTE Authority" reads **Status: ACTIVE**. No kill phrase
+(`STOP AUTONOMOUS EXECUTION`/`PAUSE AUTONOMOUS TRADING`) found since the last cycle. Proceeding.
+
+**Account/positions:** `get_accounts` — Agentic Account (••••8058) active, `agentic_allowed: true`,
+retail account (••••7533) untouched. `get_portfolio` — $4,172.99 equity, 100% cash, 0 positions
+of any kind. `get_crypto_positions` — 0 open crypto positions. Robinhood MCP fully reachable this
+cycle (no stale-auth warning this time).
+
+**Circuit breakers:** 2-stop-out cooldown — inapplicable, no stop-outs today (nothing open or
+closed anywhere to produce one). Market-shock pause (SPY/QQQ) — inapplicable, equity markets
+closed (Sunday). **Portfolio heat cap:** $0 across every mode — full headroom, not a factor.
+
+**TradingView quota/data source:** `should_attempt_tradingview` → True (untested today, new UTC
+date). Made one real attempt: Stage A batch (`mcp-tv-get-symbol-data-batch`, 8 symbols) succeeded
+— recorded `success=True` in the shared budget state. Proceeded with the full TradingView
+Stage B pipeline (16 OHLCV calls: 8 pairs × 2 timeframes, 4h/1h, 60 bars each) — all 16 succeeded.
+**17 TradingView calls total this cycle, 0 Kraken fallback calls needed.** `tradingview_quota_status`
+after this cycle: AVAILABLE (1 attempt, last success this cycle).
+
+**Near-miss queue reassessment (HBAR) — full current gate re-run, not just the previously-failed
+R:R item:**
+- 4H: last completed bar unchanged from the 00:37:31Z cycle (t=1796500800 — a new 4H bar hasn't
+  closed yet at this cycle's timestamp). EMA9 0.047184 < EMA20 0.047936 (Trend/State still fails).
+  RSI14(4H) 52.76, MACD hist +0.000324 (Momentum still clears). 4H swing: close above the prior
+  confirmed 4H swing high ($0.04718) — unchanged, Location/breakout still structurally intact on
+  the 4H.
+- 1H: a genuinely fresh completed bar this cycle (t=1796515200, close $0.05309) — but it now sits
+  **below** the most recent confirmed 1H swing high ($0.05373, set by the intervening bar at
+  t=1796511600): `current_above_prior_swing_high: False`. The 1H execution trigger that cleared at
+  queue time no longer clears on this fresh bar. RSI14(1H) = 78.70 — extremely overbought, not a
+  fresh confirming read.
+- **Live quote re-check**: $0.05183665 mark at 01:24:47 ET, then $0.05086519 mark at 01:41:59 ET —
+  price has kept falling since queue time (ask was $0.0552594 at 00:37:31Z). That's roughly a 45%
+  giveback of the breakout's own intraday range (high $0.05537 back down to $0.05087, relative to
+  the pre-breakout base ~$0.04536) — a real, continuing reversal, not noise.
+- **Outcome: INVALIDATED, removed from `near_miss_queue.md`.** The Location/1H-trigger confirmation
+  the near-miss relied on at queue time no longer holds on fresh data, and price is actively
+  falling further as of this cycle's reassessment — advancing or re-queuing this on a fading move
+  would be chasing, which was already explicitly declined once at queue time via the 2x-ATR-target
+  decision. Not a ban on the name — a fresh, independently-confirmed breakout/reclaim on a future
+  cycle would requalify it from scratch.
+
+**Full-allowlist screen (all 8 pairs, fresh completed-bar structure, not the live/forming Stage A
+snapshot):**
+
+| Pair | 4H EMA9 vs EMA20 | 4H RSI14 | 4H MACD hist | Close vs. prior 4H swing high | Label |
+|---|---|---|---|---|---|
+| BTC | 45258 < 49211 (bearish) | 19.35 | -471.49 | below (45937.5) | Rejected — §21 item 3, no role-group confirmation |
+| ETH | 1393.4 < 1481.6 (bearish) | 23.58 | insufficient bars | below (1429.44) | Rejected — §21 item 3, no role-group confirmation |
+| SOL | 58.37 < 62.41 (bearish) | 26.05 | -0.793 | below (58.14) | Rejected — §21 item 3, no role-group confirmation |
+| XRP | 0.7529 < 0.8030 (bearish) | 22.34 | -0.00378 | below (0.7641) | Rejected — §21 item 3, no role-group confirmation |
+| LINK | 7.538 < 8.002 (bearish) | 23.82 | -0.1063 | below (7.655) | Rejected — §21 item 3, no role-group confirmation |
+| AAVE | 78.53 < 83.75 (bearish) | 27.55 | -1.223 | below (78.5) | Rejected — §21 item 3, no role-group confirmation |
+| HBAR | 0.04718 < 0.04794 (bearish, 4H) | 52.76 | +0.000324 | above (4H); below on fresh 1H | Rejected this cycle (near-miss invalidated — see above) |
+| AVAX | 5.490 < 5.792 (bearish) | 26.23 | -0.0644 | below (5.54) | Rejected — §21 item 3, no role-group confirmation |
+
+No candidate clears the gate this cycle. No order placed.
+
+**Stop-audit:** 0 checked, 0 missing (no open crypto positions anywhere). **Portfolio heat cap:**
+$0, full headroom, not invoked. **Near-miss queue:** 1 reassessed (HBAR), 1 invalidated, 0
+cleared/still-near-miss/ineligible/expired. Robinhood MCP fully reachable throughout.
+
+```json
+{
+  "cycle": "Autonomous Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-06T01:37:33Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 0, "invalidated": 1, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 17,
+  "data_source": "tradingview",
+  "tradingview_quota_status": "AVAILABLE",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
