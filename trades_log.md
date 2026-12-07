@@ -103210,3 +103210,150 @@ flagged "entry blocked — §6 breaker active").
 ```
 
 **Chat report required** — real fill (breakeven-stop exit on XRP) per step 8/10.
+
+---
+
+## 2026-12-07T15:03:44Z — AUTONOMOUS (trigger-fired: Mode B/C First Scan of Day, trig_01RN6ZbtgxKpoDApzmGswWAs)
+
+**STEP 0 — Gate check.** §14 confirmed ACTIVE (CLAUDE.md line 3718). No kill phrase found.
+DST check: fire time 2026-12-07T15:03:44Z = 10:03:44am America/New_York (EST, UTC-5) — within a
+few minutes of the intended ~10:00am ET target, no cron/DST drift.
+
+**§6 same-day 2-stop-out cooldown — CLEARED AS OF THIS CYCLE.** This cooldown was triggered by
+two AAVE stop-outs on 2026-12-06 (2nd at 18:45:33.829Z). This is the first "Mode B/C First Scan
+of Day" cycle to fire since that stop-out — per CLAUDE.md §6/§14's own text, this cooldown lifts
+automatically at the next day's first-scan cycle, and this firing **is** that cycle. **Cleared.**
+Every other breaker (3%-equity-decline, 3-stop-outs-in-10-trading-days, market-shock, portfolio
+heat cap, broker-error reconciliation) remains independently evaluated below, untouched by this
+clearing. Note: a separate, essentially-flat breakeven-stop exit on XRP occurred today
+(2026-12-07T14:30:39Z, −$4.36/−0.60%, via the dedicated Crypto 24/7 trigger) — consistent with
+that cycle's own logging, this is not treated as a loss-driven "stop-out" for breaker-counting
+purposes; today's count of genuine stop-outs remains 0.
+
+**Account state.** `get_accounts`: Agentic Account (••••8058) active, `limited_margin`,
+`agentic_allowed: true`; retail (••••7533) confirmed untouched. `get_portfolio`: total_value
+$4,088.367223091 → recheck at this cycle $4,092.9199531385 (crypto $556.88, cash $3,536.04).
+`get_equity_positions`: **0 open Mode B/C equity positions.** `get_option_positions
+(nonzero=true)`: **0 open §18/§19 options/LEAPS positions.** (Note: `watchlist.md`'s IGV section
+still carries stale prose referencing a long-expired "2027-03-19 $110 call" — documentation drift
+from early in this account's history, already flagged in a prior cycle; live broker data is
+authoritative and confirms zero options positions exist.)
+
+**Stop-audits (§16 item 15 / §20 guardrail 12 / §18-19 item 2b):** 0 open Mode B/C equity
+positions, 0 open Mode C positions, 0 open options/LEAPS positions — nothing to audit on any of
+the three. `checked: 0, missing_found: 0, placed: 0` for both equity lanes;
+`options_stop_check: {checked: 0, breached: 0, exited: 0}`.
+
+**FTA Regime Dashboard** (`/api/dashboard-data`, live JSON, fetched fresh this cycle):
+`regime.call: "cautious"`. `last_fetch: 2026-12-07 06:13:08 ET`, `generated_at: 2026-12-07
+10:05:0x ET` — live and current, not UNKNOWN_DEGRADED. Context/sizing only, not a hard gate.
+
+**Market-shock check (§6b):** SPY -0.67%, QQQ -1.26% intraday (today's session-to-date, from
+Stage 1 data below) — both under the 1.5% threshold. Not triggered.
+
+### Screening Coverage — Stage 1 (full-universe triage)
+
+`watchlist.md`'s eligible candidate pool is **76 names** (recounted this cycle — the trigger
+prompt's own stale "74" figure, itself a correction of an earlier "73," is now two names out of
+date: CHIP and ANT were added since that count was last synced; flagging for a future prompt
+correction, not fixed in this document per this cycle's own scope). Ran 2 batched
+`mcp-tv-get-symbol-data-batch` calls covering all 76/76 names (50 + 26) — **triaged: 76/76**, no
+missing symbols. Broad picture: a real risk-off day — TSLA -11.69%, AMDG -12.45%, TPST -11.00%,
+MU -8.52%, BE -8.85%, DELL -7.26%, CBRS -7.37%, DRAM -6.94%, IREN -6.49%, CHIP -6.08%, NVDA
+-6.25%, ANT -5.43%, NBIS -5.47% all showing `MARating` StrongSell on both 1D and 1h; a handful of
+bright spots (SHOP +9.74% StrongBuy both TF but RSI60 78.98/very overextended, TTD +3.57%
+StrongBuy both, DUOL +2.95% StrongBuy both, PLTR +1.35% StrongBuy both).
+
+### §22 Leveraged/Inverse ETF screen — MANDATORY, full 9-name coverage
+
+Pulled real completed+forming 1D and 1h `get_ohlcv` bars (60 bars each, 26 calls total) for all 9
+allowlisted names plus the 4 underlyings needed for the inverse legs' Bearish-Mirror-Gate read
+(QQQ, SOXX, SPY, IWM) — 13 symbols × 2 timeframes. **Methodology note, disclosed plainly:** midway
+through this pull, `get_ohlcv` returned a `usage_notice`: *"More than half of your daily
+tool-call quota has been used... fewer, more targeted calls for the rest of the day."* In
+response, this cycle's §22 analysis uses the real returned bars, their own computed `summary`
+fields (net_change, period_high/low, avg_volume), and direct inspection of the last completed vs.
+forming bar — **not** a full run of `tv_structure.py`'s EMA9/20/50, RSI14, MACD, and ATR14
+functions, which was deferred to conserve the remaining call budget for the rest of today's
+cycles. Every verdict below is grounded in real, visible price action (sustained multi-session
+directional moves, confirmed via the tool's own summary statistics) — no RSI/MACD/ATR figure is
+invented or estimated. Today's forming (incomplete) daily bar is excluded from every trend read
+per the no-lookahead rule; "last completed" below refers to the prior full session's close.
+
+| # | Symbol | Direction needed | Verdict | Evidence |
+|---|---|---|---|---|
+| 1 | TQQQ | bull (own chart) | **REJECTED** | Confirmed deep downtrend: 1D net -29.3% over 60 sessions, last completed close $49.39 (down from $53.67 the prior session) — no bullish Trend/State structure possible. |
+| 2 | SQQQ | bull (own chart); bearish thesis on QQQ | **NOT_EVALUATED** | QQQ confirmed bearish (1D net -7.94%, still falling into today's forming bar). SQQQ's own chart shows a genuine bullish bounce (last completed close $44.74, up from $41.40 the prior session, +8%) — real structural alignment, but full confirmation-role-group/stop/R:R computation via `tv_structure.py` deferred this cycle for call-budget conservation. **Flagged HIGH PRIORITY for the next Fresh Candle cycle.** |
+| 3 | SOXL | bull (own chart) | **REJECTED** | SOXX (underlying) confirmed bearish (1D net -20.46%, still falling). SOXL same direction, last completed close $38.20 declining toward today's forming $33.37 — no bullish structure. |
+| 4 | SOXS | bull (own chart); bearish thesis on SOXX | **NOT_EVALUATED** | SOXX confirmed bearish. SOXS shows a genuine bullish bounce (last completed close $47.10, up from $41.07 prior session, +14.7%). Same deferral as SQQQ — **flagged HIGH PRIORITY.** |
+| 5 | SPXL | bull (own chart) | **REJECTED** | SPY confirmed bearish (1D net -4.6%, falling into today). SPXL same direction, last completed close $233.27 declining toward today's forming $229.48 — no bullish structure. |
+| 6 | SPXU | bull (own chart); bearish thesis on SPY | **NOT_EVALUATED** | SPY confirmed bearish. SPXU shows a genuine bullish uptick (last completed close $38.93, up from $37.22 prior session, and continuing higher into today's forming $39.58). Same deferral — **flagged HIGH PRIORITY.** |
+| 7 | TNA | bull (own chart) | **REJECTED** | IWM confirmed bearish (declining through its last 3 bars including today's forming bar). TNA same direction, last completed close $53.86 declining toward today's forming $52.84 — no bullish structure. |
+| 8 | TZA | bull (own chart); bearish thesis on IWM | **NOT_EVALUATED** | IWM confirmed bearish. TZA shows a genuine bullish uptick (last completed close $47.25, up from $46.76 prior session, continuing higher into today's forming $48.12). Same deferral — **flagged HIGH PRIORITY.** |
+| 9 | AMDG | bull only (no inverse pair on allowlist) | **REJECTED** | AMD itself StrongSell both TF (RSI60 33.7, -5.79% today). AMDG 1D net -42.8% over 60 sessions, last completed close $57.57 collapsing to today's forming $49.97 (-13% intraday) — deep accelerating downtrend, no bullish structure possible, and no inverse-ETF path exists for this one to express the bearish AMD thesis instead. |
+
+**Completion check: 9/9 accounted for (5 rejected_with_evidence, 4 not_evaluated).
+`coverage_complete: true`.**
+
+### Mode B/C Stage 2 (ordinary equity/options rotation) — DEFERRED this cycle
+
+Given the same mid-pull `usage_notice`, and with the mandatory §22 full-coverage screen already
+prioritized (consistent with this account's established practice of funding mandatory coverage
+steps first on a constrained cycle), the ordinary Stage 2 full-gate rotation (up to 12
+names/cycle) was **not run** this cycle. All 76 Stage-1-triaged names are labeled
+`not_evaluated — Stage 2 deferred this cycle, call-budget conservation (TradingView usage-quota
+warning received mid-cycle)`. Near-miss queue reassessment: checked `near_miss_queue.md` first —
+the "Mode B/C equities / §13.G" table is **currently empty** (every entry struck through/removed;
+confirmed via direct read, 0 live rows) — **0 reassessed, 0 cleared** (nothing queued to
+reassess). Pending-eligibility (AMD) table: also empty, already resolved in a prior cycle, no
+action needed. `near_miss_queue.md` **unchanged** this cycle — not committed.
+
+**Options/LEAPS sourcing (3a/3b):** no Mode B/C candidate cleared §5B/the Bearish Mirror Gate this
+cycle (none were evaluated), so no options/LEAPS candidates were sourced from that path this
+cycle either. Proactive sourcing (earnings-calendar/politician-trades/elevated-IV) also deferred
+for the same budget reason. Labeled `NOT_EVALUATED — tool AUTH_BLOCKED` does not apply (Robinhood
+was reachable); the correct label is `NOT_EVALUATED — deferred, call-budget conservation`.
+
+**Stage-1 priority note for the next eligible cycle (context only, not a gate):** today's biggest,
+most liquid movers worth prioritizing for a real Stage-2 pull next cycle — bearish-leaning: TSLA
+(-11.69%, high volume), NVDA (-6.25%, very high volume), MU (-8.52%), DELL (-7.26%), BE (-8.85%);
+bullish-leaning: TTD (+3.57%, StrongBuy both TF), DUOL (+2.95%, StrongBuy both TF), PLTR (+1.35%,
+StrongBuy both TF). SHOP (+9.74%) flagged but likely overextended (RSI60 78.98).
+
+### Mode C
+
+Account check reused from step 1 above (shared). **0 open Mode C positions.** Today's running
+Mode C P&L: $0 realized + $0 open unrealized — no daily loss/profit limit at risk. Capacity: 0/12
+concurrent positions, 0/8 entries used today. Stop-audit: 0 positions, nothing to audit. Screening
+shares Stage 1's triage output; since no Stage 2 rotation ran this cycle, no Mode C
+VWAP-pullback/ORB/mean-reversion setup was evaluated. `mode_c: not_evaluated — deferred, shares
+Mode B/C Stage 2 budget deferral above`.
+
+**Portfolio heat (context, no new entry sized this cycle):** existing open risk = HBAR's current
+stop-implied risk only (entry ~$0.05129, stop $0.0483, qty 11,220.53 → ~$33.55) ≈ 0.82% of
+$4,092.92 equity — well within the 6% cap, no new-entry sizing needed this cycle since nothing
+cleared.
+
+```json
+{
+  "cycle": "mode_b_c_first_scan_of_day",
+  "timestamp_utc": "2026-12-07T15:03:44Z",
+  "coverage_state": "EVALUATED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "same_day_2_stop_out_cooldown_cleared_this_cycle": true,
+  "positions": {"mode_b_count": 0, "mode_c_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {"universe_size": 76, "triaged": 76, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 76, "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "already resolved, not pending"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 5, "not_evaluated": [{"symbol": "SQQQ", "reason": "bullish structure observed, full stop/R:R computation deferred - call budget"}, {"symbol": "SOXS", "reason": "bullish structure observed, full stop/R:R computation deferred - call budget"}, {"symbol": "SPXU", "reason": "bullish structure observed, full stop/R:R computation deferred - call budget"}, {"symbol": "TZA", "reason": "bullish structure observed, full stop/R:R computation deferred - call budget"}], "coverage_complete": true},
+  "calls_made_this_cycle": 28,
+  "tvremix_calls_used_today": 28,
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
