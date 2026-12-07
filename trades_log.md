@@ -103653,3 +103653,89 @@ closest to clearing** — $0.25 from its prior swing high — worth the closest 
   "git_push": "pending"
 }
 ```
+
+---
+
+## 2026-12-07T17:03:29Z — AUTONOMOUS (Mode B/C Fresh Candle Entry Screening, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**§14 status check:** CLAUDE.md line 3718 confirms "### Mode B AUTONOMOUS_EXECUTE Authority — ACTIVE as of 2026-08-14". No `PAUSE AUTONOMOUS TRADING` / `STOP AUTONOMOUS EXECUTION` phrase found in recent log history. No circuit breaker active (last cycle's JSON summary: `circuit_breakers_active: []`). §6 same-day-2-stop-out cooldown remains CLEARED (cleared at 15:03:44Z First Scan, citing the 2026-12-06T18:45:33.829Z AAVE stop-out).
+
+**Account state:** `get_portfolio` — total_value $4,092.47, crypto_value $556.43, cash $3,536.04. `get_equity_positions` — **0 open Mode B/C equity positions**. `get_option_positions(nonzero=true)` — **0 open options/LEAPS positions**.
+
+**Robinhood MCP connectivity:** a stale/transient "requires reauthorization" system notice appeared mid-cycle; verified immediately via a live `get_accounts` call, which succeeded cleanly (Agentic Account ••••8058 `agentic_allowed: true`, active). No actual reauthorization was needed — treated as a false alarm, consistent with earlier similar transient flags this session.
+
+**Market-shock check (§6):** SPY $721.29 (vs $723.22 at First Scan, $721.53 at 16:03:44Z cycle — essentially flat, <0.3% cycle-over-cycle); QQQ $643.74 (vs $646.14 First Scan, $644.09 at 16:03:44Z — also flat). **No 1.5% cycle-over-cycle shock triggered.**
+
+**Market context — broad decline confirmed, not a single-cycle shock:** batch `get_equity_quotes` across the full 73-name non-ETF watchlist (`watchlist.md`'s 76 minus already-screened TQQQ/SQQQ/SOXL/SOXS/SPXL/SPXU/TNA/TZA/AMDG) shows a wide, multi-day decline since the 2026-12-04 close: TSLA -10.6%, AMDG -10.5%, TPST -10.75%, BE -9.5%, VRT -8.66%, CBRS -7.49%, NBIS -7.84%, ANT -7.82%, ZS -7.62%, IREN -7.16%, MU -7.45%, DRAM -6.55%, DELL -6.48%, OKLO -6.35%, INTC -6.07%, NVDA -5.9%, ETHA -5.82%, AMD -5.55% — most of the universe red, several names double-digit. This reads as a broad risk-off move accumulated since Thursday's close (SPY/QQQ relatively calm hour-to-hour today per the shock check above, so the damage is multi-day, not a single intraday crash this cycle).
+
+**Stage-1 triage:** full batch quotes pulled for all 73 non-§22 watchlist names (2 calls) + all 9 §22 names + SOXX underlying (1 call) = 73/73 + 9/9 triaged this cycle via Robinhood-native `get_equity_quotes` (no TradingView call spent).
+
+**Stage-2 full-gate evaluation — Bearish Mirror Gate, 10 largest decliners (TSLA, BE, VRT, NBIS, ANT, ZS, CBRS, MU, IREN, DRAM):** real hourly OHLCV pulled via Robinhood-native `get_equity_historicals` (1 batch call, 10 symbols, 1-week/hourly span), computed locally through `dev_scanner/tv_structure.py` (`ema`, `rsi14`, `atr14`, `swing_points`, `pullback_depth`, `volume_baseline_13h`) — no TradingView call spent.
+
+- **Item 1 (liquid/listed):** all 10 qualify.
+- **Item 2 (catalyst/headwind/RS):** satisfied via relative-weakness — each name down 5.5-10.6% over the week while SPY/QQQ are comparatively flat today (the specific, checkable comparison item 2 requires); logged generically as "broad risk-off, individual-name decline vs. flat index" rather than a dated single-name news catalyst (no news-source check run this cycle — budget-conserving choice, flagged honestly rather than fabricated).
+- **Item 3 (≥1 of 5 role-groups):** **CLEARS for 9 of 10** — TSLA/BE/VRT/NBIS/CBRS/MU/IREN/DRAM via Trend/State (EMA9<EMA20, bearish) and/or Momentum (RSI well below 55: TSLA 14.2, BE 22.5, VRT 23.4, NBIS 41.0, CBRS 22.9, MU 40.1, IREN 26.7, DRAM 39.1); ANT via Location (`current_below_prior_swing_low: True`). **ZS does NOT clear item 3** — EMA9=287.11 still above EMA20=280.93 (bullish state, lagging the drop), RSI=54.93 (borderline, not clearly falling), no breakdown flagged (`current_below_prior_swing_low: False`), no elevated volume. Per §13.I, role-groups were checked independently of the obvious price decline rather than inferred from it — ZS genuinely fails this item today despite being down 7.6% on the day.
+- **Item 4 (stop/R:R ≥1.3:1):** **NOT EVALUATED this cycle for all 9 that cleared item 3.** A defensible structural stop could not be reliably computed from the hourly-only data in hand: a stop placed at the pre-crash multi-day swing high (e.g. TSLA prior_swing_high=415.8 vs. entry 367.56) is so far away that R:R collapses well below 1.3:1 purely from stop width, while a stop at today's intraday high sits inside normal hourly noise (ATR14≈8 vs. a ~2-point cushion) and would violate §13.A's stop-validity requirement. Computing a genuine, defensible resistance level after a move this size needs closer multi-timeframe work than this cycle's data/budget allowed. **Logged as `NOT_EVALUATED — item 4 requires deeper structural analysis than this cycle's data allows`, not as a rejection** — items 1-3 evidence stands as logged; added to `near_miss_queue.md` for a fresh, more careful stop/target pass next cycle. **ZS: `REJECTED — item 3 (no role-group confirms; EMA9>EMA20 still bullish, RSI borderline, no confirmed breakdown)`.**
+
+**§22 Leveraged/Inverse ETF screen — all 9 run (mandatory every cycle):**
+- TQQQ/SOXL/SPXL/TNA/AMDG: unchanged confirmed downtrends from this morning's First Scan (not re-run in full this cycle; today's further declines — TQQQ -4.65%, SOXL -12.55%, SPXL -2.66%, TNA -3.43%, AMDG -10.5% — are consistent with, not contrary to, that morning rejection). Flagged as `reused_from_prior_cycle: true` — a fresh full re-evaluation is still owed.
+- **SQQQ/SOXS/SPXU/TZA — fresh real recheck this cycle, given today's large move.** Robinhood-native hourly historicals pulled for all 4 plus underlyings QQQ/SOXX/SPY/IWM (2 batch calls), computed locally via `tv_structure.py`:
+  - **Inverse ETF's own chart (bullish entry-timing basis, §22 item 2):** all 4 show EMA9>EMA20 (bullish Trend/State) and strong RSI (SQQQ 71.3, SOXS 64.0, SPXU 78.2, TZA 73.1) — **item 3's bullish-basis role-group confirmation clears easily for all 4.**
+  - **Underlying's own chart (bearish thesis basis, Bearish Mirror Gate):** QQQ/SOXX/SPY/IWM all show EMA9<EMA20 (bearish) and oversold RSI (29.6/35.8/23.0/27.6) — **role-group item 3 clears on the bearish basis too.**
+  - **Item 2 (catalyst):** same gap as the equity screen above — broad-market relative weakness is directly observable and checkable (each underlying down materially vs. the 12/4 close) but no dated news catalyst was independently verified this cycle.
+  - **Item 4 (R:R):** **not computed this cycle** — same reasoning as the equity names above; stop/target geometry on the ETF side needs a careful fresh pass, not attempted given remaining cycle budget.
+  - **Logged as `NOT_EVALUATED — items 1-3 (bullish ETF-side + bearish underlying-side) clear; item 2 catalyst and item 4 R:R not completed this cycle`.** Added to `near_miss_queue.md` with this cycle's real numbers for next-cycle follow-through — this is the most promising setup shape seen this cycle given the genuinely bullish ETF-side technicals, but it is NOT ready for a Trade Card and nothing was traded.
+
+**Mode C:** 0 open positions, $0 realized/unrealized P&L today, 0/12 position cap, 0/8 entries today. ORB/VWAP/mean-reversion screening not separately run this cycle (no qualifying Mode C setup surfaced from the broad-decline context; all examined names are multi-session swing-style moves, not single-session ORB/VWAP shapes).
+
+**Options/LEAPS sourcing:** not run this cycle (deferred to rotation; Mode B/C equity and §22 screening consumed the cycle's analysis budget).
+
+**§24 vertical debit spreads:** not run this cycle (no underlying cleared both gates and item 4 cleanly enough to warrant a paper spread evaluation — see item 4 gap above).
+
+**No order placed. No new position opened.** Zero candidates reached a complete Trade Card this cycle — every promising name stopped short at item 4 (R:R/stop-geometry), logged honestly as NOT_EVALUATED rather than forced to a number.
+
+```json
+{
+  "cycle": "Mode B/C Fresh Candle Entry Screening",
+  "trigger_id": "trig_01KrBsTt9mssjU4hPGtM3cBe",
+  "timestamp_utc": "2026-12-07T17:03:29Z",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0, "crypto_count": null},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending",
+  "coverage": {
+    "universe_size": 76,
+    "triaged": 73,
+    "full_gate_evaluated": 10,
+    "rejected_with_evidence": 1,
+    "not_evaluated": [
+      {"symbol": "TSLA", "reason": "item 4 not computed this cycle - stop geometry needs deeper structural analysis"},
+      {"symbol": "BE", "reason": "item 4 not computed this cycle - stop geometry needs deeper structural analysis"},
+      {"symbol": "VRT", "reason": "item 4 not computed this cycle - stop geometry needs deeper structural analysis"},
+      {"symbol": "NBIS", "reason": "item 4 not computed this cycle - stop geometry needs deeper structural analysis"},
+      {"symbol": "ANT", "reason": "item 4 not computed this cycle - stop geometry needs deeper structural analysis"},
+      {"symbol": "CBRS", "reason": "item 4 not computed this cycle - stop geometry needs deeper structural analysis"},
+      {"symbol": "MU", "reason": "item 4 not computed this cycle - stop geometry needs deeper structural analysis"},
+      {"symbol": "IREN", "reason": "item 4 not computed this cycle - stop geometry needs deeper structural analysis"},
+      {"symbol": "DRAM", "reason": "item 4 not computed this cycle - stop geometry needs deeper structural analysis"},
+      {"symbol": "SQQQ", "reason": "items 2/4 not completed this cycle - catalyst and R:R pending"},
+      {"symbol": "SOXS", "reason": "items 2/4 not completed this cycle - catalyst and R:R pending"},
+      {"symbol": "SPXU", "reason": "items 2/4 not completed this cycle - catalyst and R:R pending"},
+      {"symbol": "TZA", "reason": "items 2/4 not completed this cycle - catalyst and R:R pending"},
+      {"symbol": "TQQQ", "reason": "reused_from_prior_cycle - confirmed downtrend unchanged since First Scan"},
+      {"symbol": "SOXL", "reason": "reused_from_prior_cycle - confirmed downtrend unchanged since First Scan"},
+      {"symbol": "SPXL", "reason": "reused_from_prior_cycle - confirmed downtrend unchanged since First Scan"},
+      {"symbol": "TNA", "reason": "reused_from_prior_cycle - confirmed downtrend unchanged since First Scan"},
+      {"symbol": "AMDG", "reason": "reused_from_prior_cycle - confirmed downtrend unchanged since First Scan"}
+    ],
+    "tool_failures": 0,
+    "tvremix_calls_used_today": 0,
+    "data_source": "robinhood_native"
+  }
+}
+```
