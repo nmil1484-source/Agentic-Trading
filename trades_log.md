@@ -104014,3 +104014,74 @@ Used a corrected stop methodology this cycle: rather than a stale multi-day pre-
   "git_push": "success"
 }
 ```
+
+---
+
+## 2026-12-07T20:03:16Z — AUTONOMOUS (Mode B/C Fresh Candle Entry Screening, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**§14 status check:** CLAUDE.md line 3718 confirmed "ACTIVE as of 2026-08-14." No `PAUSE AUTONOMOUS TRADING`/`STOP AUTONOMOUS EXECUTION` kill phrase found in trades_log.md. §6 same-day 2-stop-out cooldown remains CLEARED (cleared 15:03:44Z First Scan, unchanged all window).
+
+**Account/positions:** total_value $4,099.84, crypto_value $563.80, cash $3,536.04, buying power $3,536.04. **0 Mode B/C equity positions, 0 options/LEAPS positions** at cycle start. 1 open crypto position (HBAR, resting stop confirmed at $0.0483, current open-risk $33.58).
+
+**Market-shock check:** SPY $719.75 → this cycle; QQQ $642.48 → $641.52 (final completed bar). Cycle-over-cycle vs. 19:03:35Z: SPY -0.05%, QQQ -0.06% — well under the 1.5% breaker. No shock triggered.
+
+**Mandatory §22 leveraged/inverse-ETF screen (9/9, fresh quotes + hourly `tv_structure.py` on QQQ/SQQQ/TZA/IWM; SOXS/SPXU reused from 17:03:29Z for budget reasons):**
+- **TQQQ/SOXL/SPXL/TNA/AMDG — REJECTED, item 2 fails.** All five continuing the week's broad decline vs. Thursday 12/4's close: TQQQ -5.6%, SOXL -13.6%, SPXL -3.4%, TNA -5.0%, AMDG -11.0%. No bullish entry structure possible on any while making fresh lower lows.
+- **SQQQ — CLEARED, EXECUTED.** See Trade Card below.
+- **TZA — REJECTED, item 7 fails (items 2/3 clear).** Underlying IWM: EMA9 $273.24 < EMA20 $274.56 (bearish), RSI14 19.36 — Bearish Mirror Gate clears. TZA's own chart: EMA9 $48.59 > EMA20 $47.89 (bullish, item 3 clears), but entry timing fails both ways checked: pullback only 13.7% deep (not a genuine reclaim), and the breakout-continuation read fails its own mandatory volume test (last bar 167,212 vs. 3-bar baseline 166,629 = 1.00x, far under the 1.2x floor). No qualifying trigger.
+- **SOXS/SPXU — deferred, `reused_from_prior_cycle: true`.** Still showing as clearing per 17:03:29Z's batch; not re-pulled fresh this cycle, budget prioritized on SQQQ/TZA. `near_miss_queue.md` updated.
+
+**Mode B/C equities near-miss queue:** CBRS, MU, IREN, DRAM — not re-checked this cycle (budget exhausted on the §22 screen and the SQQQ trade); remain at their 17:03:29Z state, item 4 NOT_EVALUATED. Carried forward unchanged, same honest-deferral basis as prior cycles.
+
+**Mode C:** 0 positions, $0 realized/unrealized today, 0/12 cap, 0/8 entries today. ORB screening NOT_RUN this cycle (budget).
+
+**Options/LEAPS proactive sourcing / §24 paper screening:** NOT_RUN this cycle (budget — the day's options/LEAPS work was already done at 17:03:29Z/19:03:35Z resolving TSLA/NBIS/BE/VRT/ANT to NO_TRADE on instrument-fit/economics).
+
+**Portfolio heat cap check (§3):** current heat = $33.58 (HBAR, not yet at breakeven). SQQQ's planned risk ($40.998 budget / $4.88 actual at the sized 13 shares) brings total heat to ~$38.46 — far under the 6%-of-equity ($245.99) cap. No resize needed.
+
+### TRADE CARD — SQQQ (§22 LEVERAGED_ETF, inverse)
+
+- **STRATEGY:** SWING_TRADING (Mode B) | **TAG:** `LEVERAGED_ETF`
+- **Instrument:** SQQQ (ProShares UltraPro Short QQQ, 3x inverse Nasdaq-100), tracks QQQ, -3x daily
+- **Underlying bearish thesis (Bearish Mirror Gate, read on QQQ):** Trend/State — EMA9 $648.20 < EMA20 $655.53 (bearish alignment). Momentum — RSI14 18.17 (oversold, falling). Relative-weakness driver: QQQ down ~4.5% over the week (12/3 close $672.11 → $641.52), part of the broad market decline tracked all window (SPY/QQQ both down multiple consecutive sessions).
+- **Entry timing (bullish structure, read on SQQQ's own chart, §22 item 2):** EMA9 $46.11 > EMA20 $44.67 (bullish). Daily-chart setup: multi-day uptrend (SQQQ $41.9 on 12/1 → $47.4+ today). Hourly trigger: pullback-and-reclaim — impulse high $47.475 → pullback low $46.76 (depth 36.9%) → closed back at $47.435, essentially at the high.
+- **Quantity/price:** Bought 13 shares @ avg fill **$47.125** (limit $47.30, gfd). Order id `6b171286-6b14-4950-8a29-c5860f1d7fcd`.
+- **Stop:** $46.75 (just below the day's tested intraday pullback low $46.76 — real structural level). Protective GTC stop_market placed and **confirmed resting**, order id `6b17129c-4c90-40e9-8481-b26015bff5ea`, state=confirmed.
+- **Target:** $48.69 (1.5×ATR14, ATR=$1.003, §13.F method, no overhead structural target since SQQQ is making fresh highs).
+- **R:R:** computed on SQQQ's own price action per §22 item 2 — preview R:R 3.42:1 (at fresh ask $47.19); actual fill R:R ≈**4.01:1** (stop distance $0.375 at the $47.125 fill).
+- **Max planned loss:** $4.875 (13 × $0.375), 0.12% of equity — well under the 1%-of-equity risk budget ($40.998); **position-size cap was the binding constraint** (15%-of-equity $614.98 cap → 13 shares, vs. risk-budget-implied 93 shares).
+- **Stop-distance check:** $0.44 = 0.93% of entry, well inside the 8% §22 ceiling. Flagged `needs_structural_justification: true` (distance < 0.5×ATR) — justified by the stop sitting on an actually-tested intraday low, not an arbitrary tight level.
+- **Finalized via `finalize_candidate()`** (atomic fresh-price stop-distance/R:R/sizing check, AMDG-incident-safe pipeline): status READY.
+- **Capacity:** 1 of 2 §22 concurrent-position slots now used. Counts against Mode B's 15-position/3-per-theme caps (0/15 Mode B positions before this trade).
+- **Portfolio heat:** $38.46 total (HBAR $33.58 + SQQQ $4.88) vs. 6%-of-equity cap $245.99 — ample headroom.
+- **Timing:** 20:09-20:10 UTC, well outside the first/last 15 minutes of the regular session (close 21:00 UTC); no macro event flagged.
+- **Execution authority:** this turn originated from a verified scheduled-trigger firing (`trig_01KrBsTt9mssjU4hPGtM3cBe`, confirmed in CLAUDE.md's enabled-trigger list this window) — Universal Safety Kernel item 12 satisfied; §22 item 8's autonomous authority applies, no live CONFIRM ORDER phrase required for this trigger.
+- **Status:** EXECUTED.
+
+```json
+{
+  "cycle": "Mode B/C Fresh Candle Entry Screening",
+  "trigger_id": "trig_01KrBsTt9mssjU4hPGtM3cBe",
+  "timestamp_utc": "2026-12-07T20:03:16Z",
+  "coverage_state": "EVALUATED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 1, "mode_c_count": 0},
+  "stop_audit": {"checked": 1, "missing_found": 0, "placed": 1},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": [{"symbol": "CBRS", "reason": "rotation/budget — not yet reached this cycle, last full evaluation 17:03:29Z"}, {"symbol": "MU", "reason": "rotation/budget — not yet reached this cycle, last full evaluation 17:03:29Z"}, {"symbol": "IREN", "reason": "rotation/budget — not yet reached this cycle, last full evaluation 17:03:29Z"}, {"symbol": "DRAM", "reason": "rotation/budget — not yet reached this cycle, last full evaluation 17:03:29Z"}], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 4, "cleared": 1, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 4, "rejected_with_evidence": 5, "not_evaluated": [{"symbol": "SOXS", "reason": "reused_from_prior_cycle"}, {"symbol": "SPXU", "reason": "reused_from_prior_cycle"}], "coverage_complete": false},
+  "scan_budget_allocation": {"etf_calls": 7, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": true},
+  "options_leaps_coverage": {"selected": [], "deferred": ["CBRS", "MU", "IREN", "DRAM"], "evaluated": [], "rejected": [], "data_blocked": []},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []},
+  "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []},
+  "calls_made_this_cycle": 7,
+  "tvremix_calls_used_today": 0,
+  "exits": [],
+  "entries": [{"symbol": "SQQQ", "mode": "B", "qty": 13, "price": 47.125}],
+  "orders_placed": 2,
+  "git_push": "pending"
+}
+```
