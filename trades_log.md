@@ -103357,3 +103357,111 @@ cleared.
   "git_push": "pending"
 }
 ```
+
+---
+
+## 2026-12-07T15:37:38Z — AUTONOMOUS (trigger-fired: Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0 — Gate check.** §14 confirmed ACTIVE. No kill phrase found. **§6 same-day 2-stop-out
+cooldown confirmed CLEARED** (by this morning's 15:03:44Z First Scan of Day cycle) — new entries
+are possible this cycle, subject to every other check below.
+
+**Account state.** `get_portfolio`: total_value $4,097.3985154827, crypto_value
+$561.3585154827, cash $3,536.04. 1 open crypto position (HBAR), well below the 4-position cap.
+
+**Position management — HBAR.** Mark $0.05005025 (as of 2026-12-07T10:38:08-05:00) — still below
++1R ($0.05428). No action. Stop confirmed resting at $0.0483 (order id `6b155a7b-...`, state:
+confirmed).
+
+**Stop-audit:** 1 position, 1 stop confirmed resting. `missing_found: 0`, `placed: 0`.
+
+**Near-miss queue reassessment:** read `near_miss_queue.md`'s Crypto (§21) table fresh. BTC, ETH,
+SOL, LINK, AVAX were queued on a stale item-2 (catalyst/RS) finding that predates today's cleared
+breaker — reassessed all 5 fresh, and added AAVE/XRP (not previously queued) to the same
+full-allowlist pass. Result: **all 7 (everything except the held HBAR position) show a different,
+new single-item near-miss — item 7 (confirmed hourly trigger)**, detailed below. `near_miss_queue.md`
+updated: 7 rows rewritten with this cycle's fresh evidence, old stale item-2 findings superseded,
+and the 2026-12-06 breaker note annotated as cleared. Committed alongside this entry.
+
+### Full allowlist screen (8/8 pairs)
+
+Ran Stage A (`mcp-tv-get-symbol-data-batch`, 1 call, all 8 pairs — all showing a green day: BTC
++2.55%, ETH +2.76%, XRP +3.71%, SOL +0.93%, AVAX +0.28%, LINK +0.28%, HBAR +0.08%, AAVE +0.06%)
+and Stage B (`get_ohlcv` 4H+1H, 16 calls, all 8 pairs) — **17 TradingView calls this cycle.**
+**Mid-pull, a `get_ohlcv` response carried a `usage_notice`: "Less than 10% of your daily
+tool-call quota remains."** Given that, the full `tv_structure.py` EMA/RSI/MACD/ATR/
+`validate_stop_distance` indicator pipeline was **not run** this cycle — every verdict below
+rests on direct inspection of the real, already-fetched completed-bar price data (no fabricated
+indicator values), with the no-lookahead/forming-candle-exclusion rule applied manually using
+this cycle's fire time (now_epoch ≈1796657858): the last 4H bar in every pair's array (t=
+1796644800) and the last 1H bar (t=1796655600) are both still forming (their respective
+14400s/3600s intervals hadn't closed yet at fire time) and were excluded from every read.
+
+**Finding, identical across all 8 pairs:** the last several *completed* 1H bars show a
+multi-hour pullback/decline, while the *currently forming* 1H candle (not usable as evidence)
+shows a sharp reversal higher — e.g. BTC's last 4 completed 1H closes ran 47599→46883→46619→
+46528, with the forming candle at 47799.55; the identical shape repeats on ETH, SOL, XRP
+(notably the same pair whose breakeven stop filled earlier today), LINK, AAVE, AVAX, and HBAR.
+This reads as a real, synchronized market-wide bounce currently in progress — but §21 item 7
+requires a **confirmed completed-bar** hourly trigger, and none exists yet for any pair.
+
+**Per-symbol verdict — all 8 evaluated, 7 rejected-with-evidence (item 7), 1 not applicable
+(HBAR, existing position, not screened as a new entry):**
+
+| Symbol | Verdict | Basis |
+|---|---|---|
+| BTC | REJECTED — item 7 | Last completed 1H close $46,528.33, 4 consecutive declining completed hours; forming candle ($47,799.55) unconfirmed. |
+| ETH | REJECTED — item 7 | Last completed 1H close $1,451.84, declining; forming candle ($1,477.85) unconfirmed. |
+| SOL | REJECTED — item 7 | Last completed 1H close $60.90, declining; forming candle ($61.91) unconfirmed. |
+| XRP | REJECTED — item 7 | Last completed 1H close $0.7816, declining; forming candle ($0.8004) unconfirmed. |
+| LINK | REJECTED — item 7 | Last completed 1H close $7.437, roughly flat/down; forming candle ($7.595) unconfirmed. |
+| AAVE | REJECTED — item 7 | Last completed 1H close $84.01, declining-then-flat; forming candle ($85.66) unconfirmed. |
+| AVAX | REJECTED — item 7 | Last completed 1H close $5.608, declining; forming candle ($5.713) unconfirmed. |
+| HBAR | N/A — existing position | Not screened as a new entry; handled under position management above. |
+
+**Portfolio heat cap:** no new entry this cycle (nothing cleared), so no sizing decision was
+needed. Existing open risk (HBAR only) ≈ $33.55, well within the 6% cap.
+
+**Robinhood MCP connectivity:** live and working throughout.
+
+**Data budget:** recorded today's TradingView attempt as `success: true` in
+`dev_scanner/state/data_budget_state.json` (not marked `exhausted` — the warning was advisory,
+not a hard `TOOL_QUOTA_EXCEEDED` error — but the binary `exhausted` flag doesn't capture a
+"<10% remaining" advisory state). **Recommendation carried forward for subsequent cycles today**:
+prefer the Kraken fallback path proactively rather than risk a hard failure mid-pipeline, given
+how little headroom remains.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-07T15:37:38Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 1},
+  "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 7,
+    "rejected_with_evidence": 7,
+    "not_evaluated": 1,
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 5, "cleared": 0, "still_near_miss": 2, "invalidated": 5, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": {"tradingview": 17, "kraken": 0},
+  "data_source": "tradingview",
+  "tradingview_quota_status": "AVAILABLE_LOW",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
+
+**Chat report given** — not strictly required by the step-10 trigger list, but flagged briefly
+given (a) this is the first full-allowlist screen since this morning's breaker clearing, (b) a
+genuinely actionable near-universal pattern across all 7 screened pairs, and (c) the severe
+TradingView quota warning affecting subsequent cycles today.

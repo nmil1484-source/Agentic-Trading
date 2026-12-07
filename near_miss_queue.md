@@ -287,11 +287,25 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 | Symbol | Instrument | Failed item (exact) | Other items' status | Data timestamp used | Added | Cycles checked | Expires (10 days) |
 |---|---|---|---|---|---|---|---|
-| BTC | spot long | **Item 2 (catalyst/RS) only, still.** RS vs BTC n/a (self). **Entry blocked this cycle regardless — §6 breaker active (see note below); not re-verified against fresh OHLCV this cycle since no entry is possible either way.** | Unchanged from last cycle | live ask $47,215.40670648 (2026-12-06T20:38Z) | 2026-12-06T16:37:50Z (Crypto 24/7 Scan) | 5 | 2026-12-16 |
-| ETH | spot long | **Item 2 (catalyst/RS) only, still — RS vs BTC ≈ -1.7pp (ETH +4.57% vs BTC +6.30% since today's open)**, negative today. **Entry blocked this cycle regardless — §6 breaker active; not re-verified against fresh OHLCV this cycle.** | Unchanged from last cycle | live ask $1,467.62643652 (2026-12-06T20:38Z) | 2026-12-06T12:37:48Z (Crypto 24/7 Scan) | 9 | 2026-12-16 |
-| SOL | spot long | **Item 2 (catalyst/RS) only, still — RS vs BTC ≈ -0.2pp (SOL +6.11% vs BTC +6.30% since today's open)**, essentially flat/negative. **Entry blocked this cycle regardless — §6 breaker active; not re-verified against fresh OHLCV this cycle.** | Unchanged from last cycle | live ask $62.8082755 (2026-12-06T20:38Z) | 2026-12-06T17:37:32Z (Crypto 24/7 Scan) | 4 | 2026-12-16 |
-| LINK | spot long | **Item 2 (catalyst/RS) only, still — RS vs BTC ≈ -3.3pp (LINK +3.03% vs BTC +6.30% since today's open)**, negative. **Entry blocked this cycle regardless — §6 breaker active; not re-verified against fresh OHLCV this cycle.** | Unchanged from last cycle | live ask $7.69066193 (2026-12-06T20:38Z) | 2026-12-06T16:37:50Z (Crypto 24/7 Scan) | 5 | 2026-12-16 |
-| AVAX | spot long | **Item 2 (catalyst/RS) only, still — RS vs BTC ≈ -0.8pp (AVAX +5.48% vs BTC +6.30% since today's open)**, slightly negative. **Entry blocked this cycle regardless — §6 breaker active; not re-verified against fresh OHLCV this cycle.** | Unchanged from last cycle | live ask $5.7753797 (2026-12-06T20:38Z) | 2026-12-06T17:37:32Z (Crypto 24/7 Scan) | 4 | 2026-12-16 |
+| BTC | spot long | **Item 7 only (new finding, reassessed fresh this cycle — supersedes the old item-2 block, now cleared).** Real completed-4H bounce off the period low ($40,832→$47,599 completed close); last 4 completed 1H closes declining (47599→46883→46619→46528) — a pullback within the bounce. The forming (incomplete) 1H candle shows a sharp reversal to $47,799.55, but per the no-lookahead rule this cannot count as a confirmed trigger yet. | Item 2: RS n/a (self), catalyst not checked this cycle (budget). Item 3/4: not fully computed via tv_structure.py this cycle (quota <10% remaining) — real completed-bar structure above is the basis for this item-7 finding. | 4H/1H `get_ohlcv`, last completed bars t=1796630400(4H)/1796652000(1H) (2026-12-07T15:37Z cycle) | 2026-12-07T15:37:38Z (Crypto 24/7 Scan) | 1 | 2026-12-17 |
+| ETH | spot long | **Item 7 only (new finding, same pattern as BTC).** Last 4 completed 1H closes declining (1479.21→1464.25→1455.9→1451.84); forming candle reverses to 1477.85, unconfirmed. | Item 2: RS vs BTC ≈ +0.21pp today (ETH +2.76% vs BTC +2.55%) — roughly flat/marginal, not independently verified further. | Same as BTC row | 2026-12-07T15:37:38Z (Crypto 24/7 Scan) | 1 | 2026-12-17 |
+| SOL | spot long | **Item 7 only, same pattern.** Last 3 completed 1H closes declining (61.56→60.93→60.90); forming candle reverses to 61.91, unconfirmed. | Item 2: RS vs BTC ≈ -1.62pp today (SOL +0.93% vs BTC +2.55%) — negative. | Same as BTC row | 2026-12-07T15:37:38Z (Crypto 24/7 Scan) | 1 | 2026-12-17 |
+| XRP | spot long | **Item 7 only, same pattern (newly queued — not previously tracked).** Last 4 completed 1H closes declining (0.7993→0.7895→0.7830→0.7816); forming candle reverses to 0.8004, unconfirmed. Note: this is the same pair whose breakeven stop filled earlier today (14:30:39Z, -$4.36) — this is a fresh potential re-entry read, unrelated to that closed position. | Item 2: RS vs BTC ≈ +1.16pp today (XRP +3.71% vs BTC +2.55%) — positive. | Same as BTC row | 2026-12-07T15:37:38Z (Crypto 24/7 Scan) | 1 | 2026-12-17 |
+| LINK | spot long | **Item 7 only, same pattern.** Last 4 completed 1H closes roughly flat-to-down (7.609→7.472→7.477→7.437); forming candle reverses to 7.595, unconfirmed. | Item 2: RS vs BTC ≈ -2.27pp today (LINK +0.28% vs BTC +2.55%) — negative. | Same as BTC row | 2026-12-07T15:37:38Z (Crypto 24/7 Scan) | 1 | 2026-12-17 |
+| AAVE | spot long | **Item 7 only, same pattern (newly queued).** Last 3 completed 1H closes declining then flat (85.5→84.99→83.99→83.88→84.01); forming candle reverses to 85.66, unconfirmed. | Item 2: RS vs BTC ≈ -2.49pp today (AAVE +0.06% vs BTC +2.55%) — negative. | Same as BTC row | 2026-12-07T15:37:38Z (Crypto 24/7 Scan) | 1 | 2026-12-17 |
+| AVAX | spot long | **Item 7 only, same pattern.** Last 4 completed 1H closes declining (5.719→5.643→5.616→5.608); forming candle reverses to 5.713, unconfirmed. | Item 2: RS vs BTC ≈ -2.27pp today (AVAX +0.28% vs BTC +2.55%) — negative. | Same as BTC row | 2026-12-07T15:37:38Z (Crypto 24/7 Scan) | 1 | 2026-12-17 |
+
+**Methodology note for this cycle's reassessment:** a `get_ohlcv` call mid-cycle returned a
+`usage_notice`: *"Less than 10% of your daily tool-call quota remains."* Every pair's verdict
+above rests on real, already-fetched completed-bar price data (no fabricated RSI/MACD/ATR) — the
+full `tv_structure.py` EMA/RSI/MACD/ATR/`validate_stop_distance` pipeline was not run this cycle
+to conserve the remaining quota. All 7 pairs above show the **identical structural pattern**: a
+multi-hour pullback/decline across the last several *completed* 1H bars, with the *currently
+forming* 1H candle (closes ~16:00 UTC, i.e. the very next Crypto 24/7 cycle) showing a sharp
+reversal higher that cannot be used as evidence yet. This looks like a real, synchronized
+market-wide bounce — but §21 item 7 requires a confirmed completed-bar trigger, and none exists
+yet for any pair. **High priority for the very next cycle** — the deciding candle closes before
+it fires.
 
 **§6 circuit breaker ACTIVE as of this cycle (2026-12-06T19:37:43Z) — same-day 2-stop-out
 cooldown.** AAVE's $82.40 re-entry stop (placed 18:37:42Z) was itself triggered and filled at
@@ -306,6 +320,12 @@ The five reassessments above are therefore informational only this cycle and eve
 that trigger explicitly clears it — no new crypto entry can be placed regardless of gate
 status, even for a pair that would otherwise fully clear. See `trades_log.md`'s
 2026-12-06T19:37:43Z entry for the full exit Trade Card and circuit-breaker declaration.
+
+**UPDATE 2026-12-07T15:03:44Z (Mode B/C First Scan of Day): this cooldown is now CLEARED** —
+that First Scan cycle was the first to fire since the second stop-out above, and per §6/§14 it
+is the designated clearing point. New crypto entries are possible again as of that cycle,
+subject to every other gate/breaker independently (see the table above for this cycle's own
+fresh reassessment, which found a different, unrelated blocker — item 7 — on every pair).
 
 **AAVE — removed from the queue this cycle, CLEARED INTO A REAL RE-ENTRY TRADE
 (2026-12-06T18:37:42Z), ~1h20m after this same ticker's stop-out.** RS vs BTC strengthened back
