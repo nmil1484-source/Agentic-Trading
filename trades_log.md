@@ -104178,3 +104178,54 @@ Used a corrected stop methodology this cycle: rather than a stale multi-day pre-
   "git_push": "success"
 }
 ```
+
+---
+
+## 2026-12-07T21:37:34Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**§14 status check:** CLAUDE.md line 3718 confirms "ACTIVE as of 2026-08-14." No kill phrase found. §6 same-day 2-stop-out cooldown remains CLEARED (0 stop-outs today). Market-shock check: QQQ $642.65 (20:37:33Z) → $643.72 after-hours this cycle (+0.17%); SPY similarly flat — well under the 1.5% breaker. Market closed for the regular session at 21:00 UTC; after-hours prices used for context only, not a new blackout-relevant window for crypto (24/7, no session boundary).
+
+**Account/positions:** total_value $4,093.19, equity_value $611.00 (SQQQ), crypto_value $558.78, cash $2,923.41. **1 open crypto position: HBAR**, 1/4 cap — 3 slots open.
+
+**Stop-audit:** HBAR's resting stop (id `6b155a7b-...`, $0.0483, full quantity) reconfirmed resting. Mark $0.049853, still below entry ($0.051294) — not at breakeven, no trailing action.
+
+**Portfolio heat cap check (§3):** HBAR open-risk ≈$17.49 (current value $559.44 vs. stop-trigger value $541.95), SQQQ open-risk ≈$3.25 (current ~$47.00 vs. stop $46.75, 13 sh). Total ≈**$20.74** vs. the 6%-of-equity cap ($245.59) — ample headroom.
+
+**Data source:** 4H bars still fresh in the shared cache (no refetch needed); 1H bars refetched via Kraken fallback for all 8 pairs (zero TradingView calls spent, per this window's conservation practice — `data_budget` state still shows TradingView AVAILABLE).
+
+**Near-miss queue reassessment (full gate re-check, all 7 non-held pairs):**
+- **BTC:** item 7 still fails (1H close $47,655.50, 1.23% below a new, lower local impulse high $48,249.70). RSI14(1H) 45.43 (down from 48.24).
+- **ETH:** item 7 still fails. A new, lower local high formed ($1,477.25, itself below the prior cycle's $1,484.54) — the rally attempt has already rolled over once. RSI14(1H) 37.20, trend state now essentially flat.
+- **XRP:** item 7 still fails despite a modest price uptick ($0.78864→$0.79335); pullback-depth basis shifted to 81.6%. RSI14(1H) 50.80.
+- **LINK:** item 7 still fails; new, lower local high ($7.58139 vs. prior $7.61297). RSI14(1H) 38.29, bearish trend state unchanged.
+- **AAVE — closest of the group, but still unconfirmed.** 1H close $85.39, only **$0.51 (0.59%)** below the prior swing high $85.90 — the closest approach of any pair today (was $0.87, then $1.00 the cycles before). RSI14(1H) 49.75 (up from 43.25), EMA9>EMA20 and strengthening. Still no confirmed close at/above the level — item 7 not yet satisfied.
+- **AVAX:** item 7 still fails; pullback improved to 71.9% (vs. 80.5%). RSI14(1H) 35.98.
+- **SOL — not re-added to the queue.** `current_below_prior_swing_low` reverted to False (no longer a fresh breakdown), but RSI14(1H) remains very weak (30.07) and `pullback_depth()` is still `None` on both timeframes — no clean structure, no isolated single-item near-miss. Logged as rejected, same conclusion as last cycle without the fresh-breakdown framing.
+
+**Result: 7 reassessed, 0 cleared, 6 still near-miss, 0 invalidated (SOL stays removed, not re-queued).** `near_miss_queue.md` updated and committed. **Watch AAVE most closely next cycle — $0.51 from a genuine breakout, the closest any pair has been all day.**
+
+**Full allowlist screen (8/8 pairs):** every pair fails item 7 (no confirmed 1H reclaim/breakout). No candidate reached the stop-distance-validation step. **No order placed. No position opened, closed, or modified.** Robinhood MCP fully connected.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv",
+  "timestamp_utc": "2026-12-07T21:37:34Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": null, "mode_c_count": null, "crypto_count": 1},
+  "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 1, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 7, "cleared": 0, "still_near_miss": 6, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "AVAILABLE",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
