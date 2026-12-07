@@ -103071,3 +103071,47 @@ labeled `NOT_EVALUATED — §6 same-day 2-stop-out cooldown active`.
 ```
 
 **No chat report required** — quiet, logging-only cycle per step 10.
+
+---
+
+## 2026-12-07T14:08:03Z — AUTONOMOUS (trigger-fired: Premarket Preparation Scan, trig_01FRC5Yt8UVcGH8GxcAURYXX)
+
+**PREMARKET_PREP — read-only, no order authority of any kind.**
+
+**STEP 0 — context check:** §14 confirmed ACTIVE (CLAUDE.md line 3718). No kill phrase found
+in trades_log.md history. (Not a gate for this read-only trigger — logged for context only.)
+
+**STEP 1 — SPY freshness check (call 1 of 10):** `get_ohlcv(AMEX:SPY, 5m, count=3)` returned
+bars with most recent `t=1796417700` (≈ 2026-12-04T~20:55Z) against this cycle's actual fire
+time 2026-12-07T14:08:03Z (06:08:03 America/Los_Angeles) — a gap of roughly **65 hours**, far
+outside the ~15-20 minute freshness window this check requires. The call itself reported
+`"success": true` with `update_mode` not evaluated further since the bar timestamp alone
+already fails the freshness test. Per this trigger's own STEP 1 instructions, a stale SPY read
+is treated as worse than no read.
+
+**Result: `coverage_state: "DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE"`.** 2026-12-07 is a Monday
+with no obvious US market holiday on record, so this most likely reflects TradingView
+connector/data degradation rather than a holiday — consistent with the TradingView quota having
+shown `exhausted: true` on most recent prior days per `dev_scanner/state/data_budget_state.json`
+(no entry yet existed for 2026-12-07 before this cycle; that file is not updated by this
+premarket trigger, which doesn't reference `data_budget.py`). **No candidate reported this
+cycle** — Steps 2-5 (watchlist batch, screener, catalyst checks) were skipped per the stale-data
+branch; `premarket_shortlist.md` was left unchanged (not overwritten with no/stale data).
+`calls_made_this_cycle: 1` — well under the 10-call cap.
+
+```json
+{
+  "cycle": "premarket_prep",
+  "timestamp_utc": "2026-12-07T14:08:03Z",
+  "read_only": true,
+  "calls_made_this_cycle": 1,
+  "coverage_state": "DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE",
+  "candidates_found": 0,
+  "watchlist_candidates": 0,
+  "offwatchlist_research_only_candidates": 0,
+  "git_push": "pending"
+}
+```
+
+**Chat report:** stale premarket data (SPY 5m bar ~65h old) — likely connector degradation, not
+a holiday. No shortlist produced this cycle; `premarket_shortlist.md` left unchanged.
