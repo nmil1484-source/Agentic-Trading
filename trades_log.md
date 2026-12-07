@@ -103115,3 +103115,98 @@ branch; `premarket_shortlist.md` was left unchanged (not overwritten with no/sta
 
 **Chat report:** stale premarket data (SPY 5m bar ~65h old) — likely connector degradation, not
 a holiday. No shortlist produced this cycle; `premarket_shortlist.md` left unchanged.
+
+---
+
+## 2026-12-07T14:37:21Z — AUTONOMOUS (trigger-fired: Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0 — Gate check.** §14 confirmed ACTIVE (CLAUDE.md line 3718). No kill phrase found.
+Robinhood MCP connector confirmed re-authenticated and working this cycle (was flagged
+unauthenticated at the prior two cycles — now resolved, no action needed on our end).
+
+**Account state.** `get_portfolio`: total_value $4,088.367223091, crypto_value
+$552.327223091, cash $3,536.04.
+
+### Real exit — XRP breakeven stop filled (§21 item 5) — **TRADE CARD**
+
+**STRATEGY: n/a (crypto, §21) | TICKER: XRP | INSTRUMENT: spot long**
+
+Discovered this cycle via `get_crypto_positions`/`get_crypto_orders`: the XRP position, whose
+stop had been moved to breakeven ($0.77) at the 2026-12-07T09:37:18Z cycle, triggered and
+**filled** between the 13:37:51Z and this 14:37:21Z cycle — no action by this cycle was needed
+or taken; this is reporting a fill that already executed at the broker.
+
+- **Order id:** `6b167ec7-a9de-4e6e-87d9-d4505e73cb57` (stop_loss, sell, state: filled)
+- **Filled:** 945.654 XRP @ avg $0.76980323, executed notional $727.96
+- **Fill time:** 2026-12-07T14:30:39.415Z (09:30:39.415 ET) — ~7 minutes before this cycle fired
+- **Original entry:** 2026-12-06T13:40:45.589Z, 945.654 XRP @ avg $0.774401802, notional $732.32
+  (order id `6b1565dd-e6b2-43a6-a15b-e9e7bdf89212`)
+- **Realized P&L: −$4.36 (−0.60%)** — essentially a flat/breakeven exit (small slippage below
+  the $0.77 stop price), **not a loss-driven stop-out** — this is the breakeven-stop mechanic
+  (§21 item 5 / §16 item 5 principle) working exactly as designed: once price reached +1R and
+  the stop was moved to entry, a subsequent pullback below that level closed the position at
+  cost rather than letting it round-trip into a real loss.
+- **Position now fully closed** — `get_crypto_positions` confirms no residual XRP holding; no
+  orphaned order remains (cumulative_quantity 945.654 = full filled quantity).
+
+**§6 circuit-breaker note:** the existing 2026-12-06 same-day 2-stop-out cooldown (from the two
+AAVE stop-outs) remains independently active and unaffected by this exit either way — still no
+"Mode B/C First Scan of Day" entry dated after 2026-12-06T18:45:33.829Z has cleared it. Whether
+this near-flat breakeven exit would itself count toward a *new*, 2026-12-07-dated stop-out tally
+is moot this cycle since the pre-existing cooldown already blocks every new entry regardless;
+logged plainly for the record rather than asserted either way.
+
+### Remaining position — HBAR
+
+- **Mark:** $0.049152685 (bid $0.04866181/ask $0.04964356, as of 2026-12-07T09:38:30.41-05:00)
+- Still below +1R ($0.05428). No action. Stop confirmed resting at $0.0483 (order id
+  `6b155a7b-6073-4acf-a23a-273d61221cfd`, state: confirmed).
+- No time-stop condition applies.
+
+**Position count:** 1 open crypto position (HBAR only), down from 2.
+
+**Near-miss queue:** not re-fetched this cycle (breaker makes any reassessment moot —
+`near_miss_queue.md` confirmed unchanged from the prior cycle's entries, BTC/ETH both still
+flagged "entry blocked — §6 breaker active").
+
+**Full allowlist screen: not run** — breaker precondition unchanged. All 8 pairs labeled
+`NOT_EVALUATED — §6 same-day 2-stop-out cooldown active`.
+
+**Data sourcing:** 0 TradingView calls, 0 Kraken calls (screening not run).
+
+**Stop-audit:** 1 position, 1 stop confirmed resting (HBAR). `missing_found: 0`, `placed: 0`.
+
+**Portfolio heat cap:** not evaluated — moot (no new entry possible).
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-07T14:37:21Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": ["same_day_2_stop_out_cooldown"],
+  "coverage_state": "TRADE",
+  "positions": {"crypto_count": 1},
+  "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 0,
+    "full_gate_evaluated": 0,
+    "rejected_with_evidence": 0,
+    "not_evaluated": 8,
+    "tool_failures": 0,
+    "tvremix_calls_used_today": 0
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": {"tradingview": 0, "kraken": 0},
+  "data_source": "none_needed_breaker_active",
+  "tradingview_quota_status": "exhausted",
+  "exits": [{"symbol": "XRP", "reason": "breakeven_stop_fill", "realized_pl": -4.36}],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
+
+**Chat report required** — real fill (breakeven-stop exit on XRP) per step 8/10.
