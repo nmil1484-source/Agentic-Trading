@@ -103570,3 +103570,86 @@ four would be worth a brand-new look, not a continuation of this stretched break
   "git_push": "pending"
 }
 ```
+
+---
+
+## 2026-12-07T16:37:45Z — AUTONOMOUS (trigger-fired: Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0 — Gate check.** §14 confirmed ACTIVE. No kill phrase found. §6 same-day 2-stop-out
+cooldown confirmed cleared (this morning's First Scan).
+
+**Account state.** `get_portfolio`: total_value $4,094.9467174724, crypto_value
+$558.9067174724, cash $3,536.04. 1 open crypto position (HBAR), well below the 4-position cap.
+
+**Position management — HBAR.** Mark $0.049809365 (as of 2026-12-07T11:38:23-05:00) — still
+below +1R ($0.05428). No action. Stop confirmed resting at $0.0483 (order id `6b155a7b-...`).
+
+**Stop-audit:** 1 position, 1 stop confirmed resting. `missing_found: 0`, `placed: 0`.
+
+**Data sourcing decision:** proactively used the **Kraken fallback for all 8 pairs** this cycle
+(16 calls, 4H+1H each) rather than TradingView, to conserve the still-recovering daily quota —
+**0 TradingView calls, 16 Kraken calls.** `should_attempt_tradingview()` still returned True
+(no hard quota_error on record), but given last cycle's explicit "<10% remaining" warning, I
+chose not to test it again this cycle.
+
+### Full allowlist reassessment (8/8) — the item-7 question from last cycle resolved
+
+Last cycle flagged all 7 non-held pairs (everything but HBAR) as blocked only by an unconfirmed
+hourly reversal still sitting in a forming candle. **That candle has now closed** (t=1796655600,
+15:00-16:00 UTC) — real Kraken-sourced completed bar, not an estimate. **Result: the reversal did
+NOT confirm into a breakout for any pair.** Every pair's confirmed close came in *below* its own
+forming-candle snapshot from last cycle, and `swing_points()` shows `current_above_prior_swing_high:
+False` across the board — none broke their prior 1H swing high. `pullback_depth()` now resolves
+to real values (68-83% retracement of the recent up-impulse) for every pair — deep retracements,
+not clean shallow pullback-to-support setups either.
+
+| Symbol | Confirmed 1H close | Prior 1H swing high | Broke it? | Pullback depth | RSI14(1H) | EMA9 vs EMA20 (1H) |
+|---|---|---|---|---|---|---|
+| BTC | $47,605.50 | $48,113.20 | No | 74.3% | 59.18 | bullish (47237.55>47006.73) |
+| ETH | $1,472.89 | $1,504.00 | No | 73.3% | 59.88 | bullish (1469.66>1462.33) |
+| SOL | $61.31 | $62.81 | No | 68.9% | 52.14 | ~flat (61.49>61.38) |
+| XRP | $0.79744 | $0.8152 | No | 73.1% | 63.57 | bullish (0.7908>0.7849) |
+| LINK | $7.53777 | $7.70844 | No | 76.5% | 49.12 | bearish (7.545<7.558) |
+| AAVE | $85.59 | $85.84 | **No — closest, $0.25 away** | 63.9% | 47.22 | bullish (84.89>84.67) |
+| AVAX | $5.696 | $5.783 | No | 76.6% | 50.60 | ~flat (5.686≈5.685) |
+| HBAR | n/a — existing position | — | — | — | — | — |
+
+**Verdict: all 7 evaluated, all 7 rejected with evidence (item 7 — no confirmed hourly
+breakout/reclaim trigger).** `near_miss_queue.md` updated: each row's evidence replaced with this
+cycle's real completed-bar findings, cycles_checked incremented to 2. **AAVE flagged as the one
+closest to clearing** — $0.25 from its prior swing high — worth the closest look next cycle.
+
+**Portfolio heat cap:** no new entry this cycle (nothing cleared). Existing open risk (HBAR only)
+≈ $33.55, well within the 6% cap.
+
+**Robinhood MCP connectivity:** live and working throughout.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-07T16:37:45Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 1},
+  "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 7,
+    "rejected_with_evidence": 7,
+    "not_evaluated": 1,
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 7, "cleared": 0, "still_near_miss": 7, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": {"tradingview": 0, "kraken": 16},
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "AVAILABLE_LOW_CONSERVED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
