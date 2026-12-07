@@ -104229,3 +104229,57 @@ Used a corrected stop methodology this cycle: rather than a stale multi-day pre-
   "git_push": "success"
 }
 ```
+
+---
+
+## 2026-12-07T22:37:34Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**§14 status check:** CLAUDE.md line 3718 confirms "ACTIVE as of 2026-08-14." No kill phrase found. §6 same-day 2-stop-out cooldown remains CLEARED. Market-shock check: regular equity session closed at 21:00 UTC — per this trigger's own text, the SPY/QQQ shock check is inapplicable outside market hours; not re-pulled this cycle.
+
+**Account/positions:** total_value $4,082.21, equity_value $605.02 (SQQQ), crypto_value $553.78, cash $2,923.41. **1 open crypto position: HBAR**, 1/4 cap — 3 slots open.
+
+**Stop-audit:** HBAR's resting stop (id `6b155a7b-...`, $0.0483, full quantity) reconfirmed resting. Mark $0.049351, still below entry ($0.051294) — not at breakeven, no trailing action. Open-risk ≈$11.89 (current value $553.84 vs. stop-trigger value $541.95).
+
+**Flagged for context, out of this trigger's scope to act on (Mode B, not crypto):** SQQQ's after-hours trade (`last_non_reg_trade_price` $46.552 @ 22:38:21Z) is now **below** its $46.75 resting stop. The stop order remains in `confirmed` state with 0 filled — its `market_hours` is `regular_hours`, so it cannot trigger outside the regular session (a known Robinhood mechanic for this order type, not a broken/missing stop). This will be the first thing the next Mode B/C-authorized cycle (tomorrow's First Scan) must address — likely a §16 item 4 gap-rule exit at the open if the price is still through the stop at that point. Logging this now so it isn't missed; portfolio heat for this cycle's own crypto sizing purposes treats SQQQ's contribution as already-at-risk (no incremental headroom claimed from it either way, since no crypto candidate reached the sizing step this cycle regardless).
+
+**Portfolio heat cap check (§3):** HBAR ≈$11.89 vs. the 6%-of-equity cap ($244.93) — ample headroom; moot this cycle since no candidate cleared the gate.
+
+**Data source:** 4H bars still fresh in cache; 1H bars refetched via Kraken for all 8 pairs (zero TradingView calls spent).
+
+**Near-miss queue reassessment (full gate re-check, all 7 non-held pairs):**
+- **BTC:** item 7 still fails (1H close $47,671, 1.2% below impulse high $48,249.70). RSI14(1H) 48.12.
+- **ETH:** item 7 still fails; pulled back further ($1,450.63), RSI14(1H) 35.66, trend state turned mildly bearish.
+- **XRP:** item 7 still fails. RSI14(1H) 50.78 (~flat).
+- **LINK:** item 7 still fails. RSI14(1H) 39.53, bearish trend state narrowing slightly.
+- **AAVE — still the closest of the group.** 1H close $85.31, now $0.59 (0.69%) below the prior swing high $85.90 (slightly further than last cycle's $0.51, but pullback depth actually shallower at 48.0%). RSI14(1H) 49.06. Still unconfirmed.
+- **AVAX:** item 7 still fails, essentially unchanged.
+- **SOL — still not re-queued.** RSI14(1H) 29.34, the weakest momentum read of the group; no clean structure.
+
+**Result: 7 reassessed, 0 cleared, 6 still near-miss, 0 invalidated.** `near_miss_queue.md` updated and committed.
+
+**Full allowlist screen (8/8 pairs):** every pair fails item 7. No candidate reached the stop-distance-validation step. **No order placed. No position opened, closed, or modified.** Robinhood MCP fully connected.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv",
+  "timestamp_utc": "2026-12-07T22:37:34Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": null, "mode_c_count": null, "crypto_count": 1},
+  "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 1, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 7, "cleared": 0, "still_near_miss": 6, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "AVAILABLE",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success",
+  "flagged_for_next_mode_b_cycle": "SQQQ trading below its resting (regular_hours-only) stop in after-hours trading as of 22:38:21Z; stop cannot trigger until the next regular session"
+}
+```
