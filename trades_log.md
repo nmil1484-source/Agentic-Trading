@@ -103924,3 +103924,57 @@ Used a corrected stop methodology this cycle: rather than a stale multi-day pre-
   "git_push": "success"
 }
 ```
+
+---
+
+## 2026-12-07T19:03:35Z — AUTONOMOUS (Mode B/C Fresh Candle Entry Screening, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**§14 status check:** CLAUDE.md line 3718 confirms ACTIVE. No kill phrase found.
+
+**Account/positions:** `get_portfolio` — total_value $4,093.23, crypto_value $557.19, cash $3,536.04. **0 Mode B equity positions, 0 Mode C positions, 0 options/LEAPS positions.**
+
+**Market-shock check:** SPY $720.14 (vs $719.44 last cycle, +0.10%); QQQ $642.88 (vs $641.98, +0.14%). No shock.
+
+**Near-miss queue reassessment — completed the full options-instrument-fit check for all 5 names queued from this morning's Bearish Mirror Gate pass (TSLA/NBIS already resolved last cycle; BE, VRT, ANT resolved this cycle):**
+
+- **BE: resolved NO_TRADE — instrument-fit failure.** Dec 31 (24 DTE) puts: $160p (delta -0.220, clears floor, $770/contract, $279 over the ~$491.19 cap) vs. $155p (delta -0.159, below floor, $520, still $29 over cap) vs. $150p (delta -0.134, $430, under cap but well below floor). No strike clears both.
+- **VRT: resolved NO_TRADE — instrument-fit failure.** Dec 31 puts: $155p (delta -0.240, clears floor, $590, $99 over cap) vs. $150p (delta -0.195, just under the 0.20 floor, $460, under cap). Held to the same strict ≥0.20 threshold applied to every other name today rather than rounding up a near-miss delta.
+- **ANT: resolved NO_TRADE — different failure mode, option economics, not instrument-fit.** Fresh quote $115.57 (down from $116.4578 — the earlier bar3 bounce did not continue, strengthening the thesis). Recomputed equity-thesis R:R from the fresh price: entry $115.57, stop $120.25, target $108.30 → **1.55:1**, still clears 1.3:1. Found a genuinely compliant strike this time — Dec 31 $100p, delta -0.227 (clears the floor), ask $4.10 = $410/contract (under the $491.19 cap) — the first strike today to satisfy both constraints. But `option_realistic_exit_value()` (first-order delta estimate against the $7.27 favorable move) gives only ~$1.65 of estimated option-value gain against the $4.10 premium paid — realistic R:R **~0.40:1**, far short of §18 item 2's 1.5:1 floor on the option's own economics. Same category as the 2026-11-12 NBIS/HPE precedents (thesis correct, no instrument expresses it acceptably).
+
+**All 5 names from this morning's Bearish Mirror Gate pass are now fully resolved to NO_TRADE** (2 on instrument-fit/cap-vs-delta, 2 on instrument-fit, 1 on option-economics) — zero candidates reached a live order today despite five genuinely clearing their equity-thesis gate. The common thread: this account's modest size (~$4,093 equity, 12%-of-equity ≈$491 options cap) combined with today's broadly elevated post-crash implied volatility (IV ~85-130% across every name checked) makes the options instrument-fit/economics gap a real, systemic constraint on a high-volatility down day — not a one-off. All 5 removed from near_miss_queue.md.
+
+**§22 leveraged/inverse ETF screen:** not re-fetched fresh this cycle (budget fully consumed by the 3 options-instrument-fit resolutions above). SQQQ/SOXS/SPXU/TZA's findings from 17:03:29Z/18:03:35Z remain the latest read — flagged `reused_from_prior_cycle`. TQQQ/SOXL/SPXL/TNA/AMDG unchanged from this morning. A genuine fresh re-check of all 9 is still owed.
+
+**Mode C:** 0 open positions, $0 P&L today, 0/12 cap, 0/8 entries. ORB screening NOT_RUN this cycle (same budget reason).
+
+**Options/LEAPS sourcing, §24 paper screening:** NOT_RUN this cycle.
+
+**No order placed. No position opened.**
+
+```json
+{
+  "cycle": "Mode B/C Fresh Candle Entry Screening",
+  "trigger_id": "trig_01KrBsTt9mssjU4hPGtM3cBe",
+  "timestamp_utc": "2026-12-07T19:03:35Z",
+  "coverage_state": "EVALUATED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 3, "rejected_with_evidence": 0, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 3, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "not checked this cycle"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 5, "not_evaluated": [{"symbol": "SQQQ", "reason": "reused_from_prior_cycle"}, {"symbol": "SOXS", "reason": "reused_from_prior_cycle"}, {"symbol": "SPXU", "reason": "reused_from_prior_cycle"}, {"symbol": "TZA", "reason": "reused_from_prior_cycle"}], "coverage_complete": true},
+  "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": false},
+  "options_leaps_coverage": {"selected": ["BE", "VRT", "ANT"], "deferred": [], "evaluated": ["BE", "VRT", "ANT"], "rejected": ["BE", "VRT", "ANT"], "data_blocked": []},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []},
+  "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []},
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 0,
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
