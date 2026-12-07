@@ -98080,7 +98080,7 @@ now active for the remainder of today across all modes.
   "exits": [{"symbol": "SOXL", "reason": "stop_loss_hit", "realized_pl": -15.82}],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -98122,7 +98122,7 @@ gate finding.**
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -98172,7 +98172,7 @@ triggered either.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -98209,7 +98209,7 @@ screen skipped again (same precedent as the two prior cycles). Market-shock chec
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -98243,7 +98243,7 @@ flatten action needed.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -98279,7 +98279,7 @@ again.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -98314,7 +98314,7 @@ tomorrow's First Scan of Day. No new entries possible; screen skipped.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -98349,7 +98349,7 @@ tomorrow's First Scan of Day. No new entries possible; screen skipped.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -98387,7 +98387,7 @@ entries possible; screen skipped.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -98421,7 +98421,7 @@ Day hasn't fired yet. No new entries possible; screen skipped.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -98455,7 +98455,7 @@ Day hasn't fired yet. No new entries possible; screen skipped.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -98489,7 +98489,7 @@ Day hasn't fired yet. No new entries possible; screen skipped.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -98523,7 +98523,7 @@ Day hasn't fired yet. No new entries possible; screen skipped.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -98560,7 +98560,7 @@ possible; screen skipped.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -98596,7 +98596,7 @@ possible; screen skipped.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -98632,7 +98632,7 @@ possible; screen skipped.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -98668,7 +98668,7 @@ possible; screen skipped.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -98704,7 +98704,7 @@ possible; screen skipped.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -98740,7 +98740,7 @@ possible; screen skipped.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -98776,7 +98776,7 @@ possible; screen skipped.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -98812,7 +98812,7 @@ Day (15:00 UTC) hasn't fired yet. No new entries possible; screen skipped.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -98848,7 +98848,7 @@ Day (15:00 UTC) hasn't fired yet. No new entries possible; screen skipped.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -98870,7 +98870,7 @@ candidate is reported this cycle on the strength of unverified premarket data.
 cycle well under the call cap (1 of 10 used).** `premarket_shortlist.md` not touched this cycle.
 
 ```json
-{"cycle": "premarket_prep", "timestamp_utc": "2026-12-04T14:07:55Z", "read_only": true, "calls_made_this_cycle": 1, "coverage_state": "DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE", "candidates_found": 0, "watchlist_candidates": 0, "offwatchlist_research_only_candidates": 0, "git_push": "pending"}
+{"cycle": "premarket_prep", "timestamp_utc": "2026-12-04T14:07:55Z", "read_only": true, "calls_made_this_cycle": 1, "coverage_state": "DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE", "candidates_found": 0, "watchlist_candidates": 0, "offwatchlist_research_only_candidates": 0, "git_push": "success"}
 ```
 
 ### 2026-12-04T14:37:22Z — Crypto 24/7 Scan (AUTONOMOUS, trigger-fired, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
@@ -98905,7 +98905,7 @@ Day (15:00 UTC) hasn't fired yet (23 minutes out). No new entries possible; scre
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -99013,7 +99013,7 @@ active, blocking all new entries this cycle.**
   "exits": [{"symbol": "DELL", "reason": "gap_rule_stop_out", "realized_pl": -98.17}],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -99065,7 +99065,7 @@ tersely per step 10, no fresh chat report required.**
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -99117,7 +99117,7 @@ information beyond what's already been reported twice today).**
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -99158,7 +99158,7 @@ times today, easing but not yet cleared.**
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -99205,7 +99205,7 @@ easing).**
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -99246,7 +99246,7 @@ and ~−2.4% through the morning.**
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -99361,7 +99361,7 @@ significance, not a routine quiet cycle.**
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -99413,7 +99413,7 @@ chat report needed (no fill, no breaker, no DATA_BLOCKED threshold).
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -99490,7 +99490,7 @@ dropped.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -99546,7 +99546,7 @@ flagged last cycle, not reversing it). No 1H pull needed — the 4H structure fa
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -99599,7 +99599,7 @@ conservation — the fourth consecutive hour of reduced/no TradingView usage tod
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -99647,7 +99647,7 @@ TradingView (16 Kraken fetches).
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -99678,7 +99678,7 @@ URGENT alert this cycle).
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -99721,7 +99721,7 @@ Kraken-only coverage, zero TradingView spend.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -99735,7 +99735,7 @@ pairs; same bearish Trend/State (EMA9<EMA20) on all 8, 6 of 8 still below their 
 Kraken-only, 0 TradingView calls. **No trade.**
 
 ```json
-{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-04T22:37:39Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-04T22:37:39Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ### 2026-12-04T23:37:19Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
@@ -99747,7 +99747,7 @@ still below their prior swing low. **All 8 REJECTED — §21 item 3.** Near-miss
 Portfolio heat $0. Kraken-only, 0 TradingView calls. **No trade.**
 
 ```json
-{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-04T23:37:19Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-04T23:37:19Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ### 2026-12-05T00:37:24Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
@@ -99819,7 +99819,7 @@ warrant it).
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -99834,7 +99834,7 @@ Near-miss queue empty, nothing to reassess. Portfolio heat $0. Kraken-only, 0 Tr
 **No trade.**
 
 ```json
-{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T01:37:37Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T01:37:37Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ### 2026-12-05T02:37:20Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
@@ -99847,7 +99847,7 @@ swing low, RSI14 deeply oversold (12.7-30.7). **All 8 REJECTED — §21 item 3**
 Near-miss queue empty. Portfolio heat $0. Kraken-only, 0 TradingView calls. **No trade.**
 
 ```json
-{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T02:37:20Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T02:37:20Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ### 2026-12-05T03:37:19Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
@@ -99861,7 +99861,7 @@ evidence. Near-miss queue empty. Portfolio heat $0. Kraken-only, 0 TradingView c
 trade.**
 
 ```json
-{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T03:37:19Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T03:37:19Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ### 2026-12-05T04:37:31Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
@@ -99877,7 +99877,7 @@ reading anywhere — no qualifying bullish confirmation. **All 8 REJECTED — §
 queue empty. Portfolio heat $0. Kraken-only, 0 TradingView calls. **No trade.**
 
 ```json
-{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T04:37:31Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T04:37:31Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ### 2026-12-05T05:37:25Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
@@ -99890,7 +99890,7 @@ qualifying bullish confirmation. **All 8 REJECTED — §21 item 3**, unchanged e
 queue empty. Portfolio heat $0. Kraken-only, 0 TradingView calls. **No trade.**
 
 ```json
-{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T05:37:25Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T05:37:25Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ### 2026-12-05T06:37:24Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
@@ -99903,7 +99903,7 @@ qualifying bullish confirmation. **All 8 REJECTED — §21 item 3**, unchanged e
 queue empty. Portfolio heat $0. Kraken-only, 0 TradingView calls. **No trade.**
 
 ```json
-{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T06:37:24Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T06:37:24Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ### 2026-12-05T07:37:27Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
@@ -99916,7 +99916,7 @@ qualifying bullish confirmation. **All 8 REJECTED — §21 item 3**, unchanged e
 queue empty. Portfolio heat $0. Kraken-only, 0 TradingView calls. **No trade.**
 
 ```json
-{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T07:37:27Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T07:37:27Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ### 2026-12-05T08:37:28Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
@@ -99935,7 +99935,7 @@ bearish Trend/State (EMA9<EMA20). No qualifying bullish confirmation anywhere. *
 trade.**
 
 ```json
-{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T08:37:28Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T08:37:28Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ### 2026-12-05T09:37:22Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
@@ -99948,7 +99948,7 @@ bullish-momentum threshold (19.4-35.1). **All 8 REJECTED — §21 item 3**, unch
 Near-miss queue empty. Portfolio heat $0. Kraken-only, 0 TradingView calls. **No trade.**
 
 ```json
-{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T09:37:22Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T09:37:22Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ### 2026-12-05T10:37:34Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
@@ -99961,7 +99961,7 @@ threshold (19.4-35.1). **All 8 REJECTED — §21 item 3**, unchanged evidence. N
 empty. Portfolio heat $0. Kraken-only, 0 TradingView calls. **No trade.**
 
 ```json
-{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T10:37:34Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T10:37:34Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ### 2026-12-05T11:37:26Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
@@ -99974,7 +99974,7 @@ threshold (19.4-35.1). **All 8 REJECTED — §21 item 3**, unchanged evidence. N
 empty. Portfolio heat $0. Kraken-only, 0 TradingView calls. **No trade.**
 
 ```json
-{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T11:37:26Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T11:37:26Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ### 2026-12-05T12:37:42Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
@@ -99990,7 +99990,7 @@ All 8 still bearish Trend/State (EMA9<EMA20), RSI14 well below the 45 bullish th
 Near-miss queue empty. Portfolio heat $0. Kraken-only, 0 TradingView calls. **No trade.**
 
 ```json
-{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T12:37:42Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T12:37:42Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ### 2026-12-05T13:37:39Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
@@ -100003,7 +100003,7 @@ threshold (17.7-31.9). **All 8 REJECTED — §21 item 3**, unchanged evidence. N
 empty. Portfolio heat $0. Kraken-only, 0 TradingView calls. **No trade.**
 
 ```json
-{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T13:37:39Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T13:37:39Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ### 2026-12-05T14:37:16Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
@@ -100016,7 +100016,7 @@ threshold (17.7-31.9). **All 8 REJECTED — §21 item 3**, unchanged evidence. N
 empty. Portfolio heat $0. Kraken-only, 0 TradingView calls. **No trade.**
 
 ```json
-{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T14:37:16Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T14:37:16Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ### 2026-12-05T15:37:24Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
@@ -100029,7 +100029,7 @@ threshold (17.7-31.9). **All 8 REJECTED — §21 item 3**, unchanged evidence. N
 empty. Portfolio heat $0. Kraken-only, 0 TradingView calls. **No trade.**
 
 ```json
-{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T15:37:24Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T15:37:24Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ### 2026-12-05T16:37:53Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
@@ -100045,7 +100045,7 @@ No qualifying bullish confirmation anywhere. **All 8 REJECTED — §21 item 3.**
 empty. Portfolio heat $0. Kraken-only, 0 TradingView calls. **No trade.**
 
 ```json
-{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T16:37:53Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T16:37:53Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ### 2026-12-05T17:37:18Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
@@ -100058,7 +100058,7 @@ threshold (18.1-36.8). **All 8 REJECTED — §21 item 3**, unchanged evidence. N
 empty. Portfolio heat $0. Kraken-only, 0 TradingView calls. **No trade.**
 
 ```json
-{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T17:37:18Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T17:37:18Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ### 2026-12-05T18:37:49Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
@@ -100071,7 +100071,7 @@ threshold (18.1-36.8). **All 8 REJECTED — §21 item 3**, unchanged evidence. N
 empty. Portfolio heat $0. Kraken-only, 0 TradingView calls. **No trade.**
 
 ```json
-{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T18:37:49Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T18:37:49Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ### 2026-12-05T19:37:25Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
@@ -100084,7 +100084,7 @@ threshold (18.1-36.8). **All 8 REJECTED — §21 item 3**, unchanged evidence. N
 empty. Portfolio heat $0. Kraken-only, 0 TradingView calls. **No trade.**
 
 ```json
-{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T19:37:25Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T19:37:25Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ### 2026-12-05T20:37:39Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
@@ -100102,7 +100102,7 @@ queue empty — none of these pairs qualifies as a single-item near-miss, since 
 both Trend/State and Momentum. Portfolio heat $0. Kraken-only, 0 TradingView calls. **No trade.**
 
 ```json
-{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T20:37:39Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T20:37:39Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ### 2026-12-05T21:37:39Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
@@ -100115,7 +100115,7 @@ threshold (26.3-41.9, HBAR still closest). **All 8 REJECTED — §21 item 3**, u
 Near-miss queue empty. Portfolio heat $0. Kraken-only, 0 TradingView calls. **No trade.**
 
 ```json
-{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T21:37:39Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T21:37:39Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ### 2026-12-05T22:37:27Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
@@ -100128,7 +100128,7 @@ threshold (26.3-41.9). **All 8 REJECTED — §21 item 3**, unchanged evidence. N
 empty. Portfolio heat $0. Kraken-only, 0 TradingView calls. **No trade.**
 
 ```json
-{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T22:37:27Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T22:37:27Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ### 2026-12-05T23:37:29Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
@@ -100141,7 +100141,7 @@ threshold (26.3-41.9). **All 8 REJECTED — §21 item 3**, unchanged evidence. N
 empty. Portfolio heat $0. Kraken-only, 0 TradingView calls. **No trade.**
 
 ```json
-{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T23:37:29Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "Autonomous Crypto 24/7 Scan", "timestamp_utc": "2026-12-05T23:37:29Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "UNTESTED_TODAY", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ### 2026-12-06T00:37:31Z — Autonomous Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
@@ -100218,7 +100218,7 @@ TradingView calls.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -100305,7 +100305,7 @@ cleared/still-near-miss/ineligible/expired. Robinhood MCP fully reachable throug
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -100369,7 +100369,7 @@ ineligible/expired (queue empty this cycle, no changes to `near_miss_queue.md`).
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -100432,7 +100432,7 @@ queue:** 0 changes.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -100516,7 +100516,7 @@ considered and correctly not added, per the multi-item-block reasoning above).
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -100572,7 +100572,7 @@ queue:** 0 changes.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -100620,7 +100620,7 @@ trigger. No new near-miss — nothing isolates to a single blocking item this cy
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -100665,7 +100665,7 @@ near-miss.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -100725,7 +100725,7 @@ queue:** 0 changes.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -100771,7 +100771,7 @@ confirming trigger anywhere this cycle either.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -100825,7 +100825,7 @@ queue:** 0 changes.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -100880,7 +100880,7 @@ queue:** 0 changes.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -101022,7 +101022,7 @@ not a binding constraint, no resizing needed.
   "exits": [],
   "entries": [{"symbol": "HBAR", "mode": "crypto", "qty": "11220.53", "price": "0.05129233"}],
   "orders_placed": 2,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -101146,7 +101146,7 @@ not a binding constraint this cycle.
   "exits": [],
   "entries": [{"symbol": "XRP", "mode": "crypto", "qty": "945.654", "price": "0.774401802"}],
   "orders_placed": 2,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -101228,7 +101228,7 @@ not a binding constraint this cycle (no new entry attempted).
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -101307,7 +101307,7 @@ not a binding constraint this cycle (no new entry attempted).
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -101430,7 +101430,7 @@ the $251.36 (6%) cap — not a binding constraint on sizing this cycle.
   "exits": [],
   "entries": [{"symbol": "AAVE", "mode": "crypto", "qty": "11.24103", "price": "85.29756642"}],
   "orders_placed": 2,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -101530,7 +101530,7 @@ AAVE's risk dropped off on closing), well under the $248.70 (6%) cap.
   "exits": [{"symbol": "AAVE", "mode": "crypto", "qty": "11.24103", "price": "82.58438842", "reason": "stop_loss", "realized_pl": -30.50}],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -101654,7 +101654,7 @@ cap was the binding constraint on this trade's size instead.
   "exits": [],
   "entries": [{"symbol": "AAVE", "mode": "crypto", "qty": "14.76135", "price": "84.17859334"}],
   "orders_placed": 2,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -101795,7 +101795,7 @@ explained by a genuine fill, not a dropped/rejected stop).
   "exits": [{"symbol": "AAVE", "reason": "stop_loss_triggered", "realized_pl": -26.54}],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -101885,7 +101885,7 @@ cycle).
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -101957,7 +101957,7 @@ labeled `NOT_EVALUATED — §6 same-day 2-stop-out cooldown active`.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -102024,7 +102024,7 @@ labeled `NOT_EVALUATED — §6 same-day 2-stop-out cooldown active`.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -102091,7 +102091,7 @@ labeled `NOT_EVALUATED — §6 same-day 2-stop-out cooldown active`.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -102163,7 +102163,7 @@ labeled `NOT_EVALUATED — §6 same-day 2-stop-out cooldown active`.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -102231,7 +102231,7 @@ labeled `NOT_EVALUATED — §6 same-day 2-stop-out cooldown active`.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -102298,7 +102298,7 @@ labeled `NOT_EVALUATED — §6 same-day 2-stop-out cooldown active`.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -102365,7 +102365,7 @@ labeled `NOT_EVALUATED — §6 same-day 2-stop-out cooldown active`.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -102432,7 +102432,7 @@ labeled `NOT_EVALUATED — §6 same-day 2-stop-out cooldown active`.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -102499,7 +102499,7 @@ labeled `NOT_EVALUATED — §6 same-day 2-stop-out cooldown active`.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -102566,7 +102566,7 @@ labeled `NOT_EVALUATED — §6 same-day 2-stop-out cooldown active`.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -102633,7 +102633,7 @@ labeled `NOT_EVALUATED — §6 same-day 2-stop-out cooldown active`.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -102702,7 +102702,7 @@ labeled `NOT_EVALUATED — §6 same-day 2-stop-out cooldown active`.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -102793,7 +102793,7 @@ contribution is now $0 going forward (at breakeven or better), per §3's existin
   "exits": [],
   "entries": [],
   "orders_placed": 2,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -102861,7 +102861,7 @@ labeled `NOT_EVALUATED — §6 same-day 2-stop-out cooldown active`.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -102929,7 +102929,7 @@ labeled `NOT_EVALUATED — §6 same-day 2-stop-out cooldown active`.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -102997,7 +102997,7 @@ labeled `NOT_EVALUATED — §6 same-day 2-stop-out cooldown active`.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -103066,7 +103066,7 @@ labeled `NOT_EVALUATED — §6 same-day 2-stop-out cooldown active`.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -103109,7 +103109,7 @@ branch; `premarket_shortlist.md` was left unchanged (not overwritten with no/sta
   "candidates_found": 0,
   "watchlist_candidates": 0,
   "offwatchlist_research_only_candidates": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -103205,7 +103205,7 @@ flagged "entry blocked — §6 breaker active").
   "exits": [{"symbol": "XRP", "reason": "breakeven_stop_fill", "realized_pl": -4.36}],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -103354,7 +103354,7 @@ cleared.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -103457,7 +103457,7 @@ how little headroom remains.
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -103567,7 +103567,7 @@ four would be worth a brand-new look, not a continuation of this stretched break
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -103650,7 +103650,7 @@ closest to clearing** — $0.25 from its prior swing high — worth the closest 
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending"
+  "git_push": "success"
 }
 ```
 
@@ -103707,7 +103707,7 @@ closest to clearing** — $0.25 from its prior swing high — worth the closest 
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending",
+  "git_push": "success",
   "coverage": {
     "universe_size": 76,
     "triaged": 73,
@@ -103737,5 +103737,69 @@ closest to clearing** — $0.25 from its prior swing high — worth the closest 
     "tvremix_calls_used_today": 0,
     "data_source": "robinhood_native"
   }
+}
+```
+
+---
+
+## 2026-12-07T17:37:41Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**§14 status check:** CLAUDE.md line 3718 confirms "### Mode B AUTONOMOUS_EXECUTE Authority — ACTIVE as of 2026-08-14". No `PAUSE AUTONOMOUS TRADING` / `STOP AUTONOMOUS EXECUTION` phrase found in recent log history.
+
+**§6 circuit breakers:** same-day 2-stop-out cooldown remains CLEARED (cleared at this morning's 15:03:44Z First Scan). No new stop-outs today. Market-shock check inapplicable basis (equity-hours check already run this hour on the Mode B/C Fresh Candle cycle at 17:03:29Z — SPY/QQQ flat, no shock).
+
+**Account/positions:** `get_portfolio` — total_value $4,095.45, crypto_value $559.41, cash $3,536.04. `get_crypto_positions` — **1 open crypto position: HBAR**, 11,220.53 units, cost basis $575.53 (avg $0.05129/unit). Concurrent-position cap: 1/4 — well under the §21 item 4 cap, full headroom available.
+
+**Portfolio heat cap (§3):** HBAR's resting stop ($0.0483) implies open risk of (0.05129-0.0483)×11220.53 ≈ $33.52, well under 6% of $4,095.45 (~$245.73) — ample headroom remains for a new entry if one clears the gate.
+
+**Existing-position management (HBAR):** `get_crypto_quotes` mark $0.049836 vs. cost basis $0.05129 — position is at an unrealized loss (~-2.8%), not yet profitable, so breakeven-at-+1R has not triggered; no stop move due. **Stop-audit:** `get_crypto_orders(state=confirmed)` confirms the resting `stop_loss` order (id 6b155a7b-6073-4acf-a23a-273d61221cfd, stop_price $0.0483, full quantity 11220.53, state=confirmed/open) — 1 checked, 0 missing, 0 placed. Position remains fully protected.
+
+**Near-miss queue reassessment (`near_miss_queue.md`):** all 7 non-held allowlist pairs (BTC, ETH, SOL, XRP, LINK, AAVE, AVAX) were already queued from the prior two cycles — reassessed in full this cycle via fresh Kraken data (zero TradingView calls spent). Result: **0 cleared, 7 still near-miss (0 invalidated as a queue-removal, 0 ineligible, 0 expired)** — though SOL's specific failure point changed materially (see below). near_miss_queue.md updated and committed.
+
+**Full allowlist screen (8/8 pairs, Kraken fallback, zero TradingView calls):**
+- **BTC:** item 7 still fails (no breakout above prior 1H swing high $48,085.10, confirmed close $47,462.20), but structure improving — `pullback_depth` shallowed to 39.3% (was 74.3% last cycle). RSI14(1H) 52.53 (down from 59.18), EMA9>EMA20 mild bullish.
+- **ETH:** item 7 still fails, deteriorating — `pullback_depth` deepened to 82.8% (was 73.3%), RSI14(1H) 42.29 (now below the 45 momentum floor, down from 59.88).
+- **SOL:** **deteriorated into a different failure** — broke below its prior 1H swing low ($59.94 close vs. $60.06 prior low, `current_below_prior_swing_low: True`), invalidating the bullish pullback-to-support thesis; `pullback_depth()` now returns `None`. RSI14(1H) 36.86, EMA9<EMA20 now mildly bearish too.
+- **XRP:** item 7 still fails, but the most constructive of the group — `pullback_depth` shallowed to 58.8% (was 73.1%), RSI14(1H) 52.72 (down from 63.57 but still above 45), EMA9>EMA20 bullish bias holds.
+- **LINK:** item 7 still fails, unchanged bearish trend state (EMA9<EMA20), RSI14(1H) 36.28 (down from 49.12).
+- **AAVE:** item 7 still fails, **moved further from breakout, not closer** — now $1.65 from the prior 1H swing high (was $0.25 away last cycle), RSI14(1H) 32.17 (sharp drop from 47.22).
+- **AVAX:** item 7 still fails, trend state flipped mildly bearish (was flat), RSI14(1H) 35.42 (down from 50.60).
+
+**No pair confirms a breakout/reclaim this cycle — item 7 (4H setup + 1H execution trigger) blocks every one.** This matches the broad equity-market risk-off decline logged this same hour on the Mode B/C Fresh Candle cycle (17:03:29Z) — crypto momentum cooling in sympathy, not an isolated crypto-specific signal.
+
+**Stop-distance validation:** not reached for any candidate this cycle (no candidate cleared item 7 to progress to sizing).
+
+**Robinhood MCP connectivity:** fully authenticated and working throughout (no reauthorization issues this cycle).
+
+**No order placed. No position opened, closed, or modified.**
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv",
+  "timestamp_utc": "2026-12-07T17:37:41Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": null, "mode_c_count": null, "crypto_count": 1},
+  "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 0,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 7, "cleared": 0, "still_near_miss": 7, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "AVAILABLE",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
 }
 ```
