@@ -104283,3 +104283,54 @@ Used a corrected stop methodology this cycle: rather than a stale multi-day pre-
   "flagged_for_next_mode_b_cycle": "SQQQ trading below its resting (regular_hours-only) stop in after-hours trading as of 22:38:21Z; stop cannot trigger until the next regular session"
 }
 ```
+
+---
+
+## 2026-12-07T23:37:23Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**§14 status check:** CLAUDE.md line 3718 confirms "ACTIVE as of 2026-08-14." No kill phrase found. §6 same-day 2-stop-out cooldown remains CLEARED. Market closed (after-hours) — SPY/QQQ shock check inapplicable, not re-pulled.
+
+**Account/positions:** total_value $4,088.52, equity_value $612.88, crypto_value $552.23, cash $2,923.41. **1 open crypto position: HBAR**, 1/4 cap — 3 slots open.
+
+**Follow-up on last cycle's flag:** SQQQ has recovered — after-hours trade now **$47.02** (23:38:40Z), back above its $46.75 resting stop (it had dipped to $46.552 last cycle). No longer an immediate concern, though still outside this trigger's scope to act on either way.
+
+**Stop-audit:** HBAR's resting stop (id `6b155a7b-...`, $0.0483, full quantity) reconfirmed resting. Mark $0.049308, still $0.00101 (2.0%) above the stop — not breached, not at breakeven (entry avg $0.051294). Open-risk ≈$11.42.
+
+**Worth noting (position management context, not an exit trigger):** HBAR's 1H `swing_points()` now shows `current_below_prior_swing_low: True` (prior 1H swing low $0.0493, now below at $0.04914 close) and RSI14(1H) has weakened to 32.53 — a genuine structural softening on the position's own chart. The resting stop is still the active protection and remains well clear; no momentum-failure exit (§16 item 7's two-consecutive-closes-below-20EMA test) is confirmed from a single cycle's read. Will keep watching closely.
+
+**Portfolio heat cap check (§3):** HBAR ≈$11.42 vs. the 6%-of-equity cap ($245.31) — ample headroom; moot this cycle.
+
+**Data source:** 4H bars still fresh in cache; 1H bars refetched via Kraken for all 8 pairs (zero TradingView calls spent).
+
+**Near-miss queue reassessment (full gate re-check, all 7 non-held pairs) — a broadly weakening cycle except AAVE:**
+- **BTC/ETH/XRP/LINK/AVAX:** item 7 still fails for all five; RSI14(1H) dropped sharply across the board (BTC 48.12→38.37, ETH 35.66→28.53, XRP 50.78→40.07, LINK 39.53→28.86, AVAX 35.71→27.80) — a broad, simultaneous momentum fade, pullback depths deepening in step.
+- **AAVE — the single closest approach of the entire day, bucking the group-wide weakening.** 1H close $85.46 (up from $85.31), now only **$0.44 (0.51%)** below the prior swing high $85.90 — closer than any prior cycle ($0.59, $0.51, $0.87, $1.00 across today's earlier cycles). RSI14(1H) 44.40 — down slightly but far more resilient than every other pair's sharp drop this cycle.
+- **SOL — still not re-queued.** RSI14(1H) 15.49, extremely oversold — the weakest read of any pair all day.
+
+**Result: 7 reassessed, 0 cleared, 6 still near-miss, 0 invalidated.** `near_miss_queue.md` updated and committed. **AAVE remains the one to watch most closely — now within half a percent of a genuine breakout.**
+
+**Full allowlist screen (8/8 pairs):** every pair fails item 7. No candidate reached the stop-distance-validation step. **No order placed. No position opened, closed, or modified.** Robinhood MCP fully connected.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv",
+  "timestamp_utc": "2026-12-07T23:37:23Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": null, "mode_c_count": null, "crypto_count": 1},
+  "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 1, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 7, "cleared": 0, "still_near_miss": 6, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "AVAILABLE",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
