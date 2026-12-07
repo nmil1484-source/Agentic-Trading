@@ -103465,3 +103465,108 @@ how little headroom remains.
 given (a) this is the first full-allowlist screen since this morning's breaker clearing, (b) a
 genuinely actionable near-universal pattern across all 7 screened pairs, and (c) the severe
 TradingView quota warning affecting subsequent cycles today.
+
+---
+
+## 2026-12-07T16:03:44Z — AUTONOMOUS (trigger-fired: Mode B/C Fresh Candle Entry Screening, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**STEP 0 — Gate check.** §14 confirmed ACTIVE (CLAUDE.md line 3718). No kill phrase found.
+§6 same-day 2-stop-out cooldown confirmed cleared (this morning's First Scan). No new breaker
+since.
+
+**Account state.** `get_accounts`/`get_portfolio`: Agentic Account active, total_value
+$4,095.03406929845, crypto $558.994, cash $3,536.04. **0 open Mode B/C equity positions, 0 open
+options/LEAPS positions.** Stop-audits (equity/options) trivially clean — nothing to check.
+
+**Market-shock check (§6b):** SPY $721.53 (vs. $723.22 at the 15:03:44Z First Scan, Δ-0.23%),
+QQQ $644.09 (vs. $646.14 at First Scan, Δ-0.32%) — both well under the 1.5% cycle-over-cycle
+threshold. Not triggered.
+
+### Scope decision for this cycle — disclosed plainly
+
+Immediately after the prior Crypto 24/7 cycle (15:37:38Z), `get_ohlcv` returned *"Less than 10%
+of your daily tool-call quota remains."* Rather than spend more TradingView budget on this
+cycle's full Stage 1 (76-name batch) + Stage 2 rotation + mandatory §22 screen + Mode C ORB +
+options/LEAPS sourcing (which would cost ~50-70 more calls per the prompt's own estimate), I
+chose to:
+1. Skip the full Mode B/C Stage 1/Stage 2 rotation and Mode C ORB screen entirely this cycle —
+   **not run**, deferred to the next cycle(s), once quota status is clearer.
+2. Skip §18/§19 options/LEAPS proactive sourcing and the §24 paper-spread screening — same
+   reason, both depend on step 3's equity evaluation, which didn't run.
+3. **Spend the remaining budget on zero additional TradingView calls**, and instead use
+   Robinhood-native `get_equity_quotes`/`get_equity_historicals` (hourly, past week) for the 4
+   §22 inverse-ETF leads flagged **HIGH PRIORITY** this morning (SQQQ, SOXS, SPXU, TZA) — running
+   the real `dev_scanner/tv_structure.py` functions (`completed_bars`, `ema`, `rsi14`, `atr14`,
+   `swing_points`, `risk_reward`) directly against that Robinhood-sourced data, entirely locally,
+   no TradingView calls spent.
+
+### §22 priority re-check — all 4 genuinely rejected, real computed evidence
+
+All 4 are real, confirmed §22 item 2 structural setups — underlying bearish (QQQ/SOXX/SPY/IWM
+all show EMA9<EMA20 bearish alignment and a confirmed breakdown below their prior swing low) and
+the inverse ETF itself bullish (EMA9>EMA20, confirmed breakout above its own prior swing high,
+real volume ≥1.2x the §13.H baseline on today's breakout bar) — **but every one fails item 4
+(R:R) on the realistic numbers, because price had already run well past the breakout level by
+the time this cycle could act:**
+
+| Symbol | Fresh entry | Stop (just beyond broken level) | ATR14(1h) | Target (1.5×ATR) | Dist. % of entry | R:R | Verdict |
+|---|---|---|---|---|---|---|---|
+| SQQQ | $46.92 | $45.00 (below $45.21 broken level) | 1.0244 | $48.46 | 4.09% (clears 8% ceiling) | **0.800:1** | REJECTED — item 4 (R:R) |
+| SOXS | $53.02 | $47.00 (below $47.20 broken level) | 2.8034 | $57.23 | **11.35% (exceeds 8% ceiling)** | 0.699:1 | REJECTED — item 4 ceiling AND R:R both fail |
+| SPXU | $40.00 | $39.20 (below $39.30 broken level) | 0.5343 | $40.80 | 2.00% (clears) | **1.002:1** | REJECTED — item 4 (R:R) |
+| TZA | $48.92 | $47.40 (below $47.56 broken level) | 0.6323 | $49.87 | 3.11% (clears) | **0.624:1** | REJECTED — item 4 (R:R) |
+
+All computed via real `finalize_candidate()`-equivalent logic (`validate_stop_distance`'s
+distance-pct math + `risk_reward()`), not estimated. SOXS in particular ran +14% intraday before
+this cycle could evaluate it — a real missed-by-extension case, not a data error. **Not re-queued
+as near-misses** — this is a decisive R:R failure (not a single-item near-miss close to clearing),
+consistent with §13.E's extension-avoidance guidance; a fresh pullback-and-reclaim on any of these
+four would be worth a brand-new look, not a continuation of this stretched breakout.
+
+### Everything else — NOT RUN this cycle
+
+- **Mode B Stage 1 (76-name batch triage): NOT RUN.** `coverage: {universe_size: 76, triaged: 0,
+  full_gate_evaluated: 0, rejected_with_evidence: 0, not_evaluated: 76, tool_failures: 0}`.
+- **Mode B Stage 2 rotation: NOT RUN** (depends on Stage 1).
+- **Near-miss queue (Mode B/C equities): not reassessed this cycle** (table was empty as of this
+  morning's First Scan; not re-verified fresh here).
+- **§18/§19 options/LEAPS sourcing: NOT RUN** (depends on step 3).
+- **§24 vertical-debit-spread paper screening: NOT RUN** (depends on step 3).
+- **Mode C: `get_portfolio` confirms 0 open Mode C positions, $0 realized/unrealized P&L today,
+  0/12 capacity used, 0/8 entries today — no limit at risk. ORB screen: NOT RUN** (no Stage 1
+  data this cycle to share) — `mode_c_orb: {symbols_checked: 0, no_breakout_yet: [],
+  fresh_setups: [], missed_not_evaluated: []}`.
+- **§22 full 9-name coverage: PARTIAL** — only the 4 previously-flagged inverse ETFs
+  (SQQQ/SOXS/SPXU/TZA) were re-checked this cycle (real, computed, rejected per above); the other
+  5 (TQQQ, SOXL, SPXL, TNA, AMDG — all REJECTED this morning on confirmed downtrends, unlikely to
+  have reversed in under an hour) were not re-pulled. `leveraged_etf_coverage.coverage_complete:
+  false` — **COVERAGE_INCOMPLETE**, disclosed explicitly rather than silently claimed complete.
+
+**Robinhood MCP connectivity:** live and working throughout. **TradingView calls this cycle: 0.**
+
+```json
+{
+  "cycle": "fresh_candle",
+  "timestamp_utc": "2026-12-07T16:03:44Z",
+  "coverage_state": "BUDGET_BLOCKED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 76, "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "already resolved, not pending"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 4, "not_evaluated": [{"symbol": "TQQQ", "reason": "not re-checked this cycle, rejected this morning on confirmed downtrend"}, {"symbol": "SOXL", "reason": "not re-checked this cycle, rejected this morning on confirmed downtrend"}, {"symbol": "SPXL", "reason": "not re-checked this cycle, rejected this morning on confirmed downtrend"}, {"symbol": "TNA", "reason": "not re-checked this cycle, rejected this morning on confirmed downtrend"}, {"symbol": "AMDG", "reason": "not re-checked this cycle, rejected this morning on confirmed downtrend"}], "coverage_complete": false},
+  "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": true, "note": "all TradingView budget conserved this cycle; §22 priority re-check done via Robinhood-native historicals + local tv_structure.py computation instead"},
+  "options_leaps_coverage": {"selected": [], "deferred": [], "evaluated": [], "rejected": [], "data_blocked": []},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []},
+  "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []},
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 45,
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending"
+}
+```
