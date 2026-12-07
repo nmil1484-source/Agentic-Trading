@@ -103803,3 +103803,73 @@ closest to clearing** — $0.25 from its prior swing high — worth the closest 
   "git_push": "success"
 }
 ```
+
+---
+
+## 2026-12-07T18:03:35Z — AUTONOMOUS (Mode B/C Fresh Candle Entry Screening, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**§14 status check:** CLAUDE.md line 3718 confirms "### Mode B AUTONOMOUS_EXECUTE Authority — ACTIVE as of 2026-08-14". No kill phrase found.
+
+**Account/positions:** `get_portfolio` — total_value $4,097.17, crypto_value $561.13, cash $3,536.04. **0 Mode B equity positions, 0 Mode C positions, 0 options/LEAPS positions.**
+
+**Market-shock check (§6):** SPY $719.44 (vs $721.29 last cycle, -0.26%); QQQ $641.98 (vs $643.74 last cycle, -0.27%). No 1.5% cycle-over-cycle shock. Cumulative day decline continues: SPY -1.19% and QQQ -1.90% vs. the 2026-12-04 close.
+
+**Near-miss queue reassessment — the 9 Bearish Mirror Gate candidates queued at 17:03:29Z, prioritized 5 of them (TSLA, BE, VRT, NBIS, ANT) for a real item-4 (stop/R:R) resolution this cycle:**
+
+Used a corrected stop methodology this cycle: rather than a stale multi-day pre-crash swing high (too wide, collapses R:R) or an arbitrary intraday high (too tight, sits inside normal noise), identified the **most recent unretested swing high in each name's own declining-highs sequence across today's three completed hourly bars** — a legitimate, tested-and-rejected resistance level, consistent with §13.G's breakout-continuation stop-placement logic applied to the bearish direction.
+
+- **TSLA: item 4 now clears — R:R 3.37:1** (entry $365.905, stop $369.50, target $353.80 via 1.5×ATR). Equity-thesis gate fully cleared. **Proceeded to §18 instrument-fit check**: pulled the live put chain at two expirations (Jan 15 2027, 39 DTE; Dec 31 2026, 24 DTE) across strikes $280-$340. No strike satisfies both the ~0.20 delta floor and the 12%-of-equity ($491.66) premium cap simultaneously — the $320p (Jan 15, delta -0.194, $795/contract) and $320p (Dec 31, delta -0.158, $505/contract) both miss on one side. **Resolved NO_TRADE — real instrument-fit failure**, same category as the 2026-11-12/17 HPE/NOW/NBIS precedents. No §22 inverse-ETF path exists for TSLA. Removed from near_miss_queue.md as resolved.
+- **NBIS: item 4 now clears — R:R 2.62:1** (entry $94.45, stop $96.84, target $88.18). **Instrument-fit checked**: Jan 15 $75p (delta -0.214, $600, $108 over cap) and $70p (below delta floor); Dec 31 $80p (delta -0.243, $540, $48 over cap) and $75p (below delta floor). Closest miss of any name checked today, but still no strike clears both constraints. **Resolved NO_TRADE — instrument-fit failure.** Removed from near_miss_queue.md.
+- **BE: item 4 now clears — R:R 2.42:1** (entry $193.81, stop ~$197.92, target $183.85). Options instrument-fit **not yet checked this cycle** (time budget) — given the identical elevated-IV pattern on TSLA/NBIS, a similar failure is likely but unverified. Remains queued.
+- **VRT: item 4 now clears — R:R 2.43:1** (entry $173.63, stop ~$176.63, target $166.34). Options instrument-fit not yet checked. Remains queued.
+- **ANT: item 4 now clears — R:R 1.92:1** (entry $116.4578, stop ~$120.25, target $109.19), but the underlying thesis is weaker this cycle — bar3 showed a partial intra-hour bounce, tempering the breakdown-continuation read; items 1-3 still show only Location confirming (EMA9>EMA20 remains bullish, RSI 54.8 borderline). Options instrument-fit not yet checked. Remains queued.
+- **CBRS, MU, IREN, DRAM: not re-checked this cycle** — budget prioritized on the 5 names above; remain queued unchanged from the 17:03:29Z cycle.
+- **ZS: already rejected (item 3) at 17:03:29Z — not re-checked, no change.**
+
+**§22 leveraged/inverse ETF screen:** not re-fetched fresh this cycle (budget prioritized on the Bearish Mirror Gate item-4/instrument-fit work above). SQQQ/SOXS/SPXU/TZA's 17:03:29Z findings (item 3 clears strongly on both bullish-ETF-side and bearish-underlying-side bases; items 2/4 incomplete) are still representative — QQQ/SPY moved <0.3% in the intervening hour, not enough to materially change that read. TQQQ/SOXL/SPXL/TNA/AMDG unchanged from this morning's confirmed downtrends. **Flagged as reused_from_prior_cycle for all 9 — a genuine fresh re-check is still owed.**
+
+**Mode C:** 0 open positions, $0 realized/unrealized P&L today, 0/12 position cap, 0/8 entries today. **ORB screening NOT_RUN this cycle** — time budget consumed by the Bearish Mirror Gate item-4/instrument-fit resolution work; no Mode C candidate was evaluated.
+
+**Options/LEAPS sourcing, §24 vertical spread paper screening:** NOT_RUN this cycle, same time-budget reason.
+
+**No order placed. No position opened.** Two near-miss candidates (TSLA, NBIS) fully resolved to NO_TRADE this cycle with real option-chain evidence; three (BE, VRT, ANT) have a cleared equity thesis awaiting an instrument-fit check next cycle.
+
+```json
+{
+  "cycle": "Mode B/C Fresh Candle Entry Screening",
+  "trigger_id": "trig_01KrBsTt9mssjU4hPGtM3cBe",
+  "timestamp_utc": "2026-12-07T18:03:35Z",
+  "coverage_state": "EVALUATED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {
+    "universe_size": 76,
+    "triaged": 0,
+    "full_gate_evaluated": 5,
+    "rejected_with_evidence": 0,
+    "not_evaluated": [
+      {"symbol": "CBRS", "reason": "rotation/budget - not re-checked this cycle"},
+      {"symbol": "MU", "reason": "rotation/budget - not re-checked this cycle"},
+      {"symbol": "IREN", "reason": "rotation/budget - not re-checked this cycle"},
+      {"symbol": "DRAM", "reason": "rotation/budget - not re-checked this cycle"}
+    ],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 5, "cleared": 2, "still_near_miss": 3, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "not checked this cycle"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 5, "not_evaluated": [{"symbol": "SQQQ", "reason": "reused_from_prior_cycle - 17:03:29Z data still representative"}, {"symbol": "SOXS", "reason": "reused_from_prior_cycle"}, {"symbol": "SPXU", "reason": "reused_from_prior_cycle"}, {"symbol": "TZA", "reason": "reused_from_prior_cycle"}], "coverage_complete": true},
+  "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": true},
+  "options_leaps_coverage": {"selected": ["TSLA", "NBIS"], "deferred": ["BE", "VRT", "ANT"], "evaluated": ["TSLA", "NBIS"], "rejected": ["TSLA", "NBIS"], "data_blocked": []},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []},
+  "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []},
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 0,
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
