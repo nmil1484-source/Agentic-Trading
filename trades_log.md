@@ -104334,3 +104334,53 @@ Used a corrected stop methodology this cycle: rather than a stale multi-day pre-
   "git_push": "success"
 }
 ```
+
+---
+
+## 2026-12-08T00:37:27Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**§14 status check:** CLAUDE.md line 3718 confirms "ACTIVE as of 2026-08-14." No kill phrase found. §6 same-day 2-stop-out cooldown remains CLEARED (new UTC date — 0 stop-outs so far 2026-12-08, and no carry-over cooldown from 2026-12-07 since none was active entering the rollover). Market closed — SPY/QQQ shock check inapplicable.
+
+**Account/positions:** total_value $4,080.09, equity_value $608.01 (SQQQ), crypto_value $548.67, cash $2,923.41. **1 open crypto position: HBAR**, 1/4 cap — 3 slots open.
+
+**Stop-audit:** HBAR's resting stop (id `6b155a7b-...`, $0.0483, full quantity) reconfirmed resting. Mark $0.0489036, now only $0.0006 (1.2%) above the stop — the closest it has been to triggering since entry. Open-risk ≈$6.89 (tightening as price declines further).
+
+**HBAR position-management analysis, this cycle (no action taken, none required under §21's own exit list):** the 1H chart now shows `current_below_prior_swing_low: True` (prior swing low $0.04902, confirmed broken at $0.04901) — a genuine structural breakdown, not just a deep pullback. Checked explicitly whether this independently justifies an exit: §21 item 5 lists exactly four crypto exit mechanisms — the resting stop (unbreached), breakeven-at-+1R (inapplicable, position is below entry), the +1.5R peak-retracement rule (inapplicable, never reached +1.5R), and the 10-calendar-day time-stop (inapplicable, position is ~1.7 days old). **§21 does not carry over §16 item 7's equity-specific momentum-failure exit** (two-consecutive-closes-below-20EMA-with-deteriorating-RSI/MACD) — verified this explicitly this cycle (computed EMA20 as-of each of the last two 1H bars: both closes [$0.04914, $0.04901] sit below their own contemporaneous EMA20 [$0.049765, $0.049693], and MACD histogram deepened further negative [-0.0000860 → -0.0001098]) — so even though that equity-style condition would technically be met, it is not one of §21's own listed mechanisms and is not applied as an independent trigger here. **The resting stop remains the sole active protection and is working correctly as designed** — it has not been breached, so no exit fires. Flagging this closely for every subsequent cycle given how near the mark now sits to the stop.
+
+**Portfolio heat cap check (§3):** HBAR ≈$6.89 + SQQQ ≈$0.91 (mark $46.82, barely above its own $46.75 stop) ≈**$7.80** vs. the 6%-of-equity cap ($244.81) — ample headroom; moot this cycle.
+
+**Data source:** both 4H and 1H bars needed a fresh fetch this cycle (new UTC day rolled the 4H cache stale too) — all 16 Kraken calls made, zero TradingView calls spent (status: UNTESTED_TODAY for 2026-12-08, intentionally not tested per this window's conservation practice).
+
+**Near-miss queue reassessment — a broad, confirmed structural breakdown spread to 3 more pairs this cycle:**
+- **ETH, LINK, AVAX — all three REMOVED, invalidated.** Each now shows `current_below_prior_swing_low: True` on the 1H chart (confirmed breaks, not just deep pullbacks) — joining SOL, which broke down in a prior cycle. RSI14(1H): ETH 26.48, LINK 28.98, AVAX 26.72 — all weak.
+- **BTC, XRP — still near-miss, structurally intact.** Neither shows a confirmed break below its prior swing low; both remain weak (RSI14(1H) BTC 40.71, XRP 35.82) but not invalidated.
+- **AAVE — still near-miss, but its near-breakout condition from the prior three cycles has clearly reversed.** 1H close $84.98 (down from $85.46), now $0.95 from a new, lower swing high $85.93 (vs. $0.44 last cycle) — no longer the standout candidate.
+- **SOL — still not re-queued; now confirms a 4H breakdown too** (joining its earlier 1H one). RSI14(1H) 12.30 — extremely oversold, the weakest read on the entire allowlist.
+
+**Result: 7 reassessed, 0 cleared, 3 still near-miss (BTC, XRP, AAVE), 3 invalidated (ETH, LINK, AVAX), 0 ineligible, 0 expired.** `near_miss_queue.md` updated and committed.
+
+**Full allowlist screen (8/8 pairs):** every pair fails item 7; three now additionally fail outright on confirmed-breakdown structure. No candidate reached the stop-distance-validation step. **No order placed. No position opened, closed, or modified** (HBAR's stop remains resting and unbreached). Robinhood MCP fully connected.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv",
+  "timestamp_utc": "2026-12-08T00:37:27Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": null, "mode_c_count": null, "crypto_count": 1},
+  "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 4, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 7, "cleared": 0, "still_near_miss": 3, "invalidated": 3, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "UNTESTED_TODAY",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
