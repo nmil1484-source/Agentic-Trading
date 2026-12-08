@@ -104384,3 +104384,65 @@ Used a corrected stop methodology this cycle: rather than a stale multi-day pre-
   "git_push": "success"
 }
 ```
+
+---
+
+## 2026-12-08T01:37:35Z UTC / 2026-12-07T17:37:35Z PT — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**§14 status check:** CLAUDE.md line 4000 confirms "Status: ACTIVE (2026-08-14)." No kill phrase found in recent trades_log.md history. §6 same-day 2-stop-out cooldown: CLEARED entering this cycle (0 stop-outs logged for 2026-12-08 as of the prior 00:37:27Z cycle) — see below, this cycle's own HBAR stop-out is the first of the day (1 of 2), so the cooldown does NOT trigger. Market closed (crypto trades 24/7; equity session closed) — SPY/QQQ shock check inapplicable, not re-pulled.
+
+**Session-awareness (§8 item 12):** crypto has no session boundary; this cycle's time logged in both UTC (01:37:35Z) and Pacific (2026-12-07 17:37:35 PT) per the new convention. No gate/cap/order-authority change.
+
+**Account/positions:** total_value $4,076.06, equity_value $610.74 (SQQQ, Mode B — context only), crypto_value $0.00, cash $3,465.32. **0 open crypto positions, 0/4 cap — full capacity open.**
+
+**HBAR stopped out between cycles.** The resting stop (order id `6b155a7b-6073-4acf-a23a-273d61221cfd`, stop $0.0483) that the 00:37:27Z cycle logged as "closest it has been to triggering since entry" (mark $0.0006 above stop) fired on its own at the broker, independent of any hourly check, exactly as designed — filled at avg price $0.04829693 for the full 11,220.53 units at 2026-12-07T19:42:35.952903-05:00 (= 2026-12-08T00:42:35Z UTC), roughly 5 minutes after that prior cycle's observation. Entry had been avg $0.05129233 (bought 2026-12-06). **Realized P&L: -$33.62** (buy cost $575.53 incl. fee vs. sell proceeds $541.91 net). This is the account's **first crypto stop-out of UTC date 2026-12-08** — the §6 2-stop-out-same-day cooldown needs 2; this is 1 of 2, not yet active. No stop-audit action was needed or possible this cycle since the position was already flat by the time this cycle started — confirmed via `get_crypto_orders`/`get_crypto_positions` (0 open positions, 0 resting stops to audit).
+
+**Portfolio heat cap check (§3):** crypto $0 + SQQQ (Mode B, context only) ≈$3.25 open-risk (mark $47.00 vs. stop $46.75 × 13 shares) ≈**$3.25** vs. the 6%-of-equity cap ($244.56) — ample headroom; moot this cycle since no crypto candidate reached sizing.
+
+**Data source:** TradingView untested today (state: `UNTESTED_TODAY` for 2026-12-08, intentionally not spent per the ongoing conservation practice) — used Kraken fallback exclusively. 4H bars still fresh in cache (no fetch needed); 1H bars needed a fresh fetch for all 8 pairs (8 Kraken calls, zero TradingView calls).
+
+**Near-miss queue reassessment (BTC, XRP, AAVE — the 3 currently queued pairs; full gate re-check on each):**
+- **BTC — REMOVED, invalidated.** 1H close $46,933.9, now confirmed **below** its prior 1H swing low ($47,296.3) — `current_below_prior_swing_low: True`. A genuine structural break, joining the broader session-wide breakdown. RSI14(1H) 40.89.
+- **XRP — REMOVED, invalidated.** 1H close $0.78455, now confirmed below its prior 1H swing low ($0.78578) — `current_below_prior_swing_low: True`. RSI14(1H) 39.10.
+- **AAVE — still near-miss, not closer.** 1H close $84.88 (down from $84.98), now $1.05 (1.22%) below prior swing high $85.93 (vs. $0.95/1.1% last cycle) — drifting further from breakout, not approaching it. `current_below_prior_swing_low` still False — the only pair on the entire allowlist still structurally intact. RSI14(1H) 46.43.
+
+**Result: 3 reassessed, 0 cleared, 1 still near-miss (AAVE), 2 invalidated (BTC, XRP), 0 ineligible, 0 expired.** `near_miss_queue.md` updated and committed — also logs HBAR's stop-out and its fresh post-flat screening result (also a confirmed breakdown, same as the rest of the allowlist).
+
+**Full allowlist screen (8/8 pairs, all via Kraken fallback):**
+| Pair | 1H close | vs. prior swing low | RSI14(1H) | Item 7 result |
+|---|---|---|---|---|
+| BTC | $46,933.9 | **below** ($47,296.3) | 40.89 | Fails — confirmed breakdown |
+| ETH | $1,434.15 | below ($1,441.71) | 29.06 | Fails — confirmed breakdown (still) |
+| SOL | $58.93 | at/essentially-touching ($58.91) | 13.64 | Fails — no bullish trigger, extremely oversold |
+| XRP | $0.78455 | **below** ($0.78578) | 39.10 | Fails — confirmed breakdown |
+| LINK | $7.37763 | below ($7.41623) | 29.82 | Fails — confirmed breakdown (still) |
+| AAVE | $84.88 | above, intact ($84.71) | 46.43 | Fails — no reclaim of prior swing high $85.93, drifting further away |
+| HBAR | $0.04873 | below ($0.04901) | 33.58 | Fails — confirmed breakdown (now flat, just stopped out) |
+| AVAX | $5.566 | below ($5.569) | 30.02 | Fails — confirmed breakdown (still) |
+
+No pair shows a completed 1H close reclaiming/breaking above its prior swing high — item 7's required bullish trigger is absent across the entire allowlist this cycle. AAVE is the only structurally-intact pair but has no trigger. No candidate reached the stop-distance-validation step. **No order placed. No position opened, closed, or modified this cycle** (HBAR's exit was the resting stop executing on its own between cycles, not an action taken this cycle). Robinhood MCP fully connected throughout.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv",
+  "timestamp_utc": "2026-12-08T01:37:35Z",
+  "timestamp_pacific": "2026-12-07T17:37:35-08:00",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": null, "mode_c_count": null, "crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0, "note": "0 open crypto positions this cycle; HBAR's stop fired at the broker between cycles"},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 3, "cleared": 0, "still_near_miss": 1, "invalidated": 2, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "UNTESTED_TODAY",
+  "exits": [{"symbol": "HBAR", "reason": "resting stop fired at broker between cycles", "realized_pl": -33.62}],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
