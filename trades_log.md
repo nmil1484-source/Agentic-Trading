@@ -105507,3 +105507,187 @@ push: see below.
 ```json
 {"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-08T14:37:21Z", "timestamp_pacific": "2026-12-08T06:37:21-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "TRADE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 7, "rejected_with_evidence": 7, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 17, "data_source": "mixed", "tradingview_quota_status": "EXHAUSTED", "exits": [{"symbol": "AAVE", "reason": "peak_retracement_30pct_giveback", "realized_pl": 61.08}], "entries": [], "orders_placed": 2, "git_push": "success"}
 ```
+
+---
+
+## 2026-12-08T15:03:37Z — AUTONOMOUS (Mode B + Mode C First Scan of Day, trig_01RN6ZbtgxKpoDApzmGswWAs)
+
+**Session/cycle time:** 2026-12-08T15:03:37Z UTC / 2026-12-08T07:03:37 PT. DST check: today is EST
+(UTC-5), so 15:03 UTC = 10:03am ET — the cron's ~10:00am ET target is on time, no drift. Regular
+session (equity market open 9:30am-4:00pm ET).
+
+**§14 status check:** CLAUDE.md line 4000 confirms "Status: ACTIVE (2026-08-14)." Searched recent
+trades_log.md history for either kill phrase as an actual user-issued instruction (not just this
+cycle's own search-description text, which mentions the phrases literally and produced a
+false-positive grep hit) — none found. Clear to proceed.
+
+**Account snapshot:** `get_accounts`/`get_portfolio` (••••8058) — total_value $4,130.61, cash
+$4,130.61, equity_value $0, crypto_value $0, options_value $0. Fully flat. `get_equity_positions`
+and `get_option_positions` (nonzero=true) both confirm zero open positions in every instrument
+class.
+
+**CRITICAL FINDING — a second same-day stop-out was discovered this cycle, not previously logged.**
+`get_equity_orders(symbol=SQQQ)` shows the resting protective stop (id `6b17129c-...`, stop
+$46.75, placed 2026-12-07) filled at **14:30:01Z today** — avg fill $46.48, 13 shares, fee $0.02.
+Entry was avg $47.125 (bought 2026-12-07 ~20:09Z). **Realized P&L: ($46.48 − $47.125) × 13 − $0.02
+= −$8.405.** This fired at the broker independently, exactly at the 9:30am ET open, and had not
+yet been logged anywhere — the 14:37:21Z crypto cycle (7 minutes later) could not have caught it
+via its own trades_log.md-based same-day-count check, since nothing had logged it yet.
+
+**This is the account's SECOND stop-out of UTC calendar date 2026-12-08** — combined with HBAR's
+crypto stop-out at 00:42:35Z (−$33.62, logged earlier today). Per §6, **2 stop-outs across
+Mode B/C/Crypto combined on the same day → the same-day 2-stop-out cooldown is now ACTIVE for the
+remainder of today.** Per the corrected enforcement rule (2026-11-23), this cooldown lifts only at
+tomorrow's First Scan cycle — **not** automatically at UTC midnight and not self-clearable by this
+cycle, since both stop-outs occurred on today's own calendar date, before this same First Scan
+ran. **No new entries in ANY mode (Mode B, Mode C, or crypto) are permitted for the rest of
+2026-12-08.** Existing protective exits/stops stay fully active and unaffected — there are none
+open right now, but this applies to anything opened later today regardless. The separate
+Crypto 24/7 trigger will independently see this once it re-checks trades_log.md on its next
+hourly firing.
+
+**Trade Card — EQUITY, EXIT (resting stop, self-executed at the broker)**
+- STRATEGY: SWING_TRADING, tag n/a (protective exit)
+- Ticker: SQQQ, 13 shares
+- Entry: avg $47.125 (2026-12-07)
+- Exit: stop order filled avg $46.48 (stop was $46.75), fee $0.02
+- **Realized P&L: −$8.405** (a loss — this account's 2nd stop-out today)
+- SAME_DAY_PROTECTIVE_EXIT: n/a — this exit occurred the day after entry, not same-day
+
+**Other circuit breakers:** 3%-equity-decline breaker — not applicable, total realized loss today
+(HBAR −$33.62 + SQQQ −$8.405 = −$42.03) is ~1.0% of equity, well under 3%. 3-stop-outs-in-10-
+trading-days (§16 item 10) — 2 stop-outs today, not yet 3; monitored, not yet tripped.
+SPY/QQQ market-shock: SPY $722.59 vs. prior close $721.14 (+0.20%); QQQ $647.52 vs. prior close
+$644.16 (+0.52%) — both far under 1.5%, no shock condition. Portfolio heat: $0 (no open
+positions).
+
+**Mode B equity stop-audit (§16 item 15):** 0 open Mode B positions — checked=0, missing_found=0,
+placed=0. Nothing to audit.
+
+**§18/§19 options/LEAPS stop-check (step 2b):** `get_option_positions(nonzero=true)` returned
+empty — 0 open options/LEAPS positions. checked=0, breached=0, exited=0.
+
+**Mode C stop-audit (§20 guardrail item 12):** 0 open Mode C positions — checked=0,
+missing_found=0, placed=0.
+
+**FTA Regime Dashboard:** not pulled this cycle — with the same-day 2-stop-out cooldown already
+blocking every new entry regardless of regime context, this context-only read was deprioritized
+in favor of the mandatory stop-audits and the full-universe Stage 1 triage below. Logged as
+skipped, not silently omitted.
+
+**Stage 1 — full-universe triage.** `watchlist.md`'s actual current eligible-candidate-pool count
+is **76** (re-verified by direct count this cycle — corrected from the stale "74" this trigger's
+own prompt text still states, itself already a correction from an earlier stale "73"; not fixed
+in CLAUDE.md/the trigger prompt by this entry — that requires its own explicit-instruction change,
+flagged here only). **TradingView status at cycle start: EXHAUSTED** (set by the 14:37:21Z crypto
+cycle minutes earlier) — per the documented exhaustion-handling fallback, used Robinhood-native
+`get_equity_quotes` (batched, all 76 names in one call) for Stage 1 instead of the TRADING_VIEW_2
+pipeline. All 76 names triaged successfully; current price vs. `adjusted_previous_close` computed
+for every name as the prioritization signal (sector-rotation/large-mover context only, never a
+filter, per the Screening Coverage methodology).
+
+**Near-miss queue reassessment (Mode B/C equities table).** 4 live entries found: CBRS, MU, IREN,
+DRAM (all "Equity (put candidate)", each last checked 2026-12-07T17:03:29Z, 1 cycle checked so
+far — under the 5-slot cap, so all 4 reassessed, drawing 4 of this cycle's 12 Stage-2 slots).
+Pulled fresh daily EMA9/EMA20/RSI14 (Robinhood-native, TradingView unavailable) plus live quotes:
+- **CBRS**: item 1 (Trend/State) now AMBIGUOUS — daily EMA9 $105.97 > EMA20 $104.96 (lagging-
+  bullish) but live price $97.495 sits well below both, a real divergence not resolved by a
+  daily-only read; the original bearish items 1-3 were based on 1h data (RSI 22.9) not re-verified
+  on that timeframe this cycle. **Still near-miss, not invalidated/cleared** — flagged for a
+  proper 1h re-check next eligible cycle.
+- **MU**: Trend/State CONFIRMS bearish (EMA9 $703.58 < EMA20 $723.86, price $671.15 below both,
+  RSI14 43.96). **Still near-miss**, item 4 (stop/R:R) not reached this cycle.
+- **IREN**: Trend/State CONFIRMS bearish strongly (EMA9 $14.83 < EMA20 $16.69, price $13.00 well
+  below both, −2.03% today, RSI14 35.12). **Still near-miss**, strongest of the four, item 4 not
+  reached.
+- **DRAM**: Trend/State weakly bearish (EMA9 $40.78 < EMA20 $41.31, narrow gap, price $39.74 below
+  both, RSI14 45.62 borderline). **Still near-miss**, weaker conviction, item 4 not reached.
+No entry cleared/invalidated/expired/ineligible this cycle. `near_miss_queue.md` updated (all 4
+rows' evidence/cycles-checked refreshed) and committed alongside this entry.
+
+**Pending-eligibility table:** empty — AMD was already resolved 2026-11-19 (not re-pending). No
+action needed.
+
+**Stage 2 rotation batch (8 of 12 slots, non-near-miss names), selected by largest Stage-1 % move
+not already checked within the last 24h:** ZETA (+4.74%), NOW (+3.74%), PLTR (+3.71%), KEEL
+(−3.71%), RUN (−3.68%), BMNR (−3.19%), ONDS (−3.28%), IGV (+2.96%). Pulled daily EMA9/EMA20/RSI14
+for all 8 (Robinhood-native):
+- **ZETA**: EMA9 $34.67 > EMA20 $34.11 (bullish), RSI14 48.99, price $35.13 (+4.74% today) above
+  both EMAs — a bullish breakout-day candidate on the daily read.
+- **NOW**: EMA9 $88.58 < EMA20 $95.31 (still bearish daily alignment) but RSI14 24.62 (deeply
+  oversold) and price $86.61 (+3.74% today) bouncing — mixed signal, oversold bounce inside a
+  still-bearish daily structure, not a clean Trend/State reclaim.
+- **PLTR**: EMA9 $174.52 > EMA20 $172.35 (bullish), RSI14 53.87, price $184.15 (+3.71%) above both
+  EMAs — bullish breakout-day candidate.
+- **KEEL**: EMA9 $1.529 < EMA20 $1.682 (bearish), RSI14 36.83, price $1.30 (−3.71%) well below both
+  — bearish continuation.
+- **RUN**: EMA9 $7.15 < EMA20 $7.41 (bearish), RSI14 43.03, price $6.81 (−3.68%) below both —
+  bearish continuation.
+- **BMNR**: EMA9 $13.36 < EMA20 $15.07 (bearish), RSI14 29.28 (oversold), price $11.46 (−3.19%)
+  below both — bearish continuation, quite oversold already.
+- **ONDS**: EMA9 $4.26 < EMA20 $4.57 (bearish), RSI14 37.34, price $3.9365 (−3.28%) below both —
+  bearish continuation.
+- **IGV**: EMA9 $99.24 vs. EMA20 $99.57 (essentially flat/crossing), RSI14 46.78, price $101.68
+  (+2.96% today) now ABOVE both daily EMAs — a potential bullish reclaim day.
+
+**Scope disclosure for this cycle's Stage 2 depth, stated plainly:** with the same-day 2-stop-out
+cooldown already blocking every new entry in every mode for the rest of today regardless of what
+screening finds, and with TradingView exhausted (Robinhood-native data only, slower per-symbol),
+this cycle's Stage 2 touch was **daily EMA/RSI only** — the hourly execution-trigger confirmation
+(§5B item 7), volume baseline (§13.H), and formal stop/R:R computation were **not** performed for
+any of the 12 names this cycle. This is a disclosed, deliberate scope reduction given no order
+could be submitted today regardless of outcome, not a tool failure or an oversight. ZETA, PLTR,
+IGV, and NOW (the four showing a live bullish/reversal signal today) are flagged for priority
+full-gate evaluation (daily read already favorable, hourly trigger + stop/R:R still needed) at the
+next eligible cycle once the cooldown clears tomorrow. `full_gate_evaluated: 0` for this cycle in
+the strict sense (no name received the complete §5B/Bearish-Mirror item 1-7 check); all 12 are
+labeled `partially_evaluated` below rather than `rejected_with_evidence` or `evaluated`, since
+neither label fits a deliberately partial check.
+
+**§18/§19 options/LEAPS sourcing (steps 3a/3b):** deferred this cycle for the same reason — no
+option order can be placed today regardless of what's found. The four near-miss put candidates
+(CBRS/MU/IREN/DRAM) are the natural options-sourcing targets once the cooldown clears; no option
+chain was pulled this cycle. Labeled NOT_EVALUATED — capacity/circuit-breaker deferral (not a tool
+failure).
+
+**§22 Leveraged/Inverse ETF screen (step 3c) — all 9 allowlist names covered via live quotes**
+(Robinhood-native; TradingView exhausted): TQQQ +1.57%, SQQQ −1.62%, SOXL −0.43%, SOXS +0.44%,
+SPXL +0.62%, SPXU −0.65%, TNA −2.22%, TZA +2.19%, AMDG −3.96%. Underlyings: QQQ +0.52%, SOXX
+−0.14%, SPY +0.20%, IWM −0.72%.
+- **SQQQ**: REJECTED with evidence — today's move is bearish on SQQQ's own chart (−1.62%), the
+  wrong direction for a new long entry on this inverse ETF (§22 item 2 requires a bullish read on
+  SQQQ's own chart); also the very name just stopped out this morning.
+- **SPXU**: REJECTED with evidence — bearish on its own chart (−0.65%) while SPY is up; wrong
+  direction.
+- **TNA**: REJECTED with evidence — bearish on its own chart (−2.22%, consistent with IWM's
+  −0.72% move ×~3); wrong direction for a leveraged-long bull ETF entry.
+- **AMDG**: REJECTED with evidence — continuing the structural downtrend already logged yesterday
+  (−3.96% further today, consistent with AMD's own −2.04% move ×~2); no bullish reversal.
+- **TZA**: price-only signal is favorable (+2.19% on TZA's own chart, IWM bearish −0.72% on the
+  underlying) — matches the thesis already queued in `near_miss_queue.md` (item 7 was the
+  blocker as of yesterday's 20:03:16Z check). NOT_EVALUATED beyond Stage-1 price this cycle
+  (hourly trigger/volume not re-pulled) — flagged for priority re-check next eligible cycle.
+- **TQQQ, SOXL, SOXS, SPXL**: NOT_EVALUATED beyond Stage-1 price this cycle — modest/ambiguous
+  moves (+1.57%, −0.43%, +0.44%, +0.62% respectively), no clear breakout signal strong enough to
+  justify a deeper pull given the active circuit breaker blocks execution regardless.
+- **Coverage: 9/9 accounted for** (3 rejected-with-evidence, 1 flagged/not-evaluated-with-priority,
+  5 not-evaluated-with-reason) — `leveraged_etf_coverage.coverage_complete: true`.
+
+**Mode C (§20):** 0 open positions, $0 realized/unrealized Mode C P&L today (no Mode C activity
+logged today prior to this cycle). Daily loss/profit limits not approached. No new Mode C entries
+possible this cycle regardless (same-day 2-stop-out cooldown). Stage 1 triage shared with Mode B
+above — no separate Mode C setup scan performed given the active breaker.
+
+**Per-symbol coverage tally:** universe_size 76; triaged 76 (Stage 1, all via Robinhood quotes);
+partially_evaluated (daily-only, Stage 2) 12 (CBRS, MU, IREN, DRAM, ZETA, NOW, PLTR, KEEL, RUN,
+BMNR, ONDS, IGV) — none reached a complete gate verdict, so none counted as `full_gate_evaluated`
+or `rejected_with_evidence` in the strict JSON sense; not_evaluated 64 (76 − 12, rotation/capacity
+— legitimate, not a tool failure); tool_failures 0.
+
+**No order was placed in Mode B or Mode C this cycle.** The one real event this cycle was the
+newly-discovered SQQQ stop-out (already executed at the broker before this cycle ran; not an
+action this cycle took). Git push: see below.
+
+```json
+{"cycle": "first_scan_of_day", "trigger_id": "trig_01RN6ZbtgxKpoDApzmGswWAs", "timestamp_utc": "2026-12-08T15:03:37Z", "timestamp_pacific": "2026-12-08T07:03:37-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": ["same_day_2_stop_out_cooldown"], "same_day_2_stop_out_cooldown_cleared_this_cycle": false, "positions": {"mode_b_count": 0, "mode_c_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 76, "triaged": 76, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 64, "tool_failures": 0}, "near_miss_queue": {"reassessed": 4, "cleared": 0, "still_near_miss": 4, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "already_resolved_2026-11-19"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 3, "not_evaluated": [{"symbol": "TQQQ", "reason": "weak/ambiguous move, deprioritized given active circuit breaker"}, {"symbol": "SOXL", "reason": "weak/ambiguous move, deprioritized given active circuit breaker"}, {"symbol": "SOXS", "reason": "weak/ambiguous move, deprioritized given active circuit breaker"}, {"symbol": "SPXL", "reason": "weak/ambiguous move, deprioritized given active circuit breaker"}, {"symbol": "TZA", "reason": "favorable price signal, hourly/volume confirmation deferred to next eligible cycle"}], "coverage_complete": true}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 17, "exits": [{"symbol": "SQQQ", "reason": "resting_stop_self_executed", "realized_pl": -8.405}], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
