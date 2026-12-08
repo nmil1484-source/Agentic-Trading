@@ -104949,3 +104949,127 @@ essentially-flat RS basis that has kept it an ordinary reject all session — no
   "git_push": "success"
 }
 ```
+
+## 2026-12-08T10:37:32Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Session clock (§8 item 12):** 2026-12-08T10:37:32Z UTC = 2026-12-08T02:37:32 PT (overnight
+session for equities; crypto 24/7, no boundary). §14 status: ACTIVE (confirmed via CLAUDE.md
+grep). Kill-phrase check on `trades_log.md` tail: no `STOP AUTONOMOUS EXECUTION` /
+`PAUSE AUTONOMOUS TRADING` found. Proceeding with full authority.
+
+**Data source — TradingView attempted and succeeded, first real attempt today.** Per the
+TradingView-quota-handling protocol, 2026-12-08 had never actually been tested against
+TradingView this UTC day (`should_attempt_tradingview` returned `UNTESTED_TODAY`, 0 attempts,
+despite 10 prior cycles today all defaulting straight to Kraken) — this cycle made the one real
+attempt the protocol requires before assuming anything about today's quota. Stage A batch
+(`mcp-tv-get-symbol-data-batch`, 8 pairs) succeeded; recorded via `record_tradingview_result`
+(`success=True`). Proceeded with the full Stage B pipeline: `mcp-tv-get-ohlcv` for all 8 pairs ×
+2 timeframes (4h, 1h; 60 bars each) — 16 calls, all successful. **17 TradingView calls this
+cycle, 0 Kraken.** `tradingview_quota_status`: AVAILABLE (1 attempt, 1 success recorded for
+2026-12-08).
+
+**Account/position snapshot:** total_value $4,119.78, equity_value $602.03 (SQQQ, Mode B, out of
+scope), crypto_value $1,268.14, cash $2,249.61. One open crypto position: **AAVE, 14 units**,
+cost basis $1,215.71 (avg fill $86.83613528).
+
+**AAVE position management — breakeven move executed, peak-retracement tracking initiated.**
+Live quote: mark $90.31807224 (bid $89.43527148 / ask $91.20087300, as of
+2026-12-08T05:41:18-05:00). Unrealized gain = $90.31807224 − $86.83613528 = $3.48193696 against a
+planned risk of $2.24613528 (entry-to-original-stop-at-$84.59) = **+1.550R** — crossed both the
++1R breakeven trigger (missed last cycle at +0.93R, now clearly past it) and the +1.5R
+peak-retracement-tracking trigger in the same cycle, since the move accelerated faster than the
+hourly check cadence. Confirmed via fresh TradingView 1H data: `swing_points()` on the completed
+1H chart shows `current_above_prior_swing_high: True` (new 1H swing high $90.66 at bar
+t=1796724000, c=$90.51 — the breakout itself happened inside the still-forming 4H candle, so the
+4H chart's last *completed* bar remains $86.54, unchanged). No confirmed higher swing low exists
+above breakeven yet (1H swing low $85.93 < entry $86.836), so per §21 item 5's "entry price or
+nearest higher technical support, whichever is higher" rule, breakeven is the correct new stop
+level this cycle, not a tighter structural trail.
+- Canceled the resting stop at $84.59 (order id `6b178aa6-...`, confirmed canceled).
+- Placed and confirmed a new resting stop at **$86.90** (a few cents above raw breakeven
+  $86.836 for fee/slippage cushion, same convention used elsewhere in this document) — order id
+  `6b17df1a-403f-454e-995c-21d0bdb634cd`, state `confirmed`, `state_group` open, quantity 14.
+- **Peak-retracement tracking (§21 item 5) now active, first cycle past +1.5R.** Peak set at the
+  highest confirmed-traded price observed this cycle: **$90.66** (1H bar high, t=1796724000).
+  Exit trigger level = peak − 0.30×(peak − entry) = 90.66 − 0.30×(90.66 − 86.836) = **$89.51**.
+  Current mark ($90.32) remains above this level — no exit triggered. This level must be
+  re-checked and the peak updated (upward only) every subsequent cycle until the position closes.
+
+**Portfolio heat cap:** AAVE's current open risk, now that the stop sits at/above entry, is
+**$0 — contributes nothing to the 6% heat cap** per the existing breakeven-or-better rule (§3).
+No resize needed for any new entry.
+
+**Circuit breakers:** same-day stop-out count still 1 (HBAR, 00:42:35Z) — untripped. SPY/QQQ
+market-shock check inapplicable (equity market closed overnight).
+
+**Full allowlist screen (TradingView-sourced 1H/4H structure, authoritative this cycle):**
+
+| Pair | 1H close | Prior 1H swing high | 1H breakout (item 7)? | 24h RS vs. BTC | 48h RS vs. BTC | Item 2 |
+|---|---|---|---|---|---|---|
+| BTC | $47,545.47 | $48,058.13 | No (1.08% below) | N/A (self) | N/A (self) | Fails — structural |
+| ETH | $1,445.49 | $1,457.38 | No (0.82% below) | −2.456pp | −3.416pp | Fails |
+| SOL | $59.80 | $60.48 | No (1.14% below) | −3.658pp | −5.942pp | Fails |
+| XRP | $0.7934 | $0.7984 | No (0.63% below) | −0.934pp | +0.085pp | Fails |
+| LINK | $7.472 | $7.522 | No (0.67% below) | −2.099pp | −5.543pp | Fails |
+| AAVE | $90.51 | — | **Yes** (new high $90.66) — existing position | +5.998pp | +4.593pp | Clears (existing position, managed above) |
+| HBAR | $0.04946 | $0.04975 | No (0.59% below) | −1.040pp | −4.696pp | Fails |
+| AVAX | $5.794 | $5.785 | **Yes** (new high $5.800) | +1.185pp | −0.680pp | **Fails** — weak/inconsistent, below the ~4pp real-driver bar |
+
+**Read:** AVAX broke its 1H swing high this cycle (item 7 clears), but its RS vs. BTC is weak and
+inconsistent across windows (+1.19pp/24h, −0.68pp/48h) — well under the real-driver bar this
+queue has applied all session, and the same shape as SOL's 06:37:24Z removal (trigger clears,
+driver doesn't) — **treated as an ordinary reject, not queued**, per that established precedent.
+No other pair shows a 1H breakout at all this cycle. **No candidate clears §21 item 3 in full —
+OBSERVE, no new trade.**
+
+**Cross-venue note:** TradingView's own bars (Binance-sourced) show a different swing-structure
+read for BTC/LINK than last cycle's Kraken-sourced bars did (which had shown both breaking out) —
+expected venue divergence on exact swing-pivot levels, not a data error. This cycle's conclusions
+use TradingView throughout since it was available and is the designated primary source.
+
+**Near-miss queue reassessment:** XRP removed as **INVALIDATED** — full re-verification (per the
+queue's own "re-check every item, never just the one that failed" rule) found item 2 (RS/catalyst)
+also fails this cycle (RS −0.934pp/24h, +0.085pp/48h, both well under the real-driver bar), on top
+of item 7 still failing — two failing items, not a genuine single-item near-miss. See
+`near_miss_queue.md` for the full note, including a flag that item 2 may not have been fully
+re-verified on every one of XRP's prior cycles in the queue. AVAX's fresh breakout was not queued
+(ordinary reject per the SOL-precedent above). Queue is now empty.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv",
+  "timestamp_utc": "2026-12-08T10:37:32Z",
+  "timestamp_pacific": "2026-12-08T02:37:32-08:00",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 1},
+  "stop_audit": {"checked": 1, "missing_found": 0, "placed": 1},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 7,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {
+    "reassessed": 1,
+    "cleared": 0,
+    "still_near_miss": 0,
+    "invalidated": 1,
+    "ineligible": 0,
+    "expired": 0
+  },
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": {"tradingview": 17, "kraken": 0},
+  "data_source": "tradingview",
+  "tradingview_quota_status": "AVAILABLE",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 1,
+  "git_push": "success"
+}
+```
