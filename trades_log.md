@@ -105691,3 +105691,47 @@ action this cycle took). Git push: see below.
 ```json
 {"cycle": "first_scan_of_day", "trigger_id": "trig_01RN6ZbtgxKpoDApzmGswWAs", "timestamp_utc": "2026-12-08T15:03:37Z", "timestamp_pacific": "2026-12-08T07:03:37-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": ["same_day_2_stop_out_cooldown"], "same_day_2_stop_out_cooldown_cleared_this_cycle": false, "positions": {"mode_b_count": 0, "mode_c_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 76, "triaged": 76, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 64, "tool_failures": 0}, "near_miss_queue": {"reassessed": 4, "cleared": 0, "still_near_miss": 4, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "already_resolved_2026-11-19"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 3, "not_evaluated": [{"symbol": "TQQQ", "reason": "weak/ambiguous move, deprioritized given active circuit breaker"}, {"symbol": "SOXL", "reason": "weak/ambiguous move, deprioritized given active circuit breaker"}, {"symbol": "SOXS", "reason": "weak/ambiguous move, deprioritized given active circuit breaker"}, {"symbol": "SPXL", "reason": "weak/ambiguous move, deprioritized given active circuit breaker"}, {"symbol": "TZA", "reason": "favorable price signal, hourly/volume confirmation deferred to next eligible cycle"}], "coverage_complete": true}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 17, "exits": [{"symbol": "SQQQ", "reason": "resting_stop_self_executed", "realized_pl": -8.405}], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+---
+
+## 2026-12-08T15:37:28Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Session/cycle time:** 2026-12-08T15:37:28Z UTC / 2026-12-08T07:37:28 PT.
+
+**§14 status check:** CLAUDE.md line 4000 confirms "Status: ACTIVE." No kill phrase issued.
+
+**Same-day 2-stop-out cooldown: ACTIVE (carried forward from this morning's First Scan
+cycle, 15:03:37Z).** 2 stop-outs today — HBAR (00:42:35Z, −$33.62) and SQQQ (14:30:01Z,
+−$8.405, discovered by the First Scan cycle) — and per the corrected enforcement rule
+(2026-11-23), this cooldown lifts only at tomorrow's First Scan, never mid-day and never by this
+trigger re-deriving the count itself. **No new crypto entries this cycle, or for the rest of
+today.**
+
+**Account/position snapshot:** `get_portfolio` — total_value $4,130.61, all cash, crypto_value
+$0. `get_crypto_positions` — 0/4 concurrent positions. Nothing to manage, nothing to stop-audit
+(checked=0, missing_found=0).
+
+**Market-shock check:** SPY $721.85 vs. last cycle's $722.59 (−0.10%); QQQ $646.31 vs. $647.52
+(−0.19%) — both far under 1.5%, no shock condition (moot anyway given the 2-stop-out cooldown
+already blocks new entries).
+
+**Portfolio heat:** $0 (no open positions anywhere).
+
+**Near-miss queue (Crypto §21 table):** still empty, confirmed unchanged — no reassessment
+needed.
+
+**Allowlist screen:** with the same-day 2-stop-out cooldown already blocking every new entry
+this cycle regardless of outcome, and TradingView still `EXHAUSTED` for today (re-checked via
+`tradingview_status_summary` — unchanged from the 14:37:21Z cycle), did a lightweight price-only
+check (`get_crypto_quotes`, all 8 pairs) rather than spending Kraken-fallback calls on a full
+Stage B pass that cannot lead to a trade this cycle regardless — same disclosed scope-reduction
+principle the First Scan cycle used for equities. vs. today's open: BTC −1.53%, ETH −2.03%, SOL
+−1.42%, XRP −0.96%, LINK −1.54%, AAVE +5.98% (bouncing back up since this morning's exit — noted,
+not actionable), HBAR +0.24%, AVAX +0.10%. All 8 pairs labeled **NOT_EVALUATED — circuit breaker
+active, full Stage B deferred to next eligible cycle** (never a rejection).
+
+**No crypto order placed this cycle.** Git push: see below.
+
+```json
+{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-08T15:37:28Z", "timestamp_pacific": "2026-12-08T07:37:28-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": ["same_day_2_stop_out_cooldown"], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 8, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "none_price_only", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
