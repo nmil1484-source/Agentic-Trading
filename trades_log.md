@@ -104851,3 +104851,101 @@ No order placed this cycle. **No position opened, closed, or modified** (AAVE's 
   "git_push": "success"
 }
 ```
+
+## 2026-12-08T09:37:30Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Session clock (§8 item 12):** 2026-12-08T09:37:30Z UTC = 2026-12-08T01:37:30 PT (overnight
+session for equities; crypto 24/7, no boundary). §14 Mode B/Mode C status: ACTIVE (unchanged).
+Kill-phrase check (`grep` on recent `trades_log.md` tail): no `STOP AUTONOMOUS EXECUTION` /
+`PAUSE AUTONOMOUS TRADING` found. Proceeding with full authority.
+
+**Account/position snapshot:** total_value $4,090.17, equity_value $594.36 (SQQQ, Mode B, out of
+scope for this trigger), crypto_value $1,246.20, cash $2,249.61. One open crypto position: **AAVE,
+14 units**, cost basis $1,215.71 (avg fill $86.83613528). Mark price $88.91875451 (bid
+$88.04233644 / ask $89.79517258, as of 2026-12-08T04:41:19-05:00) — unrealized gain ≈+2.40% on
+cost. AAVE's +1R level is ≈$89.08 (entry $86.836 + risk $2.246); current mark $88.92 is at ≈0.93R,
+just short of the breakeven-move trigger — no stop action due this cycle.
+
+**Stop-audit (`get_crypto_orders`, AAVE-USD):** resting protective stop confirmed —
+id `6b178aa6-c933-4e59-afa0-186373a25bce`, type `stop_loss`, side sell, quantity 14,
+stop_price $84.59, state `confirmed`, `state_group` open. No action needed.
+
+**Portfolio heat cap:** AAVE's current open risk = (86.836 − 84.59) × 14 = $31.44 ≈ 0.77% of
+equity — well under the 6% cross-mode cap, no resize needed for any new entry this cycle.
+
+**Circuit breakers:** same-day stop-out count still 1 (HBAR, 00:42:35Z) — the 2-stop-out cooldown
+remains untripped. SPY/QQQ market-shock check inapplicable (equity market closed overnight).
+No breaker active.
+
+**Data source:** Kraken fallback used exclusively (TradingView `UNTESTED_TODAY`, conserving
+quota). Refreshed stale 1H candles for all 8 allowlisted pairs (720 new bars each, now 1,216
+cached per pair); 4H caches were already fresh from the prior cycle, no new 4H fetch needed.
+16 Kraken calls this cycle (8 pairs × 1H only).
+
+**Full allowlist screen (1H execution-trigger check, `swing_points()` on 1H chart):**
+
+| Pair | 1H close | Prior 1H swing high | Breakout (item 7)? | 24h RS vs. BTC | Item 2 (catalyst/RS) |
+|---|---|---|---|---|---|
+| BTC | $47,773.70 | $47,712.1 | **Yes** (new high $47,954.80) | N/A (self) | **Fails** — structural, no catalyst |
+| ETH | $1,445.95 | $1,456.90 | No (0.76% below) | −2.231pp | Fails |
+| SOL | $59.86 | $60.08 | No (0.37% below) | −2.763pp | Fails |
+| XRP | $0.79311 | $0.79925 | No (0.77% below) | −0.249pp | Fails (also no trigger) |
+| LINK | $7.47167 | $7.46938 | **Yes** (new high $7.49149) | −1.766pp | **Fails** |
+| AAVE | $87.21 | $86.86 | **Yes** (new high $87.56) — existing position | +2.692pp | Weak (below ~4pp real-driver bar); already a live position, not a fresh/add case |
+| HBAR | $0.04919 | $0.04939 | No (0.41% below) | −1.153pp | Fails |
+| AVAX | $5.731 | $5.714 | **Yes** (new high $5.746) | −0.033pp | **Fails** (essentially flat) |
+
+**Reads:** BTC, LINK, and AVAX all genuinely broke their prior 1H swing high this cycle (item 7
+clears), but all three fail item 2 — BTC structurally (no RS possible against itself, no
+catalyst), LINK on negative RS (−1.766pp), AVAX on essentially-flat RS (−0.033pp, below the
+~4pp real-driver bar this queue has applied consistently all session to separate a genuine
+name-specific edge from noise/beta). AAVE also extended its breakout, but it's an existing
+position (not at +1R yet) and its own RS edge (+2.692pp) is weaker than the ~4pp bar that has
+cleared this item on every real trade this session — no add taken. XRP, ETH, SOL, HBAR show no
+1H trigger at all this cycle. **No candidate clears §21 item 3 in full — OBSERVE, no trade.**
+
+**Near-miss queue reassessment:** BTC and LINK removed as **INVALIDATED** (item 7 cleared, but a
+different, structural item — item 2 — now fails; same treatment as SOL's 06:37:24Z removal this
+session) — not carried forward as near-misses, since the gap changed kind rather than narrowing.
+XRP updated: still near-miss on item 7, now 0.77% below its swing high (vs. 1.09% last cycle) —
+pulled back closer. `cycles_checked` 4→5. AVAX's fresh breakout fails item 2 on the same
+essentially-flat RS basis that has kept it an ordinary reject all session — not queued.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv",
+  "timestamp_utc": "2026-12-08T09:37:30Z",
+  "timestamp_pacific": "2026-12-08T01:37:30-08:00",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 1},
+  "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 7,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {
+    "reassessed": 3,
+    "cleared": 0,
+    "still_near_miss": 1,
+    "invalidated": 2,
+    "ineligible": 0,
+    "expired": 0
+  },
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": {"tradingview": 0, "kraken": 16},
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "untested_today",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
