@@ -105921,3 +105921,19 @@ consistent with the same deferral.
 ```json
 {"cycle": "fresh_candle", "trigger_id": "trig_01KrBsTt9mssjU4hPGtM3cBe", "timestamp_utc": "2026-12-08T20:03:25Z", "timestamp_pacific": "2026-12-08T12:03:25-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": ["same_day_2_stop_out_cooldown"], "positions": {"mode_b_count": 0, "mode_c_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 76, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "already_resolved_2026-11-19"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": [{"symbol": "TQQQ", "reason": "deferred, active circuit breaker"}, {"symbol": "SQQQ", "reason": "deferred, active circuit breaker"}, {"symbol": "SOXL", "reason": "deferred, active circuit breaker"}, {"symbol": "SOXS", "reason": "deferred, active circuit breaker"}, {"symbol": "SPXL", "reason": "deferred, active circuit breaker"}, {"symbol": "SPXU", "reason": "deferred, active circuit breaker"}, {"symbol": "TNA", "reason": "deferred, active circuit breaker"}, {"symbol": "TZA", "reason": "deferred, active circuit breaker"}, {"symbol": "AMDG", "reason": "deferred, active circuit breaker"}], "coverage_complete": true}, "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": true}, "options_leaps_coverage": {"selected": [], "deferred": [], "evaluated": 0, "rejected": 0, "data_blocked": 0}, "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 17, "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+---
+
+## 2026-12-08T20:37:27Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Session/cycle time:** 2026-12-08T20:37:27Z UTC / 2026-12-08T12:37:27 PT. §14 ACTIVE confirmed
+via `get_accounts` (Robinhood MCP connectivity verified live, normal), no kill phrase. **Same-day
+2-stop-out cooldown remains ACTIVE** (unchanged — HBAR + SQQQ today; clears only at tomorrow's
+First Scan). Account flat ($4,130.61 cash). `get_crypto_positions`: 0/4 crypto positions — nothing
+to manage, stop-audit trivially `checked: 0`. Crypto near-miss queue (`near_miss_queue.md`):
+empty, no reassessment drawn. Allowlist screen deferred again — active circuit breaker blocks any
+new entry regardless of outcome. No order placed. Quiet cycle, terse log only.
+
+```json
+{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-08T20:37:27Z", "timestamp_pacific": "2026-12-08T12:37:27-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": ["same_day_2_stop_out_cooldown"], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 8, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "none", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
