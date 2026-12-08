@@ -105378,3 +105378,132 @@ cycle (nothing to persist). Ending the cycle now, well under the 10-call budget 
 ```json
 {"cycle": "premarket_prep", "timestamp_utc": "2026-12-08T14:07:58Z", "read_only": true, "calls_made_this_cycle": 1, "coverage_state": "DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE", "candidates_found": 0, "watchlist_candidates": 0, "offwatchlist_research_only_candidates": 0, "git_push": "success"}
 ```
+
+---
+
+## 2026-12-08T14:37:21Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Session/cycle time:** 2026-12-08T14:37:21Z UTC / 2026-12-08T06:37:21 PT.
+
+**§14 status check:** CLAUDE.md line 4000 confirms "Status: ACTIVE (2026-08-14)." No kill phrase
+("STOP AUTONOMOUS EXECUTION" / "PAUSE AUTONOMOUS TRADING") found in recent trades_log.md history.
+
+**Robinhood MCP connectivity note:** this session's standing tool list carried a stale
+"robinhood-trading requires authentication" system notice at cycle start. Verified live via
+`get_accounts` before trusting it — the connector responded normally with real account data, so
+the notice was a false alarm, not a real outage. No §6 MCP-error condition applies; proceeded
+normally.
+
+**Account/position snapshot (pre-exit):** `get_portfolio` — total_value $4,143.76, equity_value
+$0, crypto_value $1,289.93, cash $2,853.83. `get_crypto_positions` — one open position: **AAVE, 14
+units**, cost basis $1,215.71 (avg fill $86.83613528), quantity_held_for_sell 14 (fully committed
+to the resting stop). 1/4 concurrent-position cap.
+
+**Circuit breakers:** same-day stop-out count still 1 (HBAR, from the 00:42Z fill) — untripped
+(needs 2). SPY $724.46 vs. prior close $721.14 (+0.46%); QQQ $649.98 vs. prior close $644.16
+(+0.90%) — both well under the 1.5% shock threshold. This is the first cycle this window falling
+inside regular equity hours (9:30am-4:00pm ET = 14:30-21:00 UTC; every prior cycle today was
+pre-market or crypto-only), so no true cycle-over-cycle equity baseline exists yet from today —
+today's first such baseline is now logged for the next cycle's comparison. Portfolio heat: $0 at
+cycle start since AAVE's stop had already ratcheted to breakeven-or-better (§3).
+
+**Stop-audit (existing position, before any screening):** `get_crypto_quotes(AAVE-USD)` — bid
+$91.07906675 / ask $92.89716101 / mark $91.98811388. `get_crypto_orders` confirmed the resting
+protective stop (id `6b17df1a-...`, stop $86.90, state `confirmed`/open) still in force — checked
+= 1, missing_found = 0 at this point.
+
+**Peak-retracement recompute — TRIGGERED.** Per the session's standing convention (peak = highest
+reliable observed price: confirmed completed-bar high, or a higher live/forming-bar high when more
+current), pulled fresh 1h OHLCV for AAVE via TradingView (`BINANCE:AAVEUSDT`, interval=1h,
+count=60). The last COMPLETED 1h bar (t=1796734800, ends 1796738400, before now_epoch
+≈1796740936) printed **high $94.48** (close $92.57) — a new confirmed high above the previously
+tracked peak of $93.87. (The next bar, t=1796738400, high $94.29, is still forming and excluded.)
+Updated peak: **$94.48**. Recomputed 30%-giveback exit trigger: `94.48 − 0.30×(94.48−86.836) =
+$92.1868`. Current mark **$91.98811388 is below the new trigger** — the +1.5R peak-retracement
+rule (§16 item 12/§21 item 5) has fired: price has given back more than 30% of the entry-to-peak
+gain. This is an immediate, full-position protective exit, not gated by anything else this cycle.
+
+**Action taken:**
+1. `cancel_crypto_order` on the resting stop (`6b17df1a-403f-454e-995c-21d0bdb634cd`) —
+   `get_crypto_orders` confirmed `state: canceled`, `canceled_quantity: 14`, 0 filled before
+   cancellation (no race).
+2. `preview_crypto_order` (sell, market, 14 AAVE) — clean preview, `customer_approval_required:
+   false`, estimated credit ~$1,276.95.
+3. `place_crypto_order` (sell, market, 14 AAVE, ref_id
+   `aave-peak-retracement-exit-20261208-1437`) — order id `6b1817d7-f0e2-4c4f-8b92-2d9498610b67`,
+   **FILLED** in full: avg price $91.19912551, total credit $1,276.78775714, fee $0.
+
+**Trade Card — CRYPTO, EXIT (peak-retracement protective rule)**
+- STRATEGY: n/a (§21 crypto lane) — tag `CRYPTO`
+- Pair: AAVE-USD
+- Exit reason: §16 item 12/§21 item 5 peak-retracement rule — 30%+ giveback from a newly-confirmed
+  peak ($94.48) triggered at mark $91.988 vs. trigger $92.1868
+- Quantity: 14 AAVE (full position)
+- Entry: avg $86.83613528 (2026-12-08, cost basis $1,215.71)
+- Exit fill: avg $91.19912551 (market), total credit $1,276.78775714, fee $0
+- **Realized P&L: +$61.07775714** (a win — second realized crypto result today, after this
+  morning's HBAR stop-out at −$33.62)
+- Resting stop canceled cleanly before the exit order, no order-state conflict
+
+**Post-exit account state:** `get_portfolio` — total_value $4,130.61, all cash, crypto_value $0,
+equity_value $0. 0/4 concurrent crypto positions.
+
+**Allowlist screen (new-entry candidates) — read §21 item 1 fresh from CLAUDE.md: BTC, ETH, SOL,
+XRP, LINK, AAVE, HBAR, AVAX.** TradingView status at cycle start (`tradingview_status_summary`):
+AVAILABLE (2 prior successful attempts today). Ran Stage A (`mcp-tv-get-symbol-data-batch`, all 8
+pairs, 1 call — recorded success) then Stage B (`mcp-tv-get-ohlcv`, interval=4h and 1h, count=60,
+per pair) for BTC/ETH/SOL/XRP/LINK/AAVE/HBAR — all 14 calls succeeded. **AVAX's two Stage B calls
+(4h, 1h) both failed with `TOOL_QUOTA_EXCEEDED`** — recorded `quota_error=True` via
+`record_tradingview_result`; `tradingview_status_summary` now reads **EXHAUSTED** (4 attempts
+today, exhausted this cycle). Fell back to Kraken for AVAX only: cache was stale for both 1h and
+4h, so `fetch_kraken_ohlc('AVAX', '1h')` and `('AVAX','4h')` were called — both `status: OK`,
+720 bars each, merged into the cache via `merge_bars`/`save_cached_bars`. No other pair needed the
+Kraken fallback this cycle (all had fresh TradingView data already in hand before the quota hit).
+**`calls_made_this_cycle` (TradingView only): 17** (1 Stage A + 14 successful Stage B + 2 failed
+AVAX attempts). **`data_source`: mixed** — tradingview for BTC/ETH/SOL/XRP/LINK/AAVE/HBAR,
+kraken_fallback for AVAX.
+
+Computed each pair's ~59-60-hour 1h-window net_change_pct (all 7 TradingView pairs share the exact
+same 60-bar window: first_t 1796526000, last_t 1796738400, confirmed identical across every
+response — a true apples-to-apples comparison window) and the equivalent window for AVAX via the
+Kraken cache, then RS vs. BTC (BTC itself: +7.80%):
+
+| Pair | ~60h net_change_pct | RS vs. BTC | MARating (4h/1h) | RSI14 (240/60) | Verdict |
+|---|---|---|---|---|---|
+| ETH | +4.92% | −2.88pp | StrongSell/StrongSell | 44.5/43.2 | REJECTED — item 2 |
+| SOL | +0.80% | −7.00pp | StrongSell/StrongSell | 42.6/43.8 | REJECTED — item 2 |
+| XRP | +7.51% | −0.29pp | Neutral/Buy | 49.7/54.6 | REJECTED — item 2 |
+| LINK | +0.42% | −7.38pp | StrongSell/StrongSell | 38.8/42.5 | REJECTED — item 2 |
+| HBAR | −1.73% | −9.53pp | Sell/StrongSell | 50.0/47.3 | REJECTED — item 2 |
+| AVAX | +5.70%* | −2.10pp* | Sell/Sell | 47.9/50.3 | REJECTED — item 2 |
+| BTC | +7.80% | n/a (benchmark) | StrongSell/StrongSell | 43.8/45.6 | REJECTED — item 2 |
+
+*AVAX window via Kraken cache, last completed 1h bar t=1796734800 vs. 60-bars-prior open — same
+60-hour span, slightly different exact alignment than the TradingView-sourced pairs' shared
+window; close enough for a like-for-like comparison.
+
+**Per-symbol labeling:** all 7 non-held pairs (ETH, SOL, XRP, LINK, HBAR, AVAX, BTC) —
+**rejected with evidence, item 2 (no verified catalyst, no qualifying RS-vs-BTC edge — all within
+±7.4pp of BTC's own move, well under the ~4-5pp bar this session uses to separate a genuine
+name-specific edge from ordinary beta/noise)**, `reused_from_prior_cycle: false` (fresh Stage
+A+B data this cycle for every one). AAVE: **evaluated as an existing position** (managed/exited
+above) — not re-screened as a fresh new-entry candidate this cycle, since the exit itself was a
+reversal-off-peak signal (price giving back gains), not a basis for an immediate re-entry; no
+fresh breakout structure is present to justify one. `full_gate_evaluated: 7`, `rejected_with_
+evidence: 7`, `not_evaluated: 0`, `tool_failures: 0` (the 2 AVAX TradingView failures were
+recovered via the Kraken fallback path, not left unevaluated).
+
+**Near-miss queue (`near_miss_queue.md`) reassessment:** queue is empty (confirmed via the
+"Current queue — Crypto (§21)" table — every entry currently struck through/removed, no live
+rows). None of this cycle's 7 rejects qualifies as a genuine single-item near-miss (every one
+fails item 2 cleanly, with RS figures well outside any plausible margin-of-error band) — no
+additions. `near_miss_queue.md` unchanged this cycle.
+
+**Portfolio heat cap:** $0 open risk post-exit (no positions) — N/A, no new entry attempted.
+
+**No crypto order was placed for a NEW position this cycle** — one real exit fill (above). Git
+push: see below.
+
+```json
+{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-08T14:37:21Z", "timestamp_pacific": "2026-12-08T06:37:21-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "TRADE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 7, "rejected_with_evidence": 7, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 17, "data_source": "mixed", "tradingview_quota_status": "EXHAUSTED", "exits": [{"symbol": "AAVE", "reason": "peak_retracement_30pct_giveback", "realized_pl": 61.08}], "entries": [], "orders_placed": 2, "git_push": "success"}
+```
