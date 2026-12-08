@@ -105174,3 +105174,99 @@ rather than a queued near-miss).
   "git_push": "success"
 }
 ```
+
+## 2026-12-08T12:37:29Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Session clock (§8 item 12):** 2026-12-08T12:37:29Z UTC = 2026-12-08T04:37:29 PT. §14 status:
+ACTIVE. Kill-phrase check: none found. Proceeding with full authority.
+
+**Data source — Kraken fallback used by deliberate choice, not forced.** TradingView's own
+`tradingview_status_summary` still read AVAILABLE (2 attempts, both successful today), but last
+cycle's `get_ohlcv` response carried a connector-level `usage_notice` ("more than half of your
+daily tool-call quota has been used... fewer, more targeted calls for the rest of the day").
+Continuing that cycle's flagged conservation decision, this cycle used Kraken exclusively (8
+pairs × 1H, all `status: "OK"`) rather than spending more TradingView calls — **0 TradingView
+calls, 8 Kraken calls.** No TradingView attempt was recorded this cycle (none made), so
+`tradingview_quota_status` stays AVAILABLE from the last real check.
+
+**Account/position snapshot:** total_value $4,151.95, equity_value $596.44 (SQQQ, out of scope),
+crypto_value $1,305.89, cash $2,249.61. One open crypto position: **AAVE, 14 units**, cost basis
+$1,215.71 (avg fill $86.83613528).
+
+**AAVE position management — move continues, peak updated again, stop unchanged.** Live quote:
+mark $93.2784911 (bid $92.36339712 / ask $94.19358508, as of 2026-12-08T07:37:48-05:00). Resting
+stop confirmed: id `6b17df1a-...`, stop_price $86.90, state `confirmed`, `state_group` open —
+unchanged. Fresh Kraken 1H data: completed-bar swing structure still shows confirmed swing low
+**$85.97** (barely changed cycle to cycle — the whole move has run with essentially no pullback),
+still below the $86.90 stop, so §21 item 5's "entry or nearest higher confirmed support,
+whichever is higher" keeps the stop at breakeven, unchanged. Confirmed completed-bar high is now
+**$92.91** (bar t=1796727600); live mark ($93.28) is higher still. **Peak-retracement peak
+updated to $93.28** (the current live mark, the highest reliable price point this cycle); new
+exit trigger = 93.28 − 0.30×(93.28 − 86.836) = **$91.35**. Current mark sits at the peak itself,
+comfortably above the trigger — no exit. Unrealized gain now ≈+2.87R.
+
+**Portfolio heat cap:** AAVE's open risk remains $0 (stop at/above breakeven). No resize needed.
+
+**Circuit breakers:** same-day stop-out count still 1 (HBAR) — untripped. SPY/QQQ inapplicable
+(market closed overnight).
+
+**Full allowlist screen (1H Kraken structure):**
+
+| Pair | 1H close | Prior swing high | Breakout? | 24h RS vs BTC | 48h RS vs BTC | Item 2 |
+|---|---|---|---|---|---|---|
+| BTC | $47,842.40 | $47,991.70 | No | N/A | N/A | Fails — structural |
+| ETH | $1,458.02 | — | **Yes** (new high $1,465.99) | −1.924pp | −2.595pp | **Fails** |
+| SOL | $60.34 | $60.50 | No | −3.566pp | −5.782pp | Fails |
+| XRP | $0.79978 | — | **Yes** (new high $0.80166) | −0.431pp | +0.681pp | **Fails** |
+| LINK | $7.52432 | — | **Yes** (new high $7.54068) | −1.517pp | −4.845pp | **Fails** |
+| AAVE | $92.38 | — | Yes (existing position, managed above) | +8.212pp | +6.113pp | Clears |
+| HBAR | $0.04965 | $0.04973 | No | −1.002pp | −5.902pp | Fails |
+| AVAX | $5.787 | $5.84 | No (pulled back below the pivot) | +0.664pp | −1.441pp | Fails |
+
+**Read:** a broad move lifted ETH, XRP, and LINK to fresh 1H breakouts this cycle, but all three
+fail item 2 on both RS windows (ETH/LINK outright negative; XRP essentially flat/mixed) — same
+ordinary-reject treatment as AVAX/SOL's prior cycles, not queued as near-misses (trigger clearing
+alongside a failing driver is a different kind of gap, not a closer approach). AVAX's own
+breakout from the last two cycles has now pulled back below its pivot. **No new trade this
+cycle.**
+
+**Near-miss queue:** empty, unchanged — no pair showed a genuine single-item-only gap.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv",
+  "timestamp_utc": "2026-12-08T12:37:29Z",
+  "timestamp_pacific": "2026-12-08T04:37:29-08:00",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 1},
+  "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 7,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {
+    "reassessed": 0,
+    "cleared": 0,
+    "still_near_miss": 0,
+    "invalidated": 0,
+    "ineligible": 0,
+    "expired": 0
+  },
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": {"tradingview": 0, "kraken": 8},
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "AVAILABLE",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
