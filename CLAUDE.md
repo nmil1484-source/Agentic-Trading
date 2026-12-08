@@ -1106,6 +1106,35 @@ per §5B — the ordering below is unchanged by the mode refactor.)
       hard filter, no duplicate scan beyond the existing credit-funding pull already available via
       item 2's access method, and no risk-sizing/cap change of any kind.
 
+12. **Market Session Clock (session-awareness, added 2026-12-08 at explicit user instruction —
+    logging/efficiency only, no new gate, cap, order authority, or trigger).** Verified live
+    against the Robinhood MCP connector's own `trading://market-hours` resource, not assumed or
+    invented: **Pre-market 7:00-9:30am ET / 4:00-6:30am PT · Regular 9:30am-4:00pm ET /
+    6:30am-1:00pm PT · After-hours 4:00-8:00pm ET / 1:00-5:00pm PT · Overnight 8:00pm-7:00am ET /
+    5:00pm-4:00am PT · Crypto 24/7 (no session boundary).** Every scheduled autonomous cycle
+    (Premarket Prep, First Scan, Fresh Candle, End-of-Day Protective Check, Crypto 24/7) now
+    classifies its own firing against this clock (regular / extended / overnight / closed for
+    equities; always 24/7 for crypto) and logs its cycle time in both UTC and Pacific in
+    `trades_log.md`, instead of UTC alone. **This is a labeling and display change only** — it
+    grants no new order authority of any kind, activates no overnight equity entry screening, and
+    does not loosen the §4 timing blackouts. Equity candle/volume calculations are unaffected and
+    continue to use only genuinely completed, correctly-session-bounded bars exactly as already
+    implemented (the 2026-11-11 `completed_bars(..., last_bar_duration_seconds=
+    REGULAR_SESSION_SECONDS)` fix for daily bars, and the flat-3600s rule for hourly bars) — this
+    item adds no new bar source or completion rule. **Capability note, verified live via the same
+    connector's `trading://feature-availability` resource**: fractional-share and notional-dollar
+    equity orders during extended hours are Robinhood-app-only, not available through this MCP
+    connector — this was already true and unused by any trigger; recorded here so it is never
+    assumed available in a future edit. **Credit-efficiency note, made explicit for consistency
+    across all five triggers (restates existing within-cycle dedup practice, not a new mechanism):**
+    within one cycle, a symbol's already-fetched quote/bar/order data may be reused for a later
+    step rather than re-fetched; the crypto trigger's existing cross-cycle candle cache
+    (`is_cache_fresh_enough`) may continue to be reused exactly as already implemented. **Never
+    reused, in any trigger, under any circumstance:** account/portfolio state, a live quote used
+    for sizing or entry, order/position status, or any stop-audit/protective-management check —
+    every one of these is fetched fresh every single cycle, with no exception carved out by this
+    item.
+
 ## 9. Source integrity rule
 - Do not treat YouTube titles, social-media posts, or prediction-market odds as a primary trade signal.
 - Use them only as context after checking the approved sources, price/volume data, and a verifiable catalyst.
@@ -1154,6 +1183,27 @@ was moved — it was already written as a dated log; this makes its non-operativ
 rather than merely implied.
 
 ## 12. Change log
+- **2026-12-08: Minimal session-awareness and credit-efficiency update, at explicit user
+  instruction, scoped to logging/display and dedup only — no gate, cap, risk number, allowlist,
+  trigger, or order authority changed, and no overnight equity entry authority activated.** New
+  §8 item 12 (Market Session Clock) added, sourced from live verification of the Robinhood MCP
+  connector's own `trading://market-hours` and `trading://feature-availability` resources rather
+  than assumed: documents the regular/extended/overnight session boundaries (ET and Pacific) and
+  the fractional/notional-extended-hours app-only gap. All five scheduled triggers (Premarket Prep,
+  First Scan, Fresh Candle, End-of-Day Protective Check, Crypto 24/7 Scan) were updated in the same
+  pass to (a) classify their own firing against this clock and log cycle time in both UTC and
+  Pacific, and (b) state explicitly that account/portfolio state, live sizing/entry quotes,
+  order/position status, and every stop-audit/protective check are always fetched fresh every
+  cycle — never served from a cache — while a symbol's already-fetched data may still be reused
+  within one cycle (already-existing practice, now written down) and the crypto trigger's existing
+  cross-cycle candle cache is unchanged. Equity candle/volume completion logic is unaffected (the
+  2026-11-11 session-aware daily-bar fix already handles this correctly). No new trigger was
+  created and no existing trigger's cron schedule, call-budget cap, gate, sizing formula, stop
+  mechanic, or circuit breaker was touched. **Flagged, not acted on**: a real overnight gap exists
+  where an open Mode B equity stop (regular-hours-only by Robinhood's own order-type rules) goes
+  unmonitored between the 20:55 UTC End-of-Day check and the next day's 15:00 UTC First Scan —
+  the smallest fix would be a narrow, stop-audit-only addition to an existing trigger's firing
+  window, not a new trigger or new overnight entry authority; left for separate explicit approval.
 - **2026-12-01: Crypto concurrent-position cap raised from 2 to 4, at explicit user instruction
   ("open up to 4 position cap please").** Before: §21 item 4 capped simultaneous crypto positions
   at 2 (set 2026-10-15, after the 2026-10-10 same-day 2→7→5→6 run-up, specifically because crypto
