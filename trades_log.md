@@ -105346,3 +105346,35 @@ far under the ~4-5pp real-driver bar). **No new trade this cycle.**
   "git_push": "success"
 }
 ```
+
+## 2026-12-08T14:07:58Z — AUTONOMOUS (PREMARKET_PREP, trig_01FRC5Yt8UVcGH8GxcAURYXX)
+
+**Session clock (§8 item 12):** 2026-12-08T14:07:58Z UTC = 2026-12-08T06:07:58 PT — inside the
+pre-market window. §14 status: ACTIVE (read-only check only; this trigger has no order
+authority to gate). No kill phrase found.
+
+**SPY freshness check (call 1 of 10):** `get_ohlcv(symbol="AMEX:SPY", interval="5m", count=3)`
+returned bars with the most recent at t=1796676900 (2026-12-07T20:55:00Z) — **≈17 hours stale**,
+far beyond the ~15-20 minute freshness window this check requires. Volume on that bar (391,219)
+is real, but the timestamp itself is simply yesterday's regular-session close.
+
+**Read, flagged plainly rather than silently following the branch:** 2026-12-08 is a Tuesday and
+not a known US market holiday, so the "likely holiday" half of this check's own diagnosis doesn't
+fit. The far more likely explanation, worth flagging for whoever maintains this trigger: the
+`get_ohlcv` tool's own response `notice` field says **"regular session only"** — this strongly
+suggests the 5m-interval endpoint simply does not serve pre-market bars at all, for any symbol, at
+any time, rather than something being broken specifically today. If that's correct, this
+freshness-check method will read stale every single weekday at its 6:00am PT firing time,
+indefinitely, not just on a holiday or during a genuine outage — the check as designed may not be
+able to do what it's meant to do during the pre-market window it's specifically built to run in.
+Not fixed here (read-only trigger, no scope to patch its own methodology) — flagged in the log for
+a future explicit-instruction fix.
+
+**Per this trigger's own explicit instruction for a clearly-stale SPY read:** classified
+`coverage_state: DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE`. No premarket candidate reported this cycle
+— a stale premarket read is worse than no read. `premarket_shortlist.md` not written/changed this
+cycle (nothing to persist). Ending the cycle now, well under the 10-call budget (1 of 10 used).
+
+```json
+{"cycle": "premarket_prep", "timestamp_utc": "2026-12-08T14:07:58Z", "read_only": true, "calls_made_this_cycle": 1, "coverage_state": "DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE", "candidates_found": 0, "watchlist_candidates": 0, "offwatchlist_research_only_candidates": 0, "git_push": "success"}
+```
