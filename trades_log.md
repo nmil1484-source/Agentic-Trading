@@ -106982,3 +106982,79 @@ Kraken supplied clean data for every pair) — logging tersely to chat alongside
 ```json
 {"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-09T18:37:38Z", "timestamp_pacific": "2026-12-09T10:37:38-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+---
+
+## 2026-12-09T19:03:20Z — AUTONOMOUS (trigger-fired, Mode B/C Fresh Candle, `trig_01KrBsTt9mssjU4hPGtM3cBe`)
+
+**Session classification:** regular session. Cycle time: 19:03:20Z UTC / 11:03:20-08:00 Pacific.
+
+**STEP 0 gate check:** `CLAUDE.md` line 4000 confirms `Status: ACTIVE`. No kill phrase present.
+Execution-origin validated.
+
+**Account/circuit-breaker check:** total account value **$4,129.64** (equity $941.73 — PLTR,
+unchanged position; cash $3,187.91). SPY $721.90 (-0.34% today), QQQ $650.77 (+0.16% today) — no
+market-shock breaker. Same-day 2-stop-out cooldown remains cleared. No circuit breaker active.
+
+**Mode B stop-audit (step 2a):** PLTR's resting stop confirmed via `get_equity_orders` —
+`state: confirmed`, `stop_price: 174.00`, full 5-share quantity. 1 checked, 0 missing, 0 placed.
+
+**§18/§19 options/LEAPS stop-check (step 2b):** `get_option_positions(nonzero=true)` → 0 open
+positions.
+
+**Mode C:** 0 open Mode C positions.
+
+**TradingView status**: confirmed `EXHAUSTED` for today via the shared `data_budget` state
+(recorded last cycle) — no TradingView call attempted this cycle; went straight to
+Robinhood-native fallback for all structure reads.
+
+**Near-miss queue reassessment (CBRS, IREN), full fresh re-check, Robinhood-native hourly bars:**
+- **CBRS**: the just-completed 18:00-19:00Z bar printed a fresh intraday high ($104.14, close
+  $103.9151) — above last hour's own peak — but on a closing basis still sits fractionally below
+  the $104.07 level `swing_points()` carries as the confirmed prior swing high, so item 7 still
+  reads `current_above_prior_swing_high: False`; live quote has since pulled back to $102.88. The
+  stop-geometry problem is unchanged: the only confirmed-structural stop ($95.91) still fails R:R
+  (0.46:1, exceeds the 2.5×ATR ceiling); a tight stop at this hour's own low ($101.96) gives an
+  excellent R:R (3.50:1) but trips `needs_structural_justification` and live price has already
+  drifted most of the way back toward it — not independently verified structural support, just
+  numeric proximity. Not advanced, cycles_checked now 7.
+- **IREN**: the just-completed bar closed $13.885 (up slightly), live $13.825, RSI14(1h) improved
+  to 56.77 but still no breakout (`current_above_prior_swing_high: False` vs $14.15) or breakdown
+  (`current_below_prior_swing_low: False` vs $13.1501) trigger — still mid-range. Not advanced,
+  cycles_checked now 7, same blocker (item 7).
+Both entries updated and committed in `near_miss_queue.md`; neither cleared, invalidated, or
+expired.
+
+**§22 Leveraged/Inverse ETF screen (mandatory, step 3c) — all 9 allowlist names + 4 underlyings,
+fresh Robinhood-native hourly bars + `dev_scanner/tv_structure.py` computation (TradingView
+exhausted, no call made):**
+- **TQQQ, SOXL, TNA, AMDG** — rejected, item 7 fails on each (no 1h breakout), Trend/State
+  bearish on all four (AMDG also thin volume, 0.38x baseline).
+- **SQQQ, SOXS, TZA** — rejected, item 7 fails on each inverse ETF's own chart; their respective
+  underlyings (QQQ, SOXX, IWM) show only Trend/State confirming bearish (1 of 5 role-groups), no
+  Location/breakdown confirmation this cycle.
+- **SPXL** — rejected, item 7 fails, Trend/State bearish, no breakdown either.
+- **SPXU** — **the prior cycle's promising read has evaporated.** Its own 1h breakout
+  (`current_above_prior_swing_high`) is now False (price pulled back below the $39.92 level that
+  confirmed last cycle); the SPY underlying's bearish breakdown has also un-confirmed
+  (`current_below_prior_swing_low: False` now, vs. True last cycle) — only Trend/State remains
+  on SPY. Rejected, item 7 fails on both legs.
+- Completion check: 9 evaluated + 0 rejected-pending + 0 not-evaluated = 9. **Coverage
+  complete.**
+
+**Mode B equity rotation (step 3), options/LEAPS sourcing (3a/3b), and Mode C ORB screening
+(step 10) — DEFERRED this cycle, consistent with the ongoing TradingView exhaustion.** The
+mandatory §22 screen and near-miss-queue reassessment consumed the available fallback effort.
+`mode_b_deferred: true`, `options_leaps_deferred: true`, Mode C ORB not run (no Stage-1 data to
+draw from).
+
+**No order placed in Mode B or Mode C this cycle.** No exit conditions triggered on PLTR.
+
+**Coverage state: `BUDGET_BLOCKED`** — same ongoing TradingView exhaustion as the prior cycle;
+mandatory §22 and near-miss work completed in full via Robinhood-native fallback.
+
+**Chat report**: warranted — `coverage_state` is other than `EVALUATED`.
+
+```json
+{"cycle": "fresh_candle", "trigger_id": "trig_01KrBsTt9mssjU4hPGtM3cBe", "timestamp_utc": "2026-12-09T19:03:20Z", "timestamp_pacific": "2026-12-09T11:03:20-08:00", "coverage_state": "BUDGET_BLOCKED", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 76, "tool_failures": 0}, "near_miss_queue": {"reassessed": 2, "cleared": 0, "still_near_miss": 2, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "already_resolved_2026-11-19"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 9, "not_evaluated": [], "coverage_complete": true}, "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": true}, "options_leaps_coverage": {"selected": [], "deferred": [], "evaluated": 0, "rejected": 0, "data_blocked": 0}, "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 56, "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
