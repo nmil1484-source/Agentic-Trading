@@ -106271,3 +106271,191 @@ cycle, terse log only.
 ```json
 {"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-09T14:37:25Z", "timestamp_pacific": "2026-12-09T06:37:25-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": ["same_day_2_stop_out_cooldown"], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 8, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "none", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+---
+
+## 2026-12-09T15:03:39Z — AUTONOMOUS (Mode B/C First Scan of the Day, trig_01RN6ZbtgxKpoDApzmGswWAs)
+
+**Session/cycle time:** fired 15:03:39Z UTC / 2026-12-09T07:03:39-08:00 PT. Regular session (opened
+14:30 UTC, ~33 min elapsed at fire time). §14 "Status: ACTIVE" confirmed via `grep` on CLAUDE.md.
+Live `get_accounts`: retail ••••7533 unchanged (`agentic_allowed: false`); Agentic ••••8058
+confirmed active, `agentic_allowed: true`, `type: limited_margin`, `unsettled_funds: 0.0000`,
+`option_level: option_level_3`. A stale "robinhood-trading requires authentication" system notice
+appeared again this cycle — verified false via the same live `get_accounts` call (same recurring
+false-alarm pattern as every prior cycle this session). `get_portfolio` (748688058): total value
+**$4,130.61**, 100% cash, zero equity/options/crypto value, zero open positions
+(`get_equity_positions`), zero open orders (`get_equity_orders`, state_group=open) — fully flat
+entering this cycle.
+
+**Same-day 2-stop-out cooldown — CLEARED as of this cycle.** The cooldown was triggered by two
+stop-outs on the prior UTC calendar day (2026-12-08): HBAR (2026-12-08T00:42:35Z, −$33.62) and
+SQQQ (2026-12-08T14:30:01Z, −$8.405). No "Mode B/C First Scan of Day" cycle has run since
+2026-12-08 until this one. Per the standing enforcement correction, this firing is the clearing
+event: **same_day_2_stop_out_cooldown CLEARED as of 2026-12-09T15:03:39Z**, citing the
+2026-12-08T14:30:01Z SQQQ stop-out as the second/triggering event. Screening proceeded normally
+thereafter, subject to every other still-active rule. No other circuit breaker active (no 3%
+intraday decline, no 3-consecutive-broker-error/position-mismatch, no SPY/QQQ >1.5% cycle-over-
+cycle shock).
+
+**Universe confirmed via direct read of `watchlist.md`: 76 names** (not the stale 73/74 figure
+the trigger's own prompt text cites — logged for the record, not corrected in this entry).
+
+**Stage 1 — full-universe batch triage.** Two `get-symbol-data-batch` calls (49 + 27 symbols, all
+resolved via `watchlist.md`'s own exchange-prefix table after an initial bare-ticker attempt
+failed format validation) covered all **76/76** watchlist names — a true full-universe pass.
+Alongside, one more batch call covered the mandatory §22 leveraged/inverse-ETF set (9 allowlisted
+ETFs + 4 underlyings, 13/13 names — full required coverage). **Market-wide note**: several
+watchlist names (MU, DRAM, IREN, ORCL, CRCL, AMDG, AMD, and others) show sharp same-day bounces
+(+4% to +29%) off recent multi-week lows — a real, broad reversal/short-covering dynamic across
+several beaten-down tech/semi/memory names today, not isolated to one ticker.
+
+**Near-miss-queue reassessment (CBRS, MU, IREN, DRAM — all queued as *put/bearish* candidates,
+2026-12-07T17:03:29Z, 2 cycles checked, item 4 never reached).** Pulled real 1D + 1h OHLCV (60
+bars each) for all four this cycle — the first time this queue's item-4 blocker has actually been
+tested with fresh bars rather than only a daily-close/live-quote snapshot.
+- **MU — INVALIDATED.** Bearish Trend/State no longer holds: price has rallied off a $548.13 low
+  (2 sessions ago) to $727+ today (+9.15% on today's bar alone) and reclaimed **both** daily EMAs
+  (price $727.48 > EMA20 $719.00 > EMA9 $701.92). Checked the bullish frame too, for completeness:
+  nearest real structural target ($761, 9 sessions back) against a reasonable stop (~$654,
+  yesterday's low) gives R:R ≈0.47:1 (fails); an ATR target (1.5×ATR=$92.50) only reaches
+  ≈1.27:1, still short of the 1.3:1 floor — and chasing a stock already +29% off its own recent
+  low into one green day is exactly the extension risk §13.E flags. Not re-queued either
+  direction.
+- **DRAM — INVALIDATED (bearish thesis), genuinely close on the bullish side but item 2 unmet.**
+  Price has rallied off a $31.92 low (8 sessions ago) to $41.55-41.63 and reclaimed its daily
+  EMA20 (price $41.55 > EMA20 $41.20 > EMA9 $40.78) — a real EMA-reclaim-after-pullback structure
+  (§13.B), the opposite of the queued bearish setup. **Not promoted to a Trade Card**: item 2 (a
+  verified catalyst or a specific, checkable RS comparison vs. SPY/sector) was not independently
+  checked this cycle — no news lookup was run, to conserve the day's TradingView-call budget
+  after this cycle's own mid-run usage warning (see below). The rest of the gate looks genuinely
+  supportive (stop $39.70 below today's low, target $44.89 prior swing high, R:R ≈1.69:1,
+  clearing volume on today's bar) — flagged as a real, disclosed gap rather than silently closed
+  out: worth a dedicated catalyst/RS check next cycle under the correct (bullish) framing.
+- **IREN — still a near-miss, blocker updated.** Trend/State still technically bearish (price
+  $13.995-14.02 below both EMA9 $14.41/EMA20 $16.14), but IREN has bounced +23% off an $11.34 low
+  (3 sessions ago) with no rejection/breakdown candle today — item 7 (bearish hourly trigger)
+  fails; RSI(daily) 37.8, improving (was 35.12). cycles_checked=3, item 4 still not reached
+  (moot — item 7 fails first).
+- **CBRS — still a near-miss, unresolved.** No role-group cleanly confirms either direction this
+  cycle (EMA order mildly bearish-lagging, price below both EMAs, but RSI neutral 46.2 and MACD
+  histogram improving toward signal). cycles_checked=3, item 1 still ambiguous, item 4 still not
+  reached.
+Full evidence and citations recorded in `near_miss_queue.md` (edited this cycle).
+
+**Stage 2 — rotation batch (new names, beyond the 4 near-miss reassessments).** No
+`rotation_state.json` exists yet (confirmed via `dev_scanner/rotation_state.py` — proposed state,
+never created), so there is no persisted least-recently-evaluated ranking to draw from this
+cycle; selection was instead made by Stage-1 signal strength (bullish: PLTR, DUOL, AMZN; bearish:
+NOW, HIMS, ORCL) — flagged as a real limitation, not a silent substitution: a future cycle should
+either populate `rotation_state.json` or accept priority-based selection as the standing method.
+Full 1D+1h OHLCV pulled for all 6:
+- **PLTR — CLEARED, Trade Card below.**
+- **AMZN — rejected, item 4 fails.** Nearest real structural target (prior swing high $266.95, 6
+  sessions back, untouched) against a stop just under the recent swing low ($252.00) gives R:R
+  ≈1.04:1 — short of the 1.3:1 floor on a genuine structural basis. (An ATR-based target would
+  clear, but §13.F/§13.G's ATR-target method is scoped to a genuine gap/no-structural-target
+  case, which doesn't apply here — a real target exists, it's just close.)
+- **DUOL — not independently re-verified this cycle beyond Stage 1** (bullish-leaning: RSI 63.2,
+  price > EMA9 > EMA20, MACD improving strongly) — OHLCV was pulled but full item-2/7
+  verification was not completed before this cycle's TradingView budget was redirected to the
+  PLTR execution path; logged `not_evaluated — rotation/capacity, deferred to next cycle`, not a
+  rejection.
+- **NOW — rejected, item 7 fails (both directions).** Deep bearish structure intact (price far
+  below all EMAs, ADX 50.3) but today's hourly bars are green/bouncing off yesterday's $83.08
+  low with no rejection candle — no confirmed bearish trigger. No bullish Trend/State either
+  (price still well below both EMAs) — no qualifying trigger either direction this cycle.
+- **HIMS — rejected, item 7 fails (both directions).** Deeply oversold (RSI 28.5) but today's
+  price action is flat/choppy (+0.46%), no clean reversal or continuation candle.
+- **ORCL — rejected, item 7 fails (both directions).** Mid-bounce off a $92.27 low (2 sessions
+  ago, +8% since) but price has not yet reclaimed either daily EMA (still below EMA9 $102.33/EMA20
+  $108.46) — no bullish Trend/State confirmation yet, and no bearish rejection candle either
+  (still climbing). Same "bounce in progress, no clean trigger yet" pattern as MU/DRAM/IREN —
+  this memory/semi/tech reversal theme spans at least 6-7 names today; worth prioritizing again
+  next cycle once a trigger actually prints.
+
+**§22 mandatory leveraged/inverse-ETF screen — full 9/9 coverage, Stage 1 only.** All nine
+allowlisted ETFs (TQQQ, SQQQ, SOXL, SOXS, SPXL, SPXU, TNA, TZA, AMDG) plus their 4 underlyings
+(QQQ, SOXX, SPY, IWM) pulled via Stage-1 batch — full required coverage (9 evaluated + 0
+not-evaluated = 9). Rejected with evidence, all nine: the five leveraged-long ETFs (TQQQ, SOXL,
+SPXL, TNA, AMDG) each still trade below both their own daily EMAs despite today's bounces — no
+bullish Trend/State confirmation on the long side. The four inverse/bear ETFs (SQQQ, SOXS, SPXU,
+TZA) each need a bullish technical read on their *own* chart (per §22 item 2) paired with a
+bearish thesis on the underlying — QQQ/SOXX/SPY/IWM each lean mildly bearish on Stage 1, but none
+of the four inverse ETFs shows a clean bullish EMA order/reclaim on its own chart this cycle
+(SOXS/TZA lean bearish on their own chart; SPXU/SQQQ are marginal/decelerating with no hourly
+trigger pulled). Stage-2 hourly-trigger verification was not run for any of the 13 this cycle
+(TradingView budget redirected to the PLTR execution path and the mid-cycle usage warning below)
+— moot for the 5 leveraged-long names (Trend/State already fails outright) and a real,
+disclosed gap for SPXU/SQQQ specifically, flagged for next cycle.
+
+**Options/LEAPS sourcing — deferred this cycle, budget conservation.** The TradingView connector
+returned a `usage_notice: "More than half of your daily tool-call quota has been used"` partway
+through this cycle (after the ORCL OHLCV pull) — all remaining TradingView usage this cycle was
+redirected to completing the near-miss reassessment, the Stage-2 rotation batch already in
+flight, and the §22 Stage-1 screen, rather than opening a fresh options-chain sourcing pass.
+Logged as `deferred — budget conservation`, not a rejection or tool failure, for every symbol in
+the Options/LEAPS Sourcing Queue this cycle (AVAV remains the only sourced entry, rejected
+2026-11-19, unchanged). **AMD pending-eligibility status: `already_resolved_2026-11-19`**
+(unchanged — AMD's next earnings report is ~75 days out, no re-check needed).
+
+**AVAV flagged, not evaluated.** AVAV gapped +27.3% today (close $133.235, far above both its own
+daily EMAs) — a genuinely large move, but outside this cycle's Stage-2 batch selection and not
+independently re-verified; logged `not_evaluated — rotation/capacity`, prioritized for the next
+eligible cycle given today's outsized move.
+
+**Mode C (hourly-adapted VWAP-pullback/ORB/mean-reversion).** Only ~33 minutes into the regular
+session at fire time — too little completed opening-range data to run a meaningful ORB check this
+cycle, and no Stage-1 read surfaced a clean VWAP-pullback-reclaim or mean-reversion-band-extreme
+setup distinct from the broader bounce pattern already covered under Mode B. Zero Mode C entries
+this cycle — a legitimate no-trade outcome, not a gap in coverage.
+
+**Portfolio heat / capacity after this cycle's one fill:** 1 open Mode B position (PLTR), open
+risk ≈$72.70 (≈1.76% of $4,130.61 equity) — well under the 6%-of-equity portfolio heat cap (only
+position open, across all modes). Position count 1/15 (Mode B cap), 1/3 correlation
+(tech/data-analytics theme). Total deployed ≈$942.70 (22.8% of equity), well under the 90%
+ceiling; cash remaining ≈77.2%, well above the 10% floor.
+
+### Trade Card — PLTR (Mode B, SWING_TRADING, cleared)
+
+- **STRATEGY: SWING_TRADING**
+- **Ticker/instrument:** PLTR (Palantir Technologies Inc. Class A), common stock, long.
+- **Regime/LUC/FTA:** not independently checked this cycle (FTA Regime Dashboard JSON endpoint
+  not queried this cycle — Mode B's reward-to-risk floor is the same flat 1.3:1 regardless of
+  regime state, so this does not gate the trade; logged as a data point not refreshed this cycle,
+  not a block). LUC: UNKNOWN (not checked — optional context only for Mode B).
+- **Catalyst/RS driver:** PLTR trades 3.7% *above* its own 50-day SMA ($188.08-close vs. SMA50
+  $181.42) while SPY trades 3.3% *below* its own 50-day SMA ($726.76 close vs. SMA50 $751.32) —
+  a specific, checkable relative-strength divergence favoring PLTR over the same 50-session
+  lookback window (§5B item 2's "specific, checkable comparison" standard). No dedicated news
+  catalyst lookup was run this cycle (budget conservation).
+- **Confirmation role-groups (≥1 of 5 required):** Trend/State — price $188.08 (daily close) >
+  EMA9 $178.82 > EMA20 $174.88, bullish alignment. Momentum — RSI 60.5 (>45, improving), MACD
+  $1.99 vs. signal −$1.34 (sharply improving, crossing positive). Clears comfortably on 2 of 5
+  role-groups; Volume not independently confirmed this cycle (today's bar still forming at
+  evaluation time).
+- **Daily-chart setup / hourly trigger (item 7):** Daily setup — uptrend pullback (9 sessions
+  back, high $212.94) and reclaim, price grinding back to a fresh local high today. Hourly
+  trigger — today's hourly bars climbed steadily from the morning's consolidation ($183-185) to a
+  fresh intraday high, the live quote ($188.51-188.57) printing above every prior hourly close in
+  the series.
+- **Entry:** limit buy, 5 shares @ **$188.54** (ask at review time $188.54-188.56). Filled in
+  full @ $188.54, order id `6b196fcf-8f00-4119-b15c-26cdac2e012b`.
+- **Stop/invalidation:** $174.00 (just under the EMA20/recent pullback low) — resting
+  `stop_market`, GTC, order id `6b196fe1-5e26-4b80-bdd4-736a3c8e8eb5`, **confirmed resting**
+  (`state: confirmed`) via `get_equity_orders`.
+- **Target:** $212.94 (prior swing high, 34 sessions back, untouched since).
+- **Reward-to-risk:** risk $14.54/share (7.7% of entry), reward $24.40/share → **1.68:1**, clears
+  the flat 1.3:1 Mode B floor.
+- **Position size / concentration:** 5 shares, $942.70 (22.8% of equity) — within the 40%
+  per-position cap. Sector/theme: data analytics/software (no other open position shares this
+  theme). Portfolio heat after this trade: ≈1.76% of equity, well under the 6% cap.
+- **Settled-cash status:** account was 100% cash, $0 unsettled funds — settled, non-margin
+  buying power used.
+- **Same-day protective exception:** N/A — this is a new entry, not an exception exit.
+- **Resting stop order id/status:** `6b196fe1-5e26-4b80-bdd4-736a3c8e8eb5`, confirmed resting.
+- **Reason to wait / not trade:** none — every applicable §5B item cleared.
+- **Final status: EXECUTED.**
+
+```json
+{"cycle": "first_scan_of_day", "trigger_id": "trig_01RN6ZbtgxKpoDApzmGswWAs", "timestamp_utc": "2026-12-09T15:03:39Z", "timestamp_pacific": "2026-12-09T07:03:39-08:00", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "same_day_2_stop_out_cooldown": "CLEARED_THIS_CYCLE", "cooldown_trigger_cited": "SQQQ stop-out 2026-12-08T14:30:01Z", "positions": {"mode_b_count": 1, "mode_c_count": 0, "crypto_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 1}, "coverage": {"universe_size": 76, "triaged": 76, "full_gate_evaluated": 10, "rejected_with_evidence": 6, "cleared": 1, "not_evaluated": 59, "tool_failures": 0}, "near_miss_queue": {"reassessed": 4, "cleared": 0, "still_near_miss": 2, "invalidated": 2, "ineligible": 0, "expired": 0}, "section_22_screen": {"universe_size": 13, "evaluated": 9, "rejected_with_evidence": 9, "not_evaluated": 0}, "options_leaps_sourcing": {"status": "deferred_budget_conservation", "amd_pending_eligibility_status": "already_resolved_2026-11-19"}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 29, "data_source": "tradingview", "tradingview_quota_status": "OVER_HALF_USED", "exits": [], "entries": [{"symbol": "PLTR", "mode": "B", "qty": 5, "price": 188.54}], "orders_placed": 2, "git_push": "pending"}
+```
