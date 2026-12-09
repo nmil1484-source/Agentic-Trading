@@ -106688,3 +106688,55 @@ routing choice, even though no trade occurred.
 ```json
 {"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-09T16:37:31Z", "timestamp_pacific": "2026-12-09T08:37:31-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 1, "data_source": "kraken_fallback", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+---
+
+## 2026-12-09T17:03:25Z — AUTONOMOUS (Mode B/C Fresh Candle, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**Session/cycle time:** fired 17:03:25Z UTC / 2026-12-09T09:03:25-08:00 PT. Regular session. §14
+"Status: ACTIVE" confirmed. No kill phrase. `get_portfolio`: total value **$4,121.31** ($933.40
+equity/PLTR, $3,187.91 cash). PLTR stop **confirmed resting** ($174.00) — Mode B stop-audit 1/0/0.
+No option positions (2b trivially 0/0/0). No Mode C positions (9a trivially 0/0/0). SPY -0.22%,
+QQQ +0.15% — no market-shock breaker. Same-day cooldown already cleared this morning.
+
+**Deliberate choice, not forced exhaustion: no TradingView calls made this cycle.** Given the
+prior Fresh Candle cycle (16:03Z) already hit a "<10% remaining" quota warning and the crypto
+cycle an hour ago chose Kraken specifically to conserve it, this cycle used Robinhood-native data
+exclusively (`get_equity_quotes`/`get_equity_historicals`) for every check performed — preserving
+the TradingView budget for later today rather than re-testing it. `calls_made_this_cycle: 0`
+(TradingView).
+
+**Near-miss-queue reassessment (CBRS, IREN — both re-verified with fresh Robinhood quotes/hourly
+bars).**
+- **CBRS — still extended, not retraced.** This hour's intraday high reached $104.07 before
+  settling to a $101.73 close — the extension has continued rather than pulled back. Same
+  conclusion as last cycle: too far from the breakout level for a defensible stop to clear 1.3:1.
+  Not advanced; cycles_checked=5.
+- **IREN — mild pullback, no change.** This hour's bar (open $13.995, close $13.84, high $14.14)
+  shows a modest pullback off the recent high. Daily-level Trend/State unchanged (still bearish).
+  Not advanced; cycles_checked=5.
+
+**§22 mandatory leveraged/inverse-ETF screen — full 9/9 coverage, fresh-quote confirmation of
+last cycle's EMA-based structural read (not a fresh TradingView EMA/RSI recompute — logged
+explicitly as such).** Fresh quotes pulled for all 9: TQQQ +0.52%, SOXL +5.45%, SPXL -0.69%, TNA
++1.03%, AMDG +7.31% (all still trading far below the daily EMA20 levels read fresh one hour ago
+at 16:03Z — the gaps were wide enough, e.g. SOXL's EMA20 ≈$45.78 vs. a current $34.43, that an
+hour's move cannot plausibly have closed them) — all 5 leveraged-long rejected with evidence,
+unchanged. **SPXU** (flagged last cycle as a plausible inverse-ETF setup): fresh quote $39.82
+(+0.71%), real hourly bars show two consecutive up-closes today (15:00 bar $39.14→$39.445, 16:00
+bar $39.46→$39.84) but price still hasn't broken above yesterday's own intrahour high ($40.335) —
+still chopping inside its recent range, no confirmed hourly trigger yet. Not promoted; flagged
+again for next cycle. SQQQ/SOXS/TZA: fresh quotes (-0.47%/-5.42%/-1.00%) consistent with no
+change to last cycle's weak/no-setup read. §22 coverage: 8 rejected-with-evidence + 1
+not_evaluated (SPXU, item 7 still unconfirmed) = 9/9 accounted for.
+
+**Mode B Stage-2 rotation and Mode C ORB screen — deferred again, by choice (TradingView budget
+conservation).** `mode_b_deferred: true`, Mode C ORB not run. Options/LEAPS sourcing also
+deferred (`options_leaps_deferred: true`) — `near_miss_queue.md`'s sourcing queue unchanged.
+
+**No order placed this cycle.** Terse log only — no event (fill/exit/breaker/coverage anomaly)
+beyond the routine near-miss updates already covered above.
+
+```json
+{"cycle": "fresh_candle", "trigger_id": "trig_01KrBsTt9mssjU4hPGtM3cBe", "timestamp_utc": "2026-12-09T17:03:25Z", "timestamp_pacific": "2026-12-09T09:03:25-08:00", "coverage_state": "BUDGET_BLOCKED", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 76, "tool_failures": 0}, "near_miss_queue": {"reassessed": 2, "cleared": 0, "still_near_miss": 2, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "already_resolved_2026-11-19"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [{"symbol": "SPXU", "reason": "item 7 hourly trigger still unconfirmed"}], "coverage_complete": true}, "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": true}, "options_leaps_coverage": {"selected": [], "deferred": [], "evaluated": 0, "rejected": 0, "data_blocked": 0}, "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 54, "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
