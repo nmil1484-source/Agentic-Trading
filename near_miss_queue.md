@@ -299,6 +299,15 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
+**2026-12-09T21:37:28Z (Crypto 24/7 Scan) — stabilization after last cycle's reversal, Kraken
+fallback (TradingView still EXHAUSTED for today).** LINK, HBAR, and AVAX's fresh bearish
+breakdowns from last cycle have un-confirmed — all 3 bounced back above their prior 1H swing
+lows (`current_below_prior_swing_low: False` now, for every pair). No pair shows a 1H or 4H
+breakout either — the whole allowlist is sitting mid-range (pullback_depth 73.8-95.5% on most
+pairs, i.e. close to the impulse low end of the recent range, not near a fresh high). This reads
+as a stabilization after last cycle's sharp risk-off move, not a resumption of the prior bullish
+structure. No new near-miss — uniform item-7 miss, nothing distinguishes any pair.
+
 **2026-12-09T20:37:31Z (Crypto 24/7 Scan) — real regime shift this cycle, Kraken fallback
 (TradingView still EXHAUSTED for today).** The 4-cycle-long broad 4H structural breakout
 (BTC/ETH/SOL/XRP/LINK/AVAX all confirming `current_above_prior_swing_high: True` on 4H) has
