@@ -299,6 +299,12 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
+**2026-12-09T19:37:41Z (Crypto 24/7 Scan) — fourth consecutive cycle, same pattern, Kraken
+fallback (TradingView still EXHAUSTED for today).** Item 7 still fails for all 8 pairs; the 4H
+breakout on BTC/ETH/SOL/XRP/LINK/AVAX is unchanged. BTC's 1h pullback_depth improved slightly to
+23.0% (from 38.0% last cycle, 0.36% from its own prior swing high) but still hasn't triggered on
+a closing basis. No new near-miss — nothing distinguishes any pair from a uniform item-7 miss.
+
 **2026-12-09T18:37:38Z (Crypto 24/7 Scan) — third consecutive cycle with the same broad pattern,
 full fresh Kraken fallback (TradingView confirmed EXHAUSTED for today via the shared
 `data_budget` state — recorded this cycle after last cycle's real `TOOL_QUOTA_EXCEEDED` hit was
