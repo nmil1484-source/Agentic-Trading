@@ -299,6 +299,17 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
+**2026-12-09T23:37:38Z (Crypto 24/7 Scan) — grinding back toward the highs, Kraken fallback
+(TradingView still EXHAUSTED for today).** Several pairs' 1H pullback_depth has shrunk notably
+this cycle (climbing back toward their recent swing highs rather than sitting mid-range): LINK
+26.4%(AAVE)/23.6%(LINK)/20.8%(XRP)/24.0%(HBAR), down from the 60-95% range most showed last
+cycle. **LINK is now just 0.12% below its own prior 1H swing high** ($7.51429 vs. $7.52341) —
+the closest any pair has come to a confirmed breakout since the regime shift two cycles ago.
+AAVE (1.07% away) and XRP (0.40% away) are the next-closest. None has actually closed above yet
+— no trade this cycle — but LINK specifically is the one to watch most closely next cycle. No new
+near-miss queued (nothing has failed a single distinguishing item yet; this is a watch-list note,
+not a near-miss).
+
 **2026-12-09T21:37:28Z (Crypto 24/7 Scan) — stabilization after last cycle's reversal, Kraken
 fallback (TradingView still EXHAUSTED for today).** LINK, HBAR, and AVAX's fresh bearish
 breakdowns from last cycle have un-confirmed — all 3 bounced back above their prior 1H swing
