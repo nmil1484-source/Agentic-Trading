@@ -107179,3 +107179,47 @@ invalidation plus the recurring, now fully-evaluated SPXU near-miss are both wor
 ```json
 {"cycle": "fresh_candle", "trigger_id": "trig_01KrBsTt9mssjU4hPGtM3cBe", "timestamp_utc": "2026-12-09T20:03:20Z", "timestamp_pacific": "2026-12-09T12:03:20-08:00", "coverage_state": "BUDGET_BLOCKED", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 76, "tool_failures": 0}, "near_miss_queue": {"reassessed": 2, "cleared": 0, "still_near_miss": 1, "invalidated": 1, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "already_resolved_2026-11-19"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 9, "not_evaluated": [], "coverage_complete": true}, "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": true}, "options_leaps_coverage": {"selected": [], "deferred": [], "evaluated": 0, "rejected": 0, "data_blocked": 0}, "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 56, "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+---
+
+## 2026-12-09T20:37:31Z — AUTONOMOUS (trigger-fired, Crypto 24/7 Scan, `trig_01UUXAtYHjn7nBgzkdvZU4Rv`)
+
+**Cycle time: 20:37:31Z UTC / 12:37:31-08:00 Pacific.**
+
+**STEP 0 gate check:** `CLAUDE.md` line 4000 confirms `Status: ACTIVE`. No kill phrase present.
+
+**Account/circuit-breaker check:** total account value **$4,118.16** (equity $930.25 — PLTR,
+down slightly with the broader market wobble this hour; cash $3,187.91). No §6 circuit breaker
+active; same-day 2-stop-out cooldown remains cleared. Portfolio heat: ample headroom.
+
+**Crypto positions/orders**: 0 open crypto positions, 0 open crypto orders. Stop-audit trivial.
+
+**TradingView status**: confirmed `EXHAUSTED` for today — no call attempted, straight to Kraken
+fallback.
+
+**Near-miss queue reassessment:** crypto table remains empty. 0 to reassess.
+
+**Full 8-pair allowlist screen, Kraken fallback, all 16 calls — a real regime shift this cycle,
+not another quiet repeat.** The 4-cycle-long broad 4H structural breakout
+(BTC/ETH/SOL/XRP/LINK/AVAX all confirming on 4H) has **fully reversed — all 8 pairs now read
+`current_above_prior_swing_high: False` on the 4H chart.** This lines up exactly with the
+same-hour broad-market reversal already logged on the equity side this hour (CBRS's failed
+retest at resistance, SPY's confirmed breakdown) — crypto moved with it. On the 1H chart,
+**LINK, HBAR, and AVAX now confirm fresh bearish breakdowns**
+(`current_below_prior_swing_low: True`) — real, dated signals; BTC/ETH/SOL/XRP/AAVE sit
+mid-range with `pullback_depth()` returning `None` for most (the sharp move broke the existing
+5-bar fractal structure). **None of this produces a trade**: §21 is spot, buy-to-open-longs-only
+with no bearish instrument for crypto — a confirmed breakdown here is "no bullish case," not an
+opportunity. Full per-symbol labeling: all 8 pairs **rejected-with-evidence — item 7 unconfirmed
+(no bullish trigger)**, three of them (LINK, HBAR, AVAX) additionally confirming a bearish
+breakdown that only reinforces the rejection. No new near-miss queued.
+
+**No new crypto entry this cycle.** 0 open positions, nothing to manage.
+
+**Chat report**: warranted — not for a trade/exit/breaker, but this is the clearest evidence yet
+that today's late-session reversal was a real, cross-asset risk-off move rather than an
+equity-only event, worth surfacing even without an actionable trade.
+
+```json
+{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-09T20:37:31Z", "timestamp_pacific": "2026-12-09T12:37:31-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```

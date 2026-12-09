@@ -299,6 +299,20 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
+**2026-12-09T20:37:31Z (Crypto 24/7 Scan) — real regime shift this cycle, Kraken fallback
+(TradingView still EXHAUSTED for today).** The 4-cycle-long broad 4H structural breakout
+(BTC/ETH/SOL/XRP/LINK/AVAX all confirming `current_above_prior_swing_high: True` on 4H) has
+**fully reversed — all 8 pairs now read False on the 4H chart.** This lines up with the same-hour
+broad-market reversal already logged on the equity side (CBRS's failed retest, SPY's confirmed
+breakdown) — crypto moved with it. On the 1H chart, **LINK, HBAR, and AVAX now confirm fresh
+bearish breakdowns** (`current_below_prior_swing_low: True`) — real, dated signals, not noise —
+while BTC/ETH/SOL/XRP/AAVE sit mid-range with `pullback_depth()` returning `None` for most
+(the sharp move broke the existing 5-bar fractal structure, same effect seen on IREN's chart this
+hour). **None of this produces a trade**: §21 is spot, buy-to-open-longs-only with no bearish
+instrument for crypto (unlike equities' inverse-ETF path) — a confirmed breakdown here is simply
+"no bullish case," not an opportunity. No new near-miss queued. Flagged as the clearest evidence
+yet that this was a real, cross-asset risk-off move this hour, not an equity-only event.
+
 **2026-12-09T19:37:41Z (Crypto 24/7 Scan) — fourth consecutive cycle, same pattern, Kraken
 fallback (TradingView still EXHAUSTED for today).** Item 7 still fails for all 8 pairs; the 4H
 breakout on BTC/ETH/SOL/XRP/LINK/AVAX is unchanged. BTC's 1h pullback_depth improved slightly to
