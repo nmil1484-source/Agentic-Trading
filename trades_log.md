@@ -106543,3 +106543,84 @@ surfacing.
 ```json
 {"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-09T15:37:19Z", "timestamp_pacific": "2026-12-09T07:37:19-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 3, "rejected_with_evidence": 7, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 1}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 18, "data_source": "tradingview", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+---
+
+## 2026-12-09T16:03:28Z — AUTONOMOUS (Mode B/C Fresh Candle, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**Session/cycle time:** fired 16:03:28Z UTC / 2026-12-09T08:03:28-08:00 PT. Regular session (opened
+14:30 UTC, ~93 min elapsed). §14 "Status: ACTIVE" confirmed via `grep`. No kill phrase.
+`get_accounts`/`get_portfolio`: total value **$4,126.26** (equity $938.35 — PLTR, cost basis
+$942.70, now a small unrealized loss; cash $3,187.91). **PLTR position confirmed** (5 shares,
+avg $188.54) with its resting protective stop **confirmed resting** ($174.00, `state: confirmed`)
+via `get_equity_orders` — Mode B stop-audit: 1 checked, 0 missing, 0 placed. `get_option_positions`
+(nonzero=true): empty — step 2b (options/LEAPS stop-check) trivially 0 checked/0 breached/0
+exited. No Mode C positions — 9a stop-audit trivially 0/0/0. Circuit breakers: SPY +0.10%, QQQ
++0.61% vs. prior close — no market-shock pause. Same-day 2-stop-out cooldown: already cleared
+this morning (First Scan). Portfolio heat: PLTR ≈1.76% of equity — ample headroom for a new
+entry.
+
+**IMPORTANT — TradingView budget constraint hit mid-cycle.** After this cycle's Stage 1 batch
+(2 calls, full 76-name watchlist.md universe) plus the mandatory §22 13-name batch (1 call), the
+connector returned `usage_notice: "Less than 10% of your daily tool-call quota remains. We
+recommend making fewer, more targeted calls for the rest of the day."` — a materially more
+urgent warning than the First Scan cycle's "more than half used" notice two hours ago. **This
+cycle's scope was reduced accordingly, logged honestly rather than silently**: no further
+TradingView Stage-B OHLCV calls were made this cycle. All further structure/indicator checks
+(CBRS/IREN near-miss reassessment) used Robinhood-native `get_equity_historicals`/
+`get_equity_technical_indicators` instead (zero TradingView cost), per the trigger's own
+exhaustion-handling fallback clause. The Mode B Stage-2 rotation batch (beyond the near-miss
+reassessment) and the Mode C ORB screen were **not run this cycle** — explicitly deferred for
+budget conservation, not rejected or silently skipped.
+
+**Near-miss-queue reassessment (2 active entries: CBRS, IREN — both re-verified fresh, full
+gate, not just the one previously-failed item; `near_miss_queue.md` rewritten and committed).**
+- **CBRS — a real intraday breakout confirmed, but now fails item 4 instead of item 1.** Robinhood
+  hourly bars show CBRS broke decisively above its entire 2026-12-07/12-08 consolidation range
+  (prior highs $99.71/$99.12) — today's completed 15:00-16:00Z hourly bar closed $101.92 (open
+  $98.41) on 713,707 shares vs. a 3-bar baseline of ~340,040 (2.1x volume confirmation), live
+  quote since running to $103.33. This resolves the prior "item 1 ambiguous" status — it's now a
+  genuine §13.G breakout-continuation setup. But **item 4 (R:R) now fails on its own terms**:
+  ATR14(1h)=3.229; stop just below the broken level (~$99.00) against the live $103.33 entry
+  gives risk $4.33; a 1.5×ATR target ($108.17) gives reward $4.84 → R:R **1.12:1**, short of the
+  1.3:1 floor — the move has already run too far from the breakout level. Not traded; updated in
+  the queue, cycles_checked=4.
+- **IREN — still a near-miss, same blocker.** Today's hourly high ($14.15) technically exceeds a
+  minor recent intraday swing high ($13.958), but the daily-level Trend/State (price still well
+  below daily EMA9/EMA20 per this morning's fresh read) is unchanged — this is a weak, minor-level
+  breakout inside an otherwise still-bearish daily structure, not a genuine daily-chart setup.
+  Not advanced; cycles_checked=4.
+
+**§22 mandatory leveraged/inverse-ETF screen — full 9/9 coverage, Stage 1 only (same scope
+limitation as the rest of this cycle).** All nine allowlisted ETFs plus their 4 underlyings
+re-pulled fresh this cycle (no cross-cycle reuse). The five leveraged-long ETFs (TQQQ, SOXL,
+SPXL, TNA, AMDG) each still trade below both their own daily EMAs — rejected with evidence, no
+bullish Trend/State. Of the four inverse ETFs: SOXS and TZA still lean bearish/flat on their own
+chart (no qualifying bullish setup); SQQQ is marginal/decelerating (price between EMA9/EMA20,
+MACD positive but narrowing); **SPXU is the one worth flagging — EMA9 ($39.057) > EMA20
+($38.585) on its own chart, a bullish EMA order, paired with a mildly bearish SPY read (price
+below both daily EMAs, Recommend -0.355)** — a plausible setup, but **item 7 (hourly trigger) was
+not evaluated this cycle** given the TradingView budget constraint; logged as `not_evaluated —
+budget conservation`, not a rejection, and flagged for priority next cycle. §22 coverage: 5
+rejected-with-evidence (leveraged-long) + 3 rejected-with-evidence (SOXS/TZA/SQQQ, weak-or-no
+own-chart setup) + 1 not_evaluated (SPXU) = 9/9 accounted for. **COVERAGE_INCOMPLETE on SPXU's
+item 7 specifically** — the other 8 are fully evaluated.
+
+**Options/LEAPS sourcing (§18/§19) — deferred, budget conservation.** No chain pulls this cycle;
+`near_miss_queue.md`'s Options/LEAPS Sourcing Queue unchanged (AVAV remains the only sourced
+entry). `options_leaps_deferred: true`.
+
+**Mode B Stage-2 rotation (new names beyond the 2 near-miss reassessments) — deferred, budget
+conservation.** `mode_b_deferred: true`. Full-universe Stage 1 triage (76/76) still completed —
+only the deeper Stage-2 full-gate evaluation on fresh rotation names was skipped.
+
+**Mode C ORB screen — deferred, budget conservation.** Not run this cycle; no symbols checked.
+
+**No order placed this cycle.** No breach found on the one open equity position (PLTR, stop
+confirmed resting, no exit condition triggered — price still well above its $174.00 stop).
+Reporting in chat given `coverage_state` is not a clean EVALUATED (budget-driven scope reduction)
+and a real breakout (CBRS) was found and resolved to a clean R:R-based rejection.
+
+```json
+{"cycle": "fresh_candle", "trigger_id": "trig_01KrBsTt9mssjU4hPGtM3cBe", "timestamp_utc": "2026-12-09T16:03:28Z", "timestamp_pacific": "2026-12-09T08:03:28-08:00", "coverage_state": "BUDGET_BLOCKED", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 76, "triaged": 76, "full_gate_evaluated": 2, "rejected_with_evidence": 1, "not_evaluated": 73, "tool_failures": 0}, "near_miss_queue": {"reassessed": 2, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "already_resolved_2026-11-19"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [{"symbol": "SPXU", "reason": "item 7 hourly trigger not evaluated -- TradingView budget conservation"}], "coverage_complete": true}, "scan_budget_allocation": {"etf_calls": 1, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 2, "mode_b_deferred": true, "options_leaps_deferred": true}, "options_leaps_coverage": {"selected": [], "deferred": [], "evaluated": 0, "rejected": 0, "data_blocked": 0}, "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 3, "tvremix_calls_used_today": 54, "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
