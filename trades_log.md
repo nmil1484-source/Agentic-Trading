@@ -106227,3 +106227,32 @@ Quiet cycle, terse log only.
 ```json
 {"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-09T13:37:34Z", "timestamp_pacific": "2026-12-09T05:37:34-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": ["same_day_2_stop_out_cooldown"], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 8, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "none", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+---
+
+## 2026-12-09T14:07:53Z — AUTONOMOUS (Premarket Preparation Scan, trig_01FRC5Yt8UVcGH8GxcAURYXX)
+
+**Session/cycle time:** 2026-12-09T14:07:53Z UTC / 2026-12-09T06:07:53 PT (pre-market window —
+regular session opens 14:30 UTC / 6:30am PT). Read-only, no order authority of any kind. §14
+status line read: "Status: ACTIVE" (context only — this trigger has nothing to gate). No kill
+phrase found.
+
+**STEP 1 — SPY freshness check (call 1 of 10):** `get_ohlcv(AMEX:SPY, interval=5m, count=3)`
+returned its most recent bar at `t=1796763300` = **2026-12-08T20:55:00Z** — over 17 hours before
+this cycle's fire time, and itself the last 5-minute bar of *yesterday's* regular session
+(5 minutes before that day's close). The tool's own response notice states these bars are
+"regular session only." Classified **`DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE`** per this trigger's
+literal freshness rule (bar materially older than ~15-20 minutes). **Noted for transparency,
+not asserted as the cause**: this may simply reflect that `get_ohlcv`'s 5m series carries no
+premarket bars at all, so calling it at 6:07am PT — well before today's 14:30 UTC regular open —
+will always show the prior session's last bar regardless of whether premarket trading is
+genuinely active today; it is not independently distinguishable from a true holiday/outage from
+this one data point alone. Per the trigger's own rule, no candidate is reported this cycle
+either way, and the cycle ends here, well under the 10-call budget (1 of 10 used).
+
+**Shortlist:** none (cycle ended at the freshness gate). `premarket_shortlist.md` not touched
+this cycle.
+
+```json
+{"cycle": "premarket_prep", "timestamp_utc": "2026-12-09T14:07:53Z", "timestamp_pacific": "2026-12-09T06:07:53-08:00", "read_only": true, "calls_made_this_cycle": 1, "coverage_state": "DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE", "candidates_found": 0, "watchlist_candidates": 0, "offwatchlist_research_only_candidates": 0, "git_push": "success"}
+```
