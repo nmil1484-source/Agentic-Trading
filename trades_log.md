@@ -107096,3 +107096,86 @@ queued — a uniform item-7-only miss across the whole allowlist is not logged a
 ```json
 {"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-09T19:37:41Z", "timestamp_pacific": "2026-12-09T11:37:41-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+---
+
+## 2026-12-09T20:03:20Z — AUTONOMOUS (trigger-fired, Mode B/C Fresh Candle, `trig_01KrBsTt9mssjU4hPGtM3cBe`)
+
+**Session classification:** regular session (this is the last Fresh Candle cycle of the window —
+the next equity trigger is "Mode B/C End-of-Day Protective Check" at 20:55 UTC, which carries the
+mandatory Mode C flatten, not this one). Cycle time: 20:03:20Z UTC / 12:03:20-08:00 Pacific.
+
+**STEP 0 gate check:** `CLAUDE.md` line 4000 confirms `Status: ACTIVE`. No kill phrase present.
+
+**Account/circuit-breaker check:** total account value **$4,129.61** (equity $941.70 — PLTR,
+unchanged; cash $3,187.91). SPY $721.03 (-0.46% today), QQQ $649.46 (-0.04% today) — no
+market-shock breaker (neither moved >1.5% since last cycle, though both ticked down this hour
+alongside a broader late-session wobble — see below). Same-day 2-stop-out cooldown remains
+cleared. No circuit breaker active.
+
+**Mode B stop-audit (step 2a):** PLTR's resting stop confirmed via `get_equity_orders` —
+`state: confirmed`, `stop_price: 174.00`, full 5-share quantity. 1 checked, 0 missing, 0 placed.
+
+**§18/§19 options/LEAPS stop-check (step 2b):** `get_option_positions(nonzero=true)` → 0 open
+positions.
+
+**Mode C:** 0 open Mode C positions.
+
+**TradingView status**: still `EXHAUSTED` for today — no call attempted; Robinhood-native
+fallback used throughout.
+
+**Near-miss queue reassessment (CBRS, IREN), full fresh re-check:**
+- **CBRS — INVALIDATED, removed from the queue.** The just-completed 19:00-20:00Z hourly bar
+  attempted the highs (high $103.915) but failed to exceed last hour's $104.14 peak and reversed
+  hard, closing $102.70 on volume 2.04x the baseline — a real rejection/distribution candle at
+  resistance, not another "too extended" or "mid-pullback" read. The breakout has now been
+  actively rejected on real volume rather than merely stalled; this ends the six-cycle-long
+  ambiguity this entry has tracked since 16:03:28Z. Catalyst/RS was never independently verified
+  across any of those cycles (deferred for budget conservation each time) — moot now.
+- **IREN**: a wide, volatile hour (high $13.9487, low $13.46, close $13.835 on 2.48x volume) but
+  net flat vs. last hour, and `pullback_depth()` now returns `None` (the swing structure broke).
+  Neither a bullish reclaim nor a bearish breakdown trigger fired. Not advanced, cycles_checked
+  now 8, same blocker (item 7).
+Both entries updated and committed; CBRS removed, IREN remains queued.
+
+**§22 Leveraged/Inverse ETF screen (mandatory, step 3c) — all 9 allowlist names + 4 underlyings,
+fresh Robinhood-native hourly bars (broad elevated volume this hour across the board, consistent
+with the CBRS reversal and a late-session market wobble — SPY/QQQ both ticked down, vol_ratio
+2-8x baseline on nearly every name screened):**
+- **TQQQ, SOXL, TNA, AMDG** — rejected, item 7 fails (no 1h breakout), Trend/State bearish.
+- **SQQQ, SOXS, TZA** — rejected, item 7 fails on each inverse ETF's own chart; underlyings
+  (QQQ, SOXX, IWM) show only Trend/State confirming bearish, no Location confirmation.
+- **SPXL** — rejected; its own chart shows a confirmed bearish breakdown
+  (`current_below_prior_swing_low: True`) — the wrong direction for a long entry.
+- **SPXU** — **the third occurrence of this exact setup today, evaluated fully this time with a
+  live quote, still rejected with evidence.** SPXU's own 1h chart reconfirmed the breakout
+  (`current_above_prior_swing_high: True`, live quote $40.08 vs. prior_swing_high $39.92 — a real
+  +1.37%-on-the-day move, not noise); SPY reconfirmed its breakdown (`current_below_prior_swing_
+  low: True`) plus Trend/State (EMA9<EMA20) — 2 of 5 Bearish Mirror role-groups. Computed both
+  candidate stops explicitly: the defensible structural stop (SPXU's own confirmed swing low,
+  $39.04) gives R:R **0.61:1** against the 1.5×ATR target ($40.71) — fails the 1.3:1 floor
+  cleanly. The alternative tight stop (just beyond the broken level, $39.92) gives R:R 3.97:1 but
+  `validate_stop_distance` flags `needs_structural_justification: True` (within 0.5×ATR of
+  entry) — not independently verified structural support, so not trusted as qualifying. Item 2
+  (a verified bearish catalyst for the broad market) also remains unresolved — TradingView's
+  `get-news` is unavailable while exhausted. Rejected on item 4 alone, which fails regardless of
+  item 2's outcome.
+- Completion check: 9 evaluated + 0 rejected-pending + 0 not-evaluated = 9. **Coverage
+  complete.**
+
+**Mode B equity rotation, options/LEAPS sourcing, and Mode C ORB screening — DEFERRED this
+cycle**, consistent with the ongoing TradingView exhaustion; the mandatory §22 screen and
+near-miss-queue reassessment consumed the available fallback effort. `mode_b_deferred: true`,
+`options_leaps_deferred: true`.
+
+**No order placed in Mode B or Mode C this cycle.** No exit conditions triggered on PLTR.
+
+**Coverage state: `BUDGET_BLOCKED`** — same ongoing TradingView exhaustion; mandatory §22 and
+near-miss work completed in full via Robinhood-native fallback.
+
+**Chat report**: warranted — `coverage_state` is other than `EVALUATED`, and the CBRS
+invalidation plus the recurring, now fully-evaluated SPXU near-miss are both worth surfacing.
+
+```json
+{"cycle": "fresh_candle", "trigger_id": "trig_01KrBsTt9mssjU4hPGtM3cBe", "timestamp_utc": "2026-12-09T20:03:20Z", "timestamp_pacific": "2026-12-09T12:03:20-08:00", "coverage_state": "BUDGET_BLOCKED", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 76, "tool_failures": 0}, "near_miss_queue": {"reassessed": 2, "cleared": 0, "still_near_miss": 1, "invalidated": 1, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "already_resolved_2026-11-19"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 9, "not_evaluated": [], "coverage_complete": true}, "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": true}, "options_leaps_coverage": {"selected": [], "deferred": [], "evaluated": 0, "rejected": 0, "data_blocked": 0}, "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 56, "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
