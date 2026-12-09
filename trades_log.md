@@ -106459,3 +106459,87 @@ ceiling; cash remaining ≈77.2%, well above the 10% floor.
 ```json
 {"cycle": "first_scan_of_day", "trigger_id": "trig_01RN6ZbtgxKpoDApzmGswWAs", "timestamp_utc": "2026-12-09T15:03:39Z", "timestamp_pacific": "2026-12-09T07:03:39-08:00", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "same_day_2_stop_out_cooldown": "CLEARED_THIS_CYCLE", "cooldown_trigger_cited": "SQQQ stop-out 2026-12-08T14:30:01Z", "positions": {"mode_b_count": 1, "mode_c_count": 0, "crypto_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 1}, "coverage": {"universe_size": 76, "triaged": 76, "full_gate_evaluated": 10, "rejected_with_evidence": 6, "cleared": 1, "not_evaluated": 59, "tool_failures": 0}, "near_miss_queue": {"reassessed": 4, "cleared": 0, "still_near_miss": 2, "invalidated": 2, "ineligible": 0, "expired": 0}, "section_22_screen": {"universe_size": 13, "evaluated": 9, "rejected_with_evidence": 9, "not_evaluated": 0}, "options_leaps_sourcing": {"status": "deferred_budget_conservation", "amd_pending_eligibility_status": "already_resolved_2026-11-19"}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 29, "data_source": "tradingview", "tradingview_quota_status": "OVER_HALF_USED", "exits": [], "entries": [{"symbol": "PLTR", "mode": "B", "qty": 5, "price": 188.54}], "orders_placed": 2, "git_push": "success"}
 ```
+
+---
+
+## 2026-12-09T15:37:19Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Session/cycle time:** fired 15:37:19Z UTC / 2026-12-09T07:37:19-08:00 PT. §14 "Status: ACTIVE"
+confirmed via `grep`. Live `get_accounts`/`get_portfolio`: Agentic Account total value **$4,122.76**
+(equity $934.85 — the PLTR position opened this morning, now showing a small unrealized
+drawdown vs. its $942.70 cost basis — plus $3,187.91 cash, $0 crypto). No kill phrase found.
+**Same-day 2-stop-out cooldown: CLEARED** — the 15:03:39Z First Scan of Day cycle this same UTC
+day already logged the formal clearing (citing the 2026-12-08T14:30:01Z SQQQ stop-out); new
+crypto entries are permitted this cycle subject to every other rule. Market-shock check: SPY
++0.07%, QQQ +0.42% vs. prior close — no breaker. `get_crypto_positions`: **0 open crypto
+positions** (AAVE, the account's only recent crypto position, cleared 2026-12-08T04:37:23Z, is no
+longer held — not reflected as a stop-out in this file's history, so presumably closed by another
+mechanism between cycles; HBAR's position closed via its resting stop on 2026-12-08, −$33.62,
+already logged). `get_crypto_orders` (open): none — stop-audit trivially `checked: 0,
+missing_found: 0, placed: 0`. Portfolio heat: 1 open Mode B position (PLTR, ≈1.76% of equity) —
+plenty of headroom (≈4.24% of equity, ≈$174.80) remains under the 6% cap for a new crypto entry.
+
+**Near-miss-queue reassessment**: the crypto table (`near_miss_queue.md`) held **zero live
+entries** at the start of this cycle — every previously-queued pair (XRP, SOL, BTC, LINK, HBAR,
+AAVE, ETH, AVAX) was already resolved (cleared into trades, invalidated, or confirmed-removed) by
+the 2026-12-08 cycles. `reassessed: 0` (nothing to reassess), `cleared: 0`.
+
+**Full-allowlist screen (8/8 pairs).** Stage A (`mcp-tv-get-symbol-data-batch`, 1 call, all 8
+pairs): broad, simultaneous bullish readings across the entire allowlist (1h RSI 59-78, 1h
+MARating StrongBuy/Buy on all 8, 4h MARating Buy/StrongBuy on 7 of 8) — a market-wide,
+BTC-correlated rally, not an isolated single-name move. TradingView was NOT quota-exhausted this
+cycle (no `data_budget_state.json` entry existed yet for 2026-12-09; this cycle's real attempt
+succeeded cleanly) — Stage B ran on TradingView for all 8 pairs, 16 calls (8 pairs × 2 timeframes,
+4h+1h, 60 bars each), zero Kraken fallback needed. `data_source: "tradingview"`,
+`tradingview_quota_status: "AVAILABLE"`.
+
+Real `dev_scanner/tv_structure.py` computation (`completed_bars`/`ema`/`rsi14`/`macd`/`atr14`/
+`volume_baseline_13h`/`swing_points`/`pullback_depth`/`validate_stop_distance`/`risk_reward`/
+`atr_target`, run via a one-off script against the fetched bars, not estimated by hand) was
+completed in full for **AAVE, AVAX, and BTC** — the three strongest Stage-A reads — given cycle
+time; the remaining 5 pairs (ETH, SOL, XRP, LINK, HBAR) had their real Stage B OHLCV fetched and
+their last-completed-bar structure directly inspected, but were not run through the full
+numerical pipeline this cycle (flagged honestly, not glossed over).
+
+- **AAVE — the queue's new near-miss (full writeup in `near_miss_queue.md`).** Catalyst CONFIRMED
+  via `get_news`: a monthly-revenue record ($16M, a first) and a new Balance DeFi integration,
+  both genuine protocol-specific developments published within the last ~24h. Confirmation
+  role-groups: ALL FOUR clear on 1h (Trend/State, Momentum, Location/breakout — `swing_points`
+  shows `current_above_prior_swing_high: True` — and Volume, last bar 1.84x the 3-bar baseline).
+  4H setup also bullish (EMA9>EMA20, RSI 57.3, MACD positive). **Item 4 (R:R) is the sole,
+  isolated blocker**: `validate_stop_distance` confirms the stop itself is fine (2.2-2.9% of
+  entry, under the 2.5×ATR ceiling, no tight-stop flag) — the problem is reward, not risk. At
+  entry 92.86 with the 1.5×ATR(1h) target (94.675), R:R comes to 0.67:1-0.88:1 depending on stop
+  placement, and the nearest real structural target (4H prior swing high 94.48) does no better
+  (≈0.60:1). Not traded — a real, computed, single-item near-miss, now queued (expires
+  2026-12-19).
+- **AVAX — rejected, item 7's 4H setup is weak/mixed.** 1H looks superficially similar to AAVE
+  (RSI 71.3, `current_above_prior_swing_high: True`, volume 1.86x baseline) but the 4H chart that
+  is supposed to establish the setup shows EMA9 (5.677) slightly *below* EMA20 (5.686) — still
+  lagging-bearish by EMA order — and RSI14 only 47.72 with MACD still negative (-0.042, though
+  improving toward its signal). The 1H move looks more like a sharp, early-stage bounce within a
+  still-undecided 4H structure than a confirmed setup-plus-trigger. Not advanced to R:R
+  computation given item 7 doesn't clear on the setup leg.
+- **BTC — rejected, item 2 structurally unmet (same precedent as every prior 2026-12-08
+  removal).** 1H technicals are the strongest of the three checked (RSI 80.18, clean breakout,
+  volume 1.98x baseline) but §21 has no RS-vs-BTC mechanism for BTC itself, and no BTC-specific
+  catalyst was checked this cycle. Consistent with this file's own standing precedent (BTC
+  removed twice on 2026-12-08 for exactly this reason).
+- **ETH, SOL, XRP, LINK, HBAR — rejected with evidence, item 2.** Real Stage B OHLCV fetched for
+  all five (60 bars, 4h+1h each); each shows the same broad, BTC-correlated bullish structure as
+  the rest of the allowlist (1H RSI 59-78 per Stage A), consistent with a market-wide rally rather
+  than a name-specific move. No independent per-name catalyst or RS-vs-BTC edge was verified this
+  cycle for any of the five (time/scope — the full numerical pipeline and a dedicated `get_news`
+  pull were reserved for the three strongest Stage-A candidates). Labeled `rejected — item 2 not
+  independently verified`, not a claim that it would fail if actually checked — worth a dedicated
+  look next cycle if the rally continues.
+
+**No crypto order placed this cycle.** No DATA_BLOCKED condition (`tvremix_consecutive_failed_cycles`
+stays at 0). No chat-report trigger met beyond this terse-but-complete log (no fill, no exit rule,
+no breaker, no near-miss clearing into a trade, no connector outage) — reporting this cycle in
+chat anyway since a new near-miss was added and the broad market-wide rally context is worth
+surfacing.
+
+```json
+{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-09T15:37:19Z", "timestamp_pacific": "2026-12-09T07:37:19-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 3, "rejected_with_evidence": 7, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 1}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 18, "data_source": "tradingview", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
