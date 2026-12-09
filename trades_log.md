@@ -106624,3 +106624,67 @@ and a real breakout (CBRS) was found and resolved to a clean R:R-based rejection
 ```json
 {"cycle": "fresh_candle", "trigger_id": "trig_01KrBsTt9mssjU4hPGtM3cBe", "timestamp_utc": "2026-12-09T16:03:28Z", "timestamp_pacific": "2026-12-09T08:03:28-08:00", "coverage_state": "BUDGET_BLOCKED", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 76, "triaged": 76, "full_gate_evaluated": 2, "rejected_with_evidence": 1, "not_evaluated": 73, "tool_failures": 0}, "near_miss_queue": {"reassessed": 2, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "already_resolved_2026-11-19"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [{"symbol": "SPXU", "reason": "item 7 hourly trigger not evaluated -- TradingView budget conservation"}], "coverage_complete": true}, "scan_budget_allocation": {"etf_calls": 1, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 2, "mode_b_deferred": true, "options_leaps_deferred": true}, "options_leaps_coverage": {"selected": [], "deferred": [], "evaluated": 0, "rejected": 0, "data_blocked": 0}, "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 3, "tvremix_calls_used_today": 54, "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+---
+
+## 2026-12-09T16:37:31Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Session/cycle time:** fired 16:37:31Z UTC / 2026-12-09T08:37:31-08:00 PT. §14 "Status: ACTIVE"
+confirmed. No kill phrase. `get_portfolio`: total value **$4,125.36** ($937.45 equity — PLTR,
+unchanged position; $3,187.91 cash; $0 crypto). `get_crypto_positions`: 0 open. `get_crypto_orders`
+(open): 0 — stop-audit trivially 0/0/0. Circuit breakers: same-day 2-stop-out cooldown already
+cleared this morning; no new stop-outs since. Portfolio heat: PLTR only (~1.76% of equity), ample
+headroom.
+
+**Data source: Kraken fallback, by deliberate choice, not forced exhaustion.** The prior equity
+cycle (16:03:28Z, 34 minutes ago) already hit a "less than 10% of daily TradingView quota
+remains" warning. Rather than spend more of that shared budget on this cycle's 17-call
+TradingView pipeline, this cycle went straight to the Kraken public-OHLC fallback
+(`dev_scanner/kraken_fallback.py::fetch_kraken_ohlc`) for all 8 allowlisted pairs × both
+timeframes (1h/4h) — zero TradingView Stage A/B calls. All 16 Kraken fetches returned
+`status: "OK"` with 720 real completed bars each (well past the `min_completed_bars` floor) — no
+Kraken fallback failures, so no DATA_BLOCKED condition anywhere this cycle.
+`tvremix_consecutive_failed_cycles` stays at 0 (this was a successful-via-Kraken cycle, not a
+failed one). `data_source: "kraken_fallback"`, `tradingview_quota_status: "AVAILABLE"` (not
+re-tested this cycle; last known state was the 16:03Z equity cycle's "<10% remaining" warning,
+not an outright `TOOL_QUOTA_EXCEEDED`).
+
+**Near-miss-queue reassessment (AAVE, the only active entry).** Full real recomputation via
+Kraken bars: AAVE's breakout has faded, not continued — 1h `current_above_prior_swing_high` is
+now False (price pulled back below the prior swing high), live mark $91.70 sits below even the
+completed-bar pullback_low ($92.41), and AAVE's move since the last session boundary (+4.3%)
+still trails BTC's (+6.7%) — no fresher RS edge opened up to compensate for the still-failing
+R:R. Item 4 remains unmet; still queued, cycles_checked=2. `near_miss_queue.md` updated and
+committed.
+
+**Full-allowlist screen (8/8 pairs, real Kraken-sourced `tv_structure.py` computation — no
+estimates).** Real EMA9/EMA20/RSI14/MACD/ATR14/§13.H-volume-baseline/`swing_points()`/
+`pullback_depth()` computed from 720 genuinely completed 1h and 4h bars per pair.
+- **ETH — the cycle's standout technical setup, but rejected on item 2.** Confirmed 1h breakout
+  (`current_above_prior_swing_high: True`, prior swing high $1,524.45 broken) AND the same on 4h
+  — Trend/State (EMA9 $1,476.36>EMA20 $1,455.87), Momentum (RSI14 77.22, MACD 16.11>signal 4.91,
+  both strongly improving) all confirm too. **Item 2 does not clear**: `get_news` headlines are
+  overwhelmingly macro/market-wide ("Bitcoin retakes $50K, ether rebounds" — explicitly framed as
+  a BTC-led follow-on; "Cryptos Rebound Ahead of Fed's Expected Rate Hike" — a Fed-driven macro
+  story) or outright bearish-leaning FUD (quantum-computing-threat pieces, including one specific
+  to Ethereum) — none is a genuine, verified ETH-specific bullish catalyst. RS vs. BTC checked
+  too: ETH is +6.4% from the same reference point BTC is +6.7% from — ETH is marginally
+  *underperforming* BTC, not outperforming it. No qualifying driver — rejected.
+- **BTC — rejected, item 2 structurally unmet (same standing precedent).** 1h shows a shallow,
+  holding pullback (19.1% depth) within a confirmed 4h breakout — technically the strongest setup
+  of the 8 — but §21 has no RS-vs-BTC mechanism for BTC itself and no BTC-specific catalyst was
+  checked.
+- **SOL, XRP, LINK, HBAR, AVAX — rejected, no confirmed 1h execution trigger.** None shows
+  `current_above_prior_swing_high: True` on 1h this cycle (SOL/XRP/LINK/HBAR/AVAX all still below
+  their own most recent 1h swing high) — each is mid-pullback (depth 22-66%) within an otherwise
+  bullish-leaning 4h structure, same broad-rally pattern as the rest of the allowlist, but without
+  the specific hourly candle that times an entry. Item 7 fails for all five.
+- **AAVE — see near-miss-queue reassessment above.** Still a near-miss, item 4.
+
+**No crypto order placed this cycle.** Reporting in chat given a genuine new finding (ETH's
+confirmed breakout, rejected on catalyst/RS grounds) and the deliberate TradingView-to-Kraken
+routing choice, even though no trade occurred.
+
+```json
+{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-09T16:37:31Z", "timestamp_pacific": "2026-12-09T08:37:31-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 1, "data_source": "kraken_fallback", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
