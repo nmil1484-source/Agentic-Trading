@@ -106928,3 +106928,57 @@ rejected.
 ```json
 {"cycle": "fresh_candle", "trigger_id": "trig_01KrBsTt9mssjU4hPGtM3cBe", "timestamp_utc": "2026-12-09T18:03:26Z", "timestamp_pacific": "2026-12-09T10:03:26-08:00", "coverage_state": "BUDGET_BLOCKED", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 76, "tool_failures": 0}, "near_miss_queue": {"reassessed": 2, "cleared": 0, "still_near_miss": 2, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "already_resolved_2026-11-19"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 9, "not_evaluated": [], "coverage_complete": true}, "scan_budget_allocation": {"etf_calls": 1, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": true}, "options_leaps_coverage": {"selected": [], "deferred": [], "evaluated": 0, "rejected": 0, "data_blocked": 0}, "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 2, "tvremix_calls_used_today": 56, "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+---
+
+## 2026-12-09T18:37:38Z — AUTONOMOUS (trigger-fired, Crypto 24/7 Scan, `trig_01UUXAtYHjn7nBgzkdvZU4Rv`)
+
+**Cycle time: 18:37:38Z UTC / 10:37:38-08:00 Pacific.**
+
+**STEP 0 gate check:** `CLAUDE.md` line 4000 confirms `Status: ACTIVE`. No kill phrase present.
+Execution-origin validated: `trigger_id` matches the real, enabled Crypto 24/7 Scan trigger.
+
+**Account/circuit-breaker check** (`get_accounts`/`get_portfolio`): total account value
+**$4,125.06** (equity $937.15 — PLTR, unchanged; cash $3,187.91). No §6 circuit breaker active;
+same-day 2-stop-out cooldown remains cleared. Portfolio heat: PLTR's ~1.76% open risk only —
+ample headroom.
+
+**Crypto positions/orders**: 0 open crypto positions, 0 open crypto orders (`get_crypto_positions`/
+`get_crypto_orders`, rhs_account_number 748688058). Stop-audit trivial.
+
+**TradingView quota check, data-sourcing housekeeping:** the prior cycle's real
+`TOOL_QUOTA_EXCEEDED` hit (18:03z, during the Mode B/C Fresh Candle cycle) had never actually
+been written to the shared `dev_scanner/state/data_budget_state.json` file — that file had no
+2026-12-09 entry at all before this cycle, confirming this session has been making real-time
+judgment calls about TradingView's status rather than programmatically persisting it. **Recorded
+it this cycle** (`record_tradingview_result(..., success=False, quota_error=True, ...)`) so
+`should_attempt_tradingview()` now correctly reads EXHAUSTED for 2026-12-09 — `tradingview_quota_
+status: EXHAUSTED`. Went straight to the Kraken fallback for every pair, no TradingView call
+attempted this cycle.
+
+**Near-miss queue reassessment:** the crypto table is empty (AAVE removed last cycle as
+invalidated). 0 to reassess.
+
+**Full 8-pair allowlist screen, Kraken fallback, all 16 calls (8 pairs × 2 timeframes), real
+`tv_structure.py` computation.** Same broad pattern as the prior two cycles, now a third
+consecutive hour running: **item 7 (1H execution trigger) still fails for all 8 pairs** — no
+pair's 1H chart shows a confirmed breakout above its own prior swing high. The 4H structural
+breakout confirmed on 6 of 8 pairs (BTC, ETH, SOL, XRP, LINK, AVAX) is unchanged; AAVE and HBAR
+still do not confirm on 4H. **BTC remains numerically closest** (last_close $50,782.10 vs.
+prior_swing_high $50,967.10, 0.36% away) but its 1h pullback_depth widened to 38.0% (from 17.1%
+last cycle) — it pulled back rather than closed the gap this hour — and it still cannot clear
+item 2 regardless (no RS-vs-self, no catalyst on file). Full per-symbol labeling: all 8 pairs
+**rejected-with-evidence — item 7 unconfirmed**, fresh this cycle (`reused_from_prior_cycle:
+false` for all 8). No new near-miss queued — a uniform item-7-only miss across the whole
+allowlist is not logged as a near-miss per standing practice.
+
+**No new crypto entry this cycle.** 0 open positions, nothing to manage.
+
+**Chat report**: not warranted by the trigger's own criteria (no trade, no exit, no breaker, no
+near-miss clearing, Robinhood fully reachable, DATA_BLOCKED threshold not applicable since
+Kraken supplied clean data for every pair) — logging tersely to chat alongside the full
+`trades_log.md`/queue detail.
+
+```json
+{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-09T18:37:38Z", "timestamp_pacific": "2026-12-09T10:37:38-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```

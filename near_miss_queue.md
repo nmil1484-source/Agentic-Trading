@@ -299,6 +299,20 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
+**2026-12-09T18:37:38Z (Crypto 24/7 Scan) — third consecutive cycle with the same broad pattern,
+full fresh Kraken fallback (TradingView confirmed EXHAUSTED for today via the shared
+`data_budget` state — recorded this cycle after last cycle's real `TOOL_QUOTA_EXCEEDED` hit was
+never actually written to the shared state file; no TradingView call attempted this cycle).**
+Item 7 (1H execution trigger) still fails for **all 8 pairs** — no pair's 1H chart shows
+`current_above_prior_swing_high: True`. The 4H structural picture is unchanged: BTC, ETH, SOL,
+XRP, LINK, AVAX still show a confirmed 4H breakout; AAVE and HBAR still do not. BTC remains
+closest on a dollar basis (last_close $50,782.10 vs. prior_swing_high $50,967.10 — 0.36% away)
+but its 1h `pullback_depth` has widened to 38.0% (from 17.1% last cycle) — it pulled back rather
+than closed the gap this hour, and BTC still cannot clear item 2 regardless (no RS-vs-self, no
+catalyst on file). No pair's picture changed enough this cycle to add a new near-miss or alter
+the priority list below. Not re-queuing any pair — a bare, uniform item-7-only miss across the
+whole allowlist is not logged as a near-miss per this file's standing practice.
+
 **2026-12-09T17:37:20Z (Crypto 24/7 Scan) — full fresh Kraken fallback, all 16 calls (8 pairs ×
 2 timeframes), zero TradingView spend, real `tv_structure.py` computation for every pair.**
 No queued near-miss (AAVE removed this cycle, see row below). **Full-allowlist screen**: item 7
