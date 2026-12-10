@@ -108941,3 +108941,58 @@ cycles norm. Robinhood MCP connectivity: OK (one stale false-alarm notice, verif
 ```json
 {"cycle": "fresh_candle", "trigger_id": "trig_01KrBsTt9mssjU4hPGtM3cBe", "timestamp_utc": "2026-12-10T19:03:26Z", "timestamp_pacific": "2026-12-10T11:03:26-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"mode_b_count": 3, "mode_c_count": 0}, "stop_audit": {"checked": 3, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 74, "triaged": 11, "full_gate_evaluated": 11, "rejected_with_evidence": 11, "not_evaluated": 63, "tool_failures": 0}, "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "resolved_2026-11-19_no_action_needed"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 6, "cleared_capacity_blocked": 1, "held": 2, "not_evaluated": [], "coverage_complete": true}, "scan_budget_allocation": {"etf_calls": "robinhood_native_no_tv_cost", "mode_c_calls": "robinhood_native_no_tv_cost", "options_leaps_calls": 0, "mode_b_calls": "robinhood_native_no_tv_cost", "mode_b_deferred": false, "options_leaps_deferred": true}, "options_leaps_coverage": {"selected": 0, "deferred": 0, "evaluated": 0, "rejected": 0, "data_blocked": 0}, "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []}, "mode_c_orb": {"symbols_checked": 1, "no_breakout_yet": ["IREN"], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 0, "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+---
+
+## 2026-12-10T19:37:36Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Session/time:** 19:37:36Z UTC / 11:37:36-08:00 Pacific.
+
+**STEP 0 gate check:** `CLAUDE.md` §14 `Status: ACTIVE` confirmed (line 4000). No kill phrase.
+
+**Robinhood MCP connectivity:** fully reachable, no issues this cycle.
+
+**Account/circuit-breaker check:** total **$4,087.09** (equity $2,079.20 — PLTR + SQQQ + TZA;
+cash $2,007.89, crypto $0). SPY $707.02 (+0.18% vs. last cycle's $705.77), QQQ $636.015 (+0.23%
+vs. $634.56) — a modest bounce, no market-shock breaker. Same-day stop-out count: 1 (AAVE) —
+unchanged, no cooldown. No §6 circuit breaker active.
+
+**Portfolio heat cap check:** PLTR $44.65 + SQQQ $14.34 + TZA $0.00 (breakeven) = **$58.99** vs.
+**$245.23** (6% of equity) — ample headroom. 0 open crypto positions.
+
+**Crypto position count:** 0 of 4 (§21 item 4 cap). Stop-audit: 0/0/0 (no open crypto positions).
+
+**Near-miss queue reassessment:** Crypto (§21) table remains empty. 0 to reassess, 0 cleared, 0
+still-near-miss, 0 invalidated, 0 ineligible, 0 expired. No file change.
+
+**TradingView quota:** still `EXHAUSTED` for 2026-12-10 (4 prior attempts). Routed straight to
+Kraken fallback, no new TradingView call attempted.
+
+**Kraken fallback — full 8-pair screen.** 4H caches fresh for all 8 (no refetch); 1H caches
+stale for all 8 — fetched fresh, all 8 returned `status: OK` (last completed 1H bar 18:00:00Z).
+
+| Pair | 1H close | 1H breakout confirmed? | Structural break? | RSI14(1H) |
+|---|---|---|---|---|
+| BTC | $47,399.80 | No | No (4H: Yes) | 31.01 |
+| ETH | $1,462.77 | No | No | 42.45 |
+| SOL | $59.05 | No | No (4H: Yes) | 26.80 |
+| XRP | $0.79534 | No | No | 33.15 |
+| LINK | $7.30117 | No | No | 38.86 |
+| AAVE | $92.91 | No | No | 55.77 |
+| HBAR | $0.04737 | No | Yes (1H) | 30.97 |
+| AVAX | $5.686 | No | No | 39.29 |
+
+**No pair confirms a bullish 1H breakout trigger** — item 7 fails across the board for the third
+consecutive crypto cycle, consistent with the broad risk-off session (now showing a modest
+equity bounce but crypto still mostly cooling/rolling over). **Per-symbol labeling: all 8 pairs
+rejected-with-evidence — item 7.** No single-item near-miss shape found (BTC/SOL/HBAR fail both
+item 7 and show an active structural break; the rest are simply mid-pullback, no breakout
+attempt this cycle) — nothing queued.
+
+**No new crypto entry.** Coverage: 8/8 pairs triaged and fully evaluated.
+
+**Chat report:** not warranted — routine no-trade cycle, no fill/exit/breaker/DATA_BLOCKED event.
+
+```json
+{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T19:37:36Z", "timestamp_pacific": "2026-12-10T11:37:36-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "same_day_stop_out_count": 1, "robinhood_connectivity": "ok", "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
