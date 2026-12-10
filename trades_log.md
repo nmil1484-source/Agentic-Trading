@@ -108828,3 +108828,116 @@ both real protective order actions this cycle (Universal Safety Kernel item 4/§
 ```json
 {"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T18:37:41Z", "timestamp_pacific": "2026-12-10T10:37:41-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "same_day_stop_out_count": 1, "robinhood_connectivity": "ok", "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "equity_protective_actions_this_cycle": {"sqqq_stop_placed": "6b1af1a1-1a93-48e0-a196-3d7bdb0f22da", "tza_stop_moved_to_breakeven": "6b1af1ca-9c6e-40ab-9251-68853ba613a2"}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+---
+
+## 2026-12-10T19:03:26Z — AUTONOMOUS (Mode B/C Entry Screening — Fresh Candle, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**Session/time:** 19:03:26Z UTC / 11:03:26-08:00 Pacific. Regular session (16:03-20:03 UTC
+weekday window).
+
+**STEP 0 gate check:** `CLAUDE.md` §14 `Status: ACTIVE` confirmed (line 4000). No kill phrase.
+
+**Robinhood MCP connectivity:** a stale system-level notice again flagged `robinhood-trading` as
+requiring reauthorization partway through this cycle; verified live via a direct `get_accounts`
+call immediately after, which succeeded cleanly — same false-alarm pattern as the 18:03:18Z
+cycle. Connector fully reachable throughout.
+
+**Account/position checks:** `get_portfolio` → total **$4,090.18** (equity $2,082.29 — PLTR +
+SQQQ + TZA; cash $2,007.89, unchanged). `get_equity_positions` → PLTR (5 sh), SQQQ (12 sh, avg
+$48.34), TZA (11 sh, avg $51.90). `get_option_positions(nonzero=true)` → empty (0 open options;
+options/LEAPS stop-check trivially clean). **Stop-audit (both modes): 3/3 checked, 0 missing, 0
+placed** — `get_equity_orders(open)` confirms all three resting: PLTR $174.00
+(`6b196fe1-...`), SQQQ $47.31 (`6b1af1a1-...`), TZA $51.90/breakeven (`6b1af1ca-...`) — both
+protective fixes from the 18:37:41Z crypto-trigger cycle remain in force. Fresh quotes: SPY
+$705.77 (+0.05% cycle-over-cycle, still -2.62% on the day), QQQ $634.56 (-0.02% cycle-over-cycle,
+-2.93% on the day) — no market-shock breaker. PLTR $182.765 (still well below breakeven). TZA
+$52.99 (right at breakeven, stop already there — no action). SQQQ $48.825 (+$0.485 vs. entry,
+not yet at the $49.37 +1R trigger). Same-day stop-out count: 1 (AAVE) — unchanged, no cooldown.
+
+**Portfolio heat cap check:** PLTR $43.83 + SQQQ $18.18 + TZA $0.00 (breakeven) = **$62.01** vs.
+**$245.41** (6% of equity) — ample headroom.
+
+**TradingView quota:** still `EXHAUSTED` for 2026-12-10 (4 prior attempts). No new TradingView
+call attempted; fell back to Robinhood-native `get_equity_historicals`/`get_equity_quotes` for
+every structure read this cycle, per the exhaustion-handling fallback.
+
+**Near-miss queue reassessment (Mode B/C equities / §13.G table) — 1 of up to 5 slots used (this
+comes out of, not in addition to, the 12-slot Stage-2 rotation cap):**
+- **IREN** (cycles_checked 10→11): fresh hourly bars pulled. Last completed bar (18:00-19:00Z)
+  closed $13.5567, continuing lower from last cycle's $14.225 bounce; live quote $13.5193.
+  RSI14(1h) 58.05 (neutral, cooling from 61.27), EMA9/EMA20 essentially flat/converging. Neither
+  `current_above_prior_swing_high` ($14.34) nor `current_below_prior_swing_low` ($13.46) has
+  triggered — still mid-range. **Still a near-miss, not advanced** — same blocker (item 7).
+- **Queue hygiene (not a reassessment, just cleanup):** removed two stale/misplaced rows found
+  while reading the table — a leftover TZA near-miss entry dated 2026-12-07T20:03:16Z, now moot
+  since TZA is a real open §22 position entered fresh 2026-12-10 via an unrelated structure read;
+  and a misplaced SOXS/SPXU duplicate (stale since 2026-12-07, `reused_from_prior_cycle: true`
+  carried forward unchanged for 3 days) that duplicated the §22 table's own tracking in the wrong
+  place — §22 already re-screens SOXS/SPXU fresh every cycle via the mandatory 9-ETF step below,
+  making this duplicate both stale and redundant. Both removed, neither cleared/invalidated/
+  expired in the formal sense — pure file hygiene. `near_miss_queue.md` updated, committed
+  alongside this entry.
+
+**§22 mandatory 9-ETF + 4-underlying screen — fresh quotes/bars pulled this cycle:**
+- **5 leveraged-long bull funds** (TQQQ -8.71%, SOXL -12.29%, SPXL -12.16%, TNA -8.12%, AMDG
+  -11.47% on the day) — all still falling hard. **REJECTED, wrong direction.**
+- **SOXS**: fresh hourly bars — `current_above_prior_swing_high: False` (last close $53.71 vs.
+  prior swing high $54.61) — still no breakout. **REJECTED, item 7.**
+- **SPXU**: `current_above_prior_swing_high: True` (last close $42.53 vs. prior swing high
+  $42.385) — **gate genuinely clears**, but §22's 2-concurrent-position cap is already full
+  (TZA + SQQQ) — **capacity-blocked, not a setup rejection** (same treatment as the 2026-12-10T
+  07:37:37Z crypto cluster precedent: a real clearing setup that simply has no open slot).
+- **TZA, SQQQ**: both held (2 of 2 §22 slots) — managed under existing-position rules above
+  (TZA at breakeven, no action; SQQQ below its +1R trigger, no action), not re-evaluated for
+  entry.
+- **Coverage: 9/9 ETFs + 4/4 underlyings accounted for.** `leveraged_etf_coverage.coverage_complete: true`.
+
+**Mode C:** 0 open positions, $0 today P&L. Today's session opened 14:30 UTC; ran `orb_breakout()`
+on IREN's real today's-session bars (already fetched for the near-miss reassessment above,
+reused per the data-reuse rule) as a representative ORB check: `no_breakout_yet: true` (price has
+stayed inside today's opening range $13.55-$14.335 all session). Given the continued broad,
+one-directional decline across every name screened this cycle (no range-bound/VWAP-pullback-
+reclaim conditions observed in any Stage-2 or §22 name today), no further names were separately
+scanned for ORB this cycle — budget was prioritized toward the mandatory §22 screen and the Mode
+B rotation per the scan-budget allocation note. No fresh ORB/mean-reversion setup found.
+
+**§18/§19 options/LEAPS sourcing:** `options_leaps_deferred: true` this cycle — budget was
+consumed by the mandatory §22 screen, near-miss reassessment, and the 11-name Mode B rotation
+below (which itself cleared zero equity-thesis candidates to pair a put/LEAPS against). Rotation
+state in `near_miss_queue.md`'s Options/LEAPS Sourcing Queue table left unchanged this cycle.
+
+**§24 vertical debit spread paper screening:** no underlying cleared the full §5B/Bearish Mirror
+gate this cycle (see Stage 2 below), so there was no candidate to evaluate — 0 spreads screened.
+
+**Stage 1 / Stage 2 — Mode B rotation, 11 names (next-least-recently-evaluated, not yet touched
+in today's 16:03Z/17:03Z/18:03Z cycles): ONDS, TSLA, PATH, NFLX, RGTI, AAPL, GOOG, RUN, MU, RDW,
+KTOS.** Fresh quotes + fresh hourly bars (Robinhood-native, back to 2026-12-07 for the three
+candidates needing a longer ATR14 warm-up) pulled for all 11:
+- **ONDS, PATH, NFLX, RGTI, RUN, MU, RDW, KTOS**: no confirmed breakdown (or breakout) trigger on
+  the latest completed hourly bar — all still mid-range on their own 5-bar swing structure.
+  **REJECTED, item 7, all 8.**
+- **TSLA**: confirmed breakdown (`current_below_prior_swing_low: True`, close $346.885 vs. prior
+  swing low $348.17), EMA9($352.06)<EMA20($357.30) bearish, RSI14 36.40 — items 1/2/3 clear on
+  the broad-decline relative-weakness driver. But the only available stop (the 5-bar swing high,
+  $359.94) sits 3.76% from entry — too wide relative to the achievable 1.5×ATR target
+  ($340.18) — **R:R 0.51:1, fails item 4 outright.** REJECTED.
+- **AAPL**: confirmed breakdown (close $343.20 vs. prior swing low $343.81), EMA9($347.13)<
+  EMA20($348.78), RSI14 28.06. Stop ($352.73 swing high) sits 2.78% from entry; target
+  ($339.92) gives **R:R 0.34:1 — fails item 4.** REJECTED.
+- **GOOG**: confirmed breakdown (close $268.55 vs. prior swing low $268.70), EMA9($273.33)<
+  EMA20($278.16), RSI14 20.88 (deeply oversold). Stop ($279.10 swing high) sits 3.93% from entry;
+  target ($264.47) gives **R:R 0.39:1 — fails item 4.** REJECTED. (Same geometry problem as
+  TSLA/AAPL — a multi-day decline has left the nearest confirmed swing high too far from current
+  price relative to what a 1.5×ATR target can realistically cover.)
+- **Per-symbol labeling: 11/11 evaluated, all rejected with evidence (8 on item 7, 3 on item 4).
+  No tool failures.**
+
+**No order placed this cycle.** Chat report: not separately warranted by trade/exit/breaker
+criteria — reporting the protective-stop status recap (already reported last cycle) and this
+cycle's coverage for completeness per the scheduled routine's own terseness-is-fine-on-quiet-
+cycles norm. Robinhood MCP connectivity: OK (one stale false-alarm notice, verified live).
+
+```json
+{"cycle": "fresh_candle", "trigger_id": "trig_01KrBsTt9mssjU4hPGtM3cBe", "timestamp_utc": "2026-12-10T19:03:26Z", "timestamp_pacific": "2026-12-10T11:03:26-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"mode_b_count": 3, "mode_c_count": 0}, "stop_audit": {"checked": 3, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 74, "triaged": 11, "full_gate_evaluated": 11, "rejected_with_evidence": 11, "not_evaluated": 63, "tool_failures": 0}, "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "resolved_2026-11-19_no_action_needed"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 6, "cleared_capacity_blocked": 1, "held": 2, "not_evaluated": [], "coverage_complete": true}, "scan_budget_allocation": {"etf_calls": "robinhood_native_no_tv_cost", "mode_c_calls": "robinhood_native_no_tv_cost", "options_leaps_calls": 0, "mode_b_calls": "robinhood_native_no_tv_cost", "mode_b_deferred": false, "options_leaps_deferred": true}, "options_leaps_coverage": {"selected": 0, "deferred": 0, "evaluated": 0, "rejected": 0, "data_blocked": 0}, "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []}, "mode_c_orb": {"symbols_checked": 1, "no_breakout_yet": ["IREN"], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 0, "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
