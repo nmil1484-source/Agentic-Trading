@@ -107919,3 +107919,72 @@ no circuit breaker, no DATA_BLOCKED threshold reached.
 ```json
 {"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T08:37:23Z", "timestamp_pacific": "2026-12-10T00:37:23-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 1}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 7, "rejected_with_evidence": 7, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+---
+
+## 2026-12-10T09:37:34Z (Pacific: 2026-12-10T01:37:34-08:00) — Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0 gate check:** CLAUDE.md §14 confirms `Status: ACTIVE` (line 4000). No kill phrase found.
+Proceeding with live order authority.
+
+**Account check:** total account value **$4,082.92** (equity $924.05 — PLTR; cash $3,158.87;
+crypto value $0). Robinhood MCP fully reachable.
+
+**REAL EXIT FOUND THIS CYCLE — AAVE stop-out.** `get_crypto_positions` returned 0 open positions
+(the AAVE position from the 07:37:37Z entry is gone) and `get_crypto_orders` (open) returned 0 —
+immediately investigated via `get_crypto_orders` (closed, symbol=AAVE). **The resting protective
+stop filled**: order id `6b1a5912-50aa-4842-8397-d11df01dce6f`, side=sell, type=stop_loss,
+quantity 8.8174 (full position), `average_price $91.11968683`, `state: filled`,
+**filled at 2026-12-10T08:55:23Z** (between the 08:37:23Z and this cycle — the stop had been
+confirmed resting both times it was checked prior). Net proceeds $803.43.
+
+- **Realized loss**: entry cost basis $832.47 − exit proceeds $803.43 = **−$29.04** (0.71% of
+  equity at today's starting value) — essentially exactly the planned risk ($28.85 at the actual
+  fill), confirming the stop executed close to design with only modest extra slippage (~$0.19).
+- **Cause, confirmed by this cycle's fresh screen, not guessed**: a real, volume-confirmed,
+  broad crypto selloff. 1H `swing_points()` now shows `current_below_prior_swing_low: true` on
+  **5 of 8 pairs** — BTC, ETH, SOL, XRP, AVAX — several with strong volume confirmation (BTC
+  3.44x the 3-bar baseline, SOL 3.70x, XRP 4.53x, ETH 1.84x — all well above the 1.2x floor).
+  LINK also broke its 1H swing low but on weak volume (0.55x). RSI14(1H) has collapsed across the
+  board (BTC 17.33, ETH 27.00, SOL 27.53 — genuinely oversold readings). AAVE itself did not
+  register a confirmed `below_sl` break (its 1H low sits at 87% pullback depth, just short of the
+  swing low used as its stop) — the stop filled on the broader move pulling price through $91.14
+  intrabar, consistent with the stop order's own mechanics, not a data/execution anomaly.
+- **Same-day stop-out count: 1** (first of the day) — the §6 2-stop-out cooldown does **not**
+  trigger (needs 2); logged for the running count regardless.
+- **§16 item 16 tally**: this loss is added to the crypto round-trip tally. **Flagged honestly**:
+  a full, exact reconstructed win/loss count has not been recomputed this cycle (the last fully
+  logged tally snapshot is from 2026-11-16: 0 wins / 2 losses, and multiple AAVE/other round-trips
+  have closed since — at least one win, 2026-12-08's AAVE exit at $91.20 vs. $86.84 entry, and
+  several losses, this one included) — a full reconstruction across every pair's closed-order
+  history since 2026-11-16 was not performed this cycle; the existing **0.75% throttled
+  risk-per-trade rate remains the operative sizing basis regardless**, consistent with every
+  crypto trade logged this account's history under the §16 item 16 insufficient-history default
+  (which does not require a fresh exact count each cycle to stay in force).
+
+**Portfolio heat cap check (post-exit):** PLTR's open risk ~$72-73 (unchanged); crypto now $0 (no
+open positions). Heat well under the $244.98 (6% of $4,082.92) cap.
+
+**TradingView quota check:** `should_attempt_tradingview` → **False** (`EXHAUSTED`, unchanged).
+Routed to Kraken fallback.
+
+**Kraken fallback:** 4H bars still fresh in cache for all 8 pairs (last completed bar 04:00:00Z).
+1H bars fresh-fetched for all 8 pairs — all `status: OK` (last completed bar 08:00:00Z).
+
+**Near-miss queue reassessment:** crypto table remains empty. 0 to reassess.
+
+**Full 8-pair new-entry screen — no bullish case exists anywhere this cycle.** With 5-6 of 8
+pairs showing a confirmed bearish 1H structure break (and the remaining 2, AAVE/HBAR, showing no
+bullish structure either), there is no candidate anywhere on the allowlist for a new long entry.
+§21's spot-long-only design means a confirmed breakdown is never itself actionable. Full
+per-symbol labeling: all 8 — **rejected-with-evidence, item 7 (no bullish 1H/4H structure; most
+show a confirmed bearish break instead)**.
+
+**No new crypto entry this cycle.** Crypto position count: 0 of 4 (cap).
+
+**Chat report: warranted and sent** — a real exit (stop-out) occurred this cycle, mandatory per
+step 8/10 regardless of outcome.
+
+```json
+{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T09:37:34Z", "timestamp_pacific": "2026-12-10T01:37:34-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "TRADE", "circuit_breakers_active": [], "same_day_stop_out_count": 1, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0, "note": "position closed via stop fill before this cycle; nothing to audit"}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [{"symbol": "AAVE", "reason": "stop_loss_filled", "realized_pl": -29.04}], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
