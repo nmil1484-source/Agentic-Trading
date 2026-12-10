@@ -108479,3 +108479,86 @@ breaker, or DATA_BLOCKED threshold) — logging tersely alongside the full detai
 ```json
 {"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T16:37:37Z", "timestamp_pacific": "2026-12-10T08:37:37-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "same_day_stop_out_count": 1, "robinhood_connectivity": "ok", "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+---
+
+## 2026-12-10T17:03:21Z — AUTONOMOUS (Mode B/C Fresh Candle Entry Screening, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**Timing:** 17:03:21Z UTC / 09:03:21-08:00 Pacific. Regular session.
+
+**STEP 0 gate check:** `CLAUDE.md` §14 `Status: ACTIVE` confirmed. No kill phrase.
+
+**Robinhood MCP connectivity:** fully reachable.
+
+**Account/circuit-breaker check:** total **$4,081.355** (equity $1,493.385 — PLTR + TZA; cash
+$2,587.97). Both equity stops reconfirmed resting via `get_equity_orders` (open): PLTR $174.00,
+TZA $50.81. Same-day stop-out count: 1 — cooldown not applicable. SPY $711.25 (+0.02% vs. last
+cycle's $711.67), QQQ $640.97 (-0.06% vs. $641.37) — no market-shock breaker.
+
+**Mode B equity stop-audit (2a) / §18-19 options stop-check (2b):** 2 checked/0 missing/0 placed
+(PLTR, TZA). 0 open options positions.
+
+**Existing-position exit checks:** PLTR ($185.11, entry $188.54, stop $174.00) and TZA ($51.79,
+entry $51.90, stop $50.81) — neither at breakeven (+1R), no momentum-failure/time-stop/
+peak-retracement condition triggered for either. No action.
+
+**Portfolio heat cap:** PLTR $72.70 + TZA ~$12 ≈ $84.70 vs. $244.88 (6%) cap — ample headroom.
+
+**TradingView quota:** still `EXHAUSTED`. Full Robinhood-native fallback continued.
+
+**Stage 1 — fresh full-85-name quote batch.** Biggest decliners not yet given a Stage-2 slot
+today: GDX -5.62%, SLV -5.62%, VRT -5.29%, BE -5.09%, IBIT -5.01%, PGY -4.52%, HOOD -4.34%,
+AMD -4.33%, HIMS -4.30%, NVDA -4.30%, SHOP -3.73% — the broad decline persists essentially
+unchanged from last cycle.
+
+**Near-miss queue reassessment:** **IREN** — fresh hourly bar shows a real bounce (RSI14(1h)
+61.27, price $14.225, +4.9% from last cycle), but still no confirmed trigger either direction.
+Not advanced, cycles_checked now 10. Updated and committed.
+
+**Stage 2 — rotation batch (11 new names: GDX, SLV, VRT, BE, IBIT, PGY, HOOD, AMD, HIMS, NVDA,
+SHOP), fresh 1h bars pulled.** Full Bearish Mirror Gate evaluation:
+- **GDX, SLV, BE, AMD, HIMS**: daily-lagging EMA bearish, but **no confirmed 1h breakdown this
+  hour** (`current_below_prior_swing_low: False` for all 5) — REJECTED, item 7.
+- **IBIT, PGY, HOOD, SHOP**: EMA not bearish, no breakdown trigger — REJECTED, item 3/7.
+- **VRT**: genuine 1h breakdown confirmed (`below_swing_low: True`, prior swing low $176.05 vs.
+  close $174.885) and today's -5.29% move is a real, checkable relative-weakness driver (item 2).
+  But the only available stop (just above the broken level, $176.05) sits only 0.46% from the
+  fresh entry ($175.24) — **well under 0.5×ATR** ($3.44×0.5=$1.72) — flagged
+  `needs_structural_justification`. The level's real structural basis (a genuinely confirmed
+  swing high, not just numeric proximity) was not independently verified this cycle. Per policy,
+  **treated as unresolved, not advanced as qualifying** — the raw R:R this stop would imply is not
+  trusted.
+- **NVDA**: showed a confirmed 1h breakdown on the last **completed** bar (close $126.95 vs. prior
+  swing low $127.04), but a fresh quote immediately after showed price already back at $127.11 —
+  **above** the broken level. Per the mandatory fresh-price-finalization discipline, this is not
+  confirmed at the actual tradable price — REJECTED as stale-at-decision-time, not a tool failure.
+
+**§18/§19 options sourcing:** none of this cycle's Stage-2 names cleared the equity-thesis gate
+(VRT unresolved, NVDA stale), so no options chain was pulled.
+
+**§22 mandatory 9-name screen — reused this cycle's Stage-1 quotes for the 5 wrong-direction
+leveraged-long funds (TQQQ -5.95%, SOXL -8.47%, SPXL -5.83%, TNA -5.52%, AMDG -8.72%, all still
+falling — REJECTED, wrong direction), and pulled one additional fresh hourly bar for the 3
+inverse funds not currently held (SQQQ, SPXU, SOXS):**
+- **SOXS**: still below its Dec-9 wick high ($54.61) — no breakout. REJECTED, item 7.
+- **SQQQ**: the just-completed 16:00-17:00Z bar closed $47.62, confirming a hold above the
+  $47.50 breakout level with a real pullback-reclaim structure (17.5% depth) — looked like a
+  genuine clearance. **A fresh quote taken immediately after, before sizing, showed price had
+  already fallen back to $47.36 — below the broken level.** Same stale-at-decision-time pattern
+  as the 16:03:21Z cycle's SQQQ read. REJECTED this cycle on that basis.
+- **SPXU**: same pattern — the completed bar closed $41.825 (above the $41.695 level, 12.4%
+  pullback-reclaim depth), but the fresh ask ($41.67) sits back below that level. REJECTED,
+  stale-at-decision-time.
+- **TZA**: already held (1 position, entered last cycle) — not re-evaluated for a fresh entry;
+  managed under existing-position rules above (no action needed).
+- **Coverage: 9/9 ETFs + 4/4 underlyings accounted for.** `leveraged_etf_coverage.coverage_complete: true`.
+
+**Mode C:** 0 open positions, $0 today P&L. No new ORB/mean-reversion setup found among this
+cycle's screened names (all either rejected on direction/trigger or borderline/stale as above).
+
+**No order placed this cycle.** Chat report not warranted (no trade/exit/breaker/DATA_BLOCKED
+event).
+
+```json
+{"cycle": "fresh_candle", "trigger_id": "trig_01KrBsTt9mssjU4hPGtM3cBe", "timestamp_utc": "2026-12-10T17:03:21Z", "timestamp_pacific": "2026-12-10T09:03:21-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"mode_b_count": 2, "mode_c_count": 0}, "stop_audit": {"checked": 2, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 85, "triaged": 85, "full_gate_evaluated": 11, "rejected_with_evidence": 9, "not_evaluated": 65, "unresolved": 1, "stale_at_decision": 1}, "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 8, "not_evaluated": [], "coverage_complete": true}, "options_leaps_coverage": {"selected": 0, "evaluated": 0, "rejected": 0, "data_blocked": 0, "deferred": 0}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 0, "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
