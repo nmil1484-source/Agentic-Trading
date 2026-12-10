@@ -107482,3 +107482,57 @@ reason across the full allowlist; logging in full here per the mandatory per-cyc
 ```json
 {"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T01:37:22Z", "timestamp_pacific": "2026-12-09T17:37:22-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 17, "data_source": "tradingview", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+---
+
+## 2026-12-10T02:37:24Z — AUTONOMOUS (trigger-fired, Crypto 24/7 Scan, `trig_01UUXAtYHjn7nBgzkdvZU4Rv`)
+
+**Cycle time: 02:37:24Z UTC / 18:37:24-08:00 Pacific (2026-12-09).**
+
+**STEP 0 gate check:** `CLAUDE.md` line 4000 confirms `Status: ACTIVE`. No kill phrase present.
+
+**Account/circuit-breaker check:** total account value **$4,112.91** (equity $925.00 — PLTR,
+unchanged; cash $3,187.91). 0 open crypto positions, 0 open crypto orders. No §6 circuit breaker
+active; same-day 2-stop-out cooldown remains cleared. Portfolio heat: ample headroom.
+
+**TradingView status**: `AVAILABLE` for today at the start of this cycle. Stage A succeeded for
+all 8 pairs. Stage B: 15 of 16 calls succeeded; **AVAX 1h hit `TOOL_QUOTA_EXCEEDED` mid-cycle**
+(a real daily-quota exhaustion, not a transient error — a 10-minute MCP cooldown was also
+reported). Recorded `quota_error=True` via `record_tradingview_result` — state now reads
+`EXHAUSTED` for the rest of today. Per protocol, did not retry TradingView again this cycle;
+fell back to Kraken for the one missing piece (AVAX 1h only — every other pair/timeframe this
+cycle's own real TradingView calls already covered, so no blanket Kraken re-fetch was needed).
+Kraken returned a clean, fresh `status: OK` result for AVAX 1h, merged into the shared candle
+cache for reuse by later cycles.
+
+**Near-miss queue reassessment:** crypto table remains empty. 0 to reassess.
+
+**Full 8-pair allowlist screen — a real, dated development this cycle: a broad bearish structure
+break on the 1H chart across three major pairs, with genuine volume confirmation on two of them.**
+- **BTC**: 1H closed **below its prior 1H swing low** ($48,863.80 vs. prior low $49,219.75) —
+  `current_below_prior_swing_low: true` — on **2.01x** the §13.H 3-bar volume baseline, a real,
+  confirmed breakdown bar, not noise. 4H chart unaffected (still mid-range, no 4H break).
+- **SOL**: same pattern — 1H closed below its prior swing low ($60.43 vs. $60.74),
+  `current_below_prior_swing_low: true`, on **2.13x** volume — the single strongest volume
+  confirmation of the three.
+  - **AVAX**: also broke its prior 1H swing low ($5.656 vs. $5.664, via the Kraken-sourced bar),
+  but on **0.36x** volume — well below normal, a much weaker, likely noise-driven break by
+  comparison to BTC/SOL's.
+- **ETH, XRP, LINK, HBAR**: no confirmed 1H or 4H breakdown, but all four show meaningfully
+  elevated 1H volume (1.41x-1.73x baseline) on an otherwise unremarkable close — consistent with
+  a broad, market-wide volume event this hour rather than an isolated single-pair move.
+- **None of this produces a trade**: §21 is spot, buy-to-open-longs-only with no bearish
+  instrument for crypto — a confirmed breakdown is "no bullish case," not an opportunity, same
+  principle as the 2026-12-09T20:37:31Z regime-shift cycle. Full per-symbol labeling: all 8 pairs
+  **rejected-with-evidence** — BTC/SOL/AVAX on a confirmed bearish 1H structure (wrong direction
+  for the only permitted instrument), ETH/XRP/LINK/HBAR on no confirmed 4H setup + 1H trigger.
+
+**No new crypto entry this cycle.** 0 open positions, nothing to manage.
+
+**Chat report**: warranted — a real, volume-confirmed bearish structure break on two major pairs
+(BTC, SOL) simultaneously is a notable market-structure finding worth flagging, even though it
+produces no trade under this lane's spot-long-only design.
+
+```json
+{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T02:37:24Z", "timestamp_pacific": "2026-12-09T18:37:24-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 17, "data_source": "mixed (tradingview + kraken_fallback for AVAX 1h)", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
