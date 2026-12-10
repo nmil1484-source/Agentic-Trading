@@ -107610,3 +107610,62 @@ cycle, sourced entirely from Kraken.
 ```json
 {"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T04:37:37Z", "timestamp_pacific": "2026-12-09T20:37:37-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+---
+
+## 2026-12-10T05:37:27Z (Pacific: 2026-12-09T21:37:27-08:00) — Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0 gate check:** CLAUDE.md §14 confirms `Status: ACTIVE` (line 4000). No kill phrase
+("STOP AUTONOMOUS EXECUTION"/"PAUSE AUTONOMOUS TRADING") found in recent `trades_log.md` history.
+Proceeding with live order authority.
+
+**Account/circuit-breaker check:** total account value **$4,112.51** (equity $924.60 — PLTR,
+unchanged; cash $3,187.91). No §6 circuit breaker active; same-day 2-stop-out cooldown remains
+cleared (no stop-outs logged today). Portfolio heat: ample headroom (PLTR's open risk unchanged,
+no open crypto positions). `get_crypto_positions`: 0 open. `get_crypto_orders` (open): 0.
+Robinhood MCP fully reachable this cycle (a stale session-level connector-auth notice appeared
+but `get_accounts`/`get_portfolio`/`get_crypto_positions`/`get_crypto_orders` all returned clean,
+immediate live data — no actual connectivity issue).
+
+**TradingView quota check:** `should_attempt_tradingview(state, '2026-12-10')` → **False**
+(`tradingview_status_summary`: `EXHAUSTED`, attempts=3, last attempt/exhaustion ~02:38:20Z).
+Skipped TradingView entirely this cycle, per policy (never re-discover a quota already known
+dead today). Routed straight to Kraken fallback for all 8 pairs.
+
+**Kraken fallback, mixed cache/fetch:** 4H bars for all 8 pairs were still fresh in the shared
+candle cache (last completed 4H bar 00:00:00Z — the 04:00-08:00Z bar hasn't closed yet) — no
+network call needed for 4H. 1H bars had rolled past the cached 03:00:00Z bar, so a fresh Kraken
+fetch was made for all 8 pairs' 1H timeframe — all 8 returned `status: OK` (last completed bar
+04:00:00Z), cache refreshed for each.
+
+**Near-miss queue reassessment:** crypto table remains empty. 0 to reassess.
+
+**Full 8-pair allowlist screen — continued quiet/stabilization, but 1H readings show a notable
+broadening pullback since last cycle.** No pair shows a confirmed 1H or 4H breakout or breakdown
+(`current_above_prior_swing_high`/`current_below_prior_swing_low` both `false` on every pair, both
+timeframes) — uniform item 7 miss, same character as the prior three cycles. 1H RSI has dropped
+across the board versus last cycle (BTC 26.77, ETH 31.24, SOL 33.49, AVAX 32.41, LINK 35.57 — all
+falling/oversold-leaning; XRP 39.89, HBAR 47.84, AAVE 43.72 milder), while 4H RSI remains healthier
+(50s-60s on BTC/ETH/SOL/XRP/AAVE/AVAX, HBAR the one laggard at 41.39) — consistent with a deepening
+1H pullback inside still-intact 4H structure, not a breakdown. ETH (2.53x 1H volume baseline) and
+SOL (1.76x) show real volume accompanying their 1H decline — the clearest volume-confirmed weakness
+this cycle — but neither has broken its prior 1H swing low, so this is deepening-pullback evidence,
+not a confirmed breakdown; most other pairs' 1H volume sits below normal (0.43x-0.67x). AVAX's 4H
+`pullback_depth()` returned `None` (5-bar fractal structure break) and BTC's 1H `pullback_depth()`
+likewise returned `None` — both checked directly via `swing_points()` per policy: neither shows a
+confirmed breakout/retest (`above_sh`/`below_sl` both `false` for each), confirming genuine no-setup
+rather than a function-limitation artifact. Full per-symbol labeling: all 8 pairs
+**rejected-with-evidence — item 7 (no confirmed 1H execution trigger)**, fresh full-gate
+evaluations this cycle (1H fresh Kraken fetch; 4H from an already-fresh cache, same underlying data
+source).
+
+**No new crypto entry this cycle.** 0 open positions, nothing to manage. Stop-audit: 0
+checked/0 missing/0 placed (no open positions to audit).
+
+**Chat report**: not warranted — routine quiet no-trade cycle; the ETH/SOL volume-confirmed 1H
+weakness is worth watching next cycle but has not produced a confirmed breakdown or any actionable
+signal under §21's spot-long-only design.
+
+```json
+{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T05:37:27Z", "timestamp_pacific": "2026-12-09T21:37:27-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
