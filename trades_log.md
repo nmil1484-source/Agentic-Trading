@@ -107669,3 +107669,57 @@ signal under §21's spot-long-only design.
 ```json
 {"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T05:37:27Z", "timestamp_pacific": "2026-12-09T21:37:27-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+---
+
+## 2026-12-10T06:37:38Z (Pacific: 2026-12-09T22:37:38-08:00) — Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0 gate check:** CLAUDE.md §14 confirms `Status: ACTIVE` (line 4000). No kill phrase found
+in recent `trades_log.md` history. Proceeding with live order authority.
+
+**Account/circuit-breaker check:** total account value **$4,112.06** (equity $924.15 — PLTR,
+roughly flat; cash $3,187.91). No §6 circuit breaker active; same-day 2-stop-out cooldown remains
+cleared (no stop-outs logged today). Portfolio heat: ample headroom (no open crypto positions).
+`get_crypto_positions`: 0 open. `get_crypto_orders` (open): 0. Robinhood MCP fully reachable and
+responsive this cycle.
+
+**TradingView quota check:** `should_attempt_tradingview(state, '2026-12-10')` → **False**
+(`EXHAUSTED`, unchanged since ~02:38:20Z). Skipped TradingView, routed straight to Kraken.
+
+**Kraken fallback:** 4H bars for all 8 pairs still fresh in cache (last completed 4H bar
+00:00:00Z, unchanged from last cycle — no network call needed). 1H bars had rolled past the
+cached 04:00:00Z bar; fresh-fetched for all 8 pairs — all returned `status: OK` (last completed
+bar 05:00:00Z), cache refreshed.
+
+**Near-miss queue reassessment:** crypto table remains empty. 0 to reassess.
+
+**Full 8-pair allowlist screen — one real 1H structural development, not a trading opportunity
+under §21's spot-long-only design.** **BTC's 1H close ($48,637.90) broke below its prior
+confirmed 1H swing low ($48,650.00)** — `current_below_prior_swing_low: true` — a genuine
+confirmed 1H breakdown (`pullback_depth()` correctly returned `None` here, since the fractal
+structure just broke; directly confirmed via `swing_points()`). However, **volume does not
+confirm it** (0.99x the 3-bar baseline, well under the 1.2x floor) — materially weaker evidence
+than the volume-confirmed BTC/SOL breakdown logged at 02:37:24Z (2.01x/2.13x), which itself had
+already un-confirmed by 03:37:21Z. Even if this breakdown had been volume-confirmed, §21 has no
+bearish instrument (spot, long-only) — a confirmed downside structure break is "no bullish case
+for BTC," not an entry signal, same treatment as 02:37:24Z. No other pair shows a confirmed 1H or
+4H breakout/breakdown this cycle. 1H momentum remains broadly weak but not worsening materially
+vs. last cycle (BTC RSI 25.65, ETH 28.63, SOL 33.44, AVAX 31.83 — similar to last cycle's
+26.77/31.24/33.49/32.41). 4H readings unchanged from last cycle (cache not refreshed). AVAX's 4H
+`pullback_depth()` again returned `None`; `swing_points()` again confirms no breakout/retest
+there (same result as the last two cycles — stable, not re-verified as new evidence). Full
+per-symbol labeling: all 8 pairs **rejected-with-evidence — item 7 (no confirmed 1H execution
+trigger that could support a bullish entry; BTC's bearish break has no corresponding instrument
+to act on)**.
+
+**No new crypto entry this cycle.** 0 open positions, nothing to manage. Stop-audit: 0
+checked/0 missing/0 placed.
+
+**Chat report**: not warranted — BTC's 1H breakdown is real but volume-unconfirmed and, even if
+confirmed, produces no actionable signal under §21's spot-long-only design; none of the step-10
+reporting triggers (trade, exit, circuit breaker, heat-cap action, near-miss clearing, MCP outage,
+DATA_BLOCKED threshold) were met this cycle.
+
+```json
+{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T06:37:38Z", "timestamp_pacific": "2026-12-09T22:37:38-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
