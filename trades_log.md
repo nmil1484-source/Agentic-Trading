@@ -108265,3 +108265,78 @@ confirmed structural trigger or actionable signal.
 ```json
 {"cycle": "first_scan_of_day", "trigger_id": "trig_01RN6ZbtgxKpoDApzmGswWAs", "timestamp_utc": "2026-12-10T15:03:41Z", "timestamp_pacific": "2026-12-10T07:03:41-08:00", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "coverage_state": "NO_TRADE_BROKER_ACCESS_LOST", "circuit_breakers_active": [], "same_day_2_stop_out_cooldown_cleared_this_cycle": "not_applicable", "positions": {"mode_b_count": 1, "mode_c_count": 0, "crypto_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "missing_found": 0}, "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 76, "tool_failures": 0, "interrupted": true}, "near_miss_queue": {"reassessed": 0}, "leveraged_etf_coverage": {"coverage_complete": false, "screened": 0, "total": 9}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": null, "exits": [], "entries": [], "orders_placed": 0, "urgent_alert": "ROBINHOOD_MCP_REAUTH_REQUIRED", "git_push": "pending"}
 ```
+
+---
+
+## 2026-12-10T15:37:18Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Session/time:** 15:37:18Z UTC / 07:37:18-08:00 Pacific. Crypto trades 24/7, no session boundary.
+
+**STEP 0 gate check:** `CLAUDE.md` §14 `Status: ACTIVE` confirmed (line 4000). No kill phrase found in recent log history.
+
+**Robinhood MCP connectivity — RESTORED this cycle.** The prior cycle (First Scan of the Day,
+15:03:41Z) was interrupted mid-cycle when the connector reported it required reauthorization.
+This cycle's `get_accounts`, `get_portfolio`, `get_crypto_positions`, and `get_crypto_orders`
+calls all returned clean, live data on the first attempt — access is back. This affected exactly
+1 cycle, not the 3 consecutive cycles this trigger's own text requires before the §6
+three-consecutive-errors/reconciliation-pause mechanism would apply, so crypto new-entry
+authority was never formally suspended by it; logging this restoration plainly regardless, per
+the trigger's own "always report this" instruction for a Robinhood connectivity status change.
+The First Scan cycle's own unfinished equity/options/§22/Mode C screening is a separate trigger's
+responsibility — not re-run here (this trigger covers crypto only) — and will be picked up by the
+next scheduled Mode B/C equity cycle.
+
+**Account/circuit-breaker check:** total account value **$4,092.47** (equity $933.60 — PLTR,
+unchanged position; cash $3,158.87; crypto $0). vs. the last logged equity reading ($4,129.61,
+2026-12-09T20:03:20Z) — a decline of 0.90%, well under the 3%-intraday-decline breaker. Same-day
+2-stop-out cooldown: only 1 stop-out today (AAVE crypto, 08:55:23Z) — **not applicable** (needs
+2). No §6 circuit breaker active.
+
+**Market-shock check — no valid cycle-over-cycle comparison available; today's reading
+established as the new baseline.** SPY $713.76 (prior close $724.75, **-1.52% on the day**) / QQQ
+$643.71 (prior close $653.69, **-1.53% on the day**) — a real, broad risk-off day, but the last
+*successfully logged* SPY/QQQ reading was from 2026-12-09T20:03:20Z (SPY $721.03/QQQ $649.46), ~19.5
+hours ago — spanning the full overnight/pre-market gap, not "a single hourly gap" per §6's own
+market-shock definition, which explicitly excludes "a slow multi-hour drift." Today's Premarket
+Prep cycle (14:07:53Z) also never obtained a reading (TradingView quota-exhausted on its first
+call). Computing day-over-day change against yesterday's settled close (-1.52%/-1.53%) is
+context, not a valid trigger for this specific breaker — no two genuinely consecutive scheduled
+cycles both have a reading to compare. Logging today's $713.76/$643.71 as this cycle's baseline
+for a true cycle-over-cycle check next cycle.
+
+**Portfolio heat cap check:** PLTR is the only open position account-wide (not yet at breakeven —
+entry $188.54, stop $174.00, full $72.70 planned risk still counts). 0 open crypto positions. Cap
+= 6% of $4,092.47 = $245.55 — ample headroom for a new crypto entry this cycle.
+
+**TradingView quota check:** `should_attempt_tradingview('2026-12-10')` → **False** (`EXHAUSTED`,
+unchanged from the Premarket Prep cycle's fresh real `TOOL_QUOTA_EXCEEDED` hit at 14:07:53Z).
+Routed straight to Kraken fallback, no TradingView call attempted.
+
+**Kraken fallback:** 4H bars still fresh in cache for all 8 pairs (last completed bar 08:00:00Z).
+1H bars stale (last cached 09:00:00Z) — fresh-fetched for all 8 pairs, all `status: OK` (last
+completed bar 14:00:00Z), merged into cache.
+
+**Near-miss queue reassessment:** crypto table remains empty. 0 to reassess.
+
+**Full 8-pair new-entry screen — uniform item 7 rejection, consistent with the broad risk-off
+day.** No pair shows a confirmed bullish 1H trigger (`current_above_prior_swing_high: False` on
+all 8) — neither a fresh breakout past the prior swing high nor a pullback-reclaim close. Several
+pairs show active bearish structure instead (BTC 4H `current_below_prior_swing_low: True`, SOL 4H
+same, AVAX 1H same) — not actionable under §21's spot-long-only design regardless. 1H RSI
+readings are broadly weak/compressed (BTC 23.93, SOL 31.2, ETH 35.0, AVAX 43.84, HBAR 44.33) —
+consistent with today's SPY/QQQ decline rather than an isolated crypto event. AAVE, the
+strongest recent name, has pulled back from its 1H swing high ($95.80→low $91.73, now $94.10,
+46.4% retrace) with no reclaim yet. Full per-symbol labeling: all 8 pairs **rejected-with-evidence
+— item 7 (no confirmed 1H bullish trigger)**.
+
+**No new crypto entry this cycle.** Crypto position count: 0 of 4 (cap). Stop-audit: 0 checked/0
+missing/0 placed (no open positions).
+
+**Chat report**: warranted this cycle under the trigger's own "Robinhood MCP connector is
+unauthenticated/unreachable this cycle, always report this" criterion — reporting the
+restoration, not an outage, but flagging it per that same rule since it's a connectivity-status
+change worth surfacing.
+
+```json
+{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T15:37:18Z", "timestamp_pacific": "2026-12-10T07:37:18-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "same_day_stop_out_count": 1, "robinhood_connectivity": "restored_this_cycle", "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
