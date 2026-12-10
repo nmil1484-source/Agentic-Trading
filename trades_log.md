@@ -108601,3 +108601,149 @@ trigger)**.
 ```json
 {"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T17:37:36Z", "timestamp_pacific": "2026-12-10T09:37:36-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "same_day_stop_out_count": 1, "robinhood_connectivity": "ok", "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+---
+
+## 2026-12-10T18:03:18Z — AUTONOMOUS (Mode B/C Entry Screening — Fresh Candle, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**Session/time:** 18:03:18Z UTC / 10:03:18-08:00 Pacific.
+
+**STEP 0 gate check:** `CLAUDE.md` §14 `Status: ACTIVE` confirmed (line 4000). No kill phrase in
+recent `trades_log.md` history.
+
+**Robinhood MCP connectivity:** a system-level notice mid-cycle flagged `robinhood-trading` as
+requiring reauthorization. Verified live rather than trusted at face value (same discipline as
+the earlier false alarm this window): a direct `get_option_quotes` call for two additional DELL
+strikes succeeded cleanly immediately after the notice appeared. Connector confirmed fully
+reachable throughout; no interruption actually occurred.
+
+**Account/position checks:** `get_portfolio` → total **$4,085.002** (equity $1,497.032 = PLTR +
+TZA; cash $2,587.97, unchanged). `get_equity_positions` → PLTR (5 sh, avg $188.54) and TZA (11
+sh, avg $51.90) both held. `get_option_positions(nonzero=true)` → empty (0 open options). Stop
+audit: `get_equity_orders(open)` → both resting and `confirmed` — PLTR $174.00 (id
+`6b196fe1-5e26-4b80-bdd4-736a3c8e8eb5`), TZA $50.81 (id `6b1ad01b-0be4-4293-a1f7-36819bd97a4e`).
+Fresh quotes: SPY $707.12 (-0.33% cycle-over-cycle, -2.4% on the day), QQQ $636.84 (-0.41%
+cycle-over-cycle) — no market-shock breaker. PLTR $183.77 (still well below breakeven, no
+action). TZA $52.55 → +0.60R, **not yet at the +1R breakeven trigger** ($52.99) — no stop move
+this cycle. Portfolio heat check (pre-new-entry): PLTR $48.85 + TZA $18.48 = $67.33 vs. $245.10
+(6% of equity) cap — ample headroom. Same-day stop-out count: 1 (AAVE) — unchanged, no cooldown.
+
+**TradingView quota:** still `EXHAUSTED` for 2026-12-10 (`should_attempt_tradingview` → False).
+No TradingView call attempted this cycle; all structure work below used Robinhood-native
+`get_equity_historicals`.
+
+**Near-miss queue:** IREN reassessed (no material change since the 17:03:21Z cycle;
+`cycles_checked` unchanged pending a fresh hourly pull — none needed, no new info this cycle).
+
+**Stage 1 — full 81-name batch triage** (85-name universe minus PLTR/TZA/QQQ/SPY, already
+fetched above) via `get_equity_quotes`. Combined with the 20 names already given a Stage-2 slot
+across the 16:03:21Z and 17:03:21Z cycles, selected the next 11 least-recently-evaluated names:
+**OKLO (-5.46%), KEEL (-5.24%), LMND (-4.98%), CRWV (-4.64%), HPE (-4.58%), DELL (-4.56%), CRCL
+(-4.53%), TSM (-4.5%), CORZ (-4.48%), SOFI (-4.46%), ARKG (-4.43%).**
+
+**Stage 2 — full-gate evaluation (fresh hourly bars via `get_equity_historicals`, Dec-4-start):**
+- **CRWV, CRCL, TSM, CORZ, ARKG**: no confirmed 1h breakdown trigger this hour — REJECTED,
+  item 7.
+- **OKLO**: confirmed 1h breakdown, but stop distance 0.24% of entry vs. 0.5×ATR threshold
+  (0.29) — **tight-flagged, treated as unresolved, not advanced.**
+- **KEEL**: confirmed breakdown, stop distance 1.1% vs. threshold — tight-flagged (0.015 <
+  0.0248) — **unresolved.**
+- **LMND**: confirmed breakdown, stop distance 0.82% right at the boundary of the 0.5×ATR
+  threshold (0.2901 vs. 0.291) — treated conservatively as **unresolved** (borderline, no
+  independent structural confirmation of the level beyond numeric proximity).
+- **SOFI**: confirmed breakdown, stop distance 0.43% vs. threshold 0.11215 — tight-flagged —
+  **unresolved.**
+- **HPE**: confirmed 1h breakdown, stop distance 1.02% ($0.46) vs. 0.5×ATR threshold ($0.3986) —
+  **clears, not tight-flagged.** Entry $44.99, stop $45.45, target $43.794 (1.5×ATR), **equity-
+  thesis R:R 2.60:1** — clears §5B Bearish Mirror Gate in full (verified bearish catalyst/RS
+  driver from the broad market decline, ≥1 role-group confirmed, daily+hourly structure, outside
+  timing windows). Since Mode B cannot short stock directly, required a §18 single-leg long put.
+  Pulled the full 2027-01-15 (36 DTE) put chain and checked strikes 40p-44p: all clear both the
+  ~0.20 |delta| floor (0.253-0.408) and the 12%-of-equity ($490) premium cap ($177-$325). Computed
+  `option_realistic_exit_value()` (first-order delta-only) against the $1.196 equity-thesis target
+  distance for each: **realistic R:R ranged only 0.150:1-0.171:1** across every strike checked —
+  far below the §18 item 2 options-economics 1.5:1 floor. Same failure pattern as the documented
+  2026-11-12 ANT precedent and this cycle's own NBIS/BMNR/ASTS/PURR rejections (16:03:21Z cycle).
+  **REJECTED on options economics** — equity thesis cleared, instrument expression failed.
+- **DELL**: confirmed 1h breakdown, stop distance 0.97% ($3.285) vs. threshold ($3.1954) —
+  clears. Entry $337.875, stop $341.16, target $328.289, **equity-thesis R:R 2.918:1** — clears
+  the Bearish Mirror Gate in full. Pulled the 2027-01-15 put chain: checked strikes 240p-340p.
+  **No strike clears both constraints simultaneously** — 300p (delta -0.268) clears the delta
+  floor but costs $1,645 total premium, far over the $490 cap; 250p (delta -0.105) is already
+  under the delta floor at $550 premium, still over cap; 240p ($335 premium, under cap) has delta
+  -0.064, far under the 0.20 floor. DELL's premium is too expensive relative to this account's
+  equity for any delta-qualifying strike to also fit the cap — same instrument-fit failure
+  category as the established BE/VRT/TSLA precedent (never round up on delta to force a fit).
+  **REJECTED — no viable put under current sizing constraints.**
+
+**§22 mandatory 9-ETF + 4-underlying screen — fresh quotes and fresh hourly bars pulled this
+cycle (not reused):**
+- **5 leveraged-long bull funds** (TQQQ -7.67%, SOXL -10.44%, SPXL -11.46%, TNA -7.08%, AMDG
+  -9.12%) — all still falling hard. **REJECTED, wrong direction.**
+- **SOXS**: fresh hourly bars show `current_above_prior_swing_high: False` — still below its
+  prior swing high ($54.61), in a deep 42.6%-depth pullback with no reclaim. **REJECTED, item 7.**
+- **SPXU**: `current_above_prior_swing_high: True` — confirmed hold above the prior swing high
+  ($42.06), 16.9%-depth pullback-and-extend. Entry $42.365 (fresh, agrees with the just-completed
+  bar's close), stop $41.6213 (pullback low; distance 1.76%, clears 0.5×ATR $0.3376), target
+  $43.378 (1.5×ATR), **R:R 1.362:1** — clears the 1.3:1 floor, but only narrowly.
+- **SQQQ**: `current_above_prior_swing_high: True` — confirmed hold well above the prior swing
+  high ($47.90), pullback-low $47.31 (17.8% depth), with the fresh quote ($48.27, then $48.34
+  moments later) actually **above** the last completed bar's close ($48.255) — the structure is
+  genuinely still extending, not reversing, unlike this exact pair's two prior same-day
+  rejections (16:03:21Z, 17:03:21Z) which both round-tripped back below the level on a fresh
+  quote. This is a materially later, independently fresh re-evaluation per policy. Entry $48.34
+  (fresh ask at order time), stop $47.31, target $49.919 (1.5×ATR $1.579), **R:R 1.533:1** —
+  clears the 1.3:1 floor comfortably, and the stronger of the two confirmed inverse-ETF setups
+  this cycle.
+- **TZA**: already held (§22 position 1 of 2) — managed under existing-position rules above, not
+  re-evaluated for a fresh entry.
+- **Coverage: 9/9 ETFs + 4/4 underlyings accounted for.** `leveraged_etf_coverage.coverage_complete: true`.
+
+**SQQQ selected over SPXU** — both cleared, but §22's 2-concurrent-position cap (TZA already
+holds 1 of 2 slots) allows only one more, and SQQQ's R:R (1.533:1) is meaningfully stronger than
+SPXU's (1.362:1, barely above the floor).
+
+**SQQQ — REAL TRADE.**
+- **STRATEGY: SWING_TRADING.** Ticker/instrument: SQQQ (ProShares UltraPro Short QQQ), 3x
+  Nasdaq-100 inverse. `LEVERAGED_ETF` tag.
+- Bearish thesis established on QQQ (the underlying) via the Bearish Mirror Gate: broad,
+  checkable relative-weakness catalyst (QQQ -2.5% on the day, consistent across this entire
+  session's cycles); entry timed and sized via a **bullish** technical structure on SQQQ's own
+  chart (confirmed breakout-continuation above its prior swing high), per §22 item 2's correctly-
+  signed directional mechanics.
+- Daily-chart setup: confirmed structural breakout/pullback-reclaim-and-extend (impulse high
+  $47.90 → pullback low $47.31, 17.8% depth → reclaimed/extended through $48.27-48.34).
+  Hourly execution trigger: the just-completed 17:00-18:00Z bar's close ($48.255), confirmed
+  still holding/extending on a fresh quote taken immediately before sizing (no stale-at-decision-
+  time reversal, unlike this same pair's two earlier same-day rejections).
+- Entry: limit $48.34, 12 shares. Invalidation/stop: $47.31 (pullback low; 2.13% stop distance,
+  well inside the §22 8% ceiling, and clears the 0.5×ATR structural-justification threshold).
+  Target: $49.919 (1.5×ATR(1h), $1.579). **Reward-to-risk: 1.533:1** — clears the §22 1.3:1
+  floor.
+- Sizing: §22 per-trade risk 1% of equity ($40.85) implies 39 shares; §22 per-position cap 15% of
+  equity ($612.75) implies 12 shares — **position cap binds** (same pattern as the TZA entry).
+  **Position size: 12 shares, $580.08 notional.** Portfolio heat after this trade: $67.33 (PLTR +
+  TZA) + $12.36 (12 × $1.03 risk) = $79.69 vs. $245.10 cap — ample headroom.
+- §22 position count after this trade: 2 of 2 (TZA + SQQQ) — cap now full, no further leveraged/
+  inverse ETF entries until one closes.
+- Sector/theme: broad-market/Nasdaq-100 inverse — distinct theme from TZA (small-cap inverse);
+  3-per-theme correlation cap not at issue.
+- Settled-cash status at order time: confirmed, $2,587.97 cash, no margin.
+- `get_equity_tradability` → clean (tradable, active, individual-account tradable).
+  `review_equity_order` → clean, `order_checks: {}`, `customer_approval_required: false`.
+  `place_equity_order` (buy 12 SQQQ, limit $48.34, GFD, ref_id
+  `fresh-candle-2026-12-10T18-sqqq-entry-01`) → **order id `6b1aeb3d-2790-43fd-a1f6-2e7bbd6af2b9`**,
+  state `confirmed`, **resting unfilled** (price had ticked up to ask $48.44 by the time the
+  order posted — cumulative_quantity 0, no executions yet as of this writing). Will verify fill
+  status and place the protective resting stop (GTC) immediately once filled, logged as an
+  addendum per the established TZA-entry precedent.
+- Final status: **PROPOSE → order submitted, resting unfilled.**
+
+**Mode C:** 0 open positions, $0 today P&L. No new ORB/mean-reversion setup found among this
+cycle's screened names.
+
+**Chat report:** warranted — a new trade this cycle (SQQQ).
+
+```json
+{"cycle": "fresh_candle", "trigger_id": "trig_01KrBsTt9mssjU4hPGtM3cBe", "timestamp_utc": "2026-12-10T18:03:18Z", "timestamp_pacific": "2026-12-10T10:03:18-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"mode_b_count": 3, "mode_c_count": 0}, "stop_audit": {"checked": 2, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 85, "triaged": 81, "full_gate_evaluated": 13, "rejected_with_evidence": 7, "not_evaluated": 65, "unresolved": 4, "stale_at_decision": 0}, "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 6, "cleared": 2, "not_evaluated": [], "coverage_complete": true}, "options_leaps_coverage": {"selected": 2, "evaluated": 2, "rejected": 2, "data_blocked": 0, "deferred": 0}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 0, "exits": [], "entries": [{"symbol": "SQQQ", "mode": "B", "qty": 12, "price": 48.34}], "orders_placed": 1, "git_push": "pending"}
+```
