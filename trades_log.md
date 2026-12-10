@@ -108157,3 +108157,30 @@ missing/0 placed (no open positions).
 ```json
 {"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T13:37:34Z", "timestamp_pacific": "2026-12-10T05:37:34-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "same_day_stop_out_count": 1, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+---
+
+## 2026-12-10T14:07:53Z (Pacific: 2026-12-10T06:07:53-08:00) — Premarket Preparation Scan (trig_01FRC5Yt8UVcGH8GxcAURYXX) [PREMARKET_PREP]
+
+**Read-only, no order authority.** STEP 0 context check: CLAUDE.md §14 confirms `Status: ACTIVE`
+(line 4000); no kill phrase found.
+
+**STEP 1 — SPY freshness check (call 1 of 10):** `get_ohlcv(AMEX:SPY, 5m, count=3)` returned a
+real `TOOL_QUOTA_EXCEEDED` error — TradingView's daily quota is exhausted (consistent with the
+Crypto 24/7 trigger's own tracking all day today, exhausted since ~02:38:20Z). Recorded this
+outcome in the shared `dev_scanner/data_budget` state for cross-trigger consistency.
+
+**Per this trigger's own STEP 1 instruction**, a degraded connector (confirmed here via a real
+quota-exceeded error, not just a stale timestamp) means: do not report any candidate this cycle,
+log `coverage_state: DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE`, and end well under the call cap.
+`premarket_shortlist.md` was **not** written/changed this cycle — a stale/unavailable read is
+worse than no read, per this trigger's own standing instruction.
+
+**calls_made_this_cycle: 1** (well under the 10-call cap).
+
+**Chat report:** the DATA_STALE note itself, per STEP 9 — no shortlist this cycle, connector
+quota exhausted.
+
+```json
+{"cycle": "premarket_prep", "timestamp_utc": "2026-12-10T14:07:53Z", "timestamp_pacific": "2026-12-10T06:07:53-08:00", "read_only": true, "calls_made_this_cycle": 1, "coverage_state": "DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE", "candidates_found": 0, "watchlist_candidates": 0, "offwatchlist_research_only_candidates": 0, "git_push": "success"}
+```
