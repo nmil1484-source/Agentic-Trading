@@ -109124,3 +109124,50 @@ shape found — nothing queued.
 ```json
 {"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T20:37:38Z", "timestamp_pacific": "2026-12-10T12:37:38-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "same_day_stop_out_count": 1, "robinhood_connectivity": "ok", "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+---
+
+## 2026-12-10T20:55:15Z — AUTONOMOUS (Mode B/C End-of-Day Protective Check, trig_01PpS6WWjQ6Wxdpa2sSuLsm2)
+
+**Session/time:** 20:55:15Z UTC / 12:55:15-08:00 Pacific. Final-30-minutes window (regular
+session closes 21:00Z / 4:00pm ET) — §16 item 13 tighter-trailing applies.
+
+**STEP 0 gate check:** `CLAUDE.md` §14 `Status: ACTIVE` confirmed (line 4000). No kill phrase.
+
+**Account/position checks:** `get_portfolio` → total $4,088.49 (equity $2,080.60 — PLTR + SQQQ +
+TZA; cash $2,007.89). `get_equity_positions` → PLTR (5 sh), SQQQ (12 sh), TZA (11 sh).
+`get_option_positions(nonzero=true)` → empty — **options/LEAPS stop-check: 0 open positions,
+nothing to compute.**
+
+**Stop-audit (Mode B equities): 3/3 checked, 0 missing, 1 tightened (not "missing/placed" —
+an existing-position exit-rule action, logged separately below).** All three confirmed resting
+before any action: PLTR $174.00, SQQQ $47.31, TZA $51.90 (breakeven).
+
+**§16 exit-condition check, final-30-minutes window:**
+- **PLTR**: $181.11, still well below entry ($188.54) and the $174.00 stop — no breakeven, no
+  action.
+- **SQQQ**: $49.03, entry $48.34, stop $47.31. +1R trigger is $49.37 — not yet reached (close,
+  but no breakeven move this cycle).
+- **TZA**: $53.38 (near its earlier +1.5R peak-retracement threshold of $53.535, not yet past
+  it — no peak-retracement exit). Already at breakeven ($51.90). **§16 item 13 final-30-minutes
+  tighter trailing applied**: pulled today's hourly bars — the most recent completed bar
+  (19:00-20:00Z) low was $52.80, a real tightening candidate well above the existing $51.90
+  stop. Cancelled the $51.90 stop (order `6b1af1ca-...`, confirmed `cancelled`, no fill raced
+  it) and placed a new stop at $52.80 (GTC, ref_id `tza-eod-tighten-2026-12-10T20-56`) → **order
+  id `6b1b11ff-93b3-4e94-8821-3b473afd4598`, confirmed resting.** This is a real tightening
+  action (stop only ever moves up), not a new entry — exempt from the entry blackout per
+  Conflict Resolution item 5.
+
+**Mode C: 0 open positions all session.** Running today's P&L: $0 (no Mode C trade taken all
+day). **STEP 0.5 mandatory flatten: evaluated, confirmed already flat — no Mode C position
+existed to flatten.** Mode C stop-audit: 0/0/0 (nothing to audit).
+
+**No new-entry screening this cycle, by design** (protective-management/close-of-day cycle
+only).
+
+**Chat report:** warranted — a real protective stop action (TZA tightening) was taken this
+cycle.
+
+```json
+{"cycle": "Mode B/C End-of-Day Protective Check", "trigger_id": "trig_01PpS6WWjQ6Wxdpa2sSuLsm2", "timestamp_utc": "2026-12-10T20:55:15Z", "timestamp_pacific": "2026-12-10T12:55:15-08:00", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"mode_b_count": 3, "mode_c_count": 0}, "stop_audit": {"checked": 3, "missing_found": 0, "placed": 0, "tightened": 1}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"note": "no new-entry screening this cycle by design -- protective-management/close-of-day cycle only"}, "step_0_5_flatten": {"applicable": true, "mode_c_positions_found": 0, "action_taken": "confirmed_already_flat"}, "exits": [], "entries": [], "orders_placed": 1, "order_detail": {"symbol": "TZA", "type": "stop_tighten", "new_stop": 52.80, "order_id": "6b1b11ff-93b3-4e94-8821-3b473afd4598"}, "git_push": "pending"}
+```
