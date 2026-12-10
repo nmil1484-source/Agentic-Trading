@@ -108747,3 +108747,84 @@ cycle's screened names.
 ```json
 {"cycle": "fresh_candle", "trigger_id": "trig_01KrBsTt9mssjU4hPGtM3cBe", "timestamp_utc": "2026-12-10T18:03:18Z", "timestamp_pacific": "2026-12-10T10:03:18-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"mode_b_count": 3, "mode_c_count": 0}, "stop_audit": {"checked": 2, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 85, "triaged": 81, "full_gate_evaluated": 13, "rejected_with_evidence": 7, "not_evaluated": 65, "unresolved": 4, "stale_at_decision": 0}, "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 6, "cleared": 2, "not_evaluated": [], "coverage_complete": true}, "options_leaps_coverage": {"selected": 2, "evaluated": 2, "rejected": 2, "data_blocked": 0, "deferred": 0}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 0, "exits": [], "entries": [{"symbol": "SQQQ", "mode": "B", "qty": 12, "price": 48.34}], "orders_placed": 1, "git_push": "pending"}
 ```
+
+---
+
+## 2026-12-10T18:37:41Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Session/time:** 18:37:41Z UTC / 10:37:41-08:00 Pacific.
+
+**STEP 0 gate check:** `CLAUDE.md` §14 `Status: ACTIVE` confirmed (line 4000). No kill phrase in
+recent `trades_log.md` history.
+
+**Robinhood MCP connectivity:** fully reachable.
+
+**Account check — real gap found and fixed immediately (protective actions, never gated by which
+trigger is running, per Conflict Resolution item 5):**
+- `get_portfolio` → total **$4,091.47** (equity $2,083.58 — PLTR + TZA + **SQQQ**, which had
+  filled since the 18:03:18Z Fresh Candle cycle logged it resting-unfilled; cash $2,007.89,
+  crypto $0). `get_equity_orders` on the SQQQ order id confirmed `state: filled`, 12 sh @ avg
+  $48.34 (fill at 18:22:25Z) — but `get_equity_positions` showed `shares_held_for_sells: 0` for
+  SQQQ, confirming **no resting protective stop existed** for ~15 minutes post-fill. **Fixed
+  this cycle**: `get_equity_tradability` clean → `review_equity_order` clean → `place_equity_order`
+  (sell 12 SQQQ, stop_market, stop $47.31, GTC, ref_id `sqqq-protective-stop-2026-12-10T18-38`) →
+  **order id `6b1af1a1-1a93-48e0-a196-3d7bdb0f22da`, confirmed resting.**
+- Fresh quotes also showed **TZA had reached +1R** (current $53.015 vs. the $52.99 breakeven
+  trigger on entry $51.90/stop $50.81/risk $1.09) — the existing stop had not yet been moved.
+  **Fixed this cycle**: cancelled the resting $50.81 stop (order id `6b1ad01b-...`, confirmed
+  `cancelled`, no fill raced it), then placed a new stop at breakeven ($51.90, GTC, ref_id
+  `tza-breakeven-stop-2026-12-10T18-39`) → **order id `6b1af1ca-9c6e-40ab-9251-68853ba613a2`,
+  confirmed resting.**
+- PLTR: $183.12, stop $174.00, unchanged (not at breakeven).
+- SPY $705.44 (-0.24% vs. the 18:03Z cycle's $707.12), QQQ $634.68 (-0.34% vs. $636.84) — no
+  market-shock breaker. Same-day stop-out count: 1 (AAVE) — unchanged, no cooldown active.
+
+**Portfolio heat cap check (post-fix):** PLTR $45.60 (not breakeven) + TZA $0.00 (now at
+breakeven) + SQQQ $18.24 (not yet breakeven) = **$63.84** vs. **$245.49** (6% of equity) cap —
+ample headroom. 0 open crypto positions, so this cycle's own new-entry sizing (none qualified,
+see below) was never actually constrained by it.
+
+**Crypto position count:** 0 of 4 (§21 item 4 cap). Stop-audit: 0/0/0 (no open crypto positions
+to audit).
+
+**Near-miss queue reassessment:** the Crypto (§21) table is currently empty (the last live entry,
+AAVE, was removed as invalidated at the 2026-12-09T17:37:20Z cycle and never re-queued). 0 to
+reassess, 0 cleared, 0 still-near-miss, 0 invalidated, 0 ineligible, 0 expired. No file change.
+
+**TradingView quota:** still `EXHAUSTED` for 2026-12-10 (`should_attempt_tradingview` → False,
+4 prior attempts today). Routed straight to Kraken fallback, no new TradingView call attempted.
+
+**Kraken fallback — full 8-pair screen.** 4H caches fresh for all 8 pairs (no refetch needed);
+1H caches stale for all 8 — fetched fresh via `fetch_kraken_ohlc`, all 8 returned `status: OK`
+(last completed 1H bar 17:00:00Z), merged into the cache. Computed EMA9/20, RSI14, MACD, ATR14,
+swing structure, pullback depth, and the §13.H volume baseline (3-bar average) for both
+timeframes on every pair:
+
+| Pair | 1H close | 1H swing-high confirmed? | 1H swing-low broken? | RSI14(1H) | Vol ratio(1H) |
+|---|---|---|---|---|---|
+| BTC | $47,469.70 | No | No (4H: Yes) | 30.89 | 0.53x |
+| ETH | $1,467.94 | No | No | 43.94 | 1.25x |
+| SOL | $59.13 | No | No (4H: Yes) | 28.87 | 0.43x |
+| XRP | $0.79701 | No | No | 38.63 | 0.43x |
+| LINK | $7.32052 | No | No | 39.85 | 0.41x |
+| AAVE | $93.08 | No | No | 53.84 | 0.82x |
+| HBAR | $0.04744 | No | Yes | 37.41 | 0.54x |
+| AVAX | $5.695 | No | No | 45.07 | 0.27x |
+
+**No pair confirms a bullish 1H breakout trigger** (`current_above_prior_swing_high: False` on
+all 8) — item 7 fails across the board, consistent with the broad risk-off session continuing
+(BTC/SOL already structurally broken on 4H; HBAR now broken on 1H too). Nothing actionable under
+spot-long-only §21 regardless of catalyst/RS/confirmation-count status on any pair. **Per-symbol
+labeling: all 8 pairs rejected-with-evidence — item 7 (no confirmed bullish 1H breakout
+trigger).** None show a single-item-only near-miss shape worth queuing (BTC/SOL/HBAR fail both
+item 7 and show an active structural breakdown; ETH/XRP/LINK/AAVE/AVAX are simply mid-pullback
+with no breakout attempt at all this cycle).
+
+**No new crypto entry.** Coverage: 8/8 pairs triaged and fully evaluated.
+
+**Chat report:** warranted — the SQQQ unprotected-position gap and TZA's breakeven stop move are
+both real protective order actions this cycle (Universal Safety Kernel item 4/§16 item 5).
+
+```json
+{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T18:37:41Z", "timestamp_pacific": "2026-12-10T10:37:41-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "same_day_stop_out_count": 1, "robinhood_connectivity": "ok", "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "equity_protective_actions_this_cycle": {"sqqq_stop_placed": "6b1af1a1-1a93-48e0-a196-3d7bdb0f22da", "tza_stop_moved_to_breakeven": "6b1af1ca-9c6e-40ab-9251-68853ba613a2"}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
