@@ -108073,3 +108073,46 @@ missing/0 placed (no open positions).
 ```json
 {"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T11:37:25Z", "timestamp_pacific": "2026-12-10T03:37:25-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "same_day_stop_out_count": 1, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+---
+
+## 2026-12-10T12:37:33Z (Pacific: 2026-12-10T04:37:33-08:00) — Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0 gate check:** CLAUDE.md §14 confirms `Status: ACTIVE` (line 4000). No kill phrase found.
+Proceeding with live order authority.
+
+**Account/circuit-breaker check:** total account value **$4,090.07** (equity $931.20 — PLTR;
+cash $3,158.87; crypto value $0). No §6 circuit breaker active. Same-day stop-out count remains
+**1** (cooldown not triggered). Robinhood MCP fully reachable. `get_crypto_positions`: 0 open.
+`get_crypto_orders` (open): 0.
+
+**Portfolio heat cap check:** PLTR only; no open crypto positions. Ample headroom under the
+$245.40 (6%) cap.
+
+**TradingView quota check:** `should_attempt_tradingview` → **False** (`EXHAUSTED`, unchanged).
+Routed to Kraken fallback.
+
+**Kraken fallback:** both 1H and 4H bars had rolled past the cache for all 8 pairs this cycle
+(1H: new 11:00:00Z bar; 4H: new 08:00:00Z bar) — fresh-fetched both timeframes for all 8 pairs,
+all returned `status: OK` (16 real Kraken fetches this cycle).
+
+**Near-miss queue reassessment:** crypto table remains empty. 0 to reassess.
+
+**Full 8-pair new-entry screen — HBAR's breakdown un-confirms; BTC and SOL post fresh confirmed
+4H breakdowns instead, still no bullish case anywhere.** HBAR's 1H breakdown has un-confirmed
+(`current_below_prior_swing_low: false` now). **BTC and SOL now show a confirmed 4H swing-low
+break** (`below_sl: true` on the 4H chart) — the first 4H-level structural break logged this
+session, though neither has a confirming 1H trigger, and neither is actionable regardless (no
+bearish instrument under §21). AAVE continues consolidating mid-range (54.9%/56.7% pullback
+depth) with another elevated-volume 4H bar (1.94x baseline) but no breakout. No pair shows a
+confirmed 1H breakout. Full per-symbol labeling: all 8 pairs **rejected-with-evidence — item 7
+(no bullish 1H/4H structure; BTC/SOL show a confirmed 4H bearish break instead)**.
+
+**No new crypto entry this cycle.** Crypto position count: 0 of 4 (cap). Stop-audit: 0 checked/0
+missing/0 placed (no open positions).
+
+**Chat report**: not warranted — routine no-trade cycle.
+
+```json
+{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T12:37:33Z", "timestamp_pacific": "2026-12-10T04:37:33-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "same_day_stop_out_count": 1, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
