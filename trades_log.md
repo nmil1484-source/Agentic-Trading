@@ -108400,3 +108400,29 @@ change worth surfacing.
 ```json
 {"cycle": "fresh_candle", "trigger_id": "trig_01KrBsTt9mssjU4hPGtM3cBe", "timestamp_utc": "2026-12-10T16:03:21Z", "timestamp_pacific": "2026-12-10T08:03:21-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "same_day_2_stop_out_cooldown": "not_applicable", "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 85, "triaged": 85, "full_gate_evaluated": 12, "rejected_with_evidence": 10, "not_evaluated": 73}, "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "already_resolved_2026-11-19"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 8, "not_evaluated": [], "coverage_complete": true}, "scan_budget_allocation": {"data_source": "robinhood_native_fallback_full_cycle"}, "options_leaps_coverage": {"selected": 4, "evaluated": 4, "rejected": 4, "data_blocked": 0, "deferred": 0}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 0, "exits": [], "entries": [{"symbol": "TZA", "mode": "B_leveraged_etf", "qty": 11, "price": "51.90 (limit, unfilled as of log)"}], "orders_placed": 1, "git_push": "pending"}
 ```
+
+---
+
+**ADDENDUM to the 2026-12-10T16:03:21Z Fresh Candle entry above — TZA fill and protective stop confirmed.**
+
+Checked the resting TZA buy order shortly after logging it above: **filled in full** — 11 shares @ avg $51.90, order id `6b1acf8b-f67d-4921-b777-33d3855172d1`, filled 2026-12-10T16:13:30.872Z, $0 fees. Immediately placed the protective stop per §16 item 14/§22 item 5: `stop_market`, sell, 11 shares, stop $50.81, **time_in_force=gtc** (explicitly set, not left to the gfd default), verified resting via `get_equity_orders` — order id `6b1ad01b-0be4-4293-a1f7-36819bd97a4e`, state **confirmed**. Position is now fully protected; the earlier addendum's "unfilled, stop pending" caveat no longer applies.
+
+**Updated Trade Card:**
+- **STRATEGY: SWING_TRADING** | `LEVERAGED_ETF` tag
+- Ticker: TZA (Direxion Daily Small Cap Bear 3x ETF), 11 shares @ $51.90 avg fill
+- Underlying/leverage: 3x inverse Russell 2000 (IWM)
+- Regime: cautious (live, not degraded) | LUC: not applicable (leveraged ETF, no LUC coverage)
+- Catalyst/thesis: broad market-wide risk-off decline (SPY -1.75%, QQQ -1.86%, IWM -1.99% intraday vs. prior close; IWM's own daily EMA9<EMA20, lagging-bearish) — bearish thesis on IWM, expressed via a bullish pullback-reclaim entry on TZA's own chart (impulse high $51.23 → pullback low $50.81, 18.0% depth → reclaimed and extended to $52.18)
+- Daily setup / hourly trigger: IWM daily Trend/State bearish (item 3) + TZA's own 1h pullback-reclaim (item 7)
+- Invalidation/stop: $50.81 (the tested pullback low), resting `stop_market` GTC, order id `6b1ad01b-...`, confirmed
+- Target: $53.24 (1.5×ATR(1h) from entry)
+- Reward-to-risk: 1.344:1 (clears the 1.3:1 equity-thesis floor)
+- Max planned loss: ~$12.0 (11 × $1.09 stop distance) — 0.29% of equity
+- Position size vs. cap: 11 shares × $51.90 = $570.90, vs. the $612.23 (15%-of-equity) §22 per-position cap — cap-bound, not risk-bound
+- Sector/theme: small-cap/Russell 2000 inverse — no other open position shares this theme
+- Settled cash at order time: $3,158.87 (fully covers $570.90)
+- Concurrent §22 positions: 1 of 2 (cap)
+
+```json
+{"addendum_to": "2026-12-10T16:03:21Z fresh_candle", "symbol": "TZA", "fill": {"order_id": "6b1acf8b-f67d-4921-b777-33d3855172d1", "avg_price": 51.90, "quantity": 11, "filled_at": "2026-12-10T16:13:30.872Z"}, "stop_placed": {"order_id": "6b1ad01b-0be4-4293-a1f7-36819bd97a4e", "stop_price": 50.81, "time_in_force": "gtc", "state": "confirmed"}, "orders_placed": 2, "git_push": "pending"}
+```
