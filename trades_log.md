@@ -108426,3 +108426,56 @@ Checked the resting TZA buy order shortly after logging it above: **filled in fu
 ```json
 {"addendum_to": "2026-12-10T16:03:21Z fresh_candle", "symbol": "TZA", "fill": {"order_id": "6b1acf8b-f67d-4921-b777-33d3855172d1", "avg_price": 51.90, "quantity": 11, "filled_at": "2026-12-10T16:13:30.872Z"}, "stop_placed": {"order_id": "6b1ad01b-0be4-4293-a1f7-36819bd97a4e", "stop_price": 50.81, "time_in_force": "gtc", "state": "confirmed"}, "orders_placed": 2, "git_push": "pending"}
 ```
+
+---
+
+## 2026-12-10T16:37:37Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Session/time:** 16:37:37Z UTC / 08:37:37-08:00 Pacific.
+
+**STEP 0 gate check:** `CLAUDE.md` §14 `Status: ACTIVE` confirmed. No kill phrase found.
+
+**Robinhood MCP connectivity:** fully reachable.
+
+**Account/circuit-breaker check:** total account value **$4,088.90** (equity $1,500.93 — PLTR +
+the new TZA position from the preceding Fresh Candle cycle; cash $2,587.97; crypto $0). Both
+equity stops (`get_equity_orders`, open) reconfirmed resting: PLTR $174.00, TZA $50.81. Same-day
+stop-out count: 1 (AAVE) — cooldown not applicable. No §6 circuit breaker active.
+
+**Market-shock check:** SPY $710.83 (-0.17% vs. the 16:03Z-cycle's $712.05), QQQ $640.98 (-0.08%
+vs. $641.52) — no market-shock breaker (cycle-over-cycle). Day-over-day decline persists
+(~-1.9%/-2.0%) but today's broad risk-off tone was already established and logged on the equity
+trigger.
+
+**Portfolio heat cap check:** PLTR $72.70 (not at breakeven) + TZA ~$12.0 (not at breakeven) ≈
+$84.70, vs. the $245.33 (6%) cap — ample headroom. 0 open crypto positions.
+
+**TradingView quota check:** `should_attempt_tradingview('2026-12-10')` → **False** (`EXHAUSTED`).
+Routed straight to Kraken fallback.
+
+**Kraken fallback:** both 1H and 4H caches had rolled stale since the last cycle — fresh-fetched
+both timeframes for all 8 pairs, all `status: OK` (1H last bar 16:00:00Z, 4H last bar
+12:00:00-16:00:00Z).
+
+**Near-miss queue reassessment:** crypto table remains empty. 0 to reassess.
+
+**Full 8-pair new-entry screen — the equity market's broad risk-off tone has spread into crypto
+this cycle.** No pair confirms a bullish 1H trigger (`above_swing_high: False` on all 8).
+Instead, **6 of 8 pairs (BTC, ETH, SOL, LINK, HBAR, AVAX) now show a confirmed 1H breakdown**
+(`below_swing_low: True`), several with real volume behind it (BTC 2.24x baseline, SOL 2.29x,
+LINK 2.59x) — consistent with the same broad decline already documented on the equity trigger
+this hour. AAVE and XRP are the two holdouts, still sitting mid-range on 1H with no trigger
+either direction; AAVE's 4H/1H remain bullish-leaning (RSI 64.56/57.46) but with no fresh 1H
+breakout to act on. None of this is actionable under §21's spot-long-only design regardless of
+direction. Full per-symbol labeling: all 8 pairs **rejected-with-evidence — item 7 (no confirmed
+bullish 1H trigger)**.
+
+**No new crypto entry this cycle.** Crypto position count: 0 of 4 (cap). Stop-audit: 0 checked/0
+missing/0 placed (no open positions).
+
+**Chat report:** not warranted under the trigger's own listed criteria (no trade, exit, circuit
+breaker, or DATA_BLOCKED threshold) — logging tersely alongside the full detail above.
+
+```json
+{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T16:37:37Z", "timestamp_pacific": "2026-12-10T08:37:37-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "same_day_stop_out_count": 1, "robinhood_connectivity": "ok", "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
