@@ -108231,3 +108231,37 @@ confirmed structural trigger or actionable signal.
 ```json
 {"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T14:37:27Z", "timestamp_pacific": "2026-12-10T06:37:27-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "same_day_stop_out_count": 1, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+---
+
+## 2026-12-10T15:03:41Z — AUTONOMOUS (Mode B/C First Scan of the Day, trig_01RN6ZbtgxKpoDApzmGswWAs) — INTERRUPTED MID-CYCLE: Robinhood MCP connector lost authentication
+
+**Timing/DST check:** cycle epoch 1796915021 → confirmed `Thu Dec 10 10:03:41 EST 2026` — correct, no drift from the ~10:00am ET target.
+
+**STEP 0 gate check:** `CLAUDE.md` §14 `Status: ACTIVE` confirmed (line 4000). No kill phrase (`PAUSE AUTONOMOUS TRADING`/`STOP AUTONOMOUS EXECUTION`) found in recent log history.
+
+**Same-day 2-stop-out cooldown:** only 1 stop-out today (AAVE crypto, 08:55:23Z) — cooldown **not applicable** this cycle (needs 2; this is "not yet triggered," not "triggered and cleared").
+
+**Account/position/stop-audit (completed successfully before the interruption below):**
+- `get_portfolio`: total_value $4,102.0985, equity_value $943.2285, cash $3,158.87, crypto_value $0, options_value $0.
+- `get_equity_positions`: one position — **PLTR, 5 shares @ avg buy $188.540000**.
+- `get_option_positions(nonzero=true)`: empty — 0 open options/LEAPS positions (§18/§19 stop-check trivially 0/0/0).
+- `get_equity_orders(state_group="open")`: one open order — PLTR's resting protective stop, order id `6b196fe1-5e26-4b80-bdd4-736a3c8e8eb5`, type=market/trigger=stop, state=**confirmed**, stop_price=$174.000000, quantity 5.000000 (full position), time_in_force=gtc, last_transaction_at `2026-12-10T13:26:14.594Z`. **Mode B equity stop-audit: 1 checked / 0 missing / 0 placed.**
+- Portfolio heat: PLTR's open-risk ($72.70, not yet at breakeven) vs. the ~$246.13 (6% of equity) cap — ample headroom, no crypto positions open.
+- FTA Regime Dashboard (`/api/dashboard-data`, live JSON): `generated_at: "2026-12-10 10:04:45 ET"`, `regime.call: "cautious"`, `regime.headline: "Global liquidity sitting at $196.2 Trillion"`, `macro.hy_oas: 3.6` — live, current (not UNKNOWN_DEGRADED) read, context/sizing modifier only.
+
+**INTERRUPTION — Robinhood MCP connector requires reauthorization, discovered proceeding into Stage 1 triage.** TradingView was already confirmed exhausted for the UTC day (re-confirmed via the 14:07:53Z Premarket Prep trigger's own real `TOOL_QUOTA_EXCEEDED`), so this cycle's Stage 1 full-universe (76-name) triage was required to use the Robinhood-native `get_equity_historicals`/`get_equity_technical_indicators` fallback per this trigger's own standing instruction. Before that fallback could be exercised, the session environment reported that the `robinhood-trading` MCP connector now requires authentication and that this session cannot start the OAuth flow itself — a session-level access loss, not a transient tool error, and not something a retry or three-strikes count would resolve.
+
+**Classification: NO_TRADE for the remainder of this cycle, per Conflict Resolution item 4 (unknown/unverifiable broker state blocks new risk) and the Universal Safety Kernel item 7 (broker-verification is mandatory before every order — with no Robinhood access, that verification cannot be performed for any instrument).** This blocks, for the rest of this cycle and any subsequent cycle until access is restored: Stage 1/Stage 2 equity screening (both the TradingView and Robinhood-native paths are now unavailable), §18/§19 options/LEAPS sourcing, the mandatory §22 leveraged/inverse-ETF 9-name screen, Mode C screening, and — critically — any order placement, order review, or tradability check of any kind, for any instrument, in any mode (equities, options, crypto all route through this same connector).
+
+**Existing position is NOT at risk from this access loss.** PLTR's protective stop (order id `6b196fe1-...`, $174.00, confirmed resting as of 13:26:14Z — audited successfully earlier in this same cycle, before the interruption) lives at the broker independently of this session's tool access; a resting stop order executes on its own if triggered regardless of whether this session can currently query it. This is the same principle already documented elsewhere in this system (§21 item 7, §6's general reconciliation framework) for a connector-access gap — the gap blocks new verification and new risk, it does not strip existing protection.
+
+**This requires user action, not something this session can resolve.** The Robinhood Agentic connector must be reauthorized via claude.ai Connector settings — this session has no OAuth flow of its own and will not attempt to prompt for credentials, tokens, or callback URLs. Flagging prominently here and in the chat report rather than silently retrying.
+
+**No order was placed. No account setting was changed. No existing protection was altered.** Per Conflict Resolution item 5, this interruption governs new/exposure-increasing screening and order authority only — it does not (and cannot, from this session) touch the already-resting protective stop.
+
+**Not yet completed when the interruption occurred** (to be resumed in full, including the mandatory full chat report, once Robinhood access is restored and reconciled per the §6 two-clean-reconciliations gate): Stage 1 full-universe triage, near-miss-queue reassessment (Mode B/C equities/§13.G table) and the AMD pending-eligibility re-check, Stage 2 rotated full-gate evaluation, §18/§19 options/LEAPS sourcing, the mandatory §22 9-name leveraged/inverse-ETF screen, and Mode C screening.
+
+```json
+{"cycle": "first_scan_of_day", "trigger_id": "trig_01RN6ZbtgxKpoDApzmGswWAs", "timestamp_utc": "2026-12-10T15:03:41Z", "timestamp_pacific": "2026-12-10T07:03:41-08:00", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "coverage_state": "NO_TRADE_BROKER_ACCESS_LOST", "circuit_breakers_active": [], "same_day_2_stop_out_cooldown_cleared_this_cycle": "not_applicable", "positions": {"mode_b_count": 1, "mode_c_count": 0, "crypto_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "missing_found": 0}, "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 76, "tool_failures": 0, "interrupted": true}, "near_miss_queue": {"reassessed": 0}, "leveraged_etf_coverage": {"coverage_complete": false, "screened": 0, "total": 9}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": null, "exits": [], "entries": [], "orders_placed": 0, "urgent_alert": "ROBINHOOD_MCP_REAUTH_REQUIRED", "git_push": "pending"}
+```
