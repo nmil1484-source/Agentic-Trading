@@ -107863,3 +107863,59 @@ unaffected (handled on the separate Mode B/C trigger).
 ```json
 {"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T07:37:37Z", "timestamp_pacific": "2026-12-09T23:37:37-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "TRADE", "circuit_breakers_active": [], "positions": {"crypto_count": 1}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 1}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 3, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [{"symbol": "AAVE", "mode": "crypto", "qty": 8.8174, "price": 94.411709}], "orders_placed": 2, "git_push": "success"}
 ```
+
+---
+
+## 2026-12-10T08:37:23Z (Pacific: 2026-12-10T00:37:23-08:00) — Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0 gate check:** CLAUDE.md §14 confirms `Status: ACTIVE` (line 4000). No kill phrase found.
+Proceeding with live order authority.
+
+**Account/circuit-breaker check:** total account value **$4,096.84** (equity $923.75 — PLTR; cash
+$2,355.44, reduced from the AAVE purchase; crypto value $817.65). No §6 circuit breaker active;
+same-day 2-stop-out cooldown remains cleared (no stop-outs today). Robinhood MCP fully reachable.
+
+**Existing crypto position management (AAVE):** `get_crypto_positions` confirms 1 open position —
+8.8174 AAVE, cost basis $832.47 (avg $94.411709). Live quote: bid $91.827/ask $93.634/mark
+$92.730 — price has pulled back slightly below the entry, **not yet at breakeven** (+1R =
+$97.683, nowhere close) and well above the stop ($91.14, distance $1.59). No breakeven move, no
+peak-retracement (never reached +1.5R), no time-stop (today is day 0 of 7). **Stop-audit**:
+`get_crypto_orders` confirms the resting stop — `state: confirmed`, `stop_price: 91.14`, full
+8.8174 quantity, `time_in_force: gtc`. 1 checked, 0 missing, 0 placed. No action taken — correctly
+unchanged.
+
+**Portfolio heat cap check:** PLTR's open risk (unchanged, $72.70) + AAVE's *current* open risk
+(mark $92.730 − stop $91.14) × 8.8174 = **$14.03** (down from the $28.85 planned risk at entry,
+since price has moved toward the stop) = **$86.73 total**. Heat cap = 6% × $4,096.84 = $245.81 —
+ample headroom.
+
+**TradingView quota check:** `should_attempt_tradingview` → **False** (`EXHAUSTED`, unchanged).
+Skipped TradingView, routed to Kraken.
+
+**Kraken fallback:** both 1H and 4H bars had rolled past the cache for all 8 pairs this cycle
+(1H: new 07:00:00Z bar; 4H: new 04:00:00Z bar) — fresh-fetched both timeframes for all 8 pairs,
+all returned `status: OK`, cache refreshed (16 real Kraken fetches this cycle).
+
+**Near-miss queue reassessment:** crypto table remains empty (last cycle's 5 clearances were
+logged as narrative, not queued, since none failed an item). 0 to reassess.
+
+**Full 8-pair new-entry screen — post-breakout consolidation, no new trigger.** None of the 5
+pairs that broke out last cycle (XRP, LINK, AAVE, AVAX, HBAR) is making a fresh 1H high this
+cycle — all show `current_above_prior_swing_high: false` now, each sitting in a shallow pullback
+(depth 30-51%) rather than continuing or reversing. This reads as a normal post-breakout pause,
+not an invalidation — none shows `current_below_prior_swing_low: true` either. **BTC shows a
+fresh confirmed 1H breakdown** (close $48,467.80 below prior swing low $48,505.50) but on
+sub-baseline volume (0.88x, under the 1.2x floor) — not volume-confirmed, echoing the similarly
+unconfirmed break at 06:37:38Z; no bearish instrument exists under §21's spot-long design
+regardless. ETH/SOL remain range-bound, no new 1H/4H structure. Full per-symbol labeling: AAVE —
+**open position, managed above, not re-screened as a new entry**; HBAR, LINK, XRP, AVAX, BTC,
+ETH, SOL — **rejected-with-evidence, item 7 (no confirmed new 1H execution trigger this cycle)**.
+
+**No new crypto entry this cycle.**
+
+**Chat report**: not warranted — no new fill, no exit rule triggered on the open AAVE position,
+no circuit breaker, no DATA_BLOCKED threshold reached.
+
+```json
+{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T08:37:23Z", "timestamp_pacific": "2026-12-10T00:37:23-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 1}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 7, "rejected_with_evidence": 7, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
