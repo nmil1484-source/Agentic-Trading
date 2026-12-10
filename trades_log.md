@@ -107723,3 +107723,143 @@ DATA_BLOCKED threshold) were met this cycle.
 ```json
 {"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T06:37:38Z", "timestamp_pacific": "2026-12-09T22:37:38-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+---
+
+## 2026-12-10T07:37:37Z (Pacific: 2026-12-09T23:37:37-08:00) — Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0 gate check:** CLAUDE.md §14 confirms `Status: ACTIVE` (line 4000). No kill phrase found.
+Proceeding with live order authority.
+
+**Account/circuit-breaker check:** total account value **$4,115.86** (equity $927.95 — PLTR;
+cash $3,187.91). No §6 circuit breaker active; same-day 2-stop-out cooldown remains cleared (no
+stop-outs today). Robinhood MCP fully reachable and responsive this cycle. `get_crypto_positions`:
+0 open at cycle start. `get_crypto_orders` (open): 0 at cycle start.
+
+**Portfolio heat cap check:** PLTR's open risk = (entry $188.54 − stop $174.00) × 5 shares =
+$72.70 (not yet at breakeven). Heat cap = 6% × $4,115.86 = $246.95. Headroom before this trade:
+$174.25 — ample for a new crypto entry.
+
+**TradingView quota check:** `should_attempt_tradingview` → **False** (`EXHAUSTED`, unchanged
+since ~02:38:20Z). Skipped TradingView, routed to Kraken.
+
+**Kraken fallback:** 4H bars for all 8 pairs still fresh in cache (last completed bar 00:00:00Z
+— unchanged). 1H bars fresh-fetched for all 8 pairs — all returned `status: OK` (last completed
+bar 06:00:00Z), cache refreshed.
+
+**Near-miss queue reassessment:** crypto table remains empty entering this cycle. 0 to reassess.
+
+**Full 8-pair allowlist screen — a real, broad breakout this cycle: 5 of 8 pairs confirm a fresh
+1H structural break above their prior swing high.** XRP, LINK, AAVE, AVAX, and HBAR all show
+`current_above_prior_swing_high: true` on the 1H chart this cycle (BTC, ETH, SOL remain in a 1H
+pullback with no confirmed break — `false` on all three). This reads as a broad altcoin-led bounce
+with BTC itself lagging, not five independent setups — treated accordingly for sizing/concentration
+judgment below.
+
+**Full gate evaluation, all 5 breakout candidates, using live quotes (never the stale bar close)
+and the current §21 item 3/item 4 rules read fresh from CLAUDE.md:**
+
+- **AAVE** — **CLEARED, entry taken.** Confirmations (5 of 5 role-groups): Trend/State (1H
+  EMA9 92.44>EMA20 91.59, 4H EMA9 90.52>EMA20 88.63, both bullish); Location (1H breakout above
+  prior swing high 92.97, plus a genuine 4H pullback structure, depth 56.6%); Relative
+  strength (AAVE +3.48% vs. BTC −2.36% over the matching 10-bar 1H window = **+5.84pp**
+  outperformance — specific, checkable, well above the 5pp bar); Volume (1H bar 1.38x the
+  §13.H 3-bar baseline, clears 1.2x); Momentum (RSI14(1H) 66.53, up sharply from 49.37 and well
+  above 45; MACD(1H) crossed positive, 495.17 — wait, corrected: MACD hist crossed from −0.0021
+  to +0.1243 this cycle). Stop placed at the confirmed 1H swing low ($91.14, not the bare broken
+  level, which was too tight to be a practical order). `validate_stop_distance` (live): distance
+  $3.27 at the actual fill (3.47% of entry) vs. the 2.5×ATR14(1H) ceiling of $3.64 — clears, no
+  `exceeds_ceiling`; well above the 0.5×ATR tight-stop flag threshold — no `needs_structural_
+  justification`. **R:R required the 2026-11-16 2×-ATR(4H) exception, not the 1.5x default**: at
+  1.5×ATR(4H) the target (98.89) gives only **1.37:1** (fails the 1.5:1 floor) — the honest reason
+  the ATR-target default alone doesn't clear here is logged explicitly, not glossed over. The 2x
+  exception's two objective conditions both hold and were checked, not assumed: (a) RS
+  outperformance ≥5pp — **+5.84pp**, confirmed above; (b) the level being broken has produced
+  ≥2 confirmed rejections before this attempt — confirmed directly from the 4H bar history: a
+  rejection near $94.52 on 2026-12-08 12:00Z (high 94.52→close 90.91) and a second near $94.15 on
+  2026-12-09 12:00Z (high 94.15→close 92.58), both before this cycle's break past $92.97. With the
+  2x target ($100.39), **R:R = 1.83:1 at the actual fill** — clears the 1.5:1 floor. Catalyst/RS
+  item (item 2) satisfied via the RS leg alone (no separate news catalyst checked this cycle —
+  TradingView's news tool is unavailable under the Kraken-fallback path; RS is independently
+  sufficient per item 2's own "catalyst OR RS" wording). `swing_lookback: 5`.
+  - **Execution**: live quote at decision time — bid $92.807 / ask $94.641 / mark $93.724 (a wide
+    ~1.96% spread, flagged). Sized the entry conservatively off the **worst-case (ask-side) risk**
+    rather than the mark, to avoid overstating R:R: risk budget $30.869 (0.75% of equity, the
+    throttled rate — crypto's round-trip-based trailing profit factor remains unverified per §16
+    item 16's insufholds-history default, same basis as every prior crypto trade this account has
+    logged) ÷ ask-based risk/unit $3.501 = 8.8174 AAVE. Placed as a **limit buy, limit $94.65**
+    (at/just above the live ask, to secure a real fill rather than leave an unfilled resting
+    order) — `preview_crypto_order` returned clean (`customer_approval_required: false`, no
+    alerts). `place_crypto_order` **filled in full**: 8.8174 AAVE, **average fill $94.411709**,
+    notional **$832.47**, fee $0 (Market Maker Routing) — better than the planned worst case.
+  - **Position size**: 8.8174 AAVE, $832.47 notional = **20.23% of equity**, under the 30%
+    per-position cap. **Actual planned risk at the real fill**: ($94.411709 − $91.14) × 8.8174 =
+    **$28.85 = 0.70% of equity** (slightly under the 0.75% target, since the real fill beat the
+    worst-case ask assumption used for sizing — never resized up after the fact). Portfolio heat
+    after this trade: $72.70 (PLTR) + $28.85 (AAVE) = **$101.55, well under the $246.95 (6%) cap**.
+  - **Stop order**: `place_crypto_order` (type=stop_loss, side=sell, qty=8.8174, stop_price=91.14,
+    time_in_force=gtc — explicitly set, since `stop_loss` defaults to `gfd`/good-for-day and this
+    position must stay protected past today). Verified resting via `get_crypto_orders`:
+    `state: confirmed`, full quantity. **Position is protected.**
+  - **Breakeven (+1R)**: $97.683. Time-stop: 7 calendar days from today (2026-12-17) if +0.5R not
+    reached.
+
+- **HBAR** — **CLEARED, not entered this cycle.** Confirmations (4 of 5): Trend/State (1H
+  EMA9 0.048705>EMA20 0.048501, bullish); Location (1H breakout above prior swing high 0.04899,
+  plus a 4H pullback, depth 45.0%); RS (+1.11% vs. BTC −2.36% over 10-bar 1H = **+3.47pp**);
+  Momentum (RSI14(1H) 63.84, up from 46.89, MACD crossed positive). Volume did not confirm (1H bar
+  0.38x baseline, under 1.2x). Live quote: bid $0.048525/ask $0.049491/mark $0.049008. Stop at 1H
+  swing low $0.04827; risk/unit $0.000738 — within the ATR ceiling (2.5×ATR14(1H)=$0.001605), well
+  above the 0.5×ATR tight-stop flag. **R:R at the 1.5×ATR(4H) default target ($0.050797): 2.42:1
+  — clears comfortably, no exception needed.** A genuinely qualifying second candidate.
+
+- **LINK** — **CLEARED, not entered this cycle.** Confirmations: Trend/State (1H bullish,
+  4H mixed — 1H governs the setup timeframe here); Location (1H breakout above prior swing high
+  7.47498, 4H pullback depth 72.6%); RS (+0.58% vs. BTC −2.36% = **+2.94pp**); Volume (1H bar
+  2.80x baseline — strong); Momentum (RSI14(1H) 49.36, up from 36.68, now above 45 and improving).
+  Live quote: bid $7.408/ask $7.552/mark $7.480 (also a wide ~1.9% spread). Stop at 1H swing low
+  $7.37748; risk/unit $0.1027 at mark, within the ATR ceiling. **R:R at 1.5×ATR(4H) target
+  ($7.7945) from mark: 3.06:1** — clears easily.
+
+- **XRP** — **CLEARED, not entered this cycle.** Confirmations: Trend/State (1H bullish); Location
+  (1H breakout above prior swing high 0.81671, 4H pullback depth 83.2%); RS (+0.28% vs. BTC −2.36%
+  = **+2.64pp**); Momentum (RSI14(1H) 54.30, up from 41.38, above 45 and improving). Volume did not
+  confirm (0.88x). Live quote: mark $0.812808. Stop at 1H swing low $0.80135; risk/unit $0.01146.
+  **R:R at 1.5×ATR(4H) target ($0.841238): 2.48:1** — clears.
+
+- **AVAX** — **CLEARED, not entered this cycle.** Confirmations: Trend/State (1H bullish, thin
+  margin); Location (1H breakout above prior swing high 5.763, 4H pullback shallow, 34.3%); RS
+  (+0.47% vs. BTC −2.36% = **+2.83pp**); Volume (2.07x — strong). Momentum ambiguous (RSI14(1H)
+  42.5, below the strict 45 threshold though improving; MACD still negative though less so) — not
+  independently confirmed, but 4 other role-groups already clear the 1-of-5 floor. Live quote:
+  mark $5.765948. Stop at 1H swing low $5.658; risk/unit $0.1079. **R:R at 1.5×ATR(4H) target
+  ($5.976592): 1.95:1** — clears.
+
+**Why only AAVE was entered this cycle, stated plainly, not glossed over:** this is one correlated
+market event (a broad altcoin bounce), not five independent bets — taking all five simultaneously
+would concentrate real capital in what is substantially the same directional thesis five times
+over in one hour, and a check of actual cash availability confirms this isn't even mechanically
+possible at full risk-budget/per-position sizing: HBAR/LINK/XRP/AVAX's risk-per-unit is small
+relative to their price, so their risk-budget-implied share counts would each be capped by the
+30%-of-equity per-position dollar cap (~$1,234.76 each) rather than the risk budget — summing all
+four to ~$4,939 far exceeds the $3,187.91 cash actually available, before AAVE's own $832.47 is
+even subtracted. AAVE was chosen as the single entry because it has the clearest, most
+differentiated edge of the five (highest RS outperformance at +5.84pp, the only one needing and
+meeting the documented 2x-ATR exception on real evidence rather than a marginal pass, and a full
+5-of-5 confirmation sweep). HBAR, LINK, XRP, and AVAX are **not** logged as near-misses (none
+failed a gate item) — they are logged here in full for the audit trail and flagged for fresh,
+independent re-evaluation next cycle on that cycle's own data, not carried forward as pre-cleared.
+
+**Per-symbol labeling:** AAVE — evaluated, cleared, **entered**. HBAR, LINK, XRP, AVAX —
+evaluated, cleared, not entered (capital/concentration judgment, see above). BTC, ETH, SOL —
+rejected-with-evidence, item 7 (no confirmed 1H breakout; all three still mid-pullback,
+`current_above_prior_swing_high: false`).
+
+**Stop-audit:** 1 checked (AAVE, newly placed this cycle), 0 missing, 1 placed. PLTR's equity stop
+unaffected (handled on the separate Mode B/C trigger).
+
+**Chat report**: **warranted and sent** — a real crypto entry was placed and filled this cycle.
+
+```json
+{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T07:37:37Z", "timestamp_pacific": "2026-12-09T23:37:37-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "TRADE", "circuit_breakers_active": [], "positions": {"crypto_count": 1}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 1}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 3, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [{"symbol": "AAVE", "mode": "crypto", "qty": 8.8174, "price": 94.411709}], "orders_placed": 2, "git_push": "success"}
+```

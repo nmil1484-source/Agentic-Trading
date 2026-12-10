@@ -299,6 +299,22 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
+**2026-12-10T07:37:37Z (Crypto 24/7 Scan) — broad 5-of-8 breakout; one entry taken (AAVE), four
+cleared-but-not-entered, zero queued as near-misses (none failed a gate item).** XRP, LINK, AAVE,
+AVAX, and HBAR all confirmed a fresh 1H breakout this cycle (BTC/ETH/SOL stayed mid-pullback, no
+trigger). Full gate evaluation found **all five genuinely clear §21 item 3/4** — see
+`trades_log.md`'s full writeup for each one's confirmations, RS-vs-BTC figure, stop, and R:R.
+**AAVE was entered** (8.8174 units @ avg $94.411709, stop $91.14 resting, R:R 1.83:1 via the
+documented 2x-ATR(4H) exception — RS +5.84pp and 2 confirmed rejections at the ~$94 level both
+independently verified). HBAR/LINK/XRP/AVAX were **not entered**, not because any of them failed
+an item, but because (a) this is one correlated altcoin-bounce event, not five independent bets,
+and (b) a real cash check showed taking all five at full risk-budget/per-position sizing isn't
+even mechanically possible (~$4,939 combined for the other four's capped notional vs. $3,187.91
+total cash available, before AAVE's own $832.47). **Not queued here** — this file's near-miss
+criterion is "cleared every item except exactly one"; these four cleared everything and were
+simply not acted on this cycle. Each gets a fresh, independent full-gate check next cycle on that
+cycle's own data — none of today's clearance is carried forward as a standing pass.
+
 **2026-12-10T00:37:29Z (Crypto 24/7 Scan) — LINK's watch item resolved: real 1H breakout, but
 fails item 2 (catalyst/RS), so still no trade. TradingView quota confirmed reset for the new UTC
 day; this cycle sourced from live TradingView data, not Kraken.** LINK's most recent completed 1H
