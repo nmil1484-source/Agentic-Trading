@@ -299,6 +299,21 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
+**2026-12-10T00:37:29Z (Crypto 24/7 Scan) — LINK's watch item resolved: real 1H breakout, but
+fails item 2 (catalyst/RS), so still no trade. TradingView quota confirmed reset for the new UTC
+day; this cycle sourced from live TradingView data, not Kraken.** LINK's most recent completed 1H
+bar closed $7.556, above its prior 1H swing high ($7.541) — `current_above_prior_swing_high:
+true`, with bullish 1H EMA9/20 alignment (7.476/7.429) and RSI 65.76. This clears item 7's 1H
+trigger and at least one role-group confirmation (Trend/State). **But item 2 fails outright**: no
+dated catalyst on file, and a direct 10-bar (4H) relative-strength check against BTC shows LINK
+underperforming (+1.93%) not outperforming BTC (+5.92%) over the same window — the opposite of
+the relative-strength driver a bullish thesis needs. Volume also unconfirmed on both timeframes
+(0.63x/0.69x baseline, well under 1.2x). Not queued as a near-miss — this fails two independent
+items (2 and the volume role-group), not the single-item-gap pattern this file reserves for a
+real near-miss. AAVE, XRP, HBAR (the next-closest from the prior cycle's note) did not confirm a
+breakout this cycle either. No new near-miss. Nothing else on the allowlist shows a confirmed
+breakout/breakdown on either timeframe.
+
 **2026-12-09T23:37:38Z (Crypto 24/7 Scan) — grinding back toward the highs, Kraken fallback
 (TradingView still EXHAUSTED for today).** Several pairs' 1H pullback_depth has shrunk notably
 this cycle (climbing back toward their recent swing highs rather than sitting mid-range): LINK
