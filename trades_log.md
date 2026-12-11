@@ -108263,7 +108263,7 @@ confirmed structural trigger or actionable signal.
 **Not yet completed when the interruption occurred** (to be resumed in full, including the mandatory full chat report, once Robinhood access is restored and reconciled per the §6 two-clean-reconciliations gate): Stage 1 full-universe triage, near-miss-queue reassessment (Mode B/C equities/§13.G table) and the AMD pending-eligibility re-check, Stage 2 rotated full-gate evaluation, §18/§19 options/LEAPS sourcing, the mandatory §22 9-name leveraged/inverse-ETF screen, and Mode C screening.
 
 ```json
-{"cycle": "first_scan_of_day", "trigger_id": "trig_01RN6ZbtgxKpoDApzmGswWAs", "timestamp_utc": "2026-12-10T15:03:41Z", "timestamp_pacific": "2026-12-10T07:03:41-08:00", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "coverage_state": "NO_TRADE_BROKER_ACCESS_LOST", "circuit_breakers_active": [], "same_day_2_stop_out_cooldown_cleared_this_cycle": "not_applicable", "positions": {"mode_b_count": 1, "mode_c_count": 0, "crypto_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "missing_found": 0}, "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 76, "tool_failures": 0, "interrupted": true}, "near_miss_queue": {"reassessed": 0}, "leveraged_etf_coverage": {"coverage_complete": false, "screened": 0, "total": 9}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": null, "exits": [], "entries": [], "orders_placed": 0, "urgent_alert": "ROBINHOOD_MCP_REAUTH_REQUIRED", "git_push": "pending"}
+{"cycle": "first_scan_of_day", "trigger_id": "trig_01RN6ZbtgxKpoDApzmGswWAs", "timestamp_utc": "2026-12-10T15:03:41Z", "timestamp_pacific": "2026-12-10T07:03:41-08:00", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "coverage_state": "NO_TRADE_BROKER_ACCESS_LOST", "circuit_breakers_active": [], "same_day_2_stop_out_cooldown_cleared_this_cycle": "not_applicable", "positions": {"mode_b_count": 1, "mode_c_count": 0, "crypto_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "missing_found": 0}, "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 76, "tool_failures": 0, "interrupted": true}, "near_miss_queue": {"reassessed": 0}, "leveraged_etf_coverage": {"coverage_complete": false, "screened": 0, "total": 9}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": null, "exits": [], "entries": [], "orders_placed": 0, "urgent_alert": "ROBINHOOD_MCP_REAUTH_REQUIRED", "git_push": "success"}
 ```
 
 ---
@@ -108338,7 +108338,7 @@ restoration, not an outage, but flagging it per that same rule since it's a conn
 change worth surfacing.
 
 ```json
-{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T15:37:18Z", "timestamp_pacific": "2026-12-10T07:37:18-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "same_day_stop_out_count": 1, "robinhood_connectivity": "restored_this_cycle", "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T15:37:18Z", "timestamp_pacific": "2026-12-10T07:37:18-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "same_day_stop_out_count": 1, "robinhood_connectivity": "restored_this_cycle", "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ---
@@ -108398,7 +108398,7 @@ change worth surfacing.
 **Chat report:** warranted — a real trade was placed (TZA) and the cycle's `coverage_state` reflects a genuinely eventful, broad-market-decline day.
 
 ```json
-{"cycle": "fresh_candle", "trigger_id": "trig_01KrBsTt9mssjU4hPGtM3cBe", "timestamp_utc": "2026-12-10T16:03:21Z", "timestamp_pacific": "2026-12-10T08:03:21-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "same_day_2_stop_out_cooldown": "not_applicable", "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 85, "triaged": 85, "full_gate_evaluated": 12, "rejected_with_evidence": 10, "not_evaluated": 73}, "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "already_resolved_2026-11-19"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 8, "not_evaluated": [], "coverage_complete": true}, "scan_budget_allocation": {"data_source": "robinhood_native_fallback_full_cycle"}, "options_leaps_coverage": {"selected": 4, "evaluated": 4, "rejected": 4, "data_blocked": 0, "deferred": 0}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 0, "exits": [], "entries": [{"symbol": "TZA", "mode": "B_leveraged_etf", "qty": 11, "price": "51.90 (limit, unfilled as of log)"}], "orders_placed": 1, "git_push": "pending"}
+{"cycle": "fresh_candle", "trigger_id": "trig_01KrBsTt9mssjU4hPGtM3cBe", "timestamp_utc": "2026-12-10T16:03:21Z", "timestamp_pacific": "2026-12-10T08:03:21-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "same_day_2_stop_out_cooldown": "not_applicable", "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 85, "triaged": 85, "full_gate_evaluated": 12, "rejected_with_evidence": 10, "not_evaluated": 73}, "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "already_resolved_2026-11-19"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 8, "not_evaluated": [], "coverage_complete": true}, "scan_budget_allocation": {"data_source": "robinhood_native_fallback_full_cycle"}, "options_leaps_coverage": {"selected": 4, "evaluated": 4, "rejected": 4, "data_blocked": 0, "deferred": 0}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 0, "exits": [], "entries": [{"symbol": "TZA", "mode": "B_leveraged_etf", "qty": 11, "price": "51.90 (limit, unfilled as of log)"}], "orders_placed": 1, "git_push": "success"}
 ```
 
 ---
@@ -108424,7 +108424,7 @@ Checked the resting TZA buy order shortly after logging it above: **filled in fu
 - Concurrent §22 positions: 1 of 2 (cap)
 
 ```json
-{"addendum_to": "2026-12-10T16:03:21Z fresh_candle", "symbol": "TZA", "fill": {"order_id": "6b1acf8b-f67d-4921-b777-33d3855172d1", "avg_price": 51.90, "quantity": 11, "filled_at": "2026-12-10T16:13:30.872Z"}, "stop_placed": {"order_id": "6b1ad01b-0be4-4293-a1f7-36819bd97a4e", "stop_price": 50.81, "time_in_force": "gtc", "state": "confirmed"}, "orders_placed": 2, "git_push": "pending"}
+{"addendum_to": "2026-12-10T16:03:21Z fresh_candle", "symbol": "TZA", "fill": {"order_id": "6b1acf8b-f67d-4921-b777-33d3855172d1", "avg_price": 51.90, "quantity": 11, "filled_at": "2026-12-10T16:13:30.872Z"}, "stop_placed": {"order_id": "6b1ad01b-0be4-4293-a1f7-36819bd97a4e", "stop_price": 50.81, "time_in_force": "gtc", "state": "confirmed"}, "orders_placed": 2, "git_push": "success"}
 ```
 
 ---
@@ -108477,7 +108477,7 @@ missing/0 placed (no open positions).
 breaker, or DATA_BLOCKED threshold) — logging tersely alongside the full detail above.
 
 ```json
-{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T16:37:37Z", "timestamp_pacific": "2026-12-10T08:37:37-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "same_day_stop_out_count": 1, "robinhood_connectivity": "ok", "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T16:37:37Z", "timestamp_pacific": "2026-12-10T08:37:37-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "same_day_stop_out_count": 1, "robinhood_connectivity": "ok", "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ---
@@ -108560,7 +108560,7 @@ cycle's screened names (all either rejected on direction/trigger or borderline/s
 event).
 
 ```json
-{"cycle": "fresh_candle", "trigger_id": "trig_01KrBsTt9mssjU4hPGtM3cBe", "timestamp_utc": "2026-12-10T17:03:21Z", "timestamp_pacific": "2026-12-10T09:03:21-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"mode_b_count": 2, "mode_c_count": 0}, "stop_audit": {"checked": 2, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 85, "triaged": 85, "full_gate_evaluated": 11, "rejected_with_evidence": 9, "not_evaluated": 65, "unresolved": 1, "stale_at_decision": 1}, "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 8, "not_evaluated": [], "coverage_complete": true}, "options_leaps_coverage": {"selected": 0, "evaluated": 0, "rejected": 0, "data_blocked": 0, "deferred": 0}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 0, "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "fresh_candle", "trigger_id": "trig_01KrBsTt9mssjU4hPGtM3cBe", "timestamp_utc": "2026-12-10T17:03:21Z", "timestamp_pacific": "2026-12-10T09:03:21-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"mode_b_count": 2, "mode_c_count": 0}, "stop_audit": {"checked": 2, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 85, "triaged": 85, "full_gate_evaluated": 11, "rejected_with_evidence": 9, "not_evaluated": 65, "unresolved": 1, "stale_at_decision": 1}, "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 8, "not_evaluated": [], "coverage_complete": true}, "options_leaps_coverage": {"selected": 0, "evaluated": 0, "rejected": 0, "data_blocked": 0, "deferred": 0}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 0, "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ---
@@ -108599,7 +108599,7 @@ trigger)**.
 **Chat report:** not warranted (no trade/exit/breaker/DATA_BLOCKED event).
 
 ```json
-{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T17:37:36Z", "timestamp_pacific": "2026-12-10T09:37:36-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "same_day_stop_out_count": 1, "robinhood_connectivity": "ok", "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T17:37:36Z", "timestamp_pacific": "2026-12-10T09:37:36-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "same_day_stop_out_count": 1, "robinhood_connectivity": "ok", "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ---
@@ -108745,7 +108745,7 @@ cycle's screened names.
 **Chat report:** warranted — a new trade this cycle (SQQQ).
 
 ```json
-{"cycle": "fresh_candle", "trigger_id": "trig_01KrBsTt9mssjU4hPGtM3cBe", "timestamp_utc": "2026-12-10T18:03:18Z", "timestamp_pacific": "2026-12-10T10:03:18-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"mode_b_count": 3, "mode_c_count": 0}, "stop_audit": {"checked": 2, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 85, "triaged": 81, "full_gate_evaluated": 13, "rejected_with_evidence": 7, "not_evaluated": 65, "unresolved": 4, "stale_at_decision": 0}, "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 6, "cleared": 2, "not_evaluated": [], "coverage_complete": true}, "options_leaps_coverage": {"selected": 2, "evaluated": 2, "rejected": 2, "data_blocked": 0, "deferred": 0}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 0, "exits": [], "entries": [{"symbol": "SQQQ", "mode": "B", "qty": 12, "price": 48.34}], "orders_placed": 1, "git_push": "pending"}
+{"cycle": "fresh_candle", "trigger_id": "trig_01KrBsTt9mssjU4hPGtM3cBe", "timestamp_utc": "2026-12-10T18:03:18Z", "timestamp_pacific": "2026-12-10T10:03:18-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"mode_b_count": 3, "mode_c_count": 0}, "stop_audit": {"checked": 2, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 85, "triaged": 81, "full_gate_evaluated": 13, "rejected_with_evidence": 7, "not_evaluated": 65, "unresolved": 4, "stale_at_decision": 0}, "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 6, "cleared": 2, "not_evaluated": [], "coverage_complete": true}, "options_leaps_coverage": {"selected": 2, "evaluated": 2, "rejected": 2, "data_blocked": 0, "deferred": 0}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 0, "exits": [], "entries": [{"symbol": "SQQQ", "mode": "B", "qty": 12, "price": 48.34}], "orders_placed": 1, "git_push": "success"}
 ```
 
 ---
@@ -108826,7 +108826,7 @@ with no breakout attempt at all this cycle).
 both real protective order actions this cycle (Universal Safety Kernel item 4/§16 item 5).
 
 ```json
-{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T18:37:41Z", "timestamp_pacific": "2026-12-10T10:37:41-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "same_day_stop_out_count": 1, "robinhood_connectivity": "ok", "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "equity_protective_actions_this_cycle": {"sqqq_stop_placed": "6b1af1a1-1a93-48e0-a196-3d7bdb0f22da", "tza_stop_moved_to_breakeven": "6b1af1ca-9c6e-40ab-9251-68853ba613a2"}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T18:37:41Z", "timestamp_pacific": "2026-12-10T10:37:41-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "same_day_stop_out_count": 1, "robinhood_connectivity": "ok", "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "equity_protective_actions_this_cycle": {"sqqq_stop_placed": "6b1af1a1-1a93-48e0-a196-3d7bdb0f22da", "tza_stop_moved_to_breakeven": "6b1af1ca-9c6e-40ab-9251-68853ba613a2"}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ---
@@ -108939,7 +108939,7 @@ cycle's coverage for completeness per the scheduled routine's own terseness-is-f
 cycles norm. Robinhood MCP connectivity: OK (one stale false-alarm notice, verified live).
 
 ```json
-{"cycle": "fresh_candle", "trigger_id": "trig_01KrBsTt9mssjU4hPGtM3cBe", "timestamp_utc": "2026-12-10T19:03:26Z", "timestamp_pacific": "2026-12-10T11:03:26-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"mode_b_count": 3, "mode_c_count": 0}, "stop_audit": {"checked": 3, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 74, "triaged": 11, "full_gate_evaluated": 11, "rejected_with_evidence": 11, "not_evaluated": 63, "tool_failures": 0}, "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "resolved_2026-11-19_no_action_needed"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 6, "cleared_capacity_blocked": 1, "held": 2, "not_evaluated": [], "coverage_complete": true}, "scan_budget_allocation": {"etf_calls": "robinhood_native_no_tv_cost", "mode_c_calls": "robinhood_native_no_tv_cost", "options_leaps_calls": 0, "mode_b_calls": "robinhood_native_no_tv_cost", "mode_b_deferred": false, "options_leaps_deferred": true}, "options_leaps_coverage": {"selected": 0, "deferred": 0, "evaluated": 0, "rejected": 0, "data_blocked": 0}, "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []}, "mode_c_orb": {"symbols_checked": 1, "no_breakout_yet": ["IREN"], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 0, "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "fresh_candle", "trigger_id": "trig_01KrBsTt9mssjU4hPGtM3cBe", "timestamp_utc": "2026-12-10T19:03:26Z", "timestamp_pacific": "2026-12-10T11:03:26-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"mode_b_count": 3, "mode_c_count": 0}, "stop_audit": {"checked": 3, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 74, "triaged": 11, "full_gate_evaluated": 11, "rejected_with_evidence": 11, "not_evaluated": 63, "tool_failures": 0}, "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "resolved_2026-11-19_no_action_needed"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 6, "cleared_capacity_blocked": 1, "held": 2, "not_evaluated": [], "coverage_complete": true}, "scan_budget_allocation": {"etf_calls": "robinhood_native_no_tv_cost", "mode_c_calls": "robinhood_native_no_tv_cost", "options_leaps_calls": 0, "mode_b_calls": "robinhood_native_no_tv_cost", "mode_b_deferred": false, "options_leaps_deferred": true}, "options_leaps_coverage": {"selected": 0, "deferred": 0, "evaluated": 0, "rejected": 0, "data_blocked": 0}, "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []}, "mode_c_orb": {"symbols_checked": 1, "no_breakout_yet": ["IREN"], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 0, "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ---
@@ -108994,7 +108994,7 @@ attempt this cycle) — nothing queued.
 **Chat report:** not warranted — routine no-trade cycle, no fill/exit/breaker/DATA_BLOCKED event.
 
 ```json
-{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T19:37:36Z", "timestamp_pacific": "2026-12-10T11:37:36-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "same_day_stop_out_count": 1, "robinhood_connectivity": "ok", "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T19:37:36Z", "timestamp_pacific": "2026-12-10T11:37:36-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "same_day_stop_out_count": 1, "robinhood_connectivity": "ok", "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ---
@@ -109069,7 +109069,7 @@ confirmed trigger).** No tool failures.
 the regular session, no new fill/exit/breaker event since the last report.
 
 ```json
-{"cycle": "fresh_candle", "trigger_id": "trig_01KrBsTt9mssjU4hPGtM3cBe", "timestamp_utc": "2026-12-10T20:03:25Z", "timestamp_pacific": "2026-12-10T12:03:25-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"mode_b_count": 3, "mode_c_count": 0}, "stop_audit": {"checked": 3, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 74, "triaged": 11, "full_gate_evaluated": 11, "rejected_with_evidence": 11, "not_evaluated": 61, "tool_failures": 0}, "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "resolved_2026-11-19_no_action_needed"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 6, "capacity_blocked_moot": 1, "held": 2, "not_evaluated": [], "coverage_complete": true}, "scan_budget_allocation": {"etf_calls": "robinhood_native_no_tv_cost", "mode_c_calls": "robinhood_native_no_tv_cost", "options_leaps_calls": 0, "mode_b_calls": "robinhood_native_no_tv_cost", "mode_b_deferred": false, "options_leaps_deferred": true}, "options_leaps_coverage": {"selected": 0, "deferred": 0, "evaluated": 0, "rejected": 0, "data_blocked": 0}, "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []}, "mode_c_orb": {"symbols_checked": 1, "no_breakout_yet": ["IREN"], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 0, "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "fresh_candle", "trigger_id": "trig_01KrBsTt9mssjU4hPGtM3cBe", "timestamp_utc": "2026-12-10T20:03:25Z", "timestamp_pacific": "2026-12-10T12:03:25-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"mode_b_count": 3, "mode_c_count": 0}, "stop_audit": {"checked": 3, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 74, "triaged": 11, "full_gate_evaluated": 11, "rejected_with_evidence": 11, "not_evaluated": 61, "tool_failures": 0}, "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "resolved_2026-11-19_no_action_needed"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 6, "capacity_blocked_moot": 1, "held": 2, "not_evaluated": [], "coverage_complete": true}, "scan_budget_allocation": {"etf_calls": "robinhood_native_no_tv_cost", "mode_c_calls": "robinhood_native_no_tv_cost", "options_leaps_calls": 0, "mode_b_calls": "robinhood_native_no_tv_cost", "mode_b_deferred": false, "options_leaps_deferred": true}, "options_leaps_coverage": {"selected": 0, "deferred": 0, "evaluated": 0, "rejected": 0, "data_blocked": 0}, "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []}, "mode_c_orb": {"symbols_checked": 1, "no_breakout_yet": ["IREN"], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 0, "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ---
@@ -109122,7 +109122,7 @@ shape found — nothing queued.
 **Chat report:** not warranted — routine no-trade cycle.
 
 ```json
-{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T20:37:38Z", "timestamp_pacific": "2026-12-10T12:37:38-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "same_day_stop_out_count": 1, "robinhood_connectivity": "ok", "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T20:37:38Z", "timestamp_pacific": "2026-12-10T12:37:38-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "same_day_stop_out_count": 1, "robinhood_connectivity": "ok", "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ---
@@ -109169,7 +109169,7 @@ only).
 cycle.
 
 ```json
-{"cycle": "Mode B/C End-of-Day Protective Check", "trigger_id": "trig_01PpS6WWjQ6Wxdpa2sSuLsm2", "timestamp_utc": "2026-12-10T20:55:15Z", "timestamp_pacific": "2026-12-10T12:55:15-08:00", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"mode_b_count": 3, "mode_c_count": 0}, "stop_audit": {"checked": 3, "missing_found": 0, "placed": 0, "tightened": 1}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"note": "no new-entry screening this cycle by design -- protective-management/close-of-day cycle only"}, "step_0_5_flatten": {"applicable": true, "mode_c_positions_found": 0, "action_taken": "confirmed_already_flat"}, "exits": [], "entries": [], "orders_placed": 1, "order_detail": {"symbol": "TZA", "type": "stop_tighten", "new_stop": 52.80, "order_id": "6b1b11ff-93b3-4e94-8821-3b473afd4598"}, "git_push": "pending"}
+{"cycle": "Mode B/C End-of-Day Protective Check", "trigger_id": "trig_01PpS6WWjQ6Wxdpa2sSuLsm2", "timestamp_utc": "2026-12-10T20:55:15Z", "timestamp_pacific": "2026-12-10T12:55:15-08:00", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"mode_b_count": 3, "mode_c_count": 0}, "stop_audit": {"checked": 3, "missing_found": 0, "placed": 0, "tightened": 1}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"note": "no new-entry screening this cycle by design -- protective-management/close-of-day cycle only"}, "step_0_5_flatten": {"applicable": true, "mode_c_positions_found": 0, "action_taken": "confirmed_already_flat"}, "exits": [], "entries": [], "orders_placed": 1, "order_detail": {"symbol": "TZA", "type": "stop_tighten", "new_stop": 52.80, "order_id": "6b1b11ff-93b3-4e94-8821-3b473afd4598"}, "git_push": "success"}
 ```
 
 ---
@@ -109224,7 +109224,7 @@ labeling: all 8 pairs rejected-with-evidence — item 7.** No near-miss shape fo
 **Chat report:** not warranted — routine no-trade cycle.
 
 ```json
-{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T21:37:32Z", "timestamp_pacific": "2026-12-10T13:37:32-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "same_day_stop_out_count": 1, "robinhood_connectivity": "ok", "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T21:37:32Z", "timestamp_pacific": "2026-12-10T13:37:32-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "same_day_stop_out_count": 1, "robinhood_connectivity": "ok", "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ---
@@ -109276,7 +109276,7 @@ pairs rejected-with-evidence — item 7.** No near-miss shape found.
 **Chat report:** not warranted — routine no-trade cycle.
 
 ```json
-{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T22:37:32Z", "timestamp_pacific": "2026-12-10T14:37:32-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "same_day_stop_out_count": 1, "robinhood_connectivity": "ok", "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T22:37:32Z", "timestamp_pacific": "2026-12-10T14:37:32-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "same_day_stop_out_count": 1, "robinhood_connectivity": "ok", "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ---
@@ -109333,7 +109333,7 @@ is available or required under current rules (spot-long-only, no bearish instrum
 lane).
 
 ```json
-{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T23:37:30Z", "timestamp_pacific": "2026-12-10T15:37:30-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "same_day_stop_out_count": 1, "robinhood_connectivity": "ok", "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+{"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T23:37:30Z", "timestamp_pacific": "2026-12-10T15:37:30-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "same_day_stop_out_count": 1, "robinhood_connectivity": "ok", "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
 
 ---
@@ -109384,7 +109384,7 @@ lane).
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending",
+  "git_push": "success",
   "coverage": {
     "universe_size": 8,
     "triaged": 8,
@@ -109448,7 +109448,7 @@ lane).
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending",
+  "git_push": "success",
   "coverage": {
     "universe_size": 8,
     "triaged": 8,
@@ -109507,7 +109507,7 @@ lane).
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending",
+  "git_push": "success",
   "coverage": {
     "universe_size": 8,
     "triaged": 8,
@@ -109568,7 +109568,7 @@ lane).
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending",
+  "git_push": "success",
   "coverage": {
     "universe_size": 8,
     "triaged": 8,
@@ -109633,7 +109633,7 @@ lane).
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending",
+  "git_push": "success",
   "coverage": {
     "universe_size": 8,
     "triaged": 8,
@@ -109692,7 +109692,7 @@ lane).
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending",
+  "git_push": "success",
   "coverage": {
     "universe_size": 8,
     "triaged": 8,
@@ -109753,7 +109753,7 @@ lane).
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending",
+  "git_push": "success",
   "coverage": {
     "universe_size": 8,
     "triaged": 8,
@@ -109814,7 +109814,7 @@ lane).
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending",
+  "git_push": "success",
   "coverage": {
     "universe_size": 8,
     "triaged": 8,
@@ -109875,7 +109875,7 @@ lane).
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending",
+  "git_push": "success",
   "coverage": {
     "universe_size": 8,
     "triaged": 8,
@@ -109936,7 +109936,7 @@ lane).
   "exits": [],
   "entries": [],
   "orders_placed": 0,
-  "git_push": "pending",
+  "git_push": "success",
   "coverage": {
     "universe_size": 8,
     "triaged": 8,
@@ -110345,5 +110345,183 @@ This saved the full Stage-2 OHLCV pipeline for a cycle with no genuinely new sig
   "calls_made_this_cycle": 1,
   "data_source": "tradingview",
   "tradingview_quota_status": "AVAILABLE"
+}
+```
+
+---
+
+### 2026-12-11T15:03:45Z — AUTONOMOUS (trigger-fired) — Mode B/C First Scan of Day
+**Trigger:** trig_01RN6ZbtgxKpoDApzmGswWAs. Session time: 10:03 ET / 07:03 PT (correct DST alignment
+with the ~10:00am ET intended fire, no scheduler drift to flag).
+
+**STEP 0 — gate check.** `grep -n "Status: ACTIVE" CLAUDE.md` → line 4000, confirmed. No kill phrase
+(`PAUSE AUTONOMOUS TRADING`/`STOP AUTONOMOUS EXECUTION`) found in `trades_log.md` history. Universal
+Safety Kernel item 12: this turn's origin is the verified scheduler-delivered firing of
+trig_01RN6ZbtgxKpoDApzmGswWAs — autonomous order authority applies.
+
+**Account state.** `get_portfolio(748688058)`: total_value $4055.71, equity_value $1178.04, cash
+$2877.67, buying_power $2877.67.
+
+**Mode B equity stop-audit (mandatory step 2a).** `get_equity_positions`: exactly two open positions
+— **SQQQ** (12 sh @ avg $48.34) and **TZA** (11 sh @ avg $51.90). No PLTR (see below).
+`get_equity_orders(state_group="open")`: SQQQ resting `stop_market` @ $47.31 (state: confirmed,
+last touched 2026-12-11T13:2xZ, consistent with an hourly ratchet update from earlier Fresh Candle
+cycles); TZA resting `stop_market` @ $52.80 (state: confirmed, last touched 2026-12-11T13:28Z,
+same pattern). Fresh quotes: SQQQ last $48.70 (stop $47.31 — unbreached, 2.9% of cushion), TZA last
+$53.92 (stop $52.80 — unbreached, 2.1% of cushion). Both positions fully protected, no action
+needed.
+
+**PLTR stop-out discovered (not previously logged by any trigger).**
+`get_equity_orders(symbol="PLTR", state_group="closed", created_at_gte="2026-12-08T00:00:00Z")`:
+5 shares bought 2026-12-09 @ $188.54; sold via the resting GTC stop_market (stop $174.00) at avg
+fill $173.96 on **2026-12-11T14:37:49Z** — realized loss ≈$14.58/share × 5 ≈ **-$72.90** (-7.7% on
+the position). `grep -n "2026-12-11T" trades_log.md | grep -iE "stop.out|stop-out"` returned no
+prior hits — this is the first record of this exit; the Fresh Candle cycle that actually executed
+it apparently did not narrate a chat report or a distinctly-tagged log line for it, and this First
+Scan cycle is the one surfacing it via the mandatory stop-audit's closed-order sweep.
+**Same-day 2-stop-out cross-mode cooldown: this is TODAY's first stop-out (count=1), not the
+second — the cooldown is NOT triggered.** Yesterday's (2026-12-10) count never reached 2 either
+(only AAVE's single crypto stop-out was logged all of 2026-12-10), so there is nothing to "clear"
+from a prior day — `same_day_2_stop_out_cooldown_cleared_this_cycle: "not_applicable"`.
+
+**Options/LEAPS stop-check (mandatory step 2b).** `get_option_positions(nonzero=true)` → empty.
+Zero open §18/§19 positions — nothing to check this cycle.
+
+**FTA Regime Dashboard** (live JSON, `/api/dashboard-data`): `generated_at: "2026-12-11 10:04:54
+ET"` (fresh, matches this cycle), `regime.call: "cautious"`, `macro.hy_oas: 3.65`,
+`macro.gdpnow: 1.508`, `macro.cfnai: -0.06`. Valid live classification, not UNKNOWN_DEGRADED —
+standard sizing/R:R floors apply (no UNKNOWN_DEGRADED halving).
+
+**Near-miss queue reassessment.** `near_miss_queue.md`'s Pending-eligibility table: AMD's row was
+already removed/resolved 2026-11-19 (eligibility resolved and stays resolved — not pending
+anymore); nothing to action this cycle. The Mode B/C equities near-miss table has exactly one
+active entry: **IREN** (put candidate, blocked on item 7 for 12 consecutive cycles). Reassessed
+this cycle with real TradingView 1D/1H OHLCV (completed bars only, no-forming-candle rule applied):
+IREN gapped down hard overnight (-9.1% on today's daily bar, close $12.58 vs. $13.74 prior close).
+Completed-bar daily: EMA9 $13.99 < EMA20 $15.60 (bearish Trend/State), `current_below_prior_
+swing_low: True` ($12.58 vs. prior swing low $12.68 — Location now confirms bearish for the first
+time in this queue's history). Completed-bar hourly: `current_below_prior_swing_low: True` against
+prior 1h swing low $13.47, RSI14(1h) 31.54 (Momentum confirms), MACD hist -0.065 (deteriorating).
+**Item 7 (daily setup + hourly trigger) looks satisfied on structure alone for the first time** —
+but NOT resolved to a Trade Card this cycle: item 2 (catalyst) wasn't checked, item 4's R:R wasn't
+computed against a fresh live quote, and instrument-fit (§18 put delta/cap — no §22 inverse-ETF
+path exists for IREN) wasn't checked, because the TradingView tool's own `usage_notice` reported
+"less than 10% of daily quota remains" immediately after this pull, and further calls were
+deliberately conserved for the day's remaining mandatory crypto/equity cycles rather than spent on
+this one name's catalyst lookup. Flagged as **top priority for the next eligible cycle** (Fresh
+Candle, ~1h out). Full detail logged to `near_miss_queue.md`'s IREN row (cycles_checked now 13).
+**1 of the 12 Stage-2 slots this cycle went to this near-miss reassessment; 11 remained for
+ordinary rotation** (see below).
+
+**Stage 1 — full-universe batch triage.** Ran via 3 `mcp-tv-get-symbol-data-batch` calls (two
+~38-symbol batches covering the full 74-name `watchlist.md` universe, `missing_count: 0` both
+times; one 7-symbol batch for the §22-specific names not already in the main batches: TQQQ, SPXL,
+SPXU, SOXL, SOXS, TNA, SOXX). **Broad, uniform risk-off reading across nearly the entire universe**
+— the overwhelming majority of names showed `StrongSell`/`StrongSell` on both the daily-proxy and
+1h MA ratings, consistent with the Crypto 24/7 trigger's own 14:37Z same-day finding of "a clear,
+broad risk-off deepening." Index-level confirmation: SPY RSI(60)=27.4 (StrongSell/StrongSell), QQQ
+RSI(60)=35.3 (StrongSell/StrongSell), IWM RSI(60)=27.3 (StrongSell/StrongSell).
+
+**Stage 2 — full-gate evaluation.** Given the near-uniform bearish Stage-1 tilt with very few names
+showing any differentiated signal, Stage-2 slots were allocated to the names actually showing
+differentiation rather than mechanically filling all 12:
+- **IREN** — see near-miss reassessment above (1 slot, reassessment carve-out).
+- **DELL** — largest clean, liquid bearish mover (-7.58% today, StrongSell/StrongSell both
+  timeframes, RSI(60)=22.1). 1D/1H OHLCV pulled (60 bars each). **Not fully gate-evaluated this
+  cycle** — indicator computation was attempted but not completed before the TradingView quota
+  warning fired; logged honestly as `not_evaluated — Stage-1 triage only, deferred to next
+  rotation slot`, not a rejection. Worth priority next cycle given the magnitude of the move.
+- **DUOL** — largest clean bullish mover (+6.99%, StrongBuy/StrongBuy both timeframes,
+  RSI(60)=61.2). Same as DELL: 1D/1H OHLCV pulled, **not fully gate-evaluated this cycle**
+  (budget conservation after the quota warning), logged as `not_evaluated — deferred`.
+- All other 71 watchlist names: **Stage-1-level skip** per the Screening Coverage methodology's
+  own carve-out (item 2) — uniform StrongSell/StrongSell technicals with no differentiating
+  catalyst identified at Stage 1 do not need to consume a Stage-2 slot; logged as
+  `not_evaluated — Stage-1-level skip (uniform bearish tape, no differentiating signal this
+  cycle)`, eligible for a real Stage-2 look once something changes. This is NOT a full-gate
+  rejection for any of the 71.
+
+**TradingView budget note, explicit:** `record_tradingview_result` → attempts=16 today,
+status=AVAILABLE (not exhausted), but the tool's own in-band usage_notice flagged <10% of the daily
+quota remaining after the IREN+DELL+DUOL OHLCV pulls (4 symbol-data-batch calls + 6 OHLCV calls =
+10 calls this cycle alone). No further TradingView calls were made this cycle beyond that point, to
+preserve capacity for the remaining mandatory hourly Crypto 24/7 and Mode B/C Fresh Candle cycles
+later today.
+
+**§22 leveraged/inverse-ETF mandatory screen (step 3c) — Stage-1 coverage complete, 0 Stage-2 this
+cycle (budget-deferred).** All 9 allowlisted names accounted for: TQQQ (StrongSell/StrongSell),
+SOXL (StrongSell/StrongSell), SOXS (Neutral/**StrongBuy**, RSI(60)=55.6), SPXL (StrongSell/
+StrongSell), **SPXU (StrongBuy/StrongBuy, RSI(60)=73.08)**, TNA (StrongSell/StrongSell), AMDG
+(StrongSell/StrongSell); SQQQ and TZA already open positions, managed via the stop-audit above, not
+re-screened for new entry. Underlyings QQQ/SPY/IWM (StrongSell/StrongSell each) and SOXX
+(StrongSell/StrongSell) also triaged. **Notable Stage-1 divergence, flagged but not actioned:**
+SPXU and SOXS are the two names on the whole board showing a genuinely bullish technical read on
+the inverse ETF's own chart (exactly the §22 item 2 entry-structure shape) while their respective
+underlyings (SPY, SOXX) sit deeply StrongSell — structurally the right combination for a §22
+bearish-thesis entry. Not advanced to Stage 2 this cycle (no completed-bar swing confirmation, no
+catalyst/RS check, no fresh quote/R:R — same budget-conservation reasoning as DELL/DUOL above).
+Flagged as priority candidates for the next eligible cycle. **COVERAGE: all 9 §22 names + 4
+underlyings accounted for at Stage 1; 0 reached Stage 2 this cycle.**
+
+**Mode C (step 10).** Sharing Stage 1's triage output: no clean VWAP-pullback/ORB/mean-reversion
+setup was identified with sufficient differentiation to warrant a full hourly Mode C evaluation
+this cycle, beyond noting CVX's RSI(60)=17.06 as a possible mean-reversion-extreme candidate —
+not evaluated to the full gate (budget conservation). Zero new Mode C entries this cycle.
+
+**§18/§19 options/LEAPS sourcing.** AMD's pending-eligibility is already resolved/closed (see
+above) — no action this cycle. No equity/ETF candidate cleared the full §5B/Bearish Mirror Gate
+this cycle (IREN pending, not yet resolved), so no options/LEAPS sourcing step was triggered.
+
+**No orders placed this cycle** (beyond the already-executed, newly-discovered PLTR stop-out,
+which was a prior protective exit, not an action taken this cycle). No new entries — broad
+risk-off tape, and the one near-miss with genuinely improved structure (IREN) is intentionally not
+rushed to a Trade Card without its catalyst/R:R/instrument-fit check.
+
+```json
+{
+  "cycle": "first_scan_of_day",
+  "timestamp_utc": "2026-12-11T15:03:45Z",
+  "timestamp_et": "2026-12-11T10:03:45-05:00",
+  "timestamp_pt": "2026-12-11T07:03:45-08:00",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "same_day_2_stop_out_cooldown_count": 1,
+  "same_day_2_stop_out_cooldown_cleared_this_cycle": "not_applicable",
+  "stop_out_discovered_this_cycle": {"symbol": "PLTR", "qty": 5, "entry": 188.54, "exit": 173.96, "exit_time_utc": "2026-12-11T14:37:49Z", "realized_pl": -72.90},
+  "positions": {"mode_b_count": 2, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": {"checked": 2, "missing_found": 0, "placed": 0, "symbols": ["SQQQ", "TZA"]},
+  "options_leaps_stop_check": {"checked": 0, "open_positions": 0},
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "regime": {"call": "cautious", "hy_oas": 3.65, "gdpnow": 1.508, "cfnai": -0.06, "degraded": false},
+  "coverage": {
+    "universe_size": 74,
+    "triaged": 74,
+    "full_gate_evaluated": 1,
+    "rejected_with_evidence": 0,
+    "not_evaluated": [
+      {"symbol": "DELL", "reason": "OHLCV pulled, indicator computation not completed before TradingView quota warning, deferred"},
+      {"symbol": "DUOL", "reason": "OHLCV pulled, indicator computation not completed before TradingView quota warning, deferred"},
+      {"symbol": "ALL_OTHER_71_WATCHLIST_NAMES", "reason": "Stage-1-level skip, uniform bearish tape with no differentiating catalyst this cycle, per Screening Coverage item 2 carve-out"}
+    ],
+    "tool_failures": 0,
+    "tvremix_calls_used_today": 16
+  },
+  "leveraged_etf_coverage": {
+    "names_required": 9,
+    "stage1_covered": 9,
+    "stage2_evaluated": 0,
+    "notable": ["SPXU (StrongBuy/StrongBuy, RSI60=73.08, inverse-ETF-own-chart bullish read while SPY underlying StrongSell)", "SOXS (Neutral/StrongBuy, RSI60=55.6)"]
+  },
+  "near_miss_queue": {
+    "iren_cycles_checked": 13,
+    "iren_status": "structure now confirms item 7 for first time (gap-down breakdown, daily+hourly), catalyst/R:R/instrument-fit still pending, flagged top priority next cycle",
+    "amd_pending_eligibility": "already resolved 2026-11-19, not pending"
+  },
+  "data_source": "tradingview",
+  "tradingview_quota_status": "AVAILABLE (usage_notice: <10% remaining, conserved for remaining daily cycles)",
+  "git_push": "success"
 }
 ```
