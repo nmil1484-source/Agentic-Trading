@@ -109335,3 +109335,75 @@ lane).
 ```json
 {"cycle": "crypto_247_scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2026-12-10T23:37:30Z", "timestamp_pacific": "2026-12-10T15:37:30-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "same_day_stop_out_count": 1, "robinhood_connectivity": "ok", "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+---
+
+### 2026-12-11T00:37:40Z (2026-12-10 04:37 PM PST) — AUTONOMOUS Crypto 24/7 Scan (trigger_id trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0 — Status gate check:** `grep -n "Status: ACTIVE" CLAUDE.md` → line 4000 confirms `Status: ACTIVE`. `tail -200 trades_log.md | grep -iE "PAUSE AUTONOMOUS TRADING|STOP AUTONOMOUS EXECUTION"` → no kill phrase found. Proceeding under standing §21/§1 autonomous authority.
+
+**Market session clock (§8 item 12):** 2026-12-11T00:37:40Z UTC = 2026-12-10 16:37 PST — crypto trades 24/7, no session boundary.
+
+**Account/position check:** `get_portfolio(748688058)` → total $4,096.65, equity $2,088.76 (PLTR+SQQQ+TZA, unchanged from last equity cycle — consistent with resting stops intact, no overnight fills), cash $2,007.89. `get_crypto_positions(748688058)` → 0 open positions. `get_crypto_orders(748688058, state_group=open)` → 0 open orders. No crypto heat currently outstanding.
+
+**Circuit breakers:** same-day 2-stop-out cooldown unchanged (count=1, AAVE, from earlier in the week — not newly triggered). No new API errors/position mismatches. Market-shock breaker not separately re-checked this cycle (no new crypto sizing decision pending); nothing today suggested a fresh >1.5% single-cycle SPY/QQQ gap beyond the already-logged gradual multi-hour decline.
+
+**TradingView data-budget check — new UTC date, first real attempt of the day.** `should_attempt_tradingview(state, '2026-12-11')` → `True` (`UNTESTED_TODAY`, 0 attempts) — the 2026-12-10 `EXHAUSTED` flag does not carry forward to a new UTC date. Per policy, made a real Stage A attempt instead of routing straight to Kraken.
+
+**Stage A — TradingView batch triage (`mcp-tv-get-symbol-data-batch`), all 8 §21 allowlist pairs:** call **succeeded** — `success: true`, `missing: []`. Recorded immediately via `record_tradingview_result(state, utc_date='2026-12-11', success=True, quota_error=False, at_epoch=1796949666)` + `save_state(state)` before any further use of the data. `tvremix_calls_used_today` resets to 1 for the new UTC date.
+
+| Pair | Close | RSI(4H) | RSI(1H) | MACD(4H) vs signal | MACD(1H) vs signal | ADX(4H) | ADX(1H) | MA Rating 4H/1H |
+|---|---|---|---|---|---|---|---|---|
+| BTC | 46,951.07 | 43.09 | 33.36 | −240.6 vs −139.3 (bearish) | −475.3 vs −403.1 (bearish) | 20.2 | 31.3 | StrongSell/StrongSell |
+| ETH | 1,452.70 | 47.55 | 42.69 | −1.02 vs −1.77 (improving but still neg) | −5.38 vs −3.09 (bearish) | 17.6 | 13.8 | StrongSell/StrongSell |
+| SOL | 58.14 | 39.59 | 31.45 | −0.711 vs −0.548 (bearish) | same | 24.0 | 22.9 | StrongSell/StrongSell |
+| XRP | 0.779 | 42.06 | 31.95 | −0.00185 vs −0.00044 (bearish) | −0.00603 vs −0.00360 (bearish) | 20.1 | 17.4 | StrongSell/StrongSell |
+| LINK | 7.192 | 40.60 | 37.04 | −0.113 vs −0.119 (~flat) | −0.0532 vs −0.0353 (bearish) | 35.6 | 12.9 | StrongSell/StrongSell |
+| AAVE | 89.76 | 50.83 | 36.72 | 1.456 vs 1.598 (weakening, still pos) | −0.273 vs 0.258 (fresh bearish cross) | 25.7 | 22.8 | Sell/Sell |
+| HBAR | 0.04666 | 40.38 | 31.94 | bearish both | bearish both | 10.7 | 21.3 | StrongSell/StrongSell |
+| AVAX | 5.611 | 44.94 | 40.27 | bearish both | bearish both | 17.2 | 15.0 | StrongSell/StrongSell |
+
+**Stage 1 triage read, all 8 pairs:** uniformly bearish — every pair shows a Sell/StrongSell aggregate MA rating on both 4H and 1H, no pair clears §21 item 3's Momentum confirmation (RSI above 45-and-improving, or MACD improving) on the 1H timeframe, and no pair's 4H RSI/MACD combination suggests an active bullish structure. This is consistent with the broad, deepening risk-off move logged continuously since mid-afternoon (7 of 8 pairs confirmed a fresh structural breakdown on Kraken bars as of the 23:37Z cycle). **No pair shows a plausible bullish 4H setup this cycle — all 8 classified as a Stage-1-level skip (§5B Screening Coverage item 2's carve-out), not a full Stage-2 gate rejection: `{"symbol": "<PAIR>", "reason": "Stage-1 triage (TradingView batch): uniformly bearish MA rating + weak/declining RSI + bearish MACD cross on both 4H/1H, no plausible bullish structure — Stage-2 OHLCV pull skipped this cycle"}` for BTC, ETH, SOL, XRP, LINK, AAVE, HBAR, AVAX.** This saved the full 16-call Stage-2 OHLCV pipeline for a cycle where Stage 1 was unambiguous; a cycle with any mixed/ambiguous signal still gets the full Stage-2 structural pull, per standing practice.
+
+**Near-miss queue (Crypto §21 table):** confirmed empty, no change.
+
+**Mode C:** not this trigger's scope (dedicated Mode B/C triggers cover it); no action here.
+
+**No order placed.** Eighth consecutive no-new-entry crypto cycle. First cycle this window to source from TradingView rather than Kraken fallback — data budget working as designed (fresh UTC date = fresh attempt).
+
+```json
+{
+  "cycle": "crypto_24_7_scan",
+  "timestamp_utc": "2026-12-11T00:37:40Z",
+  "timestamp_pacific": "2026-12-10T16:37:40-08:00",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 3, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": null,
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "pending",
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 0,
+    "rejected_with_evidence": 0,
+    "not_evaluated": [
+      {"symbol": "BTC", "reason": "Stage-1-level skip: uniformly bearish TradingView batch read"},
+      {"symbol": "ETH", "reason": "Stage-1-level skip: uniformly bearish TradingView batch read"},
+      {"symbol": "SOL", "reason": "Stage-1-level skip: uniformly bearish TradingView batch read"},
+      {"symbol": "XRP", "reason": "Stage-1-level skip: uniformly bearish TradingView batch read"},
+      {"symbol": "LINK", "reason": "Stage-1-level skip: uniformly bearish TradingView batch read"},
+      {"symbol": "AAVE", "reason": "Stage-1-level skip: uniformly bearish TradingView batch read"},
+      {"symbol": "HBAR", "reason": "Stage-1-level skip: uniformly bearish TradingView batch read"},
+      {"symbol": "AVAX", "reason": "Stage-1-level skip: uniformly bearish TradingView batch read"}
+    ],
+    "tool_failures": 0,
+    "tvremix_calls_used_today": 1
+  },
+  "data_source": "tradingview",
+  "tradingview_quota_status": {"utc_date": "2026-12-11", "exhausted": false, "attempts": 1}
+}
+```
