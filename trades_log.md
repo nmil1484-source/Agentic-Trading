@@ -110870,3 +110870,42 @@ same budget/breaker-conservation reasoning as the last two cycles. No orders pla
   "git_push": "success"
 }
 ```
+
+---
+
+### 2026-12-11T18:03:18Z — AUTONOMOUS (trigger-fired) — Mode B/C Fresh Candle Entry Screening
+**Trigger:** trig_01KrBsTt9mssjU4hPGtM3cBe. Session time: 13:03 ET / 10:03 PT (regular session).
+
+Status ACTIVE (line 4000), no kill phrase. **Same-day 2-stop-out cooldown STILL ACTIVE** (count=3,
+unchanged). `get_portfolio`/`get_equity_positions`/`get_option_positions(nonzero=true)`: fully
+flat, no change from the prior two cycles. No screening performed (same breaker/budget
+conservation reasoning). No orders placed.
+
+```json
+{
+  "cycle": "fresh_candle",
+  "timestamp_utc": "2026-12-11T18:03:18Z",
+  "timestamp_et": "2026-12-11T13:03:18-05:00",
+  "timestamp_pt": "2026-12-11T10:03:18-08:00",
+  "coverage_state": "NOT_RUN",
+  "coverage_state_reason": "same-day 2-stop-out cooldown active (count=3); no new entry possible today, screening deferred",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": ["same_day_2_stop_out_cooldown"],
+  "same_day_2_stop_out_cooldown_count": 3,
+  "positions": {"mode_b_count": 0, "mode_c_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {"universe_size": 74, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": [{"symbol": "ALL_74_WATCHLIST_NAMES", "reason": "circuit-breaker-driven deferral"}], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "already resolved 2026-11-19, not pending"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": [{"symbol": "ALL_9", "reason": "circuit-breaker-driven deferral"}], "coverage_complete": false},
+  "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0},
+  "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []},
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 17,
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
