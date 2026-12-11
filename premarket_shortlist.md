@@ -1,49 +1,42 @@
-# Premarket Shortlist — 2026-12-03
+# Premarket Shortlist — 2026-12-11
 
 **CONTEXT/PRIORITIZATION ONLY — NEVER A GATE.** Off-watchlist names are research-only. Every
 candidate still requires fresh same-cycle data and the FULL current §5B/Bearish-Mirror-Gate/§20
 gate before any trade, exactly as if this file didn't exist.
 
-- **Generated:** 2026-12-03T14:09:18Z UTC / 2026-12-03T06:09:18 Pacific
-- **SPY freshness basis:** the specified `get_ohlcv(AMEX:SPY, interval="5m", count=3)` check
-  returned a stale regular-session bar (last bar ~16+ hours old) — but this tool's own notice
-  states its bars are **"regular session only,"** so during premarket hours it will always show a
-  stale regular-session close regardless of whether premarket trading is actually live. This is a
-  structural mismatch between the check as specified and this endpoint's documented scope, not
-  evidence of a holiday or outage. **Overriding evidence used instead:** the Step 2 batch pull's
-  own `premarket_volume`/`premarket_close` fields showed large, clearly real, non-zero premarket
-  activity for SPY itself (premarket_volume 1,234,713; premarket_close $733.74, change -0.69% from
-  the prior regular close) and for most other names pulled — directly confirming premarket trading
-  is genuinely live this cycle. Flagged for correction in a future revision of this trigger's
-  Step 1 instructions.
-- **Liquidity floor used:** `volume >= 500,000` (screener-level filter, both calls) **plus a
-  price floor of close >= $5**, applied when selecting the final shortlist from the combined
-  watchlist + screener pool, to actually exclude penny/micro noise as the step's own stated intent
-  requires (the volume-only floor alone did not exclude sub-$3 names with huge relative volume).
+- **Generated:** 2026-12-11T14:08:05Z UTC / 2026-12-11T06:08:05 Pacific
+- **SPY freshness basis:** `get_ohlcv(AMEX:SPY, interval="5m", count=3, session="extended")`
+  returned a last bar ~4 minutes old with real volume (4,688 shares) — premarket trading is
+  genuinely live this cycle; all `premarket_*` reads below are trusted on that basis.
+- **Liquidity floor used:** screener-level `volume >= 500,000` (regular-session volume, both
+  screener calls), narrowed in practice to `premarket_volume >= 50,000` when selecting the final
+  shortlist — several screener hits cleared the regular-session volume floor on paper but showed
+  near-zero actual premarket activity (e.g. two names with premarket_volume under 1,000 despite
+  high regular-session volume), which is not genuine premarket liquidity. **Flagged plainly: even
+  with both floors applied, every name that cleared is a sub-$5 penny/micro-cap** (closes ranging
+  $0.30–$3.34) — the volume-based floor does not exclude penny names the way a price floor would;
+  same gap a prior cycle's shortlist already flagged. No price floor was applied this cycle (not
+  specified in the trigger's own instructions), so this is disclosed rather than silently patched.
 - **Calls made this cycle:** 10 of 10 (at the hard cap).
 
 ## Shortlist (top 5 by |premarket % change|, floor applied)
 
 | Ticker | Status | Premarket % | Premarket vol | Prior close | Catalyst |
 |---|---|---|---|---|---|
-| ARQQ | off-watchlist (RESEARCH-ONLY) | +42.96% | 819,924 | $18.725 | **Verified**: sector-wide quantum-stock rally ("Wall Street Is Buying Quantum Stocks Again," Benzinga) + Arqit's own PQC Partner Programme announcement (GlobeNewswire/TradingView) + SEC ended its investigation without recommending enforcement (Dow Jones, 2026-11-24) |
-| JEM | off-watchlist (RESEARCH-ONLY) | -34.56% | 168,168 | $31.94 | **Verified** (context, not same-day): a non-binding MOU with Lingcrest Ltd. and a 180-day apparel pilot program drove a prior multi-day 7x+ surge; today's move is a pullback/correction off that extreme run, not a fresh negative catalyst |
-| MSTU | off-watchlist (RESEARCH-ONLY) | -28.37% | 12,896,708 | $10.15 | **Unverified** — no news headlines returned for this symbol (leveraged 2x-long-MSTR ETF; move is mechanically tied to MSTR/BTC, not an independent catalyst) |
-| MSTZ | off-watchlist (RESEARCH-ONLY) | +28.32% | 15,637,939 | $6.515 | **Unverified — catalyst check skipped, call budget exhausted** (inverse/leveraged counterpart to MSTU; move mechanically tied to MSTR/BTC) |
-| BBW | off-watchlist (RESEARCH-ONLY) | -25.74% | 114,172 | $26.88 | **Verified**: Q3 earnings release today — revenue fell 8.3%, lowered FY2026 guidance, shares sliding to a multi-year low on weak consumer demand (Dow Jones/Seeking Alpha/TradingView, all dated today) |
+| XHG | off-watchlist (RESEARCH-ONLY) | +58.28% | 2,269,147 | $2.90 | **Verified**: proposed $30.0M strategic investment to launch a "longevity technology platform" (PR Newswire/GlobeNewswire/Dow Jones, 2026-12-09) |
+| SLNH | off-watchlist (RESEARCH-ONLY) | +45.59% | 49,797,692 | $0.3165 | **Verified**: Soluna and Applied Digital closed the Dorothy 3 joint venture; ChronoScale signed a $1.053B+ data-center lease for 52+ MW (Dow Jones/PR Newswire/TradingView, all dated today, 2026-12-11) |
+| NIVF | off-watchlist (RESEARCH-ONLY) | -43.06% | 1,697,120 | $0.2968 | **Unverified** — most recent headline (~16 days old, a K25.ai stake gain) does not explain today's move; no fresh dated catalyst found |
+| YFOR | off-watchlist (RESEARCH-ONLY) | -36.28% | 117,160 | $1.02 | **Verified**: at-the-market offering upsized to $50M from $20M (dilutive — SEC filing via Reuters, ~15-16 hours old) |
+| YSXT | off-watchlist (RESEARCH-ONLY) | +32.04% | 13,512,466 | $3.34 | **Unverified** — most recent headline (~59 days old, a shareholder-meeting notice) does not explain today's move; no fresh dated catalyst found |
 
-## Bonus note — on-watchlist mover (outside the top-5-by-magnitude cut, flagged for visibility)
+## On-watchlist moves this cycle (none cleared the top-5-by-magnitude cut)
 
-**IBIT** (on `watchlist.md`): premarket **-10.85%** (premarket_close $30.06 vs. prior close
-$33.72), premarket_volume 57,686,414 — the largest on-watchlist premarket move this cycle by far.
-Catalyst context (not same-day, but directionally consistent): recent broad bitcoin-ETF outflows
-($5B bleed per Benzinga; $389M net outflows per Bloomingbit, both within the past ~1-2 weeks) —
-consistent with the sharp BTC-wide selloff the Crypto 24/7 (§21) trigger has been tracking all
-session (BTC down from ~$58.6k to ~$51.3k over the last several hourly cycles). This is the same
-underlying move expressed in a different instrument, not independent new information.
-
-## Other on-watchlist names with notable premarket moves (did not clear top-5 cut)
-
-CRCL -8.61%, ZS +8.99%, RGTI +7.34%, BMNR -7.20%, PURR -6.73%, HOOD -6.52%, ETHA -5.97%, ANT +4.03%,
-TPST -4.24%, KEEL -3.97%, SOFI -3.05%, GDX +3.04% — logged for completeness; none independently
-news-checked this cycle (budget exhausted after the top-5 selection).
+Every screener-sourced penny/micro-cap name above moved far more in percentage terms than
+anything on `watchlist.md` this cycle — the largest on-watchlist premarket mover was **DELL**
+(-6.97%, premarket_close $307.00 vs. prior close $329.99, premarket_volume 576,825), a real gap
+but an order of magnitude smaller than the screener names above. Other on-watchlist names with a
+premarket move >2% (not independently news-checked this cycle, budget exhausted after the top-5
+selection): DUOL +4.64% (thin, premarket_volume 9,178), LMND +3.22% (thin, premarket_volume
+23,263), VST +3.08%, KEEL +2.96% (penny, $1.33 close), AMDG +2.64% (very thin, premarket_volume
+1,750), GOOG -2.26% (premarket_volume 777,900, the most liquid on-watchlist mover), CVX -3.51%
+(thin, premarket_volume 20,078).

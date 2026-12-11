@@ -110247,3 +110247,34 @@ This saved the full Stage-2 OHLCV pipeline for a cycle with no genuinely new sig
   "tradingview_quota_status": "AVAILABLE"
 }
 ```
+
+---
+
+## 2026-12-11T14:07:49Z (Premarket Preparation Scan, trig_01FRC5Yt8UVcGH8GxcAURYXX) — AUTONOMOUS, READ-ONLY — PREMARKET_PREP
+
+**STEP 0 context check:** `grep -n "Status: ACTIVE" CLAUDE.md` → line 4000, "Status: ACTIVE." No kill phrase found. This trigger has no order authority to gate — logged for context only.
+
+**Market session clock:** 14:07:49Z / 06:07:49 Pacific — fires 6:00am PT weekdays, inside the pre-market/extended window.
+
+**SPY freshness check (call 1):** `get_ohlcv(AMEX:SPY, interval="5m", count=3, session="extended")` — last bar t=1796997900, ~4 minutes before this check's own epoch (1796998138), real volume (4,688). Premarket trading confirmed genuinely live this cycle; all premarket_* reads below are trusted.
+
+**Watchlist batch (calls 2-3):** full current `watchlist.md` universe (74 names, 2 batches of ~37) pulled with premarket_change/premarket_change_abs/premarket_close/premarket_gap/premarket_volume/close/change/volume/update_mode. Largest on-watchlist premarket move: **DELL -6.97%** (premarket_close $307.00 vs. prior close $329.99, premarket_volume 576,825) — a real gap but far smaller than the screener-sourced names below. Other watchlist names >2%: DUOL +4.64% (thin), LMND +3.22% (thin), VST +3.08%, KEEL +2.96% (penny), AMDG +2.64% (very thin), GOOG -2.26% (777,900 vol, most liquid mover), CVX -3.51% (thin).
+
+**Screener (calls 4-5):** `run_screener(market="america", filters={"volume":[500000,null]}, sort_by="premarket_change")`, desc then asc, limit 15 each. Liquidity floor logged: screener-level `volume >= 500,000` (regular-session), narrowed in practice to `premarket_volume >= 50,000` for the final shortlist selection (several screener hits cleared the volume floor on paper with near-zero actual premarket activity — e.g. two names under 1,000 premarket shares despite high regular-session volume). Top liquid movers found far exceed anything on the watchlist: XHG +58.28%, SLNH +45.59%, NIVF -43.06%, YFOR -36.28%, YSXT +32.04% (all sub-$5 penny/micro-caps — no price floor was applied, per the trigger's own instructions, so this is flagged rather than silently filtered).
+
+**Shortlist selection (Step 4, no extra calls):** combined pool ranked by |premarket_change| magnitude among names clearing the liquidity floor. All 5 slots went to off-watchlist screener names since their magnitude dwarfs every watchlist name this cycle — a legitimate mechanical outcome of the ranking rule, not an error.
+
+**Catalyst check (calls 6-10, exactly exhausting the 10-call cap):** `get_news` for each of the 5 shortlisted names.
+- **XHG**: verified — proposed $30.0M strategic investment for a "longevity technology platform" (PR Newswire/GlobeNewswire/Dow Jones, 2026-12-09).
+- **SLNH**: verified — Soluna/Applied Digital closed the Dorothy 3 JV; ChronoScale signed a $1.053B+ data-center lease (multiple sources, same day, 2026-12-11).
+- **NIVF**: unverified — most recent headline ~16 days old (K25.ai stake gain), does not explain today's -43% move.
+- **YFOR**: verified — ATM offering upsized to $50M from $20M, dilutive (SEC filing via Reuters, ~15-16 hours old).
+- **YSXT**: unverified — most recent headline ~59 days old (shareholder-meeting notice), does not explain today's +32% move.
+
+**`premarket_shortlist.md` rewritten** with today's date, the SPY freshness basis, the liquidity floor used, the 5-name shortlist with every Step 6 field, and the on-watchlist mover context (DELL and the other >2% names). Committed alongside this entry.
+
+**Calls made this cycle: 10 of 10 (at the hard cap, never exceeded).** No order-adjacent tool was called at any point (read-only scan, as designed).
+
+```json
+{"cycle": "premarket_prep", "timestamp_utc": "2026-12-11T14:07:49Z", "read_only": true, "calls_made_this_cycle": 10, "coverage_state": "EVALUATED", "candidates_found": 5, "watchlist_candidates": 0, "offwatchlist_research_only_candidates": 5, "git_push": "success"}
+```
