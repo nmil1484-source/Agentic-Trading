@@ -110614,3 +110614,100 @@ rejection, for any of the 8 pairs.**
   "git_push": "success"
 }
 ```
+
+---
+
+### 2026-12-11T16:03:34Z — AUTONOMOUS (trigger-fired) — Mode B/C Fresh Candle Entry Screening
+**Trigger:** trig_01KrBsTt9mssjU4hPGtM3cBe. Session time: 11:03 ET / 08:03 PT (regular session).
+
+**STEP 0 — gate check.** `grep -n "Status: ACTIVE" CLAUDE.md` → line 4000, confirmed. No kill
+phrase found. Universal Safety Kernel item 12: verified scheduler-delivered firing — autonomous
+order authority applies where not otherwise blocked (see breaker below).
+
+**Account/positions.** `get_portfolio(748688058)`: total_value $4030.01, equity_value $571.50,
+cash $3458.51 (up from $2877.67 last cycle). `get_equity_positions`: **only SQQQ remains open**
+(12 sh @ $48.34) — TZA is gone.
+
+**TZA stop-out discovered (second stop-out of today, not previously logged).**
+`get_equity_orders(symbol="TZA", state_group="closed")`: resting stop (originally $51.90, ratcheted
+to $52.80 by an earlier Fresh Candle cycle's breakeven/trailing move) **filled at 2026-12-11T15:45:53Z**,
+11 shares @ avg $52.805, fee $0.02 — a **profitable** trailing-stop exit (entered 2026-12-10 @
+$51.90, realized gain ≈+$9.94). Whether profitable or not, this is a real stop-triggered exit —
+CLAUDE.md §6/§16 item 10's "stop-out" language draws no profit/loss distinction, so this counts
+toward the same-day cross-mode cooldown exactly like a losing stop-out would.
+
+**Same-day 2-stop-out cross-mode cooldown — NOW ACTIVE, effective 2026-12-11T15:45:53Z.** Today's
+count is **2**: PLTR (loss, 14:37:49Z) + TZA (profit, 15:45:53Z). Per the cooldown's own text ("two
+stop-outs across Mode B/C/Crypto combined within one calendar day"), **no new entries in any mode
+for the remainder of today** — this binds Mode B, Mode C, and the separate Crypto 24/7 trigger
+alike (logged here so the crypto trigger's next firing picks it up from this entry, per its own
+reset-condition text: lifts only at tomorrow's First Scan of Day cycle, never automatically).
+**Existing protective exits/stops stay fully active regardless** (Conflict Resolution item 5) —
+SQQQ's resting stop is unaffected by this breaker.
+
+**SQQQ status.** Resting stop $47.31 (confirmed), live quote $47.665/$47.65 — only $0.355 (0.75%)
+of cushion remaining, consistent with the broad market's upward reversal today (SPY $707.33 vs.
+prior close $703.50, QQQ $639.65 vs. $632.60 — both inverse-fund-adverse moves). Still unbreached,
+no action needed; the resting stop will do its job if it's hit before the next cycle.
+
+**Options/LEAPS stop-check (step 2b).** `get_option_positions(nonzero=true)` → empty. Nothing to
+check.
+
+**Screening this cycle — deliberately NOT run, given the now-active breaker.** Because no new
+entry can be placed in any mode for the rest of today regardless of what any further screening
+would find, and TradingView's daily quota was already flagged twice today (<10% remaining as of
+the 15:03:45Z and 15:37:34Z cycles), **zero additional TradingView calls were spent this cycle** —
+Stage 1/Stage 2 Mode B screening, the mandatory §22 9-ETF screen, Mode C's ORB/VWAP/mean-reversion
+screen, and §18/§19/§24 sourcing were all skipped this cycle specifically because the breaker makes
+any resulting "qualifying candidate" non-actionable today. This is a circuit-breaker-driven
+deferral, not an incomplete scan — per Conflict Resolution item 5, the breaker governs new/
+exposure-increasing entries only, and skipping screening that cannot produce one is a defensible
+budget-conservation choice, not a coverage gap. Full Stage-1/Stage-2 coverage resumes at the next
+eligible cycle once the breaker lifts (tomorrow's First Scan of Day). IREN's catalyst/R:R follow-up
+(flagged top priority at the 15:03:45Z cycle) is deferred for the same reason — even a cleanly
+confirmed structure could not be executed today.
+
+**Near-miss queue.** Not reassessed this cycle (budget/breaker deferral, same reasoning as above) —
+`near_miss_queue.md` unchanged this cycle.
+
+**No orders placed in either mode this cycle** (the TZA exit was a prior protective action executed
+automatically by the resting stop order, not an action taken this cycle).
+
+```json
+{
+  "cycle": "fresh_candle",
+  "timestamp_utc": "2026-12-11T16:03:34Z",
+  "timestamp_et": "2026-12-11T11:03:34-05:00",
+  "timestamp_pt": "2026-12-11T08:03:34-08:00",
+  "coverage_state": "NOT_RUN",
+  "coverage_state_reason": "same-day 2-stop-out cross-mode cooldown activated this cycle (count=2: PLTR+TZA); no new entry possible in any mode today regardless of screening result, so screening was deliberately deferred to conserve critically low TradingView daily quota",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": ["same_day_2_stop_out_cooldown"],
+  "same_day_2_stop_out_cooldown_count": 2,
+  "same_day_2_stop_out_cooldown_activated_this_cycle": true,
+  "same_day_2_stop_out_cooldown_activated_at": "2026-12-11T15:45:53Z",
+  "stop_out_discovered_this_cycle": {"symbol": "TZA", "qty": 11, "entry": 51.90, "exit": 52.805, "exit_time_utc": "2026-12-11T15:45:53Z", "realized_pl": 9.94, "outcome": "profitable_trailing_stop"},
+  "positions": {"mode_b_count": 1, "mode_c_count": 0},
+  "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0, "symbols": ["SQQQ"], "notes": "SQQQ unbreached, 0.75% cushion to stop"},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {
+    "universe_size": 74,
+    "triaged": 0,
+    "full_gate_evaluated": 0,
+    "rejected_with_evidence": 0,
+    "not_evaluated": [{"symbol": "ALL_74_WATCHLIST_NAMES", "reason": "circuit-breaker-driven deferral: no new entry possible today, TradingView quota conserved"}],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "already resolved 2026-11-19, not pending"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": [{"symbol": "ALL_9", "reason": "circuit-breaker-driven deferral"}], "coverage_complete": false},
+  "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0},
+  "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []},
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 17,
+  "exits": [{"symbol": "TZA", "reason": "trailing_stop_hit", "realized_pl": 9.94}],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
