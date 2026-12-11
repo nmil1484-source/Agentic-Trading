@@ -110033,3 +110033,77 @@ This saved the full 16-call Stage-2 OHLCV pipeline for a cycle with no genuinely
   "tradingview_quota_status": "AVAILABLE"
 }
 ```
+
+---
+
+## 2026-12-11T11:37:20Z (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv) — AUTONOMOUS
+
+**STEP 0 gate check:** `grep -n "Status: ACTIVE" CLAUDE.md` → line 4000, "Status: ACTIVE." No kill phrase found in recent trades_log.md history or session context. Proceeding under live §21 crypto order authority.
+
+**Market session clock:** 11:37:20Z / 03:37 PST — crypto trades 24/7, no session boundary.
+
+**Account check:** `get_portfolio(748688058)` — total_value $4082.16, equity_value $2074.27, cash $2007.89, crypto_value $0, buying_power $2007.89. `get_crypto_positions(748688058)` — 0 open crypto positions. `get_crypto_orders(748688058, state_group="open")` — 0 open crypto orders. Robinhood MCP connectivity: clean this cycle (no stale-auth notice this time, and all three calls succeeded live regardless).
+
+**Circuit breakers:** same-day 2-stop-out cooldown unchanged (count=1, AAVE, from the 2026-12-10T07:37:37Z stop-out — not newly triggered, carried forward per the trigger's corrected enforcement rule until the next Mode B/C First Scan of Day cycle explicitly clears it). Market-shock breaker inapplicable outside equity market hours. No new Robinhood MCP errors or position mismatches. No §6 circuit breaker active.
+
+**Portfolio heat cap:** 0 open crypto positions → $0 crypto heat contribution. No new entry sized this cycle (no candidate clears the gate, below).
+
+**Near-miss queue (`near_miss_queue.md`, Crypto §21 table):** reviewed — nothing currently queued as a single-item near-miss. No reassessment action needed; file unchanged this cycle.
+
+**Stop-audit:** 0 open crypto positions → nothing to audit this cycle (checked=0, missing_found=0, placed=0).
+
+**TradingView data-budget check:** `should_attempt_tradingview` → True (`AVAILABLE`, 11/11 prior attempts/successes today). Stage A call succeeded for all 8 pairs — recorded immediately (now 12 attempts/12 successes today).
+
+**Stage A — TradingView batch triage, all 8 pairs:** three pairs showed a genuinely different/improving live read vs. every prior cycle this session — AAVE's MA rating improved from StrongSell/StrongSell to Sell/Sell with RSI(240) 50.11/RSI(60) 44.38 (both up materially); AVAX's 1H MA rating improved to Sell with RSI(240) 47.41/RSI(60) 50.42 (both above 45); ETH's 1H MA rating flipped to **Buy** with RSI(240) 49.38/RSI(60) 51.05 and a positive 1H MACD histogram. All three warranted a full Stage-2 pull per the no-Stage-A-alone-as-evidence rule. HBAR ticked up (1H MA rating improved to Sell, RSI(60) 49.81) but its 4H RSI (44.45) stayed just under the 45 threshold with 4H MA rating still StrongSell — Stage-1-skipped as the weakest of the four improving reads. BTC/SOL/XRP/LINK remained uniformly StrongSell/StrongSell with RSI well below 45 on both timeframes — Stage-1-skipped.
+
+```json
+[
+  {"symbol": "BTC", "reason": "Stage-1 triage: StrongSell/StrongSell, RSI(240) 44.2 below 45, bearish MACD — no plausible 4H setup"},
+  {"symbol": "SOL", "reason": "Stage-1 triage: StrongSell/StrongSell, RSI(240) 38.6 well below 45 — no plausible 4H setup"},
+  {"symbol": "XRP", "reason": "Stage-1 triage: StrongSell/StrongSell, RSI(240) 43.0 below 45 — no plausible 4H setup"},
+  {"symbol": "LINK", "reason": "Stage-1 triage: StrongSell/StrongSell, RSI(240) 40.0 below 45 — no plausible 4H setup"},
+  {"symbol": "HBAR", "reason": "Stage-1 triage: 1H MA rating improved to Sell but 4H RSI 44.45 still just under 45 and 4H MA rating still StrongSell — weaker than the 3 pairs pulled for Stage-2 this cycle"}
+]
+```
+
+**Full Stage-2 evaluation — AAVE, AVAX, ETH (4H+1H OHLCV, `completed_bars()` applied, forming candle dropped for each — confirmed the last raw bar in every pull was still forming: `t + interval_seconds > now_epoch`).**
+
+- **AAVE — rejected on item 7.** 4H (59 completed bars): last completed close $87.60 (t=1796961600) — materially below the live Stage-A snapshot's $89.40, confirming the forming-candle exclusion mattered again. RSI14=46.92 (clears Momentum) but MACD hist=-0.305 (bearish), and `swing_points` shows **`current_below_prior_swing_low: True`** (close 87.60 vs. prior swing low 89.31) — a confirmed bearish Location break, not a bullish setup. 1H: RSI14=29.32 (weak), no breakout (`current_above_prior_swing_high: False`, `current_below_prior_swing_low: False`, mid-range). No bullish 4H setup exists to trigger into — rejected, same disqualifying pattern as every prior AAVE Stage-2 evaluation this session.
+- **AVAX — rejected on items 3/7.** 4H (59 completed bars): last completed close $5.547 — below the live snapshot's $5.643. RSI14=43.44 (**below** the 45 Momentum threshold on a completed-bar basis, despite the live snapshot reading 45.4-47.4 — the forming candle inflated the live read again), MACD hist=-0.0061 (bearish), mid-range structure (no breakout either direction). 1H: RSI14=44.19 (still below 45), MACD hist≈+0.0007 (negligible/flat), also mid-range. No genuine 4H setup — rejected.
+- **ETH — rejected on item 7.** 4H (59 completed bars): last completed close $1433.89 — below the live snapshot's $1460.09. RSI14=50.87 (clears Momentum), MACD hist=+0.116 (narrow bullish), but `swing_points` shows **`current_below_prior_swing_low: True`** (close 1433.89 vs. prior swing low 1437.11) — a confirmed **bearish** 4H Location break. 1H: RSI14=48.5, MACD hist=+0.182 (bullish), and `current_above_prior_swing_high: True` (1461 vs. prior swing high 1455.3) — a genuine 1H breakout. **This is a bullish 1H trigger sitting on top of a bearish 4H structure, not a confirmed 4H setup with a confirming 1H trigger** — per item 7's own framing (the 4H chart establishes the setup, the 1H chart only times entry into an already-established setup), a 1H bounce cannot substitute for a 4H setup that is itself actively bearish. Rejected on item 7; the 1H breakout is logged for visibility but does not qualify as a trigger with no setup to trigger into.
+
+Calls used this cycle: 1 Stage A + 6 Stage B (3 pairs × 2 timeframes) = 7.
+
+**No order placed.** Consecutive no-trade crypto cycle count: 12 (this window).
+
+```json
+{
+  "cycle": "crypto_24_7_scan",
+  "timestamp_utc": "2026-12-11T11:37:20Z",
+  "timestamp_pacific": "2026-12-11T03:37:20-08:00",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success",
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 3,
+    "rejected_with_evidence": 3,
+    "not_evaluated": 0,
+    "tool_failures": 0,
+    "tvremix_calls_used_today": 12
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 7,
+  "data_source": "tradingview",
+  "tradingview_quota_status": "AVAILABLE"
+}
+```
