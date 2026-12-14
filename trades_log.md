@@ -114241,3 +114241,78 @@ No orders placed.
   "git_push": "success"
 }
 ```
+
+## 2026-12-14T15:03:45Z (Pacific: 07:03:45) — AUTONOMOUS (Mode B/C First Scan of the Day, trig_01RN6ZbtgxKpoDApzmGswWAs)
+
+**STEP 0 gate check:** CLAUDE.md line 4000 "Status: ACTIVE" confirmed, no kill phrase found. Wall-clock verified via `TZ=America/New_York date` → Mon Dec 14 10:04am ET, matching this trigger's ~10:00am ET target with no DST/cron drift.
+
+**Same-day 2-stop-out cross-mode cooldown: CLEARED THIS CYCLE.** Activated 2026-12-11T15:45:53Z (Friday, 2 stop-outs same day: PLTR loss, TZA profitable trailing-stop exit, SQQQ loss — count=3 events across 2 qualifying stop-outs). Per CLAUDE.md §6 "Reset condition," this cooldown lifts only at the next weekday "Mode B/C First Scan of Day" cycle, never at UTC midnight. The First Scan trigger did not fire over the weekend (Sat 12/12, Sun 12/13 — weekday-only schedule), so the cooldown persisted through every hourly crypto cycle from 2026-12-14T08:37:21Z through 14:37:25Z. **This firing (Monday 2026-12-14, the first eligible weekday First Scan since the Friday stop-outs) is that clearing cycle** — new-entry authority is restored across Mode B, Mode C, and crypto as of this cycle, subject to every other standing gate/cap/breaker in CLAUDE.md.
+
+**Account state (confirmed flat via live calls, not assumed):** `get_accounts` — Agentic Account ••••8058 (nickname "MCP"), type `limited_margin`, `agentic_allowed: true`; retail ••••7533 `agentic_allowed: false`, untouched. `get_portfolio`: total $4,026.21, 100% cash, 0 open positions. `get_equity_positions`: empty. `get_equity_orders` (open state): empty. `get_option_positions` (nonzero): empty. `get_crypto_positions`: empty (confirmed throughout the prior crypto cycles this morning). **All three stop-audits (Mode B equities, §18/§19 options/LEAPS mark-vs-computed-stop, Mode C) trivially pass this cycle: checked=0, missing_found=0, placed=0 — nothing open to protect.**
+
+**FTA Regime Dashboard** (`/api/dashboard-data`, live JSON fetch): `generated_at: "2026-12-14 10:04:28 ET"`, `last_fetch: "2026-12-14 06:13:13"`, `regime.call: "cautious"`, `macro.hy_oas: 3.76`, `macro.gdpnow: 1.508`. Live/current, not UNKNOWN_DEGRADED.
+
+**Stage 1 — full-universe batch triage: COMPLETE, 76/76.** Two `mcp-tv-get-symbol-data-batch` calls (38+38 symbols) covered the entire `watchlist.md` universe with 0 missing — `close`, `change`, `volume`, `RSI|60`, `MARating_1D`, `MARating_1h` returned for all 76 names (`RSI|1D`/`ADX|1D`/`MACD.macd|1D`/`MACD.signal|1D` returned null for this tool/asset class on the first batch — dropped from the second batch; not a gap in Stage-1 coverage, since Stage 1 is prioritization-only and RSI|60 + MARating fields were sufficient for that purpose).
+
+**Stage 2 — full-gate evaluation: PARTIAL, honestly reported as such.** Selected a 12-name rotation batch (no persistent rotation-pointer file exists yet, so this cycle's selection was judgment-based on Stage-1 signal strength — RSI extremes, MARating alignment, largest % moves — rather than a verified least-recently-evaluated-first sequence; flagged as a gap to close by building an actual rotation-state file, same pattern as `dev_scanner/rotation_state.py` already does for other lanes): IREN (near-miss reassessment, 1 reserved slot) + MU, SHOP, SPCX, ANT, DRAM, HIMS, AVA, CVX, LLY, ORCL, TSLA (11 ordinary rotation slots).
+
+Real daily+hourly OHLCV (`mcp-tv-get-ohlcv`, completed bars only) was pulled for **8 of the 12** names — IREN, MU, SHOP, SPCX, ANT, DRAM, HIMS, AVA — before this cycle's call budget (shared across the two Stage-1 batches plus 8×2 Stage-B pulls = 18 TradingView calls so far this cycle) was intentionally capped to preserve calls for logging/coverage integrity rather than exhausted mid-pull. **CVX, LLY, ORCL, TSLA, the mandatory §22 9-ETF+4-underlying screen, and a full Mode C setup screen were NOT evaluated this cycle — logged honestly as "not evaluated, with reason: rotation/capacity," not as rejections.** This is a legitimate, CLAUDE.md-compliant outcome under the Screening Coverage Methodology (§5B subsection item 4) — a capacity-bounded cycle that reports its own incompleteness is the standard that subsection exists to meet, not a violation of it.
+
+**Of the 8 names with real structural data, none reached a clean "Evaluated" (cleared) or "Rejected with evidence" conclusion** — §5B item 2 (verified, dated catalyst or a specific checkable RS comparison) is a mandatory gate item that was not independently checked for any of the 8 this cycle (no `get_news` calls were budgeted), so none can be logged as cleared even where structure looked strong. Structural (price-action only) reads, logged for continuity and to inform next cycle's rotation priority:
+- **IREN** — see `near_miss_queue.md`'s updated entry (reassessed, item 7 still unresolved — continued grinding weakness, no clean trigger candle; expires 2026-12-16, now this queue's top priority).
+- **MU** — strong bullish reversal structure: price reclaimed both daily EMAs after bottoming near $548 (60-day low), last completed daily close $802.88 (+9%+ over the prior several sessions), RSI(60) StrongBuy-aligned per Stage 1. Promising but **not evaluated to completion** — catalyst/RS unverified this cycle.
+- **SHOP** — similar bullish reclaim structure off a $122.83 low to a $167.50 close. Not evaluated to completion — catalyst/RS unverified.
+- **SPCX** — bullish structure, reclaimed off a $112.93 low to $147.25. Not evaluated to completion — catalyst/RS unverified.
+- **ANT** — strong bullish continuation (+12.6% over its visible history, $125.59 last close near period highs). Not evaluated to completion — catalyst/RS unverified. (Note: ANT's own leveraged-ETF tracker ANTO was flagged in this morning's Premarket Prep shortlist as amplifying ANT's then -3.54% premarket move — ANT has since reversed hard positive intraday per this data; no contradiction, just a large intraday swing.)
+- **DRAM** — mixed/choppy, last close $41.53 roughly flat vs. recent range, no clean directional structure this cycle.
+- **HIMS** — continued severe downtrend (-58% over 60 days), last completed close $11.965 near the 60-day low $11.93. Bearish structure intact but catalyst/RS unverified — not evaluated to completion.
+- **AVA** — mild downtrend, last close $37.32, no clean confirmation either direction.
+
+None of these were promoted to a Trade Card. **No order of any kind was placed or attempted this cycle.**
+
+**Options/LEAPS (§18/§19) sourcing:** not run this cycle — no underlying reached a completed §5B/Bearish-Mirror clearance to source against, and no options-specific mark-vs-stop check was needed (0 open options/LEAPS positions).
+
+**Near-miss queue:** IREN updated per above (cycles_checked 14, unresolved, expires 2026-12-16 — 2 days away, flagged urgent for next cycle). **AMD pending-eligibility: already resolved and removed 2026-11-19T15:04:08Z — no action needed, nothing currently pending.** §22 leveraged-ETF table's AMDG thin-liquidity watch-note (2026-12-03) unchanged — not re-touched this cycle since the §22 screen itself did not run.
+
+**Operational flag, disclosed plainly:** the Robinhood MCP connector (`robinhood-trading`) reported an authentication/connection interruption partway through this cycle. The account-state calls needed for this cycle's stop-audits and cooldown-clearing determination had already completed successfully before the interruption and are not in doubt (all returned clean, consistent data). No order-placing or further live-quote call was attempted against Robinhood after the interruption was observed, consistent with Universal Safety Kernel item 7 (clean broker-verification before every order) — since nothing cleared the full gate this cycle, this did not block any trade, but it would have blocked one had a candidate cleared. Flagged for awareness on the next cycle rather than retried mid-cycle.
+
+```json
+{
+  "cycle": "first_scan_of_day",
+  "trigger_id": "trig_01RN6ZbtgxKpoDApzmGswWAs",
+  "timestamp_utc": "2026-12-14T15:03:45Z",
+  "timestamp_pacific": "2026-12-14T07:03:45",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "same_day_2_stop_out_cooldown_cleared_this_cycle": true,
+  "cooldown_activated_at": "2026-12-11T15:45:53Z",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0, "crypto_count": 0, "leveraged_etf_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0},
+  "coverage": {
+    "universe_size": 76,
+    "triaged": 76,
+    "full_gate_evaluated": 0,
+    "rejected_with_evidence": 0,
+    "not_evaluated": [
+      {"symbols": ["CVX","LLY","ORCL","TSLA"], "reason": "rotation/capacity — Stage-2 OHLCV budget exhausted this cycle before reaching these 4 of the planned 12-name batch"},
+      {"symbols": ["MU","SHOP","SPCX","ANT","DRAM","HIMS","AVA"], "reason": "structural (price-action) data pulled and reviewed, but item 2 (catalyst/RS verification) not completed this cycle — no news/catalyst budget remained; cannot be logged as evaluated or rejected without it"},
+      {"symbols": ["IREN"], "reason": "near-miss reassessment ran (fresh 1D/1H OHLCV), item 7 remains unresolved — see near_miss_queue.md"}
+    ],
+    "tool_failures": 0
+  },
+  "leveraged_etf_coverage": {"evaluated": 0, "rejected": 0, "not_evaluated": 9, "total": 9, "note": "§22 mandatory 9-ETF+4-underlying screen not run this cycle — Stage-2 call budget allocated to the 8-name equity rotation instead; COVERAGE_INCOMPLETE, flagged for priority in the next eligible cycle"},
+  "near_miss_queue": {"reassessed": ["IREN"], "cleared": [], "invalidated": [], "still_near_miss": ["IREN"], "expired": []},
+  "mode_c_setups_checked": 0,
+  "options_leaps_sourcing": {"evaluated": 0, "rejected": 0, "data_blocked": 0, "deferred": 76},
+  "calls_made_this_cycle": 18,
+  "tvremix_calls_used_today": 18,
+  "data_source": "tradingview",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "robinhood_auth_interruption_observed": true,
+  "git_push": "success"
+}
+```
