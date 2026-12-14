@@ -114449,3 +114449,105 @@ None of these were promoted to a Trade Card. **No order of any kind was placed o
   "git_push": "success"
 }
 ```
+
+---
+
+### 2026-12-14T16:37:34Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STATUS: ACTIVE.** Verified §14 Status = ACTIVE (CLAUDE.md line ~4000) and no kill phrase
+(`PAUSE AUTONOMOUS TRADING`/`STOP AUTONOMOUS EXECUTION`) in recent log history. Execution-origin
+validation (Universal Safety Kernel item 12): this is a genuine scheduled-trigger firing
+(trig_01UUXAtYHjn7nBgzkdvZU4Rv), not a chat-requested turn.
+
+**Account check.** `get_accounts`/`get_portfolio`/`get_crypto_positions`: Agentic Account
+(••••8058) fully flat — $4,026.21 total value, 100% cash, 0 crypto positions, 0 Mode B/C
+positions. No circuit breaker active; no reconciliation pending. Stop-audit (crypto):
+trivially passes, 0 positions to audit.
+
+**TradingView budget check.** `should_attempt_tradingview()` against the shared
+`dev_scanner/state/data_budget_state.json` returned `False` — state correctly shows `2026-12-14`
+as `EXHAUSTED` (recorded by the 16:03:20Z Fresh Candle cycle after a real `TOOL_QUOTA_EXCEEDED`).
+Per the trigger's own instructions, skipped TradingView entirely this cycle — no call spent
+re-discovering a known exhaustion — and went straight to the Kraken public-OHLC fallback for the
+full §21 allowlist.
+
+**Full allowlist screen — Kraken fallback, all 8 pairs × both timeframes.** Candle cache checked
+first (`is_cache_fresh_enough` returned `False` for all 16 pair/interval combinations — a newer
+completed bar should exist beyond what was cached); fetched fresh via `fetch_kraken_ohlc()` for
+BTC, ETH, SOL, XRP, LINK, AAVE, HBAR, AVAX × {1h, 4h} — 16 calls, all `status: "OK"`, 720 bars
+each. Cache updated (`merge_bars`/`save_cached_bars`, via a `bar_to_dict()` conversion since
+Kraken's `bars` are `Bar` namedtuples, not dicts). Full structure computed via `tv_structure.py`
+(`ema`, `rsi14`, `macd`, `atr14`, `volume_baseline_13h`, `swing_points`, `pullback_depth`) on the
+raw completed Kraken bars directly (not re-passed through `completed_bars()`, since Kraken's
+`bars` are already completed-only).
+
+**Per-pair results (item 7 — 4H setup + 1H execution trigger — checked first for all 8):**
+- **BTC, ETH, SOL, XRP, LINK, AVAX — REJECTED, item 7 fails.** None showed
+  `current_above_prior_swing_high` or `current_below_prior_swing_low` as True on either the 4h or
+  1h chart — continued choppy, range-bound action, no breakout/breakdown trigger to evaluate
+  further.
+- **HBAR — REJECTED, two independent failures.** 1h shows `current_below_prior_swing_low: True`
+  (close 0.04717 vs. prior_swing_low 0.0473) but **4h shows False** — item 7 requires both the
+  daily-equivalent (4H) setup and the hourly trigger; the 4H leg never confirmed. Separately, a
+  24h RS check vs. BTC (HBAR -0.569% vs. BTC -1.793%) shows HBAR actually **outperforming** BTC by
+  +1.22pp — relative *strength*, the opposite of what a bearish thesis needs. Two independent
+  failures (item 7's 4H leg, and item 2 pointing the wrong direction) — not a single-item
+  near-miss.
+- **AAVE — genuine item-7 clear on both timeframes; fails item 2 only (near-miss, queued).**
+  `current_below_prior_swing_low: True` on **both** 4h (close 88.3 vs. prior_swing_low 88.97) and
+  1h (close 88.3 vs. prior_swing_low 89.04) — a real, dual-timeframe confirmed breakdown, not a
+  1H-only read. Role-group confirmations: Trend/State bearish on 1h (EMA9 89.559 < EMA20 89.893);
+  Momentum bearish on 1h (MACD histogram -0.214, RSI14 42.88 and falling); Volume confirmed on 4h
+  (last completed bar at 2.82x the §13.H 3-bar baseline). **Item 2 fails**: 24h RS vs. BTC
+  computed as AAVE -1.976% vs. BTC -1.793% = **-0.18pp**, well under this file's standing
+  ~4-5pp bar for a genuine specific driver — and no catalyst check was possible this cycle
+  (TradingView/`get_news` also exhausted; Kraken has no news capability). Pulled a fresh live
+  quote (`get_crypto_quotes`): mark $87.627638385 (bid $86.77/ask $88.48 — a wide ~2% spread,
+  flagged as a liquidity consideration). Computed item 4 as if item 2 had cleared, to fully
+  characterize the near-miss: `validate_stop_distance(87.63, 88.97, atr=1.9829, ceiling_multiple=2.5)`
+  → distance $1.34 (1.529% of entry), ceiling $4.957, **clears comfortably**, no tight-stop flag.
+  `atr_target(87.63, 1.9829, 'short', 1.5)` → target $84.65565.
+  `risk_reward(87.63, 88.97, 84.65565, 'short')` → **R:R ≈ 2.2197:1**, clears the 1.5:1 floor with
+  real room to spare. This is a clean, isolated single-item gap — queued to `near_miss_queue.md`
+  for reassessment next eligible cycle.
+
+**No trade this cycle.** Portfolio heat cap not engaged — no candidate reached sizing without
+item 2. No position opened, no stop placed, nothing to audit.
+
+```json
+{
+  "cycle": "crypto_24_7_scan",
+  "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv",
+  "timestamp_utc": "2026-12-14T16:37:34Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": {"tradingview": 0, "kraken": 16, "robinhood_crypto_quotes": 1},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 7,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {
+    "reassessed": [],
+    "cleared": [],
+    "still_near_miss": [],
+    "invalidated": [],
+    "ineligible": [],
+    "expired": [],
+    "added": ["AAVE"]
+  },
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
