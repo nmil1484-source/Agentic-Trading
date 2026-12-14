@@ -218,6 +218,27 @@ the §22 15%-of-equity per-position cap, not the 1% risk budget). Protective GTC
 and confirmed resting at $46.70. See trades_log.md's 2026-12-03T17:03:20Z entry for the full Trade
 Card.
 
+**TZA/IWM — carried forward 2026-12-14T17:03:20Z (Fresh Candle), genuine single-item near-miss on
+the Bearish Mirror Gate's item 2, not advanced.** This cycle's fresh Robinhood-native recompute
+(TradingView still EXHAUSTED) shows IWM has confirmed a real daily+hourly breakdown
+(`current_below_prior_swing_low: True` on both timeframes, close $262.68→$262.44 live vs. the
+broken 4h/1h swing low ~$263.13; daily Trend/State also bearish, EMA9 $269.45<EMA20 $271.35) and
+TZA has independently confirmed a bullish daily+hourly breakout on its own chart
+(`current_above_prior_swing_high: True` on both, close $54.50→live ask $54.66 vs. the broken
+level $54.18) — the correctly-signed dual-leg structure §22 item 2 requires for an inverse-ETF
+entry, and a genuine change from last cycle's (16:03:20Z) rejection, which found both legs still
+chopping/pulling back. **The one unresolved item is item 2's catalyst/RS driver**: a quick
+3-session peak-to-current RS check (IWM -3.37% vs. SPY -2.69% over the same window, a modest
+-0.69pp gap) falls well under this file's own standing ~4-5pp bar for a genuine specific driver,
+and no catalyst check was possible this cycle (TradingView/`get_news` also exhausted). Computed
+the full hypothetical sizing to characterize this near-miss properly: entry (live ask) $54.66,
+stop $54.18 (the broken level TZA needs to hold above), 1.5×ATR(1h)=$1.255 target → $55.915,
+**R:R ≈2.615:1** — clears the §22 1.3:1 floor with real room; stop-distance $0.48 (0.88% of
+entry) is comfortably under the 8% ceiling. Not promoted to a Trade Card this cycle — item 2 is a
+real, unmet gate requirement, not a formality. Flagged as the top-priority §22 candidate for the
+next eligible cycle, specifically to re-run the RS/catalyst check once a data source becomes
+available again.
+
 **AMDG — carried forward 2026-12-03T17:03:20Z (Fresh Candle), still a watch item, not advanced.**
 Continuation holds (live $68.65-68.80, +14%+), but AMDG trades only ~2,000-5,000 shares/hour —
 real liquidity risk at any meaningful size, and the §22 15%-of-equity cap would still require a

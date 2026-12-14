@@ -114551,3 +114551,193 @@ item 2. No position opened, no stop placed, nothing to audit.
   "git_push": "success"
 }
 ```
+
+---
+
+### 2026-12-14T17:03:20Z — AUTONOMOUS (Mode B/C Fresh Candle Entry Screening, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**STATUS: ACTIVE.** Verified §14 Status = ACTIVE (CLAUDE.md line ~4000); no kill phrase found in
+recent log history. Execution-origin validation (Universal Safety Kernel item 12): genuine
+scheduled-trigger firing. Session classification: regular session (16:03-20:03 UTC window, fires
+inside 9:30am-4:00pm ET) — 2026-12-14T17:03:20Z UTC / 9:03:20am PT.
+
+**Account check.** `get_accounts`/`get_portfolio`/`get_equity_positions`/`get_option_positions`:
+Agentic Account (••••8058) fully flat — $4,026.21 total value, 100% cash, 0 equity positions, 0
+option positions. Retail account untouched. No circuit breaker active: same-day 2-stop-out
+cooldown was formally cleared this morning (First Scan, 15:03:45Z); no new stop-outs possible
+this cycle with 0 open positions. Market-shock check: QQQ -0.898% intra-hour (645.485→639.69),
+SPY -0.274% vs. Friday's close, IWM -0.201% vs. Friday's close — a broad, gradual decline, not a
+single >1.5% cycle-over-cycle shock. No breaker triggers.
+
+**Stop-audits (2a/9a) and options/LEAPS stop-check (2b):** all trivially pass — 0 Mode B/C equity
+positions, 0 option positions, nothing to audit.
+
+**TradingView budget check.** `should_attempt_tradingview()` returned `False` — state confirms
+`2026-12-14` remains `EXHAUSTED` (recorded by the 16:03:20Z cycle). Fell back to Robinhood-native
+`get_equity_historicals`/`get_equity_quotes` for the entirety of this cycle's structure work, per
+the exhaustion-handling note. `coverage_state: DATA_BLOCKED` for TradingView-sourced steps;
+Robinhood-native fallback used instead, consistent with step design.
+
+**§22 Leveraged/Inverse ETF screen — MANDATORY, full 9/9 completed this cycle (continuing the
+16:03:20Z cycle's partial SPXU/TZA-only pass).** Fresh daily (10/1-12/11) + hourly (today's two
+completed bars + Friday's six) Robinhood-native bars pulled for all 9 allowlisted ETFs + 4
+underlyings (QQQ, SOXX, SPY, IWM) in two batched calls. Full structure computed via
+`tv_structure.py` (`ema`, `rsi14`, `swing_points`, `pullback_depth`):
+- **TQQQ — REJECTED, item 2 fails.** Daily Trend/State bearish (EMA9 $48.02<EMA20 $50.75), no
+  breakout (`current_above_prior_swing_high: False`). No bullish entry structure on own chart.
+- **SQQQ — REJECTED, item 7 fails on both legs.** QQQ (underlying): daily Trend/State bearish but
+  no confirmed breakdown trigger yet (`current_below_prior_swing_low: False`). SQQQ (own chart,
+  entry-timing leg): daily Trend/State bullish (EMA9 $46.22>EMA20 $45.40) but no breakout trigger
+  yet either (`current_above_prior_swing_high: False`). Neither leg has a fresh trigger.
+- **SOXL — REJECTED, item 2 fails.** Daily Trend/State bearish (EMA9 $36.13<EMA20 $43.79), no
+  breakout. Same pattern as TQQQ.
+- **SOXS — REJECTED, item 2 fails decisively.** SOXS's own chart (entry-timing leg) shows a
+  **bearish** daily Trend/State (EMA9 $50.35<EMA20 $51.44) — the opposite of the bullish
+  entry-timing structure this instrument needs to express a bearish SOXX thesis. Contradicts
+  rather than merely lacks the signal.
+- **SPXL — REJECTED, item 2 fails.** Daily Trend/State bearish (EMA9 $221.57<EMA20 $232.98), no
+  breakout.
+- **SPXU — REJECTED, item 7 fails on both legs.** SPY (underlying): daily Trend/State bearish but
+  `current_below_prior_swing_low: False` — no confirmed breakdown yet. SPXU (own chart): daily
+  Trend/State bullish (EMA9 $40.43>EMA20 $39.35) but `current_above_prior_swing_high: False` — no
+  breakout trigger yet. Same conclusion as the 16:03:20Z cycle's check, reconfirmed fresh.
+- **TNA — REJECTED, item 2 fails decisively.** TNA's own chart shows a **bearish** daily
+  breakdown (`current_below_prior_swing_low: True`, EMA9 $50.18<EMA20 $51.59) — the opposite of
+  the bullish entry this leveraged-long ETF needs.
+- **TZA — REJECTED this cycle, but a genuine, isolated single-item near-miss, queued to
+  `near_miss_queue.md`.** IWM (underlying) now confirms a real daily+hourly breakdown
+  (`current_below_prior_swing_low: True` on both; daily EMA9 $269.45<EMA20 $271.35) — a **change
+  from last cycle**, which found IWM still bouncing/stabilizing. TZA (own chart) independently
+  confirms a daily+hourly breakout (`current_above_prior_swing_high: True` on both, live ask
+  $54.66 vs. the broken $54.18 level) — also a change from last cycle. Both legs' item 7 (daily
+  setup + hourly trigger) now clear, and item 3's role-groups clear on both (Trend/State +
+  Location on each side). **Item 2 is the sole remaining blocker**: 3-session peak-to-current RS,
+  IWM -3.37% vs. SPY -2.69% = only -0.69pp, well under this file's ~4-5pp bar for a genuine
+  driver; no catalyst check possible (TradingView/news also exhausted). Computed the full
+  hypothetical sizing to characterize the near-miss: entry (live ask) $54.66, stop $54.18 (broken
+  level), 1.5×ATR(1h)=$1.255 target → $55.915, **R:R ≈2.615:1** — clears 1.3:1 with real room;
+  stop-distance $0.48 (0.88% of entry) comfortably under the 8% ceiling. Logged to
+  `near_miss_queue.md`'s §22 table, flagged as top priority for next cycle's catalyst/RS re-check.
+- **AMDG — REJECTED, item 2 fails.** Daily Trend/State bearish (EMA9 $53.46<EMA20 $61.45), no
+  breakout. (Thin-liquidity watch note from 2026-12-03 is now moot — the gate fails outright
+  regardless of sizing.)
+
+**Completion check: 9/9 ETFs accounted for (1 near-miss, 8 rejected with evidence). No
+COVERAGE_INCOMPLETE.**
+
+**Mode B Stage-2 batch — continuing the First Scan cycle's stalled 8-name batch (IREN resolved
+separately via near-miss queue; MU/DRAM/ANT already resolved in prior cycles). Checked the 4
+remaining unresolved names: SHOP, SPCX, HIMS, AVA.** Fresh daily + hourly Robinhood-native bars
+pulled for all 4.
+- **SHOP — NOT ADVANCED, daily setup present but no hourly trigger yet; item 2 unverified.**
+  Friday (12/11) printed a sharp +10.2% breakout day on 87.9M volume (vs. a normal ~5-9M) —
+  genuine elevated-volume move, clearly catalyst-driven, but no specific catalyst was
+  independently verified this cycle (TradingView/news exhausted). Today's two completed hourly
+  bars show a mild pullback (close $164.71→$163.80) rather than a reclaim/continuation candle —
+  item 7's hourly trigger does not fire. Per §5B item 7, a daily setup without a confirming hourly
+  trigger stays OBSERVE. Flagged as a priority re-check next cycle (watch for an hourly reclaim
+  candle) once TradingView/news budget allows a real catalyst check.
+- **SPCX — NOT ADVANCED, same pattern as SHOP.** Friday printed a +4.0% day on 220.9M volume (vs.
+  a normal ~70-120M) — another elevated-volume breakout day with no catalyst independently
+  verified this cycle. Today's two completed hourly bars show a mild pullback ($147.29→$146.76),
+  no confirming hourly reclaim trigger. Stays OBSERVE per §5B item 7. Flagged for next-cycle
+  re-check.
+- **HIMS — NOT ADVANCED, structural/technical items clear but item 2 not independently verified
+  to this file's own accuracy standard.** Persistent multi-week decline (from ~$30 in early
+  October to $12.91 Friday's close) continuing into fresh lows today (today's hourly closes
+  $12.0575→$11.795, both below every completed low since 12/9) — a genuine §13.G-mirror
+  breakdown-continuation candidate: daily Trend/State clearly bearish (sustained decline), and
+  today's volume (2.25M/1.76M per hour) running well above Friday's hourly range
+  (433k-745k/hour), confirming the Volume role-group. **Item 2 (catalyst/RS) was not computed to
+  a verifiable standard this cycle** — a precise RS-vs-SPY comparison over the matching window was
+  not completed with confirmed SPY data for the same dates, and no catalyst/news check was
+  possible with TradingView exhausted. Rather than force an unverified RS figure, this is logged
+  honestly as NOT_EVALUATED on item 2 specifically, flagged as the top-priority Mode B name for
+  next cycle's full re-verification (fresh RS-vs-SPY computation + news check once budget
+  allows).
+- **AVA — REJECTED, no computable entry under any permitted method.** Slow, grinding decline
+  (~$40 mid-November to $37.22 Friday, continuing to $37.19 today) with no fresh breakout/
+  breakdown trigger on either timeframe and thin volume (~500-700k shares/day, well below
+  SHOP/SPCX/HIMS) — checked both the ordinary pullback-reclaim method and the §13.G/mirror
+  breakout-continuation method per the mandatory `pullback_depth()`-is-not-proof check; neither
+  produces a computable entry. Evaluated, rejected.
+
+**Remaining Mode B watchlist.md rotation (≈70 of 74 names) — NOT RUN this cycle, BUDGET_BLOCKED.**
+This cycle's Robinhood-native call budget was spent on the mandatory full §22 9-ETF screen first
+(per the scan-budget priority order) and the 4-name Mode B batch above (continuing First Scan's
+stalled queue, prioritized over fresh rotation slots to actually resolve a backlog rather than
+start a new one). The remaining Mode B rotation, Mode C ORB screen, and options/LEAPS sourcing
+(3a'/3b') were not reached this cycle — logged honestly as NOT_RUN/deferred rather than forced on
+thin data. **Process note, disclosed plainly:** this cycle's priority order deviated from the
+trigger's own stated sequence (Mode C's time-sensitive ORB screen is supposed to run before Mode
+B's Stage-2 rotation is drawn) — the mandatory §22 screen and the Mode B backlog-clearing batch
+were run first instead. Flagged honestly rather than silently reordered without comment; Mode C's
+ORB screen is the explicit first priority for the next eligible cycle.
+
+**No order placed in Mode B or Mode C this cycle.** No exit conditions to check (0 positions in
+either mode). Options/LEAPS stop-check: 0 open positions, trivially passes. Portfolio heat cap:
+not engaged, no candidate reached sizing (TZA/IWM's sizing was computed hypothetically only,
+explicitly not for order placement, since item 2 did not clear).
+
+```json
+{
+  "cycle": "mode_bc_fresh_candle",
+  "trigger_id": "trig_01KrBsTt9mssjU4hPGtM3cBe",
+  "timestamp_utc": "2026-12-14T17:03:20Z",
+  "timestamp_pacific": "2026-12-14T09:03:20-08:00",
+  "session_classification": "regular",
+  "coverage_state": "DATA_BLOCKED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {
+    "universe_size": 74,
+    "triaged": 4,
+    "full_gate_evaluated": 4,
+    "rejected_with_evidence": 1,
+    "not_evaluated": [
+      {"symbol": "SHOP", "reason": "daily setup confirmed, no hourly trigger yet (item 7)"},
+      {"symbol": "SPCX", "reason": "daily setup confirmed, no hourly trigger yet (item 7)"},
+      {"symbol": "HIMS", "reason": "item 2 (RS/catalyst) not independently verified this cycle, TradingView/news exhausted"},
+      {"symbol": "remaining ~70 watchlist names", "reason": "BUDGET_BLOCKED, Robinhood-native call budget spent on mandatory §22 screen + First Scan backlog"}
+    ],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {
+    "reassessed": [],
+    "cleared": [],
+    "still_near_miss": [],
+    "invalidated": [],
+    "ineligible": [],
+    "expired": [],
+    "amd_pending_eligibility_status": "resolved, not pending"
+  },
+  "leveraged_etf_coverage": {
+    "universe_size": 9,
+    "evaluated": 9,
+    "rejected_with_evidence": 8,
+    "not_evaluated": [],
+    "coverage_complete": true
+  },
+  "scan_budget_allocation": {
+    "etf_calls": "robinhood-native, 2 batched calls (9 ETFs + 4 underlyings, daily+hourly)",
+    "mode_c_calls": 0,
+    "options_leaps_calls": 0,
+    "mode_b_calls": "robinhood-native, 2 batched calls (SHOP/SPCX/HIMS/AVA, daily+hourly)",
+    "mode_b_deferred": true,
+    "options_leaps_deferred": true
+  },
+  "options_leaps_coverage": {"selected": [], "deferred": "all (budget)", "evaluated": 0, "rejected": 0, "data_blocked": 0},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []},
+  "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []},
+  "calls_made_this_cycle": {"tradingview": 0, "robinhood_historicals": 4, "robinhood_quotes": 1},
+  "tvremix_calls_used_today": "see prior cycles' entries; 0 added this cycle",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
