@@ -114379,3 +114379,73 @@ None of these were promoted to a Trade Card. **No order of any kind was placed o
   "git_push": "success"
 }
 ```
+
+## 2026-12-14T16:03:20Z (Pacific: 08:03:20) — AUTONOMOUS (Mode B/C Fresh Candle Entry Screening, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**STEP 0 gate check:** CLAUDE.md §14 "Status: ACTIVE" (line 4000) confirmed. No kill phrase found. Session: regular (16:03-20:03 UTC weekday window).
+
+**Account (fresh):** Agentic ••••8058, $4,026.21, 100% cash, 0 equity/option/crypto positions. Same-day 2-stop-out cooldown already cleared (this morning's First Scan). SPY +0.56%/QQQ +0.96% vs. Friday — no >1.5% shock. **Stop-audits (Mode B equities, §18/§19 options/LEAPS, Mode C): all trivially checked=0/missing_found=0/placed=0 — zero open positions in any lane.** FTA Regime Dashboard: live, `regime.call: "cautious"`, `hy_oas: 3.80` — not degraded.
+
+**TradingView (TRADING_VIEW_2) hit TOOL_QUOTA_EXCEEDED mid-cycle (10-minute cooldown), after 1 successful Stage-A batch call for the §22 universe.** Recorded in the shared `dev_scanner/data_budget.py` state — `tradingview_quota_status` now **EXHAUSTED** for the remainder of 2026-12-14 (shared across all three triggers). Per the exhaustion-handling note, switched to the Robinhood-native `get_equity_historicals`/`get_equity_quotes`/option-chain tools for the rest of this cycle. **Given this trigger's full scope (74-name Mode B Stage-1 triage, up to 12-name Stage-2 rotation, Mode C ORB screen, options/LEAPS sourcing, §24 paper screening) cannot reasonably be covered one-symbol-at-a-time via the Robinhood fallback within a single cycle, this cycle's remaining Robinhood-fallback budget was spent on the two highest-priority, already-identified items (the IREN near-miss reassessment, and the two §22 candidates Stage A flagged as notable before the quota hit) rather than attempting a token, incomplete pass across the full universe. The Mode B broad rotation, Mode C ORB screen, and options/LEAPS/§24 sourcing are honestly logged as NOT RUN this cycle (`coverage_state: "BUDGET_BLOCKED"`), not silently skipped or force-completed on thin data.**
+
+**Near-miss queue — IREN: RESOLVED to NO_TRADE this cycle (see `near_miss_queue.md` for the full writeup).** First time every §5B Bearish Mirror Gate item has cleared together: a real, confirmed breakdown below the prior swing low ($12.03) on 1.81x baseline volume, bearish Trend/State intact, a real relative-weakness RS driver (IREN −2.33% vs. QQQ +0.96% same session, −3.29pp), and equity-thesis R:R ≈3.97:1 (fresh entry $11.78, stop $12.27, ATR-target $9.83). **Instrument-fit decisively fails**: real live IREN put quotes at the 2027-01-15 (32 DTE) expiration — $10p (delta −0.265, ask $0.90), $11p (delta −0.353, ask $1.30), $12p (delta −0.535, ask $2.45) — against extreme IV (120–171%) give realistic-exit R:R of only ~0.57:1/0.53:1/0.43:1, all far under §18's 1.5:1 floor; richer strikes make it worse, confirming an economics problem, not a strike-selection one. No §22 inverse-ETF path exists for IREN. Not re-queued — this closes the single blocker this entry tracked across 14 cycles/10 days. Pending-eligibility (AMD): already resolved 2026-11-19, nothing outstanding.
+
+**§22 Leveraged/Inverse ETF screen — PARTIAL, 2 of 9 evaluated via Robinhood fallback, 7 not evaluated (budget).** Stage A (the one TradingView call that succeeded) flagged SPXU and TZA as the two names with a clean StrongBuy/StrongBuy MARating on their own chart while their underlyings (SPY/IWM) showed a bearish-leaning read — the two most promising §22 candidates this cycle, checked first with the remaining fallback budget:
+- **SPXU (vs. SPY): REJECTED — item 7 fails on both legs.** SPY fell hard mid-week (Dec 9→10, −3%) but has been *bouncing/stabilizing* since (703.43 Dec10 low → 705.37 Dec11 close → 708.27 today, +0.56% today) — not a fresh breakdown, the opposite of what the bearish underlying leg needs. SPXU's own chart is pulling back today (42.73 Friday close → 42.215), not breaking out. Stage 1's StrongBuy read was a lagging echo of last week's move, not today's actual action.
+- **TZA (vs. IWM): REJECTED — same pattern.** IWM also sold off hard midweek then stabilized (264.19 Dec10 low → 263.21 Dec11 close → 264.29 today, +0.41%) — no fresh breakdown. TZA itself pulled back today (54.119 Friday close → 53.53, ≈−1.1%) — no fresh breakout.
+- **TQQQ, SQQQ, SOXL, SOXS, SPXL, TNA, AMDG: NOT EVALUATED this cycle** — rotation/capacity, TradingView exhausted before Stage B could run on these, and the remaining Robinhood-fallback budget was allocated to IREN + the two highest-signal §22 names above rather than a thin pass across all seven. **COVERAGE_INCOMPLETE for §22 this cycle** (2 evaluated + 0 rejected-with-evidence-beyond-the-2-above + 7 not_evaluated = 9, accounted for, but not fully screened) — flagged as this cycle's top priority for the next Fresh Candle firing once TradingView's cooldown lifts.
+
+**Mode B Stage-2 rotation, Mode C ORB screen, options/LEAPS sourcing (§18 item 12/§19 item 8), §24 vertical-spread paper screening: NOT RUN this cycle** — `coverage_state: "BUDGET_BLOCKED"` for these specific steps, per the reasoning above. No candidate from these steps was evaluated, rejected, or advanced; none should be read as having failed any gate — they simply were not reached.
+
+**No order of any kind was placed, modified, or cancelled this cycle, in either mode.**
+
+```json
+{
+  "cycle": "fresh_candle_entry_screening",
+  "trigger_id": "trig_01KrBsTt9mssjU4hPGtM3cBe",
+  "timestamp_utc": "2026-12-14T16:03:20Z",
+  "timestamp_pacific": "2026-12-14T08:03:20",
+  "coverage_state": "BUDGET_BLOCKED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {
+    "universe_size": 74,
+    "triaged": 0,
+    "full_gate_evaluated": 0,
+    "rejected_with_evidence": 0,
+    "not_evaluated": [{"symbols": "all 74 watchlist.md names", "reason": "BUDGET_BLOCKED — TradingView TOOL_QUOTA_EXCEEDED mid-cycle after 1 Stage-A call; remaining Robinhood-fallback budget allocated to the IREN near-miss reassessment and 2 priority §22 candidates instead of a thin, incomplete Mode B rotation pass"}],
+    "tool_failures": 1
+  },
+  "near_miss_queue": {"reassessed": ["IREN"], "cleared": [], "still_near_miss": [], "invalidated": [], "ineligible": [], "expired": [], "resolved_no_trade": ["IREN"], "amd_pending_eligibility_status": "already resolved 2026-11-19, nothing outstanding"},
+  "leveraged_etf_coverage": {
+    "universe_size": 9,
+    "evaluated": 2,
+    "rejected_with_evidence": 2,
+    "not_evaluated": [
+      {"symbol": "TQQQ", "reason": "budget — TradingView exhausted before Stage B"},
+      {"symbol": "SQQQ", "reason": "budget — TradingView exhausted before Stage B"},
+      {"symbol": "SOXL", "reason": "budget — TradingView exhausted before Stage B"},
+      {"symbol": "SOXS", "reason": "budget — TradingView exhausted before Stage B"},
+      {"symbol": "SPXL", "reason": "budget — TradingView exhausted before Stage B"},
+      {"symbol": "TNA", "reason": "budget — TradingView exhausted before Stage B"},
+      {"symbol": "AMDG", "reason": "budget — TradingView exhausted before Stage B"}
+    ],
+    "coverage_complete": false
+  },
+  "scan_budget_allocation": {"etf_calls": 2, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": true},
+  "options_leaps_coverage": {"selected": [], "deferred": "all", "evaluated": 0, "rejected": 0, "data_blocked": 0},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []},
+  "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []},
+  "calls_made_this_cycle": 4,
+  "tvremix_calls_used_today": 39,
+  "robinhood_fallback_used": true,
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
