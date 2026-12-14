@@ -114962,3 +114962,79 @@ budget.
   "git_push": "success"
 }
 ```
+
+## 2026-12-14T18:37:32Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Execution-origin validation**: genuine scheduled-trigger firing (trig_01UUXAtYHjn7nBgzkdvZU4Rv),
+confirmed via the trigger's own notification body. §14 Status confirmed ACTIVE (CLAUDE.md grep).
+No kill phrase in recent log history. Session clock: 18:37:32Z = 10:37:32am PT — regular US
+equity hours (irrelevant to crypto, which trades 24/7 per §4 scope).
+
+**Account check**: `get_accounts`/`get_portfolio`/`get_crypto_positions` (account_number
+748688058) — Agentic Account fully flat, $4,026.21 total value, 100% cash, 0 crypto positions, 0
+Mode B/C positions. Retail account (657237533) not touched.
+
+**Circuit breakers**: same-day 2-stop-out cooldown — not active (0 stop-outs today, flat all
+day). Market-shock check (SPY/QQQ vs. prior reading): SPY $703.21 (-0.29% vs. Friday's close
+$705.29), QQQ $638.91 (-0.26% vs. Friday's close $640.57) — no >1.5% single-cycle move, breaker
+not triggered. Portfolio heat cap: trivially 0% (no open positions anywhere).
+
+**Data sourcing**: `should_attempt_tradingview()` returned `False` — state still `EXHAUSTED` for
+2026-12-14 (unchanged all day: 3 attempts, last success at an earlier cycle). Went straight to
+Kraken public-OHLC fallback for all 8 allowlisted pairs × both timeframes (16 fresh pulls, 720
+bars each, `status: OK` throughout).
+
+**Process correction (see `near_miss_queue.md` for full detail)**: discovered while reassessing
+the queued AAVE entry that it had been computed entirely on a **short/bearish** thesis
+(`atr_target(..., 'short', ...)`) — but §21 permits spot buy-to-open longs only, with no
+shorting and no bearish-mirror instrument path for crypto (unlike §18/§19 puts or §22 inverse
+ETFs for other asset classes). The AAVE entry was never a legitimate near-miss; it was
+ineligible on instrument grounds regardless of what item 2 showed on any prior cycle. Removed
+from the queue as INELIGIBLE, not reassessed again. This cycle's screen was run correctly,
+long-setups-only, from scratch.
+
+**Full 8-pair screen (long-only), all via real `dev_scanner/tv_structure.py` functions on Kraken
+bars**: BTC, ETH, SOL, XRP, LINK, AAVE, HBAR, AVAX all bearish on 1h (EMA9<EMA20 for every pair;
+RSI14(1h) depressed/falling across the board — XRP 11.22, AAVE 20.82, HBAR 22.15, SOL 28.21, ETH
+28.38, BTC 30.33, LINK 30.63, AVAX 39.35; MACD histogram negative on 1h for all 8).
+`current_above_prior_swing_high` is `False` on both 1h and 4h for every pair — no bullish
+Location/breakout confirmation anywhere, so no pair reaches item 4 (stop/R:R) as a long
+candidate. HBAR confirms a 1h breakdown (`current_below_prior_swing_low: True`) — wrong direction
+for the only instrument path this policy allows; rejected, not queued. This reads as the same
+broad, beta-driven market-wide risk-off move already identified this same hour on the equity side
+(QQQ/SPY/IWM/SOXX all breaking down per the 18:03:30Z Fresh Candle entry) — not an idiosyncratic
+single-name setup anywhere, equities or crypto. No near-miss queued; queue is now empty for
+crypto. No trade.
+
+**Stop-audit**: trivially passes — 0 open crypto positions, nothing to audit.
+
+No order placed. No positions to manage. Routine quiet cycle, full-universe coverage achieved
+(8/8 pairs triaged and full-gate evaluated, both timeframes).
+
+```json
+{
+  "cycle": "crypto_24_7_scan",
+  "timestamp_utc": "2026-12-14T18:37:32Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 8,
+    "not_evaluated": [],
+    "tool_failures": 0,
+    "tvremix_calls_used_today": 0,
+    "data_source": "kraken_fallback",
+    "tradingview_quota_status": "EXHAUSTED"
+  },
+  "process_note": "AAVE near-miss entry removed as INELIGIBLE (no short/bearish instrument path exists for crypto under §21) rather than reassessed",
+  "git_push": "success"
+}
+```
