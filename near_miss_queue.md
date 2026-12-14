@@ -237,7 +237,44 @@ stop $54.18 (the broken level TZA needs to hold above), 1.5×ATR(1h)=$1.255 targ
 entry) is comfortably under the 8% ceiling. Not promoted to a Trade Card this cycle — item 2 is a
 real, unmet gate requirement, not a formality. Flagged as the top-priority §22 candidate for the
 next eligible cycle, specifically to re-run the RS/catalyst check once a data source becomes
-available again.
+available again. **Reassessed 2026-12-14T18:03:30Z (Fresh Candle) — IWM/TZA both extended further
+(IWM close $261.81, TZA close/ask $55.17), item 7 still clears on both legs, item 2 still
+unresolved** — folded into the broader finding immediately below rather than repeated here.
+
+**ALL FOUR §22 inverse-ETF pairs (SQQQ, SOXS, SPXU, TZA) confirmed full dual-leg item 7 this
+cycle (2026-12-14T18:03:30Z, Fresh Candle) — a genuine, broad market-wide risk-off move, not an
+idiosyncratic single-name setup. None promoted; item 2 is the universal, honest blocker for all
+four.** Fresh hourly bars (today's 15:00/16:00/17:00 UTC bars, Robinhood-native, TradingView
+still EXHAUSTED) show every underlying has now broken its recent hourly swing low **and** every
+inverse ETF has independently broken its own recent hourly swing high, the exact correctly-signed
+dual-leg structure §22 item 2 requires:
+- **SQQQ/QQQ**: QQQ close $636.04 < prior swing low $638.456 (`current_below_prior_swing_low:
+  True`); SQQQ close $48.46 > prior swing high $47.92 (`current_above_prior_swing_high: True`).
+- **SOXS/SOXX**: SOXX close $131.25 < prior swing low $132.16; SOXS close $51.46 > prior swing
+  high $50.50.
+- **SPXU/SPY**: SPY close $700.5664 < prior swing low $702.435; SPXU close $43.665 > prior swing
+  high $43.2701.
+- **TZA/IWM**: see the entry above — IWM close $261.81 < prior swing low $262.51; TZA close
+  $55.04 > prior swing high $54.59.
+Computed full hypothetical sizing for all four at fresh live quotes, to characterize this finding
+properly — every one clears comfortably: SQQQ (entry $48.51, stop $47.92, R:R≈2.826:1), SOXS
+(entry $51.64, stop $50.50, R:R≈2.929:1), SPXU (entry $43.67, stop $43.2701, R:R≈2.431:1), TZA
+(entry $55.17, stop $54.59, R:R≈2.207:1) — all `validate_stop_distance` checks pass cleanly, no
+ceiling breach, no tight-stop flag on any of the four. **Item 2 checked specifically for a
+differentiating edge, not just "the market is down" (which would trivially apply to all four
+identically and prove nothing):** today's 3-hour decline is SOXX -3.08% vs. QQQ -1.70%/SPY
+-1.24%/IWM -1.13% — SOXX is falling meaningfully faster than the other three, but even that
+gap (roughly 1.3-1.95pp) is well under this file's ~4-5pp bar for a genuine specific driver, and
+over the longer 5-day peak-to-current window the gap narrows further (SOXX -3.17% vs. QQQ
+-2.70%, only -0.47pp). No catalyst check was possible for any of the four (TradingView/news still
+exhausted). **Read plainly: this looks like a genuine, broad beta-driven market decline, not a
+sector- or name-specific weakness event** — which is itself useful, honest information, not
+merely an unresolved gate. None of the four is queued as an individual near-miss row (that would
+imply four independent, differentiated near-misses when the actual situation is one shared,
+undifferentiated blocker) — logged here as a single combined finding instead, flagged as the
+top-priority check for the next cycle: if a real catalyst (a Fed/macro headline, a rate scare,
+etc.) surfaces once TradingView/news recovers, any of the four could clear on that basis alone,
+since items 1/3/4/7 are already in place for all of them.
 
 **AMDG — carried forward 2026-12-03T17:03:20Z (Fresh Candle), still a watch item, not advanced.**
 Continuation holds (live $68.65-68.80, +14%+), but AMDG trades only ~2,000-5,000 shares/hour —

@@ -114826,3 +114826,139 @@ target $84.840; **R:R ≈2.573:1** — clears 1.3:1. **Still a near-miss, not ad
   "git_push": "success"
 }
 ```
+
+---
+
+### 2026-12-14T18:03:30Z — AUTONOMOUS (Mode B/C Fresh Candle Entry Screening, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**STATUS: ACTIVE.** Verified §14 Status = ACTIVE; no kill phrase found. Execution-origin
+validation (Universal Safety Kernel item 12): genuine scheduled-trigger firing. Session
+classification: regular session — 2026-12-14T18:03:30Z UTC / 10:03:30am PT.
+
+**Account check.** Agentic Account (••••8058) fully flat — $4,026.21, 100% cash, 0 equity
+positions, 0 option positions. Retail account untouched. Market-shock check: SPY $700.49 (-0.42%
+vs. last cycle's $703.44), QQQ $636.07 (-0.57% vs. last cycle's $639.69) — continued gradual
+decline, no single-cycle >1.5% shock. Same-day 2-stop-out cooldown: cleared this morning, no new
+stop-outs possible (0 positions). Stop-audits (2a/9a) and options/LEAPS stop-check (2b): all
+trivially pass, 0 positions.
+
+**TradingView budget check.** Still `EXHAUSTED` for 2026-12-14. Continued Robinhood-native
+fallback for the entirety of this cycle.
+
+**§22 Leveraged/Inverse ETF screen — MANDATORY, full 9/9, major finding this cycle.** Fetched one
+additional completed hourly bar (17:00-18:00 UTC) for all 9 ETFs + 4 underlyings; daily-level
+Trend/State reused from this morning's fresh computation unchanged (today's daily bar has not
+yet completed, so no new daily EMA/RSI value exists to recompute — noted explicitly rather than
+silently reusing a genuinely stale read). **All four §22 inverse-ETF pairs now show full dual-leg
+item 7 confirmation simultaneously** — a genuine, broad market-wide decline, not an isolated
+setup:
+- **SQQQ/QQQ**: QQQ confirmed a fresh hourly breakdown (close $636.04 < prior swing low
+  $638.456); SQQQ confirmed its own breakout (close $48.46 > prior swing high $47.92).
+- **SOXS/SOXX**: SOXX confirmed breakdown (close $131.25 < prior swing low $132.16); SOXS
+  confirmed breakout (close $51.46 > prior swing high $50.50).
+- **SPXU/SPY**: SPY confirmed breakdown (close $700.5664 < prior swing low $702.435); SPXU
+  confirmed breakout (close $43.665 > prior swing high $43.2701).
+- **TZA/IWM**: both legs still confirmed, extended further (IWM $261.81, TZA $55.04/live ask
+  $55.17) — the near-miss carried from last cycle continues.
+Computed full hypothetical sizing at fresh live quotes for all four: SQQQ R:R≈2.826:1, SOXS
+R:R≈2.929:1, SPXU R:R≈2.431:1, TZA R:R≈2.207:1 — every one clears 1.3:1 comfortably, every
+`validate_stop_distance` check passes cleanly. **Item 2 is the universal blocker for all four,
+checked specifically for a differentiating edge rather than "the market is down" generically**:
+today's 3-hour decline shows SOXX -3.08% vs. QQQ -1.70%/SPY -1.24%/IWM -1.13% — SOXX falls
+fastest, but the gap (~1.3-1.95pp) is still well under this file's ~4-5pp bar, and narrows
+further over the 5-day peak-to-current window (SOXX -3.17% vs. QQQ -2.70%, only -0.47pp). No
+catalyst check possible (TradingView/news still exhausted). **Read plainly: this is a broad,
+beta-driven decline, not sector- or name-specific weakness** — logged as one combined finding in
+`near_miss_queue.md` rather than four separately-queued near-misses, since the shared blocker is
+the same undifferentiated gap, not four independent gaps.
+- **TQQQ, SOXL, SPXL, TNA, AMDG — REJECTED, item 2 fails, unchanged from this morning.** All five
+  continued declining this hour (TQQQ $44.955, SOXL $32.18, SPXL $196.625, TNA $45.74, AMDG
+  $47.50) — the opposite direction from what a leveraged-long bullish entry needs. No change in
+  conclusion.
+
+**Completion check: 9/9 ETFs accounted for (4 forming one combined near-miss finding, 5
+rejected). No COVERAGE_INCOMPLETE.**
+
+**Mode B — continued tracking SHOP, SPCX, HIMS, AVA with one additional completed hourly bar.**
+- **SHOP — still not advanced.** Continued pullback (close $163.00, down from $163.80) — no
+  hourly reclaim trigger. Same conclusion.
+- **SPCX — still not advanced.** Flat/slight uptick this hour (close $146.81) but not a clean
+  reclaim of a confirmed swing high — still consolidating, no clean trigger.
+- **HIMS — still not advanced, item 2 still unverified.** Continued to fresh lows (close
+  $11.735) — the breakdown-continuation thesis keeps strengthening technically, but item 2
+  (RS/catalyst) remains unverified this cycle for the same reason as before (no news capability
+  with TradingView down). Flagged again as the top-priority Mode B name once that capability
+  returns.
+- **AVA — still rejected, no computable entry.** Continued slow decline (close $37.03), still no
+  fresh breakout/breakdown trigger.
+
+**Remaining Mode B watchlist.md rotation (≈70 of 74 names) and Mode C ORB screen — NOT RUN this
+cycle again, BUDGET_BLOCKED.** This is now the second consecutive cycle Mode C's ORB screen has
+not run — flagged explicitly as a priority-order gap that should not continue a third cycle;
+budget this cycle went to the mandatory §22 screen (which surfaced a genuinely significant
+finding) and continuing the Mode B backlog. Options/LEAPS sourcing (3a'/3b') also deferred —
+budget.
+
+**No order placed in Mode B or Mode C this cycle.**
+
+```json
+{
+  "cycle": "mode_bc_fresh_candle",
+  "trigger_id": "trig_01KrBsTt9mssjU4hPGtM3cBe",
+  "timestamp_utc": "2026-12-14T18:03:30Z",
+  "timestamp_pacific": "2026-12-14T10:03:30-08:00",
+  "session_classification": "regular",
+  "coverage_state": "DATA_BLOCKED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {
+    "universe_size": 74,
+    "triaged": 4,
+    "full_gate_evaluated": 4,
+    "rejected_with_evidence": 1,
+    "not_evaluated": [
+      {"symbol": "SHOP", "reason": "no hourly reclaim trigger yet"},
+      {"symbol": "SPCX", "reason": "no clean hourly reclaim trigger yet"},
+      {"symbol": "HIMS", "reason": "item 2 unverified, TradingView/news still exhausted"},
+      {"symbol": "remaining ~70 watchlist names", "reason": "BUDGET_BLOCKED"}
+    ],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {
+    "reassessed": ["TZA/IWM"],
+    "cleared": [],
+    "still_near_miss": ["TZA/IWM", "SQQQ/QQQ (new)", "SOXS/SOXX (new)", "SPXU/SPY (new)"],
+    "invalidated": [],
+    "ineligible": [],
+    "expired": [],
+    "amd_pending_eligibility_status": "resolved, not pending"
+  },
+  "leveraged_etf_coverage": {
+    "universe_size": 9,
+    "evaluated": 9,
+    "rejected_with_evidence": 5,
+    "not_evaluated": [],
+    "coverage_complete": true
+  },
+  "scan_budget_allocation": {
+    "etf_calls": "robinhood-native, 1 batched call (17 symbols, hourly)",
+    "mode_c_calls": 0,
+    "options_leaps_calls": 0,
+    "mode_b_calls": "included in same batched call",
+    "mode_b_deferred": true,
+    "options_leaps_deferred": true
+  },
+  "options_leaps_coverage": {"selected": [], "deferred": "all (budget)", "evaluated": 0, "rejected": 0, "data_blocked": 0},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []},
+  "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": [], "note": "NOT_RUN 2nd consecutive cycle, flagged for priority next cycle"},
+  "calls_made_this_cycle": {"tradingview": 0, "robinhood_historicals": 1, "robinhood_quotes": 2},
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
