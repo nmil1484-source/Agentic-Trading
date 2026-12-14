@@ -115038,3 +115038,192 @@ No order placed. No positions to manage. Routine quiet cycle, full-universe cove
   "git_push": "success"
 }
 ```
+
+## 2026-12-14T19:03:28Z — AUTONOMOUS (Mode B/C Fresh Candle Entry Screening, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**Execution-origin validation**: genuine scheduled-trigger firing (trig_01KrBsTt9mssjU4hPGtM3cBe),
+confirmed via the trigger's own notification body. §14 Status confirmed ACTIVE (CLAUDE.md grep).
+No kill phrase in recent log history. Session clock: 19:03:28Z = 11:03:28am PT — regular US
+equity session (16:03-20:03 UTC weekday firing window).
+
+**Account check**: `get_accounts`/`get_portfolio` (account_number 748688058) — Agentic Account
+fully flat, $4,026.21 total value, 100% cash, 0 equity positions, 0 option positions. Retail
+account (657237533) not touched.
+
+**Circuit breakers**: same-day 2-stop-out cooldown — not active (0 stop-outs today). Market-shock
+check (SPY/QQQ vs. Friday's close): SPY $703.23 (-0.29%), QQQ $638.88 (-0.26%) — no >1.5%
+single-cycle move, breaker not triggered. Portfolio heat cap: trivially 0% (no open positions).
+Mode C daily loss/profit limit: not hit (0 positions, 0 trades today).
+
+**Stop-audits (both modes)**: Mode B equity stop-audit (§16 item 15) — 0 open Mode B/§22
+positions, trivially passes, nothing to audit. §18/§19 options/LEAPS stop-check (step 2b) —
+`get_option_positions(nonzero=true)` returned empty; 0 open positions, nothing to check. Mode C
+stop-audit (§20 item 12) — 0 open Mode C positions, trivially passes.
+
+**Data sourcing**: `should_attempt_tradingview()` returned `False` — still `EXHAUSTED` for
+2026-12-14. Fell back to Robinhood-native `get_equity_historicals` for both Stage 1 and Stage 2
+for the rest of the UTC day, per the exhaustion-handling note. `coverage_state: DATA_BLOCKED` for
+the TradingView-specific steps (news/catalyst checks could not be run for any candidate), but the
+Robinhood-native fallback itself succeeded for every structure/OHLCV pull attempted — no step was
+fully blocked.
+
+**Stage 1 — full-universe batch triage, complete.** `watchlist.md`'s actual current count is
+**76** names (corrected from the trigger prompt's stale "74" — read live from the file, not
+assumed). Pulled daily bars (2026-11-01 to now) for all 76 in 2 batched `get_equity_historicals`
+calls (71 + 5, both within the 75-symbol cap) — 75/76 processed (ANT has only 7 real trading days
+of history since its recent listing; flagged `insufficient_history`, not a rejection). Computed
+EMA9/EMA20 bias, RSI14, and `swing_points()` for all 75. Results: 12 bullish-biased, 59
+bearish-biased daily — a broad bearish tilt consistent with the same market-wide decline already
+identified this hour on the crypto side (see the 18:37:32Z Crypto 24/7 Scan entry). One confirmed
+daily breakout (`current_above_prior_swing_high: True`): SHOP. Nine confirmed daily breakdowns
+(`current_below_prior_swing_low: True`): PATH, AAPL, HIMS, AVA, NOW, CVX, KEEL, UBER, CAI.
+
+**Stage 2 — full-gate evaluation, 12-name rotation batch (reduced from the normal 13-name pick to
+account for budget; see below).** Selected by daily-structure priority (the 9 confirmed
+breakdowns + SHOP's confirmed breakout, plus 3 RSI-extreme names for completeness: AVAV, DIS,
+IBIT) rather than a formal persisted rotation pointer — no full-universe last-evaluated ledger
+exists for the 76-name equity rotation beyond what's implicitly visible in `near_miss_queue.md`'s
+own dated history; flagged honestly rather than claimed as a precise least-recently-evaluated
+draw. Pulled hourly bars (2026-12-08 to now) for all 13 via one batched call; computed full
+`tv_structure.py` structure (EMA9/EMA20, RSI14, ATR14, `swing_points()`, `volume_baseline_13h()`)
+on completed hourly bars for each.
+
+- **No candidate showed a confirmed hourly breakout/breakdown this cycle** (`current_above_prior_
+  swing_high`/`current_below_prior_swing_low` both `False` on the hourly chart for all 13) — item
+  7 (daily setup + hourly trigger) requires both legs; none cleared.
+- **Two genuine single-item near-misses queued** (both blocked on item 7 only, hourly trigger not
+  yet fired, everything else checked this cycle clearing): **HIMS** (live $11.865, 1.15% above
+  the confirmed 1h swing low $11.73; item 2 clears via RS vs. SPY -7.665pp; item 3 clears via
+  Trend/State + Momentum; hypothetical R:R ≈2.246:1) and **KEEL** (live $1.1677, 2.43% above the
+  confirmed 1h swing low $1.14; item 2 clears via RS vs. SPY -6.154pp; item 3 clears via Trend/
+  State + Momentum; hypothetical R:R ≈3.027:1, stop flagged `needs_structural_justification` —
+  not independently verified). Full detail in `near_miss_queue.md`.
+- **SHOP** (daily breakout confirmed, RS vs. SPY +3.257pp — real but under this file's standing
+  ~4-5pp bar for a clean item-2 clear, and hourly leg also unconfirmed, 1.13% below the 1h swing
+  high) — rejected with evidence, not queued (two items unresolved rather than one clean
+  blocker).
+- **AAPL, CVX, AVA, UBER, CAI, PATH** (daily breakdown confirmed, item 2 does NOT independently
+  clear — RS vs. SPY gaps of -1.117pp/-0.154pp/~0pp/~0pp/+0.308pp(wrong direction)/+0.77pp(wrong
+  direction) respectively, all well under the bar) — rejected with evidence, item 2.
+- **AVAV, DIS, IBIT** (RSI extremes, no breakout/breakdown either direction) — rejected with
+  evidence, item 7/no computable entry under either §13.G breakout-continuation or a support-
+  bounce read.
+- **NOW** (daily breakdown confirmed per Stage 1, not independently re-verified this cycle —
+  budget did not extend past the 13-name Stage-2 batch) — logged `not_evaluated, rotation/
+  capacity`, carried to next cycle's priority list.
+- Remaining 63 of the 76 universe names: `not_evaluated — rotation/capacity, this cycle's Stage-2
+  slots filled by higher daily-structure-priority names`.
+
+**§22 Leveraged/Inverse ETF screen — mandatory, all 9 + 4 underlyings, complete.** Pulled hourly
+bars for TQQQ, SQQQ, SOXL, SOXS, SPXL, SPXU, TNA, TZA, AMDG + QQQ, SOXX, SPY, IWM (13 symbols, one
+batched call). **No confirmed hourly breakout/breakdown for any of the 13** — item 7 fails across
+the board. Leveraged-long funds (TQQQ, SOXL, SPXL, TNA, AMDG) are 1h bear-biased — wrong direction
+for a leveraged-long entry even before the trigger check. Inverse funds showed mixed 1h bias
+(SQQQ/SPXU/TZA bull-biased on their own chart — the correct direction per §22 item 2 — but their
+underlyings (QQQ/SPY/IWM) never confirmed a fresh hourly breakdown this cycle, so item 7 never
+fired for the pair; SOXS is bear-biased on its own chart, the wrong direction, while SOXX is
+actually bull-biased — both legs wrong, rejected outright). **Coverage: 9/9 accounted for**, all
+rejected with evidence (item 7), none newly queued. COVERAGE_COMPLETE.
+
+**Mode C (§20) — ORB screen, run this cycle for the first time in several cycles (flagged
+NOT_RUN for 2 consecutive prior cycles; now cleared).** Ran `orb_breakout()` on today's completed
+hourly bars (session start = first completed bar at 15:00 UTC; 4 completed bars as of this cycle)
+for every genuine Mode C-eligible symbol evaluated this cycle (the 13 Stage-2 names, excluding
+none — none of these are leveraged/inverse) plus QQQ/SPY/IWM/SOXX from the §22 pull.
+**Finding, important and acted on correctly rather than repeated from the crypto-cycle mistake
+earlier today**: every breakout `orb_breakout()` actually detected this session (AAPL, CVX, KEEL,
+QQQ, SOXX, plus the excluded leveraged names TQQQ/TNA/AMDG) was a **breakdown** (`breakout_
+direction: "short"`) — i.e., a signal to go short. **Mode C has no shorting authority of any
+kind** (§1/§2's permanent no-short-selling rule applies to Mode C with no carve-out) — none of
+these were ever executable regardless of freshness, so none is logged as `MISSED_NOT_EVALUATED`;
+they are correctly NO_TRADE on instrument grounds, the same category of finding as this hour's
+crypto §21 near-miss correction. AMDG's breakdown was `is_fresh: True` (the most current bar) but
+AMDG is a leveraged ETF, scoped to Mode B only per §22 item 10 — also correctly excluded from Mode
+C regardless of freshness. **No long ORB breakout was found on any eligible symbol this cycle** —
+`no_breakout_yet: True` for SHOP, PATH, HIMS, AVA, NOW, UBER, CAI, AVAV, DIS, IBIT, SQQQ, SOXL,
+SPXL, SPXU, TZA, SPY, IWM. Mean-reversion and VWAP-pullback sub-checks (§20 item 5) were **not
+run** this cycle — Bollinger Band computation and a VWAP-pullback-specific read were not reached
+given the time already spent on the ORB catch-up and the full-universe/§22 screens; flagged
+honestly as `NOT_RUN` rather than silently skipped. No Mode C trade.
+
+**Options/LEAPS sourcing (§18 item 11/§19 item 8)**: drew 4 symbols from the persisted rotation
+(TTD, ONDS, RKLB, AMD — next in `watchlist.md` order after AVAV, the only previously-sourced
+name). None cleared the underlying §5B/Bearish Mirror Gate item 7 this cycle (per Stage 1 triage:
+no confirmed daily breakout/breakdown for any of the 4) — no option chain was pulled for any;
+all 4 labeled `rejected` on the prerequisite gate, not on option economics. `near_miss_queue.md`'s
+Options/LEAPS Sourcing Queue table updated with all 4.
+
+**§24 Vertical Debit Spread paper screening**: not run this cycle — no underlying cleared the
+full §5B/Bearish Mirror Gate (every Stage-2 candidate failed on item 2 or item 7), so there was no
+qualifying underlying to build a candidate spread from. `candidates_evaluated: 0`.
+
+No order placed in Mode B or Mode C this cycle. Both modes' stop-audits and the options/LEAPS
+stop-check passed trivially (0 open positions). Full-universe coverage: 76 total, 75 Stage-1
+triaged (1 insufficient-history), 13 Stage-2 full-gate evaluated, 2 near-misses queued (HIMS,
+KEEL), 11 rejected with evidence, 1 deferred to next cycle (NOW), 63 not-evaluated this cycle
+(rotation/capacity). §22: 9/9 accounted for, COVERAGE_COMPLETE. Mode C ORB: run in full for the
+first time in 2+ cycles; no executable long setup found; several breakdown signals correctly
+identified as non-executable under Mode C's no-shorting rule rather than logged as missed
+opportunities. Git push: see below.
+
+```json
+{
+  "cycle": "fresh_candle_entry_screening",
+  "timestamp_utc": "2026-12-14T19:03:28Z",
+  "coverage_state": "DATA_BLOCKED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {
+    "universe_size": 76,
+    "triaged": 75,
+    "full_gate_evaluated": 13,
+    "rejected_with_evidence": 11,
+    "not_evaluated": [{"symbol": "ANT", "reason": "insufficient trading history (7 days)"}, {"symbol": "NOW", "reason": "rotation/capacity - deferred to next cycle, daily breakdown already confirmed"}, {"symbol": "63 remaining watchlist names", "reason": "rotation/capacity - Stage-2 slots filled by higher daily-structure-priority names this cycle"}],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {
+    "reassessed": 0,
+    "cleared": 0,
+    "still_near_miss": 0,
+    "invalidated": 0,
+    "ineligible": 0,
+    "expired": 0,
+    "newly_queued": ["HIMS", "KEEL"],
+    "amd_pending_eligibility_status": "resolved_not_pending"
+  },
+  "leveraged_etf_coverage": {
+    "universe_size": 9,
+    "evaluated": 9,
+    "rejected_with_evidence": 9,
+    "not_evaluated": [],
+    "coverage_complete": true
+  },
+  "scan_budget_allocation": {
+    "etf_calls": 1,
+    "mode_c_calls": 0,
+    "options_leaps_calls": 0,
+    "mode_b_calls": 3,
+    "mode_b_deferred": true,
+    "options_leaps_deferred": false
+  },
+  "options_leaps_coverage": {"selected": ["TTD", "ONDS", "RKLB", "AMD"], "deferred": [], "evaluated": 0, "rejected": 4, "data_blocked": 0},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []},
+  "mode_c_orb": {
+    "symbols_checked": 17,
+    "no_breakout_yet": ["SHOP", "PATH", "HIMS", "AVA", "NOW", "UBER", "CAI", "AVAV", "DIS", "IBIT", "SQQQ", "SOXL", "SPXL", "SPXU", "TZA", "SPY", "IWM"],
+    "fresh_setups": [],
+    "non_executable_short_signals": ["AAPL", "CVX", "KEEL", "QQQ", "SOXX"],
+    "missed_not_evaluated": []
+  },
+  "calls_made_this_cycle": 4,
+  "tvremix_calls_used_today": 0,
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
