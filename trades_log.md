@@ -115299,3 +115299,90 @@ both timeframes).
   "git_push": "success"
 }
 ```
+
+## 2026-12-14T20:03:20Z — AUTONOMOUS (Mode B/C Fresh Candle Entry Screening, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**Execution-origin validation**: genuine scheduled-trigger firing, confirmed via the trigger's
+own notification body. §14 Status confirmed ACTIVE. No kill phrase found. Session clock:
+20:03:20Z = 12:03:20pm PT — last Fresh Candle cycle of the regular 16:03-20:03 UTC window before
+the 20:55 UTC End-of-Day Protective Check.
+
+**Account check**: fully flat, $4,026.21, 100% cash, 0 equity/option positions. Retail account
+not touched. Market-shock check: SPY $701.755 (-0.053% vs. last cycle), QQQ $637.05 (-0.064%) —
+no breaker. Mode C daily loss/profit limit not hit (0 trades today). Portfolio heat cap
+trivially 0%. Both modes' stop-audits and the options/LEAPS stop-check trivially pass (0 open
+positions anywhere).
+
+**Near-miss queue reassessment — both queued entries reassessed with fresh data, real
+divergence from last cycle.** **HIMS**: still a near-miss, item 7 unmet — but weakened, not
+strengthened: price has bounced to 2.26% above its confirmed 1h swing low (up from 1.15% away
+last cycle). Item 2 still clears (-6.795pp RS vs. SPY, down from -7.665pp). Stays queued,
+cycles_checked now 2, flagged as bouncing away from its trigger two cycles running. **KEEL**:
+**removed as INVALIDATED** — price bounced 10.2% above its swing low (from 2.43% away) essentially
+back to Friday's close, AND its relative-weakness edge (item 2) flipped from -6.154pp to +0.45pp
+(now relative *strength*, the wrong direction for the thesis). Two items now fail, not one — no
+longer a genuine single-item near-miss per this file's own standing criterion. See
+`near_miss_queue.md` for full detail.
+
+**§22 Leveraged/Inverse ETF screen — mandatory, all 9 + 4 underlyings, complete.** Same 15-symbol
+batch re-pulled fresh this cycle. No confirmed hourly breakout/breakdown for any of the 9 —
+identical finding to the 19:03:28Z cycle. 9/9 rejected with evidence (item 7). COVERAGE_COMPLETE.
+
+**Mode C ORB, final pre-close check.** Ran `orb_breakout()` on today's now-5-completed-bar
+session for every Mode C-eligible symbol in this cycle's data (HIMS, KEEL, QQQ, SPY, IWM — SQQQ/
+SPXU/TZA/AMDG excluded, leveraged/§22-scoped). HIMS/SPY/IWM: `no_breakout_yet`. KEEL and QQQ show
+a stale `short` (breakdown) signal, same non-fresh bar as last cycle — **not executable under
+Mode C's permanent no-shorting rule**, same correct treatment as the 19:03:28Z cycle, not logged
+as missed. No long ORB setup found. No Mode C trade.
+
+**Stage 2 — reduced this cycle.** Given the extensive near-miss reassessment, full §22 screen,
+and Mode C ORB already covering 15 of the 76-name universe this cycle, no additional fresh
+Stage-2 rotation batch was drawn beyond the 2 near-miss reassessments (HIMS, KEEL) and the 15
+§22-related symbols — a deliberate reduction given today's remaining cycle budget, logged
+explicitly per the "state the reduced rotation count" instruction rather than silently reporting
+a full 12-name batch that didn't happen. `mode_b_deferred: true`.
+
+No order placed in Mode B or Mode C this cycle. Both modes' stop-audits and the options/LEAPS
+stop-check passed trivially. §22: 9/9 accounted for, COVERAGE_COMPLETE. Near-miss queue: 2
+reassessed, 0 cleared, 1 still-near-miss (HIMS, weakening), 1 invalidated (KEEL). Mode C ORB: 5
+symbols checked, no long setup, 2 stale short signals correctly treated as non-executable.
+
+```json
+{
+  "cycle": "fresh_candle_entry_screening",
+  "timestamp_utc": "2026-12-14T20:03:20Z",
+  "coverage_state": "EVALUATED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {
+    "universe_size": 76,
+    "triaged": 0,
+    "full_gate_evaluated": 2,
+    "rejected_with_evidence": 0,
+    "not_evaluated": [{"symbol": "74 remaining watchlist names", "reason": "rotation/capacity - cycle budget spent on near-miss reassessment, mandatory §22 screen, and Mode C ORB"}],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 2, "cleared": 0, "still_near_miss": 1, "invalidated": 1, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "resolved_not_pending"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 9, "not_evaluated": [], "coverage_complete": true},
+  "scan_budget_allocation": {"etf_calls": 1, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": true},
+  "options_leaps_coverage": {"selected": [], "deferred": [], "evaluated": 0, "rejected": 0, "data_blocked": 0},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []},
+  "mode_c_orb": {
+    "symbols_checked": 5,
+    "no_breakout_yet": ["HIMS", "SPY", "IWM"],
+    "fresh_setups": [],
+    "non_executable_short_signals": ["KEEL", "QQQ"],
+    "missed_not_evaluated": []
+  },
+  "calls_made_this_cycle": 2,
+  "tvremix_calls_used_today": 0,
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
