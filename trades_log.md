@@ -117388,3 +117388,79 @@ time.
   "git_push": "success"
 }
 ```
+
+---
+
+## 2026-12-15T17:37:28Z — Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Session clock (§8 item 12):** 17:37Z UTC = 12:37pm ET / 9:37am PT. Crypto trades 24/7, no
+session boundary.
+
+**STEP 0 — gate check.** No kill phrase found. §14 Status: ACTIVE.
+
+**Account check:** Agentic Account (••••8058) fully flat, equity $4,026.21, 100% cash. 0 open
+crypto positions (0 of the 4-position cap). No stop-audit needed.
+
+**Cross-mode circuit breakers:** 0 stop-outs today, not applicable. Market-shock pause — SPY
+$692.31 (-0.73% vs. Thursday's close), QQQ $632.02 (+0.04%) — both well under the 1.5%
+single-cycle-gap threshold vs. the prior cycle's readings (SPY -0.43%, QQQ +0.32%). Clean.
+
+**Portfolio heat cap:** 0 open risk account-wide — full headroom, moot.
+
+**Near-miss queue (crypto):** still empty, no change.
+
+**Data source:** `should_attempt_tradingview()` → `False` (EXHAUSTED). 4h cache still fresh (no
+new 4h boundary crossed since 16:00Z) — reused directly, no network call. Fetched fresh 1h Kraken
+bars for all 8 pairs (8 calls, 720 bars each, all `status: "OK"`), merged into cache.
+
+**Full-allowlist screen (8/8 pairs, long-only):**
+
+| Pair | 1h setup | 4h setup | 1h RSI | 4h RSI | 24h RS vs BTC | Verdict |
+|---|---|---|---|---|---|---|
+| BTC | none (pb 91.7%, overextended) | none (pb 69.9%, overextended) | 47.13 | 23.39 | 0.00pp | Rejected — no bullish Location confirmation |
+| ETH | none (pb 82.0%) | none (pb 81.9%) | 51.42 | 23.71 | -0.42pp | Rejected — same |
+| SOL | none (pb 80.4%) | none (pb 94.6%) | 51.59 | 27.01 | +1.02pp | Rejected — same |
+| XRP | none (pb unresolvable) | none (pb 77.8%) | 45.94 | 22.12 | +1.04pp | Rejected — same |
+| LINK | none (pb 77.7%) | none (pb 66.3%) | 62.78 | 32.89 | +1.44pp | Rejected — same |
+| AAVE | none (pb unresolvable) | none (pb 57.6%) | 58.69 | 31.66 | +2.01pp (largest gap, still under the ~4-5pp bar) | Rejected — same |
+| HBAR | **bearish breakdown confirmed** (`below_prior_low: True`) | none | 48.58 | 26.14 | +0.61pp | Rejected — wrong direction, policy is long-only (no §21 bearish-mirror path for crypto) |
+| AVAX | none (pb 82.0%) | none (pb 85.8%) | 51.16 | 19.61 | +0.62pp | Rejected — same |
+
+**Clean, broad NO_TRADE cycle again** — no pair shows a qualifying bullish setup on either
+timeframe (every computable pullback is deep/overextended; no breakout above a prior swing high
+anywhere). HBAR's 1h breakdown is the only directional signal of the cycle and is the wrong
+direction for this account's long-only crypto policy. No pair queued as a near-miss — structural
+absence across the board, not a one-item gap. Every pair labeled "rejected with evidence," 0 tool
+failures.
+
+**No orders placed.** No account setting, trigger configuration, or CLAUDE.md risk number changed.
+
+```json
+{
+  "cycle": "crypto_24_7",
+  "timestamp_utc": "2026-12-15T17:37:28Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": false, "missing_found": 0, "placed": 0, "note": "no open crypto positions to audit"},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 8,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": [], "cleared": [], "still_near_miss": [], "invalidated": [], "ineligible": [], "expired": []},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
