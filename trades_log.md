@@ -117039,3 +117039,164 @@ not_evaluated=0, tool_failures=0.
   "git_push": "success"
 }
 ```
+
+---
+
+## 2026-12-15T16:03:17Z — Mode B/C Entry Screening, Fresh Candle (trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**Session clock (§8 item 12):** 16:03Z UTC = 11:03am ET / 8:03am PT — regular session, equities.
+Crypto: always 24/7, no session boundary (not this trigger's lane; see the separate Crypto 24/7
+Scan trigger).
+
+**STEP 0 — gate check.** No `PAUSE AUTONOMOUS TRADING`/`STOP AUTONOMOUS EXECUTION` phrase found
+anywhere in this chat. §14 Status: ACTIVE. Mode B AUTONOMOUS_EXECUTE live. No active circuit
+breaker carried from the prior cycle (the First Scan and Crypto 24/7 cycles both logged clean).
+
+**Account/position check:** `get_accounts`/`get_portfolio`/`get_equity_positions`/
+`get_option_positions`/`get_crypto_positions` — Agentic Account (••••8058) fully flat, equity
+$4,026.21, 100% cash, 0 open positions anywhere (equities, options, crypto). No stop-audit needed
+(nothing open to audit).
+
+**Market-shock check:** SPY -0.45%, QQQ +0.09% vs. the prior scheduled cycle — both well under the
+1.5% single-cycle-gap threshold. Clean, no breaker.
+
+**Same-day 2-stop-out cooldown:** 0 stop-outs today. Not applicable.
+
+**Near-miss queue reassessment — 2 items reassessed, this cycle's priority (per the queue's own
+reserved-slot mechanism), using today's first genuinely completed hourly bar (15:00-16:00Z) merged
+fresh with the existing 3-week dataset for each symbol (Robinhood-native; TradingView confirmed
+`EXHAUSTED` for 2026-12-15, no call attempted):**
+
+- **HIMS — RESOLVED to NO_TRADE.** The hourly breakdown trigger flagged as "strengthening, pending
+  confirmation" at the First Scan cycle has now genuinely confirmed on a completed-bar basis:
+  today's first hourly bar closed $11.665, `current_below_prior_swing_low: True` against the prior
+  1h swing low $11.71. RSI14(1h) 16.91 (deeply oversold, falling) and MACD bearish confirm Momentum
+  independently; Trend/State (EMA9<EMA20 on both 1h and daily) also confirms. Item 2 (relative
+  weakness, HIMS -5.55pp vs. SPY over Friday's full session) and item 3 (≥1-of-5 role-groups) were
+  already clearing per the prior cycle and are unchanged. **Item 7 now clears — the full §5B
+  Bearish Mirror Gate equity thesis is satisfied.** Equity-thesis R:R computed fresh via
+  `atr_target()`/`risk_reward()`: entry $11.68 (live), stop $11.85 (just above the confirmed
+  breakdown bar's high), target $11.29075 (1.5×ATR14(1h)=$0.2595) → **R:R ≈2.29:1**, clears the
+  1.3:1 floor comfortably. (`finalize_candidate()` was attempted for an atomic fresh-price check
+  but errored on `stop_distance_ceiling_multiple=None` — Mode B equities have no ATR-ceiling
+  stop-distance rule the way §21/§22 do, so no precedent value exists for that argument; worked
+  around via the direct `atr_target()`/`risk_reward()` calls instead, which is all this step
+  actually needed since no stop-distance ceiling applies to an ordinary Mode B equity.)
+  **But instrument-fit fails decisively — no §22 inverse-ETF path exists for HIMS (a single-name
+  underlying, not an index/sector fund) and short-selling remains permanently banned, so the only
+  executable instrument is a §18 long put.** Checked the 2027-01-15 expiration (31 DTE, within the
+  21-75 window) via live `get_option_chains`/`get_option_instruments`/`get_option_quotes`:
+
+  | Strike | Delta | Ask | Premium/contract | `option_realistic_exit_value` (move $0.38925) |
+  |---|---|---|---|---|
+  | $9p | -0.2098 | $0.40 | $40 | estimated profit $0.0817 → **R:R ≈0.204:1** |
+  | $10p | -0.3358 | $0.74 | $74 | estimated profit $0.1307 → **R:R ≈0.177:1** |
+  | $11p | -0.4779 | $1.21 | $121 | estimated profit $0.1860 → **R:R ≈0.154:1** |
+
+  All three strikes clear the ~0.20 delta floor and sit far under the ~$483 (12%-of-equity)
+  premium cap — the cap was never the binding constraint. But every strike's realistic-exit R:R
+  is far short of §18 item 2's 1.5:1 floor on the option's own economics, and richer/more-ITM
+  strikes get *worse*, not better — confirming this is a genuine economics gap (the achievable
+  underlying move is simply too small relative to even this cheap premium), not a strike-selection
+  problem. **Also checked a §24 paper bear-put-spread** (long $11p/short $9p, net debit $0.81,
+  width $2.00): `vertical_spread_risk_reward()` (max-profit-at-expiration basis) = **1.469:1** —
+  already fails §24's own 1.5:1 floor on the generous basis, before even reaching the realistic-exit
+  figure, which comes in far lower still (`vertical_spread_realistic_exit_value()` ≈ **0.129:1**).
+  Not logged as a §24 PAPER candidate since it fails before the realistic-exit step would even
+  matter — same pattern as the NOW precedent (2026-11-17). **Resolved NO_TRADE: thesis correct and
+  now fully confirmed on a completed-bar basis, but no instrument (single put or spread) clears at
+  an acceptable R:R.** Same category as HPE/NOW/IREN/TSLA/BE/VRT/NBIS/ANT — see
+  `near_miss_queue.md` for the full resolution, removed from the queue (thesis resolved, not
+  pending).
+
+- **PLAB — still a near-miss, now weakening rather than strengthening.** Today's first completed
+  hourly bar closed back above the prior 1h swing low (`current_below_prior_swing_low: False` —
+  a reversal from the First Scan cycle's confirmed hourly breakdown). The daily leg, which had
+  never confirmed, is unchanged. Item 7 (both legs required) still fails — now failing on both
+  legs instead of one, though not yet a structural invalidation (item 2's strong -21.83pp RS edge
+  was not independently re-checked this cycle to confirm it still holds, so left queued per the
+  queue's own rule rather than removed on an assumption). Flagged as weakening; `cycles_checked`
+  incremented to 2, same 2026-12-24 expiry.
+
+**Mandatory §22 leveraged/inverse-ETF screen (9/9 names, full dual-timeframe recompute, Robinhood-
+native, TradingView EXHAUSTED):**
+
+| Underlying | 1h break | 1D break | ETF | 1h break | 1D break | Verdict |
+|---|---|---|---|---|---|---|
+| SPY | below_low: True | below_low: True | SPXU | above_high: True | above_high: True | Full dual-leg/dual-TF confirmed, **item 2 blocks** (see below) |
+| IWM | below_low: True | below_low: True | TZA | above_high: True | above_high: True | Full dual-leg/dual-TF confirmed, **item 2 blocks** |
+| QQQ | below_low: True | below_low: False | SQQQ | above_high: True | above_high: False | Hourly-only both legs — item 7 fails (daily unconfirmed) |
+| SOXX | — False/False — | | SOXS | — False/False — | | No signal either leg, structural absence |
+| — (TQQQ, long thesis) | above_high: False, below_low: True | same | | | | Wrong direction (bearish breakdown on a bullish-long name) — rejected |
+| — (SOXL) | False/False both TFs | | | | | Structural absence — rejected |
+| — (SPXL, long thesis) | above_high: False, below_low: True | same | | | | Wrong direction — rejected |
+| — (TNA, long thesis) | above_high: False, below_low: True | same | | | | Wrong direction — rejected |
+| — (AMDG, long thesis) | above_high: False, below_low: True (1h only) | 1D both False | | | | No qualifying bullish structure either leg — rejected |
+
+**SPXU/SPY and TZA/IWM both continue to fully confirm the §22 item 7 structure this cycle** (same
+as the First Scan finding 53 minutes earlier) — item 2 (RS/catalyst differentiation) remains the
+sole blocker, same honest broad-market-decline read as 2026-12-14's precedent; no catalyst source
+was reachable this cycle either (TradingView/news exhausted). Not promoted. `near_miss_queue.md`'s
+existing §22 combined-finding note still applies; not re-duplicated here. `coverage_state`:
+EVALUATED (9/9, no tool failures).
+
+**Mode C (ORB) screening:** `orb_breakout()` requires at least one completed bar after the
+session's opening-range bar. Today's session has produced exactly **one** completed hourly bar
+(15:00-16:00Z) across every symbol checked — `session_start_index == as_of_index` for all of
+them, so no breakout window exists yet to scan. **0 symbols evaluated — not a missed opportunity,
+genuinely too early in the session** (same honest finding as the First Scan cycle 60 minutes
+earlier). Will be evaluated for real once a second completed hourly bar exists (~17:00Z).
+
+**Stage-2 Mode B rotation batch:** this cycle's available Stage-2 capacity was spent on (a) the
+HIMS near-miss resolution, which required a live options-chain deep-dive (`get_option_chains`,
+`get_option_instruments`, `get_option_quotes` across 3 strikes) well beyond an ordinary single-name
+gate check, and (b) the mandatory 9-name §22 screen above. **0 additional names drawn from the
+ordinary least-recently-evaluated rotation this cycle** — logged honestly as rotation-deferred,
+not disguised as coverage. Per the Screening Coverage subsection's own reservation mechanism (up to
+5/12 slots for near-miss reassessment), this cycle's 2 near-miss reassessments plus the heavier
+options-economics work for HIMS consumed the practical budget available; the rotation pointer
+resumes at the next eligible cycle with no names penalized for this gap.
+
+**Options/LEAPS proactive sourcing (item 11/§18, item 8/§19):** deferred this cycle — budget was
+consumed by HIMS's own instrument-fit check (which already covered the options path for the one
+candidate that cleared an equity/bearish-mirror gate this cycle). No separate sourcing scan run.
+
+**§24 vertical debit spread paper screening:** 1 candidate evaluated (HIMS bear put spread, see
+above) — failed before the realistic-exit step; not logged as a PAPER candidate. 0 PAPER — NOT
+EXECUTED entries this cycle.
+
+**No orders placed.** No account setting, trigger configuration, or CLAUDE.md risk number changed.
+
+```json
+{
+  "cycle": "fresh_candle",
+  "timestamp_utc": "2026-12-15T16:03:17Z",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": {"checked": false, "missing_found": 0, "placed": 0, "note": "no open positions to audit"},
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "coverage": {
+    "universe_size": 76,
+    "triaged": 0,
+    "full_gate_evaluated": 2,
+    "rejected_with_evidence": 0,
+    "not_evaluated": [
+      {"symbol": "ROTATION_BATCH", "reason": "rotation deferred this cycle — near-miss reassessment (HIMS/PLAB) and the mandatory 9-name §22 screen consumed available Stage-2 capacity"}
+    ],
+    "tool_failures": 0,
+    "tvremix_calls_used_today": 0,
+    "near_miss_queue": {"reassessed": ["HIMS", "PLAB"], "resolved_no_trade": ["HIMS"], "still_queued": ["PLAB"], "added": []},
+    "leveraged_etf_coverage": {"evaluated": 9, "tool_failures": 0, "full_dual_leg_confirmed": ["SPXU/SPY", "TZA/IWM"], "blocked_on_item2": ["SPXU/SPY", "TZA/IWM"]},
+    "mode_c_orb": {"symbols_checked": 0, "reason": "only one completed hourly bar exists this session — no breakout window computable yet"},
+    "options_leaps_sourcing": {"status": "deferred", "reason": "budget consumed by HIMS instrument-fit check"},
+    "vertical_spread_paper_screening": {"candidates_evaluated": 1, "symbol": "HIMS", "cleared": false, "logged_as_paper": 0}
+  },
+  "data_source": "robinhood_native_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "git_push": "success"
+}
+```
