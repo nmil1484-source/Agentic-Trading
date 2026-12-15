@@ -115712,6 +115712,92 @@ confirmation behind it** — a material deepening of the broad risk-off move fir
 }
 ```
 
+## 2026-12-15T02:37:35Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Session clock:** 02:37:35Z = Dec 14, 6:37:35pm PT — equity markets closed overnight; crypto 24/7.
+
+**STEP 0 gate check:** CLAUDE.md §14 confirms "Status: ACTIVE." No kill phrase since last cycle.
+Robinhood MCP reachable (`get_accounts` succeeded cleanly despite an ambient connector notice
+flagging it as requiring authentication — tested directly, as every prior cycle this session).
+
+**Account check**: fully flat, $4,026.21, 100% cash, 0 crypto positions. Retail account untouched.
+
+**Circuit breakers (§6):** same-day 2-stop-out cooldown — no stop-outs logged, nothing carried
+forward. Market-shock check inapplicable — SPY/QQQ don't trade overnight. Portfolio heat cap
+trivially $0.
+
+**Position management/stop-audit**: 0 open crypto positions — trivially passes.
+
+**Near-miss queue reassessment**: Crypto (§21) table empty (current queue) — nothing to
+reassess. `near_miss_queue.md` not modified.
+
+**Data sourcing — mixed this cycle (TradingView quota exhausted mid-cycle).**
+`should_attempt_tradingview()` returned True (status already `AVAILABLE` from the prior cycle's
+successful attempt). Stage A (`mcp-tv-get-symbol-data-batch`, all 8 pairs) succeeded cleanly —
+all 8 showing `MARating_4h`/`MARating_1h: "StrongSell"`, RSI|240 32–36, RSI|60 23–35. Proceeded to
+Stage B: 15 of 16 `mcp-tv-get-ohlcv` calls (all 8 pairs' 4h, plus 1h for BTC/ETH/SOL/XRP/LINK/
+AAVE/HBAR) succeeded cleanly with correct `interval` fields confirmed; the 16th call (AVAX 1h)
+failed with `TOOL_QUOTA_EXCEEDED` (daily TradingView quota exhausted mid-cycle, 10-minute cooldown
+enabled). Recorded via `record_tradingview_result(success=False, quota_error=True)` —
+`tradingview_status_summary()` now reads `EXHAUSTED` for 2026-12-15. Rather than discard the 15
+already-successful TradingView calls and restart the whole cycle on Kraken, fell back to Kraken
+**only for the single missing pair/timeframe** (AVAX 1h) per the data-reuse/never-redo-a-successful-
+fetch principle — `fetch_kraken_ohlc('AVAX','1h')` returned `status: OK`, 720 fresh completed bars,
+merged into the shared candle cache. **Total TradingView calls this cycle: 16** (1 Stage-A + 15
+Stage-B, the 16th attempt counted as a failed call). **Data source: mixed** (tradingview for 15 of
+16 pair/timeframe combos, kraken_fallback for AVAX 1h only). Bars run through `completed_bars()`/
+`ema`/`rsi14`/`macd`/`atr14`/`swing_points`/`volume_baseline_13h`/`pullback_depth()` exactly as
+documented, identically regardless of source.
+
+**Full 8-pair screen, long-only.** On the 4h chart, **all 8 pairs** (BTC, ETH, SOL, XRP, LINK,
+AAVE, HBAR, AVAX) still confirm `current_below_prior_swing_low: True` with bearish EMA9<EMA20 and
+bearish MACD<signal on every pair — the same continuing breakdown flagged across the prior four
+cycles, essentially unchanged. On the 1h chart, none of the 8 shows a fresh breakdown at this
+exact bar (deep pullback retracement 61–71% on 7 of 8; AAVE's `pullback_depth()` returned `None`,
+but its `swing_points()` shows no breakout/reclaim either — `current_above_prior_swing_high:
+False`, so no alternate bullish structure exists there) — and none shows a bullish reclaim:
+EMA9<EMA20 bearish on every pair both timeframes, MACD<signal bearish on every pair's 1h read,
+RSI14(1h) still weak across the board (HBAR 16.10, XRP 23.58, ETH 25.35, AAVE 25.53, LINK 27.04,
+AVAX 29.40, BTC 30.95, SOL 33.74). No pair shows `current_above_prior_swing_high: True` on either
+timeframe — no breakout/reclaim structure for a long thesis anywhere on the allowlist. **All 8
+pairs labeled rejected with evidence** (item 3 Trend/State and Location both fail for a long
+thesis; item 7 fails — no bullish 1H trigger, and the 4H chart shows a continuing confirmed
+breakdown rather than a setup) — none queued (structural absence across the board, not a
+single-item near-miss). None of this bearish structure is executable under §21's spot-long-only
+policy — no bearish/inverse crypto instrument exists. No new entry; no open positions to protect.
+The broad decline persists into its fifth consecutive cycle, essentially unchanged from the prior
+cycle — no new chat alert warranted beyond the ones already given at 21:37:31Z and 23:37:24Z.
+
+```json
+{
+  "cycle": "crypto_24_7_scan",
+  "timestamp_utc": "2026-12-15T02:37:35Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 8,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 16,
+  "data_source": "mixed",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
+
 ## 2026-12-15T01:37:29Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
 
 **Session clock:** 01:37:29Z = Dec 14, 5:37:29pm PT — equity markets closed overnight; crypto 24/7.
