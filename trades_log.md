@@ -117200,3 +117200,93 @@ EXECUTED entries this cycle.
   "git_push": "success"
 }
 ```
+
+---
+
+## 2026-12-15T16:37:46Z — Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Session clock (§8 item 12):** 16:37Z UTC = 11:37am ET / 8:37am PT. Crypto trades 24/7, no
+session boundary.
+
+**STEP 0 — gate check.** No kill phrase found. §14 Status: ACTIVE. Mode B AUTONOMOUS_EXECUTE
+live; §21 crypto authority tied to the same authorization, full live order authority (migration
+dry-run hold removed 2026-11-11).
+
+**Account check:** `get_accounts`/`get_portfolio` — Agentic Account (••••8058) fully flat, equity
+$4,026.21, 100% cash. `get_crypto_positions` — 0 open crypto positions (0 of the 4-position cap).
+No stop-audit needed (nothing open to audit).
+
+**Cross-mode circuit breakers:** same-day 2-stop-out cooldown — 0 stop-outs today, not applicable.
+Market-shock pause — SPY $694.84 (-0.37% vs. Thursday's close $697.43), QQQ $633.64 (+0.29% vs.
+$631.80) — both well under the 1.5% single-cycle-gap threshold vs. the prior cycle's readings
+(SPY -0.45%, QQQ +0.09% at 16:03Z). Clean, no breaker.
+
+**Portfolio heat cap:** 0 open risk across every mode (fully flat account-wide) — full 6%-of-equity
+headroom available, moot since no candidate reaches sizing this cycle.
+
+**Near-miss queue (crypto):** empty as of the 2026-12-14T18:37:32Z cycle; no change this cycle —
+no pair reassessed (queue has nothing to reassess) and no new single-item near-miss identified
+(every pair fails outright on item 3/7, not a one-item gap — see below).
+
+**Data source:** `should_attempt_tradingview()` → `False` (state: EXHAUSTED, 2 attempts recorded
+today, last success before today's exhaustion). Went straight to Kraken fallback, no TradingView
+call spent. Both 1h and 4h caches were stale for all 8 pairs (a new 1h bar at the hourly boundary,
+and a new 4h bar at the 12:00Z→16:00Z boundary) — fetched fresh for all 8 pairs × both timeframes
+(16 Kraken calls, 720 bars each, all `status: "OK"`), merged into the shared candle cache.
+
+**Full-allowlist screen (8/8 pairs, long-only per the 2026-12-14 correction — §21 has no bearish-
+mirror path for crypto):**
+
+| Pair | 1h trend | 1h RSI | 4h trend | 4h RSI | Breakout (either TF) | 4h pullback depth | 24h RS vs BTC | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| BTC | bearish | 44.58 | bearish | 23.39 | none | 69.9% (overextended) | 0.00pp | Rejected — no bullish Location confirmation either TF |
+| ETH | bearish | 47.37 | bearish | 23.71 | none | 81.9% (overextended) | -0.93pp | Rejected — same |
+| SOL | bearish | 46.55 | bearish | 27.01 | 1h breakdown (wrong direction) | 94.6% (overextended) | +0.23pp | Rejected — only signal is bearish, policy is long-only |
+| XRP | bearish | 44.04 | bearish | 22.12 | none | 77.8% (overextended) | +0.11pp | Rejected — same |
+| LINK | bearish | 60.14 | bearish | 32.89 | none | 66.3% (overextended); 1h vol 0.37x (below baseline) | +0.95pp | Rejected — same |
+| AAVE | **bullish** (EMA only) | 58.76 | bearish | 31.66 | none | 1h 94.9% / 4h 57.6% (both overextended) | +2.72pp (largest gap, still under the ~4-5pp bar) | Rejected — Trend/State bullish on 1h alone is not a Location/breakout confirmation; no computable setup either TF |
+| HBAR | bearish | 57.14 | bearish | 26.14 | none | 61.9% (overextended) | +1.07pp | Rejected — same |
+| AVAX | bearish | 47.33 | bearish | 19.61 | none | 85.8% (overextended) | +0.41pp | Rejected — same |
+
+**Clean, broad NO_TRADE cycle — no pair shows a qualifying bullish 4H setup (neither a fresh
+breakout above the prior swing high nor a healthy, non-overextended pullback) on either
+timeframe, so no pair reaches item 4's stop/R:R check.** This reads as a continuation of the same
+broad risk-off move logged across the last several cycles (equities and crypto both declining
+together) rather than an idiosyncratic single-pair story — every pair is down 1.5-5% over the last
+24h with no meaningful differentiation (AAVE's +2.72pp RS vs. BTC is the largest gap checked,
+still well under this file's own ~4-5pp bar for a genuine specific driver). No pair added to the
+near-miss queue — none failed on exactly one item; the 4H-setup absence (item 3's Location
+confirmation / item 7) is a structural absence across the board, not a one-item gap. Every pair
+labeled "rejected with evidence," 0 tool failures, 0 not-evaluated.
+
+**No orders placed.** No account setting, trigger configuration, or CLAUDE.md risk number changed.
+
+```json
+{
+  "cycle": "crypto_24_7",
+  "timestamp_utc": "2026-12-15T16:37:46Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": false, "missing_found": 0, "placed": 0, "note": "no open crypto positions to audit"},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 8,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": [], "cleared": [], "still_near_miss": [], "invalidated": [], "ineligible": [], "expired": []},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
