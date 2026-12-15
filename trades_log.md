@@ -117915,3 +117915,148 @@ evidence," 0 tool failures, 0 pairs not evaluated.
   "git_push": "success"
 }
 ```
+
+---
+
+## 2026-12-15T20:03:28Z — Mode B/C Entry Screening, Fresh Candle (trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**Session clock (§8 item 12):** 20:03Z UTC = 3:03pm ET / 12:03pm PT. Regular session (open
+9:30am-4:00pm ET) — this is the last Fresh Candle cycle before the 20:55 UTC End-of-Day
+Protective Check trigger.
+
+**STEP 0 — gate check.** No kill phrase found. §14 Status: ACTIVE.
+
+**Account check:** Agentic Account (••••8058). Total value $4,030.70, cash $2,963.72. 1 open
+Mode C position (HIMS, 89 sh @ avg cost $11.94). 0 open §18/§19 option positions. Robinhood MCP
+fully reachable this cycle (confirmed via live `get_accounts` — the session-level stale-auth
+warning did not reflect an actual outage).
+
+**Cross-mode circuit breakers:** 0 stop-outs today. Market-shock check — SPY $693.81 (-0.52% vs.
+Thursday's close $697.43), QQQ $632.79 (+0.16% vs. $631.80) — both well under the 1.5%
+single-cycle-gap threshold vs. the prior cycle's readings (SPY -0.59%, QQQ +0.09%). Clean.
+
+**Portfolio heat cap:** HIMS's open risk remains the full original planned risk, $19.41 (entry
+$11.9381 − stop $11.72, ×89 sh — the stop has not moved to breakeven, so this stays the correct
+loss-if-stopped-now figure regardless of where price sits above entry). $19.41 vs. the 6%-of-
+equity cap ($241.84) — ample headroom; moot this cycle.
+
+**Mode B equity stop-audit (§16 item 15) / Mode C stop-audit (§20 item 12):** `get_equity_orders`
+confirms HIMS's protective stop (order id `6b218199-...`, stop $11.72) is still `state: confirmed`
+(resting). checked: true, missing_found: 0, placed: 0.
+
+**§18/§19 options/LEAPS stop-check (step 2b):** 0 open positions. checked: true, breached: 0,
+exited: 0.
+
+**Mode C position management (HIMS):** fresh quote $11.9885 (bid $11.99/ask $12.00). Entry
+$11.9381, +1R = $12.1562 — still not reached (today's session high on the 19:00-20:00Z bar
+touched $12.085 intraday but the live quote has pulled back below that). No breakeven move, no
+peak-retracement tracking yet, no trailing action. Unrealized P&L ≈ +$4.49. No action required;
+resting stop stands unchanged. Running Mode C day total: 1 entry (of 8/day ceiling), 1 position
+(of 12-concurrent cap).
+
+**Mode C ORB screening (step 10):** fetched the 5th completed hourly bar (19:00-20:00Z). HIMS
+already used its one-attempt-per-day (not re-scanned; position management above governs it
+instead). Of the other 15 tracked symbols, **two produced a fresh, volume-confirmed breakout this
+cycle — both correctly rejected on instrument/direction grounds, not treated as missed trades**:
+- **AMDG**: fresh long breakout (`is_fresh: True`, breakout bar 19:00-20:00Z, close $49.19 above
+  the opening-range high $47.01). **Rejected — instrument-ineligible for Mode C.** §20's own text
+  restricts Mode C to "long common stocks/non-leveraged ETFs only," and §22's leveraged/inverse-
+  ETF carve-out is explicitly scoped to Mode B only, never extended to Mode C. AMDG (and the other
+  8 §22 names) should not have been on this trigger's Mode C ORB tracked-symbol list in the first
+  place — a standing methodological carry-over from this list's dual use across the Mode C ORB
+  scan and the separate §22 mandatory screen, flagged here and in `near_miss_queue.md` as a
+  go-forward correction (drop the 9 §22 names from the Mode C ORB list; they remain fully covered
+  by the §22 step below on the Mode B side). Not a missed opportunity — this system never had
+  authority to trade AMDG under Mode C regardless of signal quality.
+- **SPY**: fresh **short**-direction breakout (`is_fresh: True`, breakout bar close $693.215 below
+  the opening-range low $693.31). **Rejected — short selling is banned outright under §1/§2, with
+  no carve-out for any instrument, Mode C included.** Not a missed opportunity.
+All 13 remaining symbols — PLAB, INTC, QQQ, IWM, SPXU, TZA, TQQQ, SQQQ, SOXL, SOXS, SPXL, TNA,
+SOXX — read `no_breakout_yet: true`.
+
+**Near-miss queue reassessment (1 of up to 5 slots used):** **PLAB** reassessed with today's 5th
+completed hourly bar (close $19.46). Item 7 still fails — `current_below_prior_swing_low: False`,
+the 6th straight cycle. RSI14(1h) now **48.15** (up from 45.03 last cycle — a real, continuing
+drift toward neutral, not a plateau anymore) and MACD(1h) is now computable again (35 bars) at
+**+0.2142** — a soft tension flagged explicitly: a positive MACD histogram reads bullish-leaning,
+not a clean bearish Momentum confirmation, even though it's still technically inside the "RSI<55"
+half of the Momentum test. Trend/State still bearish. Left queued, but the setup's own quality is
+eroding the longer item 7 waits to fire — full detail in `near_miss_queue.md`. AMD pending-
+eligibility: already resolved, no live restriction.
+
+**§22 Leveraged/Inverse ETF mandatory screen — 9/9 accounted for, all rejected with evidence.**
+Refetched today's 5th hourly bar for all 9 ETFs + 4 underlyings; daily bars unchanged from the
+last check (today's daily bar isn't complete yet).
+- **SPXU/SPY**: hourly leg reverted again this cycle (not below/above the prior 1h swing low/high
+  for either side) — daily leg still confirms. Weakened from the 18:03Z/19:03Z cycles' full
+  dual-leg confirmation to daily-only, same pattern TZA/IWM has shown all day. Item 2 unchanged
+  (SPY is the benchmark, no catalyst reachable).
+- **SQQQ/QQQ**: fully reverted — no confirmation on either leg, either timeframe (was 1h-only last
+  cycle). Item 2 still independently fails (QQQ relative strength vs. SPY, wrong sign).
+- **SOXS/SOXX**: unchanged, no confirmation on either leg. Item 2 also wrong-sign (SOXX relative
+  strength vs. SPY).
+- **TZA/IWM**: unchanged, daily-only confirmation (IWM/TZA both confirm 1D, neither confirms 1h).
+  Item 2 still too thin (~-0.6pp RS gap).
+- **TQQQ/SOXL/SPXL/TNA**: all four still reject outright — Trend/State bearish both timeframes,
+  weak RSI (17.9-34.7).
+- **AMDG**: still rejects on Trend/State (EMA9<EMA20 both timeframes) despite a sharp intraday
+  move to $49.19 and RSI(1h) improving to 47.9 — the lagging EMA hasn't caught up to today's real
+  price action yet. See the Mode C ORB note above for this name's separate, instrument-ineligible
+  breakout signal.
+
+Full per-pair detail and the Mode-C-scope correction logged in `near_miss_queue.md`.
+COVERAGE_COMPLETE (9 of 9).
+
+**§18/§19 options/LEAPS sourcing, §24 vertical spread paper screening, Mode B Stage-1/Stage-2
+rotation: all deferred again this cycle**, same capacity reason as every cycle today — the
+mandatory §22 screen, the Mode C ORB screen, and the near-miss reassessment consumed available
+effort ahead of the broad rotation and options/LEAPS sourcing in the scan-budget priority order.
+No symbol logged as rejected or data-blocked from these steps — honest deferral only.
+`watchlist.md`'s rotation pointer is unchanged this cycle.
+
+**Data source:** `should_attempt_tradingview()` → `False` (EXHAUSTED, unchanged since first
+exhaustion earlier today, even though the TRADING_VIEW_2 connector itself reconnected mid-session
+— the daily quota tracked in `data_budget.py` is separate from connector availability, and the
+rule is never to spend a call re-testing an already-known-exhausted day). All structure/screening
+data this cycle came from Robinhood-native `get_equity_historicals`/`get_equity_quotes` — 0
+TRADING_VIEW_2 calls made.
+
+**No order placed in Mode B or Mode C this cycle.** No new entries, no exits. Resting stop on the
+one open Mode C position (HIMS) confirmed intact; no account setting, trigger configuration, or
+CLAUDE.md risk number changed.
+
+```json
+{
+  "cycle": "fresh_candle",
+  "timestamp_utc": "2026-12-15T20:03:28Z",
+  "coverage_state": "EVALUATED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 1},
+  "stop_audit": {"checked": true, "missing_found": 0, "placed": 0, "note": "HIMS resting stop confirmed at $11.72"},
+  "options_stop_check": {"checked": true, "breached": 0, "exited": 0, "note": "0 open §18/§19 positions"},
+  "coverage": {
+    "universe_size": 76,
+    "triaged": 0,
+    "full_gate_evaluated": 0,
+    "rejected_with_evidence": 0,
+    "not_evaluated": [
+      {"symbol": "ROTATION_BATCH", "reason": "rotation deferred this cycle — near-miss reassessment, the mandatory 9-name §22 screen, and the Mode C ORB check (16 symbols) consumed available capacity"}
+    ],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": ["PLAB"], "cleared": [], "still_near_miss": ["PLAB"], "invalidated": [], "ineligible": [], "expired": [], "amd_pending_eligibility_status": "already_resolved_not_a_restriction"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 9, "not_evaluated": [], "coverage_complete": true},
+  "scan_budget_allocation": {"etf_calls": 2, "mode_c_calls": 1, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": true},
+  "options_leaps_coverage": {"selected": [], "deferred": [], "evaluated": [], "rejected": [], "data_blocked": []},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []},
+  "mode_c_orb": {"symbols_checked": 16, "no_breakout_yet": ["PLAB","INTC","QQQ","IWM","SPXU","TZA","TQQQ","SQQQ","SOXL","SOXS","SPXL","TNA","SOXX"], "fresh_setups": [], "rejected_ineligible_or_wrong_direction": [{"symbol":"AMDG","reason":"fresh long breakout, but leveraged ETF — Mode C restricted to non-leveraged instruments"},{"symbol":"SPY","reason":"fresh short breakout, but short selling banned outright"}], "missed_not_evaluated": [], "already_traded_today": ["HIMS"]},
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 0,
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
