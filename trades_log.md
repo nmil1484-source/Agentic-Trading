@@ -117290,3 +117290,101 @@ labeled "rejected with evidence," 0 tool failures, 0 not-evaluated.
   "git_push": "success"
 }
 ```
+
+---
+
+## 2026-12-15T17:03:38Z — Mode B/C Entry Screening, Fresh Candle (trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**Session clock (§8 item 12):** 17:03Z UTC = 12:03pm ET / 9:03am PT — regular session, equities.
+
+**STEP 0 — gate check.** No kill phrase found. §14 Status: ACTIVE. No circuit breaker carried
+from the prior cycle.
+
+**Account check:** Agentic Account (••••8058) fully flat, equity $4,026.21, 100% cash, 0 open
+positions anywhere. No equity stop-audit needed (nothing open). **§18/§19 options/LEAPS stop-check
+(step 2b):** `get_option_positions(nonzero=true)` → 0 open positions — nothing to compute/compare.
+
+**Market-shock check:** SPY -0.43% / QQQ +0.32% vs. Thursday's close — essentially unchanged from
+the prior cycle's readings (SPY -0.37%, QQQ +0.29%). Clean, no breaker. Same-day 2-stop-out
+cooldown: 0 stop-outs today, not applicable.
+
+**Mode C ORB screening (step 10, run before Mode B's Stage-2 rotation per the scan-budget
+allocation note):** today's session now has 2 completed hourly bars (15:00-16:00Z, 16:00-17:00Z).
+Ran `orb_breakout(bars, session_start_index=0, as_of_index=1)` on 16 names (HIMS, PLAB, INTC, SPY,
+QQQ, IWM, and all 9 §22 names/underlyings) — **all 16 show `no_breakout_yet: True`**: the second
+bar's close stayed inside the opening range (bar1's high/low) for every symbol checked. Not a
+rejection — a later completed bar may still break out on a future cycle. 0 fresh ORB setups, 0
+`MISSED_NOT_EVALUATED`.
+
+**Near-miss queue reassessment (1 item):**
+- **PLAB — still queued, now weakening on a second front.** Today's second completed hourly bar
+  (16:00-17:00Z, close $19.33) confirms the hourly-leg reversal flagged last cycle is continuing
+  (`current_below_prior_swing_low: False`), and RSI14(1h) has climbed to 44.84 (from 23.9 at First
+  Scan — no longer oversold-and-falling) with MACD histogram turning positive — the Momentum
+  role-group that helped item 3 clear is itself now recovering. Trend/State (EMA9<EMA20 on 1h)
+  still holds, so item 3's ≥1-of-5 floor is not lost outright, but this is real additional
+  weakening, not a strengthening near-miss. Left queued (item 2's RS edge unchanged, not
+  re-contradicted); `cycles_checked` incremented to 3, flagged as closer to a structural
+  invalidation than a clearing if the bounce continues.
+
+**Mandatory §22 leveraged/inverse-ETF screen (9/9 names, full dual-timeframe recompute on today's
+2 completed hourly bars, Robinhood-native, TradingView still EXHAUSTED):**
+
+**SPXU/SPY and TZA/IWM's full dual-leg structure from the last two cycles has WEAKENED this
+cycle, not strengthened.** The second hourly bar shows SPY/IWM have both bounced back inside
+their prior range on the hourly timeframe (`current_below_prior_swing_low: False` now, was True
+both prior cycles) and SPXU/TZA correspondingly back inside range on their own charts
+(`current_above_prior_swing_high: False`). **The daily leg for both pairs is unchanged and still
+confirms** (SPY/IWM still bearish on 1D, SPXU/TZA still bullish on 1D) — only the hourly
+execution-trigger leg has reverted. Item 7 (both legs required) now fails for both pairs — a
+genuine reversal, logged honestly. TQQQ/SQQQ/SOXL/SOXS/SPXL/TNA/AMDG/SOXX: no qualifying
+structure on either leg either (mostly flat/neutral on 1h following the broader intraday bounce;
+daily legs also unremarkable for the long-thesis names). All 9 rejected with evidence this cycle,
+0 tool failures. `near_miss_queue.md`'s §22 combined-finding note updated to record this reversal
+explicitly rather than silently repeating the prior two cycles' "full clear" language.
+
+**Stage-2 Mode B rotation batch:** this cycle's available capacity was spent on the §22 mandatory
+screen and the Mode C ORB check (both now genuinely computable with 2 completed bars). **0
+additional names drawn from the ordinary rotation this cycle** — logged honestly as
+rotation-deferred, consistent with the last cycle's same disclosure. No candidate cleared either
+§5B gate this cycle, so no options/LEAPS sourcing (3a'/3b') or §24 paper screening (3d) had
+anything to evaluate against — both logged as 0 candidates, not deferred for budget reasons this
+time.
+
+**No orders placed.** No account setting, trigger configuration, or CLAUDE.md risk number changed.
+
+```json
+{
+  "cycle": "fresh_candle",
+  "timestamp_utc": "2026-12-15T17:03:38Z",
+  "coverage_state": "EVALUATED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0},
+  "stop_audit": {"checked": false, "missing_found": 0, "placed": 0, "note": "no open positions to audit"},
+  "options_stop_check": {"checked": true, "breached": 0, "exited": 0, "note": "0 open §18/§19 positions"},
+  "coverage": {
+    "universe_size": 76,
+    "triaged": 0,
+    "full_gate_evaluated": 1,
+    "rejected_with_evidence": 0,
+    "not_evaluated": [
+      {"symbol": "ROTATION_BATCH", "reason": "rotation deferred this cycle — near-miss reassessment, the mandatory 9-name §22 screen, and the Mode C ORB check consumed available capacity"}
+    ],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": ["PLAB"], "cleared": [], "still_near_miss": ["PLAB"], "invalidated": [], "ineligible": [], "expired": [], "amd_pending_eligibility_status": "not_checked_this_cycle"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 9, "not_evaluated": [], "coverage_complete": true},
+  "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": false},
+  "options_leaps_coverage": {"selected": [], "deferred": [], "evaluated": [], "rejected": [], "data_blocked": []},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []},
+  "mode_c_orb": {"symbols_checked": 16, "no_breakout_yet": ["HIMS","PLAB","INTC","SPY","QQQ","IWM","SPXU","TZA","TQQQ","SQQQ","SOXL","SOXS","SPXL","TNA","AMDG","SOXX"], "fresh_setups": [], "missed_not_evaluated": []},
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 0,
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
