@@ -117597,3 +117597,86 @@ paper screening: 0 candidates (nothing new cleared either §5B gate this cycle).
   "git_push": "success"
 }
 ```
+
+---
+
+## 2026-12-15T18:37:28Z — Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Session clock (§8 item 12):** 18:37Z UTC = 1:37pm ET / 10:37am PT. Crypto trades 24/7, no
+session boundary.
+
+**STEP 0 — gate check.** No kill phrase found. §14 Status: ACTIVE.
+
+**Account check:** Agentic Account (••••8058) — equity $4,019.48 (down slightly from $4,026.21,
+reflecting the open Mode C HIMS position's small unrealized move). 0 open crypto positions (0 of
+the 4-position cap). `get_equity_orders` confirms the HIMS Mode C protective stop is still
+resting (`state: "confirmed"`, stop $11.72) — not this trigger's own stop-audit responsibility,
+but checked incidentally for the portfolio-heat computation below.
+
+**Cross-mode circuit breakers:** 0 stop-outs today, not applicable. Market-shock pause — SPY
+$692.47 (-0.71%), QQQ $631.50 (-0.05%) — both well under the 1.5% threshold vs. the prior cycle's
+readings (SPY -0.52%, QQQ +0.27%). Clean.
+
+**Portfolio heat cap:** one open cross-mode position (Mode C HIMS) — current price $11.8625 vs.
+stop $11.72, open risk = 89 × $0.1425 = **$12.68**. Plus this cycle's own crypto risk (0, nothing
+qualifies) = $12.68 total, far under the 6%-of-equity cap (~$241.17). Full headroom for any
+qualifying crypto candidate.
+
+**Near-miss queue (crypto):** still empty, no change.
+
+**Data source:** `should_attempt_tradingview()` → `False` (EXHAUSTED). 4h cache still fresh (no
+new 4h boundary since 16:00Z) — reused. Fetched fresh 1h Kraken bars for all 8 pairs (8 calls,
+720 bars each, all `status: "OK"`), merged into cache.
+
+**Full-allowlist screen (8/8 pairs, long-only):**
+
+| Pair | 1h setup | 4h setup | 1h RSI | 4h RSI | 24h RS vs BTC | Verdict |
+|---|---|---|---|---|---|---|
+| BTC | none (pb 88.5%, overextended) | none (pb 69.9%) | 48.08 | 23.39 | 0.00pp | Rejected — no bullish Location confirmation |
+| ETH | none (pb 65.5%) | none (pb 81.9%) | 55.75 | 23.71 | +0.10pp | Rejected — same |
+| SOL | none (pb 73.3%) | none (pb 94.6%) | 51.05 | 27.01 | +0.94pp | Rejected — same |
+| XRP | none (pb 89.6%) | none (pb 77.8%) | 54.80 | 22.12 | +1.29pp | Rejected — same |
+| LINK | moderate pullback (49.6% depth, not overextended) but **Trend/State flat** (EMA9 $6.937 ≈ EMA20 $6.942, no clear bullish bias) | none (pb 66.3%) | 61.97 | 32.89 | +1.83pp (largest gap, still under the ~4-5pp bar) | Rejected — a moderate pullback depth alone isn't a bullish setup without directional confirmation; no role-group actually confirms bullish |
+| AAVE | **bearish breakdown confirmed** (`below_prior_low: True`) | none | 54.57 | 31.66 | +1.11pp | Rejected — wrong direction, long-only policy |
+| HBAR | **bearish breakdown confirmed** (`below_prior_low: True`) | none | 39.35 | 26.14 | +0.70pp | Rejected — same |
+| AVAX | none (pb unresolvable) | none (pb 85.8%) | 51.58 | 19.61 | +0.75pp | Rejected — same |
+
+**Clean, broad NO_TRADE cycle again** — no pair clears the bullish Location confirmation on
+either timeframe. LINK's moderate pullback depth was checked carefully (not dismissed on
+`pullback_depth()` output alone, per the 2026-11-11 correction) but found no accompanying
+directional confirmation to treat it as a genuine setup rather than sideways chop. AAVE/HBAR's
+only directional signal is a bearish breakdown, the wrong direction for this account's long-only
+crypto policy. No pair queued as a near-miss. Every pair labeled "rejected with evidence," 0 tool
+failures.
+
+**No orders placed.** No account setting, trigger configuration, or CLAUDE.md risk number changed.
+
+```json
+{
+  "cycle": "crypto_24_7",
+  "timestamp_utc": "2026-12-15T18:37:28Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": false, "missing_found": 0, "placed": 0, "note": "no open crypto positions to audit"},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 8,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": [], "cleared": [], "still_near_miss": [], "invalidated": [], "ineligible": [], "expired": []},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
