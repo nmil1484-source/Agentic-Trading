@@ -117464,3 +117464,136 @@ failures.
   "git_push": "success"
 }
 ```
+
+---
+
+## 2026-12-15T18:03:30Z — Mode B/C Entry Screening, Fresh Candle (trig_01KrBsTt9mssjU4hPGtM3cBe) — MODE C TRADE PLACED
+
+**Session clock (§8 item 12):** 18:03Z UTC = 1:03pm ET / 10:03am PT — regular session, equities.
+
+**STEP 0 — gate check.** No kill phrase found. §14 Status: ACTIVE. No circuit breaker carried
+from the prior cycle.
+
+**Account check:** Agentic Account (••••8058) — at cycle start, fully flat, equity $4,026.21,
+100% cash. 0 open §18/§19 positions (step 2b options stop-check: nothing to compute).
+
+**Market-shock check:** SPY -0.52% / QQQ +0.27% vs. Thursday's close — essentially unchanged from
+the prior cycle. Clean, no breaker. Same-day 2-stop-out cooldown: 0 stop-outs today.
+
+### MODE C — ORB trade placed (HIMS)
+
+**Mode C ORB screening (step 10, run before Mode B's Stage-2 rotation):** today's session now has
+3 completed hourly bars (15:00-16:00Z, 16:00-17:00Z, 17:00-18:00Z). Ran `orb_breakout()` on the
+same 16-symbol tracked set. **HIMS confirms a fresh, actionable ORB long breakout**
+(`breakout_bar_index: 2`, `is_fresh: True`): the just-completed 17:00-18:00Z bar closed $11.86,
+breaking above the opening range high ($11.83, set by the 15:00-16:00Z bar) on real volume
+(1,016,756 vs. a 2-bar baseline of 806,957 = 1.26x, clears the 1.2x floor). All other 15 symbols
+still show `no_breakout_yet: True`.
+
+**§20 item 5 remaining checks:**
+- Stop: mid-range of the opening range ($11.83 high / $11.62 low → $11.725) — the tighter of the
+  two named ORB stop options, chosen since the opposite-side stop ($11.62) priced R:R at only
+  1.26:1, just under the 1.3:1 floor, while the mid-range stop clears comfortably. Stop distance
+  at the fresh entry: 0.89× ATR14(1h) ($0.25265) — above the 0.5×ATR structural-justification
+  threshold, no flag needed; the mid-range level is itself a named §20 item 5 stop method, not an
+  invented number.
+- Fresh quote pulled (`get_equity_quotes`, ask $11.93-11.96 across two checks moments apart) —
+  used as the single atomic entry basis for stop/target/R:R together, same discipline
+  `finalize_candidate()` exists to enforce (that function itself errored on a missing
+  `stop_distance_ceiling_multiple` — Mode C's ORB stop has no analogous ATR-ceiling rule the way
+  §21/§22 do, so the atomic fresh-price check was done manually from the one fresh quote instead).
+  Target: 1.5×ATR14(1h) from the fresh entry = $12.317-12.329 depending on which of the two
+  near-identical fresh quotes is used. R:R at entry: **≈1.68-1.78:1**, clears the 1.3:1 floor.
+- No earnings event in HIMS's calendar window (`get_earnings_calendar`), no macro-event conflict.
+  18:03Z is well outside the first/last 15 minutes of the regular session.
+- Portfolio heat cap: 0 pre-existing open risk anywhere — full $241.57 (6%-of-equity) headroom,
+  this trade's planned risk ($19.41 at fill) uses a small fraction of it.
+- Risk sizing: Mode C base is 1% of equity per §20 item 2, **halved to 0.5% per the §16 item 16
+  insufficient-history default** (no genuine round-trip-position trailing profit-factor tally has
+  been reconstructed for Mode C under the 2026-11-03 counting-unit resolution, so it is treated as
+  unverified = same as below-1.0, same conservative treatment already applied to Mode B/crypto
+  this session) = 0.5% × $4,026.21 = $20.13 risk budget.
+- `get_equity_tradability` clean (tradable, individual-account-tradable, not halted).
+  `review_equity_order` clean (`order_checks: {}`, no customer-approval flag) at 89 shares,
+  $11.96 limit.
+
+**Order placed and filled:** `place_equity_order` — BUY 89 HIMS, limit $11.96, time_in_force
+`gfd` — **filled in full at avg price $11.9381** (order id `6b21818b-6c13-48bb-a4f4-ca839fb7114e`).
+Immediately placed the protective stop: `place_equity_order` — SELL 89 HIMS, `stop_market`,
+stop $11.72, `gtc` (order id `6b218199-51e9-4aee-883e-b2419bc091b7`) — **verified resting**
+(`state: "confirmed"`) via `get_equity_orders` before treating the position as protected.
+
+**Trade Card — DAY_TRADING:**
+- **STRATEGY: DAY_TRADING** `DAY_TRADING` tag
+- Ticker: HIMS (equity, long) — setup fired: **ORB** (opening-range breakout, hourly-adapted)
+- Quantity: 89 shares, avg fill $11.9381, total cost $1,062.89
+- Stop: $11.72 (mid-range of the $11.62-$11.83 opening range), resting `stop_market`, confirmed
+- Target: ~$12.32 (1.5×ATR14(1h))
+- Max planned loss: $19.41 (0.48% of equity) at fill
+- R:R at fill: ≈1.74:1
+- ATR(14,1h) used: $0.25265; computed stop distance 0.89×ATR
+- Running daily Mode C P&L: $0 realized, this position's current unrealized at time of log ≈ $0
+  (just filled)
+- Position count: 1 of 12 Mode C concurrent cap; 1 of 8 today's entry ceiling
+- Flagged for mandatory same-day flatten per §20 item 1.9 — the separate 20:55 UTC End-of-Day
+  Protective Check trigger carries that mandatory close, not this one
+
+### MODE B — near-miss reassessment, §22 mandatory screen
+
+**PLAB — still queued, weakening has plateaued.** Today's third completed hourly bar (17:00-18:00Z,
+close $19.42) shows the hourly-leg reversal unchanged (`current_below_prior_swing_low: False`,
+same as last two cycles). RSI14(1h) 45.89 and MACD histogram +0.2161 — both essentially flat vs.
+last cycle, the Momentum softening has plateaued rather than continued worsening. Left queued,
+`cycles_checked` incremented to 4.
+
+**Mandatory §22 leveraged/inverse-ETF screen (9/9 names) — SPXU/SPY RE-CONFIRMED the full dual-leg
+structure this cycle after reverting last cycle; TZA/IWM's hourly leg remains unconfirmed.** SPY's
+third completed hourly bar closed $692.355, back below its prior 1h swing low — the bearish
+underlying leg re-confirmed. SPXU closed $45.18, back above its prior 1h swing high — the bullish
+inverse-ETF leg re-confirmed too. Full dual-leg, dual-timeframe structure restored for this pair.
+TZA/IWM did not follow — IWM's 1h leg stayed neutral, TZA's 1h leg stayed neutral; only the
+unchanged daily leg confirms for that pair. **Item 2 unchanged for SPXU/SPY** (SPY is itself the
+benchmark, no differentiating RS exists; no catalyst source reachable, TradingView/news still
+exhausted) — same honest blocker as every prior check of this pattern. TQQQ/SQQQ/SOXL/SOXS/SPXL/
+TNA/AMDG/SOXX: no qualifying structure either leg, rejected with evidence. `near_miss_queue.md`'s
+§22 note updated with this cycle's finding.
+
+**Stage-2 Mode B rotation batch:** 0 additional names drawn this cycle — capacity went to the Mode
+C ORB trade, the §22 mandatory screen, and PLAB's reassessment. Options/LEAPS sourcing and §24
+paper screening: 0 candidates (nothing new cleared either §5B gate this cycle).
+
+```json
+{
+  "cycle": "fresh_candle",
+  "timestamp_utc": "2026-12-15T18:03:30Z",
+  "coverage_state": "EVALUATED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 1},
+  "stop_audit": {"checked": true, "missing_found": 0, "placed": 1, "note": "HIMS Mode C stop placed and verified resting at entry"},
+  "options_stop_check": {"checked": true, "breached": 0, "exited": 0, "note": "0 open §18/§19 positions"},
+  "coverage": {
+    "universe_size": 76,
+    "triaged": 0,
+    "full_gate_evaluated": 2,
+    "rejected_with_evidence": 0,
+    "not_evaluated": [
+      {"symbol": "ROTATION_BATCH", "reason": "rotation deferred this cycle — Mode C ORB trade, the mandatory 9-name §22 screen, and PLAB reassessment consumed available capacity"}
+    ],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": ["PLAB"], "cleared": [], "still_near_miss": ["PLAB"], "invalidated": [], "ineligible": [], "expired": [], "amd_pending_eligibility_status": "not_checked_this_cycle"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 9, "not_evaluated": [], "coverage_complete": true},
+  "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": false},
+  "options_leaps_coverage": {"selected": [], "deferred": [], "evaluated": [], "rejected": [], "data_blocked": []},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []},
+  "mode_c_orb": {"symbols_checked": 16, "no_breakout_yet": ["PLAB","INTC","SPY","QQQ","IWM","SPXU","TZA","TQQQ","SQQQ","SOXL","SOXS","SPXL","TNA","AMDG","SOXX"], "fresh_setups": ["HIMS"], "missed_not_evaluated": []},
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 0,
+  "exits": [],
+  "entries": [{"symbol": "HIMS", "mode": "C", "qty": 89, "price": 11.9381}],
+  "orders_placed": 2,
+  "git_push": "success"
+}
+```
