@@ -118281,3 +118281,59 @@ Broad risk-off cycle across the entire allowlist, consistent with the SPY/QQQ af
   "git_push": "success"
 }
 ```
+
+---
+
+### 2026-12-15T22:37:47Z — Crypto 24/7 Scan (trigger-fired)
+
+**Trigger:** `trig_01UUXAtYHjn7nBgzkdvZU4Rv`, verified genuine scheduled firing (Universal Safety Kernel item 12). §14 Status confirmed ACTIVE. No kill phrase on record.
+
+**Account state:** `get_accounts`/`get_portfolio`/`get_crypto_positions` — Agentic Account (••••8058) total value **$4,027.42**, 100% cash, buying power $4,027.42 (the $1,063.70 `unsettled_funds` figure from last cycle no longer appears separately — settlement of the HIMS sale proceeds is now reflected in full buying power), **0 crypto positions**. No Mode B/C positions (flat since the 20:55:28Z flatten). 0 stop-outs today — no same-day cooldown. Market-shock check: inapplicable — regular equity session closed (21:00Z), SPY/QQQ do not trade this hour.
+
+**Data sourcing:** `should_attempt_tradingview()` → `False` (`EXHAUSTED`, unchanged all UTC day). Used Kraken fallback. 4h cache still fresh (same 16:00-20:00Z bar as the prior two cycles — next 4h bar closes 00:00Z); fetched fresh 1h bars for all 8 pairs (`fetch_kraken_ohlc`, all `status: "OK"`, merged into cache).
+
+**Near-miss queue reassessment:** empty — LINK was removed last cycle (21:37:29Z) as invalidated. No pairs currently queued.
+
+**Full 8-pair allowlist screen (BTC, ETH, SOL, XRP, LINK, AAVE, HBAR, AVAX), §21 item 3, fresh Kraken 1h+4h bars:**
+
+Same broad pullback persisting — the 4h leg is literally unchanged from the prior cycle for every pair (no new 4h bar has closed), still showing bearish EMA9/EMA20 alignment and depressed RSI14 across the board (BTC 31.98, ETH 33.92, SOL 39.31, XRP 32.91, LINK 45.52, AAVE 34.82, HBAR 26.37, AVAX 30.36). On 1h, LINK (EMA9 7.01002>EMA20 6.9813, RSI14 73.3) and AVAX (EMA9 5.55499>EMA20 5.55378, RSI14 65.16) show bullish EMA alignment, but neither confirms a Location pattern — `current_above_prior_swing_high` is False for every pair on both timeframes (and none are breaking down either — still a mid-range chop, not a breakdown). **All 8 pairs rejected with evidence — item 3 fails for every pair** (no confirmed 4H-setup-plus-1H-trigger anywhere); items 1/5/6 not blocking, items 2/4 not reached. **Zero queued as new near-misses** (item 3 fails on both legs for every pair, not an isolated single item).
+
+**No trade this cycle.** Stop-audit: N/A (0 open crypto positions). Portfolio heat: $0.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-15T22:37:47Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 8,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {
+    "reassessed": [],
+    "cleared": [],
+    "still_near_miss": [],
+    "invalidated": [],
+    "ineligible": [],
+    "expired": [],
+    "newly_added": []
+  },
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "git_push": "success"
+}
+```
