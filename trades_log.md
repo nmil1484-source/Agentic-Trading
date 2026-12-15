@@ -118148,3 +118148,82 @@ near-miss"), 0 tool failures.
   "git_push": "success"
 }
 ```
+
+---
+
+## 2026-12-15T20:55:28Z — Mode B/C End-of-Day Protective Check (trig_01PpS6WWjQ6Wxdpa2sSuLsm2)
+
+**Session clock (§8 item 12):** 20:55Z UTC = 3:55pm ET / 12:55pm PT — regular session, 5 minutes
+before the 4:00pm ET / 21:00Z close. December, EST observed (no DST adjustment needed); the
+20:55Z cron still lands correctly 5 minutes before close.
+
+**STEP 0 — gate check.** No kill phrase found. §14 Status: ACTIVE.
+
+**Account check:** Agentic Account (••••8058). Total value $4,026.38 (pre-flatten), cash
+$2,963.72. 1 open Mode B/C position: HIMS (Mode C, 89 sh @ avg cost $11.94). 0 open §18/§19
+option positions.
+
+**Mode B equity stop-audit (§16 item 15):** 0 open Mode B positions — nothing to audit.
+
+**§18/§19 options/LEAPS stop-check (step 2b):** 0 open positions. checked: true, breached: 0,
+exited: 0.
+
+**Mode C stop-audit (§20 item 12), pre-flatten:** `get_equity_orders` confirmed HIMS's resting
+protective stop (order id `6b218199-...`, stop $11.72) was still `state: confirmed` — intact
+right up to the mandatory flatten. checked: true, missing_found: 0, placed: 0.
+
+**STEP 0.5 — MANDATORY FINAL-CYCLE FLATTEN. 1 Mode C position found; flattened.** HIMS was not
+near its stop or any other discretionary exit trigger (last trade $11.945-11.955, stop $11.72,
+never reached +1R) — flattened anyway, per STEP 0.5's unconditional, non-discretionary
+requirement, independent of P&L or trailing status. Sequence: (1) cancelled the resting stop
+order (`6b218199-...`) — confirmed `state: cancelled`; (2) `get_equity_tradability` confirmed
+HIMS tradable, not halted; (3) `review_equity_order` for a 89-share sell at limit $11.90 (marketable
+against the $11.95 bid) — clean, `order_checks: {}`, `customer_approval_required: false`; (4)
+`place_equity_order` — filled in full immediately: **89 shares @ avg $11.9520, fees $0.03**.
+
+**TRADE CARD — EXIT (Mode C mandatory same-day flatten)**
+- STRATEGY: DAY_TRADING (§20) — `DAY_TRADING` tag
+- Ticker: HIMS, common stock
+- Setup: ORB long (opening-range breakout, entered 18:03:30Z Fresh Candle cycle)
+- Entry: 89 sh @ avg $11.9381 (2026-12-15T18:06Z), protective stop $11.72
+- Exit: 89 sh @ avg $11.9520, limit sell, filled 2026-12-15T20:56:09Z — mandatory same-day
+  flatten (§20 item 1.9), not a stop-out or a discretionary exit rule
+- Realized P&L: **+$1.01** (≈ +0.05R against the $19.41 planned risk) — a small, genuine net
+  gain, not a loss; fees $0.03 total across both legs (entry $0.00, exit $0.03)
+- Reward-to-risk at entry: ≈1.74-1.78:1 (logged at entry, 18:03:30Z cycle)
+- Mode C running daily P&L: **+$1.01** realized, 0 open positions remaining — nowhere near the
+  2.5%-of-equity daily loss/profit limits ($100.68 either direction). 1 of 8 daily-entry-ceiling
+  slots used today (a ceiling, never a quota).
+
+**Account now fully flat**: $4,027.42 total value, 100% cash, 0 Mode B/C/options/crypto
+positions. No orphaned orders (the stop was cancelled as part of the same flatten sequence, no
+leftover resting order against the now-closed position).
+
+**Cross-mode circuit breakers:** 0 stop-outs today (this was a profitable exit, not a stop-out) —
+no 2-stop-out cooldown implication for tomorrow. No other breaker active.
+
+**Portfolio heat cap (context only, no new entry this cycle):** $0 open risk account-wide
+post-flatten — full headroom for tomorrow's first cycle.
+
+**No new-entry screening this cycle, by design** — this trigger only manages existing positions
+and performs the close-of-day flatten; Stage 1/2 watchlist screening, §18/§19/§22 candidate
+sourcing, and Mode C setup screening are exclusively the Fresh Candle trigger's job.
+
+```json
+{
+  "cycle": "Mode B/C End-of-Day Protective Check",
+  "timestamp_utc": "2026-12-15T20:55:28Z",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0},
+  "stop_audit": {"checked": true, "missing_found": 0, "placed": 0, "note": "HIMS stop confirmed resting pre-flatten, then cancelled as part of the mandatory flatten sequence"},
+  "options_stop_check": {"checked": true, "breached": 0, "exited": 0, "note": "0 open §18/§19 positions"},
+  "coverage": {"note": "no new-entry screening this cycle by design — protective-management/close-of-day cycle only"},
+  "step_0_5_flatten": {"applicable": true, "mode_c_positions_found": 1, "action_taken": "flattened HIMS, 89 sh @ avg $11.9520, realized +$1.01"},
+  "exits": [{"symbol": "HIMS", "mode": "C", "qty": 89, "price": 11.9520, "reason": "mandatory_same_day_flatten", "realized_pl": 1.01}],
+  "entries": [],
+  "orders_placed": 2,
+  "git_push": "success"
+}
+```
