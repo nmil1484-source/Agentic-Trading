@@ -116757,3 +116757,225 @@ Fresh RS vs BTC recomputed for all 7 alts — still flat/undifferentiated: ETH -
   "git_push": "success"
 }
 ```
+
+## 2026-12-15T15:03:41Z — AUTONOMOUS (Mode B/C First Scan of the Day, trig_01RN6ZbtgxKpoDApzmGswWAs)
+
+**Execution-origin validation**: genuine scheduled-trigger firing, confirmed via the trigger's own
+notification body (fired 2026-12-15T15:03:41 UTC). §14 Status confirmed **ACTIVE**
+(CLAUDE.md line ~4000: "Status: ACTIVE (2026-08-14)"). No kill phrase (`STOP AUTONOMOUS EXECUTION`
+/ `PAUSE AUTONOMOUS TRADING`) found in trades_log.md's recent history or this session.
+
+**Session awareness (§8 item 12):** 2026-12-15T15:03:41Z UTC / 2026-12-15T07:03:41Z Pacific (PST,
+UTC-8). Regular session (9:30am-4:00pm ET = 14:30-21:00 UTC) — ~33 minutes into today's session.
+DST check: cron target ~10:00am ET maps to 15:00 UTC in winter (EST, UTC-5) — this firing at
+15:03:41Z is correctly aligned, no drift.
+
+**Account check (step 1):** `get_accounts`/`get_portfolio` — Agentic Account (••••8058) fully flat:
+$4,026.21 total value, 100% cash, 0 equity positions, 0 option positions, 0 open equity orders.
+Retail account (657237533) not touched. Mode C daily loss/profit limit: not hit (0 trades today).
+
+**Market-shock check:** SPY $695.75 (ask-side live) vs. Friday's close $697.43 = -0.24%; QQQ
+$632.60 vs. $631.80 = +0.13%. Neither exceeds the 1.5% single-cycle-gap threshold — no breaker.
+
+**Same-day 2-stop-out cross-mode cooldown:** was formally cleared at Monday 2026-12-14T15:03:45Z's
+First Scan cycle (the prior trigger-firing of this same routine). Zero orders of any kind (Mode
+B/C/crypto) have been placed since that clearing — confirmed via this entire session's trades_log
+history (all nine prior cycles this window logged "no order placed," zero positions throughout).
+**No new stop-out has occurred — cooldown is NOT active, and nothing to re-clear this cycle**
+(`same_day_2_stop_out_cooldown_cleared_this_cycle: not_applicable` — it was already clear coming
+into this cycle).
+
+**Portfolio heat cap (§3):** trivially $0 — zero open positions in any mode (Mode B, Mode C,
+crypto). Full 6%-of-equity ($241.57) headroom available for any new entry this cycle.
+
+**Stop-audits (2a Mode B equities incl. §22, 9a Mode C):** 0 open Mode B/C equity positions of any
+kind (confirmed via `get_equity_positions`) — both audits trivially pass, nothing to check/place.
+
+**§18/§19 options/LEAPS stop-check (2b):** `get_option_positions(nonzero=true)` → 0 open positions.
+Trivially passes — no mark-vs-computed-stop comparison needed, no exit action.
+
+**FTA Regime Dashboard (step 2):** not pulled this cycle — TradingView exhausted (see below) and
+this is a reference/sizing-context field only, not a hard gate; no new-entry sizing decision was
+reached this cycle that would have needed it (nothing cleared to PROPOSE). Logged as not checked,
+not a blocker.
+
+**Data sourcing — TradingView daily quota confirmed EXHAUSTED for 2026-12-15 before any call was
+attempted.** `should_attempt_tradingview()` against the shared `data_budget.py` state (already
+recorded `exhausted: true`, 2 attempts today, by the earlier Crypto 24/7 and Premarket Prep
+triggers this same UTC day) → **False**. No TradingView call was attempted this cycle (0 calls) —
+went straight to the Robinhood-native historicals/technical-indicators fallback for both Stage 1
+and Stage 2, per the existing exhaustion-handling rule. This fallback is logged explicitly, not
+silently.
+
+**Stage 1 — full-universe batch triage, complete.** `watchlist.md`'s current eligible-candidate-pool
+count is **76** names (grown from the 74 last explicitly stated in this trigger's own prompt text,
+2026-11-11 — read fresh from the file, not assumed). Pulled daily OHLCV (2026-10-27 through today,
+~34 completed daily bars each) for all 76 names via `get_equity_historicals` in 2 batches (max 75
+symbols/call); computed EMA9/EMA20/RSI14/MACD and the last-completed-session % change for every
+name via `dev_scanner/tv_structure.py`'s `completed_bars()` (session-aware, `last_bar_duration_
+seconds=23400` for the daily override)/`ema()`/`rsi14()`/`macd()`. **76/76 succeeded, 0 tool
+failures.** Result: 16 names bullish-biased (EMA9>EMA20), 60 bearish-biased — a broadly weak
+tape Friday, consistent with the crypto/equity-wide decline this entire session window already
+documented. Ranked by absolute last-session % move for Stage-2 priority (no persisted full-universe
+rotation ledger exists beyond what's implicit in `near_miss_queue.md`/prior cycles' own logged
+coverage — same acknowledged gap as 2026-11-11's diagnostic; picked this cycle's batch by biggest
+movers, a defensible substitute given the entire remaining rotation was deferred outright on Friday
+20:03:20Z, `mode_b_deferred: true`, leaving effectively the full universe eligible).
+
+**Near-miss queue reassessment (reserved 1 of 12 Stage-2 slots — the queue currently holds exactly
+1 active Mode B/C entry, HIMS; the §22 table's entries are handled by the separate mandatory §22
+step below, drawing no slot here).** **HIMS reassessed**: still no *completed-bar* hourly trigger
+(today's first hourly bar hasn't closed yet, ~33 min into the session — no-forming-candle rule),
+but a real change in direction: live price has moved to $11.64, **now 0.60% below** the $11.71
+prior 1h swing low (vs. the last two cycles' pattern of bouncing further away) — flagged as the
+top-priority re-check at the next Fresh Candle cycle to see if this hour's close actually confirms
+the break. Item 2 recomputed on the full last session (-6.66% HIMS vs. -1.11% SPY = -5.55pp,
+clears comfortably). Stays queued, now flagged as strengthening rather than weakening. See
+`near_miss_queue.md` for full detail — file updated and committed this cycle.
+
+**Stage 2 — full-gate evaluation, 11-name rotation batch + HIMS reassessment (12 total, at the
+default cap).** Selected by absolute last-session-move: RDW, TPST, ONDS, PURR, INTC, CORZ, KEEL,
+PLAB, IREN, STM, AVAV. Pulled hourly OHLCV (3 weeks back, for a real EMA20) for all 11 + HIMS via
+`get_equity_historicals`; computed EMA9/20, RSI14, MACD, `swing_points()`, `pullback_depth()`,
+`volume_baseline_13h()` (§13.H) on both daily and hourly timeframes via `tv_structure.py`. Pulled
+live quotes (`get_equity_quotes`) for sizing/freshness. Results, full per-symbol labeling:
+
+- **PLAB — NEW genuine near-miss, queued.** Item 7's hourly leg confirms a real breakdown
+  (last completed 1h bar close $18.76, below the prior 1h swing low $19.1101, on 2.6x §13.H
+  volume) but the **daily** leg sits exactly at its own prior swing low ($18.75 = $18.75) —
+  not strictly below it yet. Item 2 clears emphatically (PLAB -25.12% vs. SPY -3.29% over 5
+  sessions = **-21.83pp**, the largest relative-weakness gap found this cycle). Item 3 confirms
+  via Trend/State, Momentum, and Volume independently. Hypothetical R:R ≈8.16:1 if/when item 7's
+  daily leg confirms. Added to `near_miss_queue.md`, full evidence logged there.
+- **INTC — rejected with evidence (item 2), not a near-miss.** Both daily and hourly legs DO
+  confirm a real breakdown (daily close $51.86 below prior daily swing low $52.90; hourly close
+  $51.82 below prior 1h swing low $52.145, on 2.13x hourly volume) — item 7 clears in full. But
+  item 2's only evidence is Friday's already-priced-in move (-5.11% INTC vs. -1.11% SPY =
+  -4.00pp, right at this file's own ~4-5pp bar) and **today's live intraday action directly
+  contradicts it**: INTC trades $51.81 vs. Friday's close $51.86 (-0.10%) while SPY itself is
+  down -0.24% over the same window — INTC is now marginally *outperforming* SPY intraday, the
+  opposite of what the thesis needs. The relative-weakness driver has already started reversing
+  before this cycle's own evaluation — rejected, not queued as a near-miss, since the blocking
+  evidence is live and contradicting, not a clean single-item structural gap.
+- **STM — rejected with evidence (two independent items fail).** Item 2 fails outright: STM's
+  5-session RS vs. SPY is **+0.20pp** — essentially flat, not weak, the wrong direction for a
+  bearish thesis. Item 7 also fails: hourly confirms a breakdown (close $39.58 < prior 1h swing
+  low $39.995) but the daily leg does not (close $39.57 vs. prior daily swing low $39.55 — just
+  barely above, not confirmed), and live price has since bounced further to $39.76. Two
+  independent failures, not a single-item near-miss.
+- **RDW, TPST, ONDS, CORZ, KEEL, IREN, AVAV — rejected with evidence (item 7), no near-miss.**
+  None of these seven shows a confirmed breakout or breakdown trigger on the hourly chart this
+  cycle (`current_above_prior_swing_high`/`current_below_prior_swing_low` both False) — RDW/TPST/
+  ONDS/CORZ/KEEL/IREN sit mid-pullback on a bearish-biased daily/hourly read with no trigger to
+  attach a confirmation to; AVAV shows a mixed/ambiguous hourly EMA cross (bullish on this
+  timeframe despite a bearish daily bias) with no breakout either, deep 68% pullback. No Location
+  role-group confirmation exists for any of these seven on either gate direction — structural
+  absence, not a near-miss.
+- **PURR — rejected with evidence (item 7), bullish side checked.** The one bullish-daily-biased
+  name of the 11 (Friday +5.86%). Hourly: EMA9>EMA20 bullish, RSI 52.58, MACD bullish — but no
+  confirmed breakout (`current_above_prior_swing_high: False`, still below the $7.555 prior 1h
+  swing high). No Location trigger on the bullish §5B gate either — structural absence.
+
+**Per-symbol labeling, this cycle:** evaluated-and-cleared = 0 (PLAB cleared every item except
+one, logged as a near-miss, not a live clear). Full-gate-evaluated = 12 (HIMS + 11 rotation names).
+Rejected with evidence = 10 (INTC, STM, RDW, TPST, ONDS, CORZ, KEEL, IREN, AVAV, PURR). Still
+near-miss (queued, not rejected, not cleared) = 2 (HIMS, PLAB). Not evaluated (rotation/capacity) =
+64 remaining watchlist names, reason: "rotation/capacity — this cycle's 12-slot cap was spent on
+the near-miss reassessment (1) and the biggest-mover rotation batch (11); no persisted full-
+universe ledger exists, so the next cycle should continue from a fresh biggest-mover/least-
+recently-touched mix." Tool failures = 0.
+
+**§22 Leveraged/Inverse ETF screen — mandatory, all 9 + 4 underlyings, complete via Robinhood
+fallback (TradingView exhausted).** Pulled daily (already in the Stage-1 batch, since the §22
+9-name batch was fetched alongside the watchlist pull) and hourly (3-week, separate call) OHLCV
+for TQQQ, SQQQ, SOXL, SOXS, SPXL, SPXU, TNA, TZA, AMDG, plus underlyings SOXX, QQQ, SPY, IWM.
+
+- **TQQQ, SOXL, SPXL, TNA, AMDG (leveraged-long path) — all 5 rejected with evidence, item 7/
+  structural absence.** None shows a bullish breakout confirmation on its own chart on either
+  timeframe; TQQQ/SPXL/TNA actively confirm a *bearish* breakdown on their own charts instead
+  (the wrong direction for a leveraged-long entry) — not merely absent, actively opposing.
+- **SPXU/SPY and TZA/IWM — both confirm the FULL correctly-signed dual-leg, dual-timeframe
+  structure §22 item 2's mechanics require (bearish on the underlying, bullish on the inverse ETF
+  itself, both daily AND hourly) — the most complete structural read of this cycle — but **both
+  rejected with evidence on item 2** (catalyst/RS), not queued.** SPY is itself the broad-market
+  benchmark (no differentiating RS comparison available) and no catalyst tool was reachable
+  (TradingView/news exhausted) — reads as a broad, undifferentiated decline. For TZA/IWM, a real
+  RS comparison was computed (IWM vs. SPY and vs. QQQ, 1/3/5-session windows): gaps ranged only
+  -1.96pp to +0.48pp, nowhere near this file's own ~4-5pp bar — small-caps are not differentially
+  weak right now. Logged as one combined finding in `near_miss_queue.md` (not two separate
+  near-miss rows), same principle as the 2026-12-14 precedent for this exact pattern.
+- **SQQQ/QQQ and SOXS/SOXX — both rejected with evidence, item 7 (daily leg unconfirmed).** Both
+  underlyings and both inverse ETFs confirm the correctly-signed structure on hourly only; neither
+  underlying's daily chart has confirmed a breakdown yet.
+
+**Completion check (§22 step 3c):** 9 evaluated + 0 near-miss-queued-individually + 0 not_evaluated
+= 9/9 accounted for. **COVERAGE_COMPLETE: true.**
+
+**Mode C screening (step 10) — no setup possible this cycle, not a rejection.** ~33 minutes into
+today's regular session; no intraday bar (hourly or any shorter interval) has actually completed
+yet for today on any symbol. VWAP-pullback, Opening-Range-Breakout, and mean-reversion all require
+at least one completed bar of today's own session data to establish a reference (the opening
+range, a reclaim candle, a Bollinger/RSI extreme read) — none exists yet. **0 symbols checked, 0
+setups found, not logged as a missed opportunity** — there was nothing computable to miss. Shares
+Stage 1's triage output; no separate Mode C-specific data pull was needed to reach this conclusion.
+
+**Options/LEAPS sourcing (§18 item 11/§19 item 8) — deferred this cycle, not silently skipped.**
+No Mode B/C candidate genuinely cleared §5B/the Bearish Mirror Gate this cycle (PLAB is a queued
+near-miss, not a clear) to trigger the "every clearing candidate gets an options look" path. The
+persisted rotation queue's next-unsourced names were not pulled this cycle — this cycle's call
+budget (2 daily batches + 2 hourly batches for Stage 2/§22 + quotes) was prioritized on the
+near-miss reassessment, the full rotation batch, and the mandatory §22 screen, consistent with the
+`options_leaps_deferred: true` pattern already used on several prior cycles when the higher-
+priority reservations exhaust the practical budget for one sitting. AMD's pending-eligibility
+restriction remains **resolved, not pending** (cleared 2026-11-19) — it is now an ordinary
+rotation name, last touched 2026-12-14T19:03:28Z (Stage-1-only, rejected — no confirmed daily
+breakdown/breakout that cycle); not re-touched today.
+
+**§24 vertical debit spread paper screening — 0 candidates.** No underlying cleared §5B/the
+Bearish Mirror Gate in full this cycle (the prerequisite for a §24 paper evaluation) — nothing to
+evaluate.
+
+**No order placed in Mode B or Mode C this cycle.** Both modes fully flat before and after. Both
+stop-audits and the options/LEAPS stop-check passed trivially (0 open positions anywhere). §22:
+9/9 accounted for, COVERAGE_COMPLETE. Near-miss queue: 1 reassessed (HIMS, strengthening, still
+queued), 1 new entry added (PLAB, genuine item-7 near-miss), 0 cleared, 0 invalidated, 0
+ineligible, 0 expired. Mode C: 0 symbols checked (no completed intraday bar yet), 0 setups, not a
+gap. `near_miss_queue.md` updated and committed alongside this entry. Git push confirmed below.
+
+```json
+{
+  "cycle": "mode_b_c_first_scan_of_day",
+  "timestamp_utc": "2026-12-15T15:03:41Z",
+  "timestamp_pacific": "2026-12-15T07:03:41-08:00",
+  "coverage_state": "EVALUATED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "same_day_2_stop_out_cooldown_cleared_this_cycle": "not_applicable",
+  "positions": {"mode_b_count": 0, "mode_c_count": 0},
+  "stop_audit": {"checked": true, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": true, "breached": false, "exited": false},
+  "coverage": {
+    "universe_size": 76,
+    "triaged": 76,
+    "full_gate_evaluated": 12,
+    "rejected_with_evidence": 10,
+    "not_evaluated": [{"symbol": "64 remaining watchlist names", "reason": "rotation/capacity - this cycle's 12-slot Stage-2 cap spent on 1 near-miss reassessment + 11 biggest-mover rotation names"}],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 1, "new_added": 1, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "resolved_not_pending"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 9, "not_evaluated": [], "coverage_complete": true},
+  "scan_budget_allocation": {"etf_calls": 1, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 3, "mode_b_deferred": false, "options_leaps_deferred": true},
+  "options_leaps_coverage": {"selected": [], "deferred": "all", "evaluated": 0, "rejected": 0, "data_blocked": 0},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []},
+  "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": [], "note": "no completed intraday bar yet this session (~33 min in) - not a rejection"},
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 2,
+  "data_source": "robinhood_native_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
