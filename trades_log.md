@@ -118227,3 +118227,57 @@ sourcing, and Mode C setup screening are exclusively the Fresh Candle trigger's 
   "git_push": "success"
 }
 ```
+
+---
+
+### 2026-12-15T21:37:29Z — Crypto 24/7 Scan (trigger-fired, Mode B/C End-of-Day Protective Check NOT applicable — crypto has no session close)
+
+**Trigger:** `trig_01UUXAtYHjn7nBgzkdvZU4Rv`, verified genuine scheduled firing (Universal Safety Kernel item 12).
+
+**Account state:** `get_accounts`/`get_portfolio`/`get_crypto_positions` — Agentic Account (••••8058) total value **$4,027.42**, 100% cash, **0 crypto positions**, 0 Mode B/C positions (HIMS flattened last cycle at 20:55:28Z, +$1.01 realized). `unsettled_funds: "1063.7000"` showing on the account — correctly attributed to the just-settling HIMS equity sale proceeds from the prior cycle, not a discrepancy; per §6's cash-only-discrepancy handling this does not pause new-entry authority. No reconciliation issue.
+
+**Market-shock check (§6):** SPY last (after-hours) $689.19 vs. regular-session close $697.43 (≈-1.18%); QQQ last (after-hours) $627.65 vs. regular close $631.80 (≈-0.66%). Both changes vs. the prior cycle's reading are well under the 1.5% single-cycle-gap threshold — no market-shock pause.
+
+**Data sourcing:** `should_attempt_tradingview()` → `False` (`status: "EXHAUSTED"`, unchanged all UTC day, 2 attempts recorded). Used the Kraken fallback for all 8 pairs, same as every crypto cycle today. 4h cache was still fresh (no new 4h bar had closed since the 20:37Z cycle — the 16:00-20:00Z bar remains the most recently completed 4h bar for every pair); fetched fresh 1h bars for all 8 pairs (`fetch_kraken_ohlc`, all `status: "OK"`, merged into cache).
+
+**Near-miss queue reassessment (priority step, before the general screen):** LINK (queued 2026-12-15T20:37:29Z, cycles_checked=1) reassessed on fresh bars. **INVALIDATED and removed.** Last cycle's basis for queuing was a confirmed 1H breakout (`current_above_prior_swing_high: True`, close $7.12064 vs. prior swing high $7.11748) with only the 4H leg failing. This cycle: the 1H breakout has reverted — last completed close fell to $7.06471, and `swing_points()` now reads `current_above_prior_swing_high: False` (price pulled back below the recomputed prior swing high $7.1793). The 4H leg is unchanged (same last-completed 4h bar, 16:00-20:00Z — still hasn't rolled; EMA9<EMA20, RSI14 45.52, no breakout). Item 3 now fails on **both** legs, not the single isolated 4H leg originally logged — per the queue's own stated criterion (a genuine near-miss fails exactly one item), this no longer qualifies. Not re-queued. See `near_miss_queue.md` for the full removal record.
+
+**Full 8-pair allowlist screen (BTC, ETH, SOL, XRP, LINK, AAVE, HBAR, AVAX), §21 item 3, fresh Kraken 1h+4h bars:**
+
+Broad risk-off cycle across the entire allowlist, consistent with the SPY/QQQ after-hours decline above. Every pair's 4H leg shows bearish EMA9/EMA20 alignment and RSI14 well below 50 (BTC 31.98, ETH 33.92, SOL 39.31, XRP 32.91, LINK 45.52, AAVE 34.82, HBAR 26.37, AVAX 30.36) with negative MACD histogram on 4h for every pair. **No pair confirms a fresh breakout on either timeframe** — `current_above_prior_swing_high` reads False for all 8 pairs on both 1h and 4h (and none are breaking down either — `current_below_prior_swing_low` is also False across the board; this is a mid-range pullback, not a breakdown). LINK's 1h EMA is the lone bullish reading (EMA9 7.00371>EMA20 6.97562, RSI14 80.12) but with no confirmed Location pattern (no breakout, and the 42.8% pullback depth isn't a clean reclaim/support bounce either) — same conclusion as the near-miss reassessment above. **All 8 pairs rejected with evidence — item 3 fails for every pair** (no confirmed 4H-setup-plus-1H-trigger anywhere); items 1/5/6 not separately blocking, items 2/4 not reached since item 3 fails first for every pair. **Zero queued as new near-misses** (none failed exactly one isolated item — item 3 fails outright, on both legs, for all 8).
+
+**No trade this cycle.** Stop-audit: N/A (0 open crypto positions). Portfolio heat: $0 (no open positions in any mode).
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-15T21:37:29Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 8,
+    "not_evaluated": [],
+    "tool_failures": 0,
+    "tvremix_calls_used_today": 0
+  },
+  "near_miss_queue": {
+    "reassessed": ["LINK"],
+    "cleared": [],
+    "invalidated_removed": ["LINK"],
+    "still_near_miss": [],
+    "newly_added": []
+  },
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "git_push": "success"
+}
+```
