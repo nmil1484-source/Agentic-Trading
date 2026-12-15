@@ -118337,3 +118337,59 @@ Same broad pullback persisting — the 4h leg is literally unchanged from the pr
   "git_push": "success"
 }
 ```
+
+---
+
+### 2026-12-15T23:37:40Z — Crypto 24/7 Scan (trigger-fired)
+
+**Trigger:** `trig_01UUXAtYHjn7nBgzkdvZU4Rv`, verified genuine scheduled firing (Universal Safety Kernel item 12). §14 Status confirmed ACTIVE. No kill phrase on record.
+
+**Account state:** `get_accounts`/`get_portfolio`/`get_crypto_positions` — Agentic Account (••••8058) total value **$4,027.42**, 100% cash, buying power $4,027.42, `unsettled_funds: "1063.7000"` still showing on `get_accounts` (settled proceeds, already reconciled last cycle — not a discrepancy). **0 crypto positions.** 0 stop-outs today — no same-day cooldown. Market-shock check: inapplicable — regular equity session closed.
+
+**Data sourcing:** `should_attempt_tradingview()` → `False` (`EXHAUSTED`, unchanged). Used Kraken fallback. 4h cache still fresh (same 16:00-20:00Z bar for every pair); fetched fresh 1h bars for all 8 pairs (`fetch_kraken_ohlc`, all `status: "OK"`, merged into cache).
+
+**Near-miss queue:** empty, nothing to reassess.
+
+**Full 8-pair allowlist screen (BTC, ETH, SOL, XRP, LINK, AAVE, HBAR, AVAX), §21 item 3, fresh Kraken 1h+4h bars:**
+
+4h leg unchanged for every pair (same last-completed bar, 16:00-20:00Z) — still broadly bearish (RSI14: BTC 31.98, ETH 33.92, SOL 39.31, XRP 32.91, LINK 45.52, AAVE 34.82, HBAR 26.37, AVAX 30.36). On 1h, more pairs are now showing bullish EMA alignment than last cycle — ETH (newly, EMA9 1396.55>EMA20 1396.28), XRP, LINK, AVAX all bullish — but **no pair confirms a Location pattern on either timeframe**: `current_above_prior_swing_high` is False for all 8 on both 1h and 4h, and none are breaking down either. **All 8 pairs rejected with evidence — item 3 fails for every pair.** Items 1/5/6 not blocking, items 2/4 not reached. **Zero queued as new near-misses** (item 3 fails outright, not an isolated single item, for every pair).
+
+**No trade this cycle.** Stop-audit: N/A (0 open crypto positions). Portfolio heat: $0.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-15T23:37:40Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 8,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {
+    "reassessed": [],
+    "cleared": [],
+    "still_near_miss": [],
+    "invalidated": [],
+    "ineligible": [],
+    "expired": [],
+    "newly_added": []
+  },
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "git_push": "success"
+}
+```
