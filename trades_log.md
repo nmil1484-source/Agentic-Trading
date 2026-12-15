@@ -115712,6 +115712,88 @@ confirmation behind it** — a material deepening of the broad risk-off move fir
 }
 ```
 
+## 2026-12-15T04:37:41Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Session clock:** 04:37:41Z = Dec 14, 8:37:41pm PT — equity markets closed overnight; crypto 24/7.
+
+**STEP 0 gate check:** CLAUDE.md §14 confirms "Status: ACTIVE." No kill phrase since last cycle.
+Robinhood MCP reachable (`get_accounts` succeeded cleanly despite an ambient connector notice
+flagging it as requiring authentication — tested directly, as every prior cycle this session).
+
+**Account check**: fully flat, $4,026.21, 100% cash, 0 crypto positions. Retail account untouched.
+
+**Circuit breakers (§6):** same-day 2-stop-out cooldown — no stop-outs logged, nothing carried
+forward. Market-shock check inapplicable — SPY/QQQ don't trade overnight. Portfolio heat cap
+trivially $0.
+
+**Position management/stop-audit**: 0 open crypto positions — trivially passes.
+
+**Near-miss queue reassessment**: Crypto (§21) table empty (current queue) — nothing to
+reassess. `near_miss_queue.md` not modified.
+
+**Data sourcing**: `should_attempt_tradingview()` returned False — TradingView still recorded
+`EXHAUSTED` for 2026-12-15. Went straight to Kraken for all 8 pairs, both timeframes. All 16
+fetches (`fetch_kraken_ohlc`) returned `status: OK`, 720 fresh completed bars each, merged into
+the shared candle cache. **Total TradingView calls this cycle: 0.** Bars run through
+`completed_bars()`/`ema`/`rsi14`/`macd`/`atr14`/`swing_points`/`volume_baseline_13h`/
+`pullback_depth()` exactly as documented.
+
+**Full 8-pair screen, long-only. Material character change this cycle, flagged below: the 4H
+breakdown confirmation that held on all 8 pairs for the prior six cycles has eased on 7 of 8 —
+only AAVE still confirms `current_below_prior_swing_low: True` on 4h.** BTC, ETH, SOL, XRP, LINK,
+HBAR, and AVAX no longer show a fresh 4h low — instead `pullback_depth()` reads 86–98% on BTC,
+ETH, SOL, XRP, LINK, AVAX (price sitting very close to, but not through, the recent swing low —
+consistent with basing/stabilizing rather than continuing to break down) and HBAR/AAVE's `None`
+results were cross-checked against `swing_points()`, which shows no breakout/reclaim there either.
+On the 1h chart, same picture: AAVE/HBAR/AVAX show `None` pullback with no breakout confirmed
+either; BTC/ETH/SOL/XRP/LINK show deep 64–98% retracement, still no bullish reclaim. **No pair
+shows any bullish confirmation role-group**: EMA9<EMA20 bearish on every pair both timeframes,
+MACD<signal bearish on every pair's 1h read, RSI14(1h) still weak across the board (XRP 19.6,
+AAVE 17.9, HBAR 18.9, LINK 21.6, ETH 22.8, AVAX 25.1, SOL 25.8, BTC 27.0) — no reclaim signal
+anywhere. No pair shows `current_above_prior_swing_high: True` on either timeframe. **All 8 pairs
+labeled rejected with evidence** (item 3 Trend/State and Location both fail for a long thesis —
+even where the 4h low is no longer being broken, nothing confirms a bullish structure either;
+item 7 fails — no bullish 1H trigger) — none queued (still a structural absence, not a
+single-item near-miss; a pair stopping its decline is not itself a confirmation of anything
+bullish). None of the residual AAVE breakdown is executable under §21's spot-long-only policy —
+no bearish/inverse crypto instrument exists. No new entry; no open positions to protect.
+
+**Flagged to chat**: this is the first cycle since the decline began (~21:37:31Z) where the
+4h-breakdown confirmation did not hold across the full allowlist — a genuine deceleration/possible
+early stabilization, not a reversal (no bullish confirmation has actually fired on any pair) and
+not itself a trade signal. Logged for the record; watch the next 1–2 cycles for whether this
+develops into an actual bullish setup or the breakdown resumes.
+
+```json
+{
+  "cycle": "crypto_24_7_scan",
+  "timestamp_utc": "2026-12-15T04:37:41Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 8,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
+
 ## 2026-12-15T03:37:21Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
 
 **Session clock:** 03:37:21Z = Dec 14, 7:37:21pm PT — equity markets closed overnight; crypto 24/7.
