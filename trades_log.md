@@ -118060,3 +118060,91 @@ CLAUDE.md risk number changed.
   "git_push": "success"
 }
 ```
+
+---
+
+## 2026-12-15T20:37:29Z — Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Session clock (§8 item 12):** 20:37Z UTC = 3:37pm ET / 12:37pm PT. Crypto trades 24/7, no
+session boundary.
+
+**STEP 0 — gate check.** No kill phrase found. §14 Status: ACTIVE.
+
+**Account check:** Agentic Account (••••8058), total value $4,039.73, cash $2,963.72. 0 open
+crypto positions (0 of the 4-position cap). 1 open Mode C position on the other lane (HIMS,
+unrealized now ≈ +$13.54 as price reached $12.09 — still just under the +1R breakeven trigger at
+$12.1562).
+
+**Cross-mode circuit breakers:** 0 stop-outs today. Market-shock check — SPY $692.07 (-0.78% vs.
+Thursday's close $697.43), QQQ $630.80 (-0.16% vs. $631.80) — both well under the 1.5%
+single-cycle-gap threshold vs. the prior cycle's readings (SPY -0.52%, QQQ +0.16%). Clean.
+
+**Portfolio heat cap:** HIMS's open risk remains the full original planned risk, $19.41 (stop not
+yet moved to breakeven). $19.41 vs. the 6%-of-equity cap ($242.38) — ample headroom; moot this
+cycle.
+
+**Near-miss queue (crypto):** **LINK added this cycle** — see full detail in `near_miss_queue.md`.
+Genuine single-item near-miss: 1H leg fully confirms all 4 checkable role-groups (Trend/State,
+Location/breakout, Momentum, Volume at 3.87x baseline) and R:R clears comfortably (1.884:1, stop
+at the breakout bar's own low $7.05283, target via 1.5×ATR(1h)); only item 3's 4H-setup leg is
+missing (4H EMA/RSI still bearish, no confirmed 4h breakout). RS vs. BTC has strengthened each
+cycle checked today (+1.80pp two cycles ago → **+3.07pp** now, LINK +0.17% vs. BTC -2.90% over
+24h) — judged as a genuine, specific, checkable RS driver satisfying item 2 on its own terms, even
+though it sits below the informal ~4-5pp bar this queue applied to an unrelated AAVE case
+previously. Not promoted to a trade — item 3's 4H leg genuinely isn't there yet.
+
+**Data source:** `should_attempt_tradingview()` → `False` (EXHAUSTED, unchanged). Both 1h and 4h
+caches were stale this cycle (a new 4h boundary crossed at 20:00Z) — fetched fresh Kraken bars for
+all 8 pairs on both timeframes (16 calls, 720 bars each, all `status: "OK"`, 0 gaps), merged into
+cache.
+
+**Full-allowlist screen (8/8 pairs, long-only):**
+
+| Pair | 1h setup | 4h setup | 1h RSI | 4h RSI | 24h RS vs BTC | Verdict |
+|---|---|---|---|---|---|---|
+| BTC | none (pb 43.7%, EMA bearish) | none (pb 56.2%, EMA bearish) | 61.69 | 31.98 | 0.00pp | Rejected — no bullish Location confirmation either timeframe |
+| ETH | none (pb 39.6%, EMA bearish) | none (pb 57.6%) | 65.97 | 33.92 | +0.13pp | Rejected — same |
+| SOL | none (pb 41.1%, EMA bearish) | none (pb 75.6%, overextended) | 62.91 | 39.31 | +1.22pp | Rejected — same |
+| XRP | none (pb 46.1%, EMA bearish) | none (pb 76.5%, overextended) | 65.23 | 32.91 | +0.88pp | Rejected — same |
+| **LINK** | **confirmed breakout** (`above_prior_high: True`), EMA9>EMA20 bullish, RSI 78.07, MACD positive, volume 3.87x baseline | none (EMA bearish, RSI 45.52, pb 44.5% — no breakout/retest/range-contraction pattern) | 78.07 | 45.52 | **+3.07pp** (strongest and strengthening all session) | **Queued as a genuine single-item near-miss** — see above/`near_miss_queue.md`. Not a trade this cycle: item 3's 4H leg is the one missing piece. |
+| AAVE | none (pb 63.4%, EMA bearish) | none (pb 74.6%) | 59.59 | 34.82 | +0.81pp | Rejected — same |
+| HBAR | none (pb 68.4%, EMA bearish) | none (pb unresolvable — `pullback_depth()` None; checked `swing_points()` directly, neither breakout nor breakdown confirmed either) | 44.98 | 26.37 | +0.76pp | Rejected — same |
+| AVAX | none (pb 31.7%, EMA bearish) | none (pb 89.2%, overextended) | 63.66 | 30.36 | +1.58pp | Rejected — same |
+
+**No trade this cycle, but a real, strengthening near-miss logged.** LINK is the only pair with
+any bullish confirmation, and now a fully-confirmed 1H leg with a clearing R:R — the queue exists
+precisely to track a case like this across cycles rather than silently re-discovering it from
+scratch each hour. Every pair labeled "rejected with evidence" except LINK ("queued, single-item
+near-miss"), 0 tool failures.
+
+**No orders placed.** No account setting, trigger configuration, or CLAUDE.md risk number changed.
+
+```json
+{
+  "cycle": "crypto_24_7",
+  "timestamp_utc": "2026-12-15T20:37:29Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": false, "missing_found": 0, "placed": 0, "note": "no open crypto positions to audit"},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 7,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": [], "cleared": [], "still_near_miss": [], "invalidated": [], "ineligible": [], "expired": [], "added": ["LINK"]},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
