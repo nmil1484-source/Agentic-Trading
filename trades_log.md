@@ -118904,3 +118904,67 @@ No candidate reached the entry-gate's later steps (catalyst/RS, R:R, stop-distan
 ```
 
 **Confirmed:** no crypto order placed this cycle; current crypto position count 0/4 (cap); per-symbol coverage: all 8 pairs rejected with evidence (item 7 — no confirmed 1H execution trigger); near-miss queue unchanged (empty, nothing to reassess); stop-audit N/A (no open positions); portfolio-heat-cap check: $0 heat, no block needed; coverage_state OBSERVE; new_entry_pause_active **true**; tvremix_consecutive_failed_cycles 0; Robinhood MCP connectivity functional; no candidate reached stop-distance validation; git push to follow.
+
+---
+
+### 2026-12-16T08:37:22Z — Crypto 24/7 Scan (trigger-fired) (Pacific: 2026-12-16T00:37:22-08:00)
+
+**Trigger:** `trig_01UUXAtYHjn7nBgzkdvZU4Rv`, verified genuine scheduled firing (Universal Safety Kernel item 12). §14 Status confirmed ACTIVE. No kill phrase on record. **NEW-ENTRY PAUSE remains ACTIVE** (explicit user chat instruction, 2026-12-16T06:56Z) — present verbatim in this cycle's fired notification.
+
+`get_accounts`/`get_portfolio`/`get_crypto_positions` (••••8058): **0 crypto positions, equity $4,003.36, 100% cash** — flat, unchanged from last cycle. No existing positions to manage. **Circuit breakers:** same-day stop-out count = 1 (AVAX, this UTC date) — not yet at the 2-stop-out cooldown threshold. SPY/QQQ market-shock check inapplicable (00:37 PT, well outside equity hours). **Portfolio heat: $0.**
+
+**Near-miss queue:** empty at cycle start — nothing to reassess.
+
+**Full 8-pair allowlist screen, §21 item 3, TradingView Stage A (succeeded, recorded) + fresh Kraken bars for gating (1h re-fetched live for all 8; 4h also re-fetched live, cache had rolled), role-groups checked independently per §13.I:**
+
+Stage A shows the basket beginning to diverge from last cycle's uniform reversal: **AVAX's 1h `MARating` improved to `Buy`** (from `Neutral`), SOL improved to `Neutral` (from `StrongSell`); BTC/ETH/XRP/HBAR remain `StrongSell` on both timeframes; AAVE/LINK remain mixed-to-weak.
+
+**AVAX — the one pair with a genuine, confirmed 1H execution trigger this cycle, but item 4 (R:R) fails at the realistic execution price — queued as a new single-item near-miss (see `near_miss_queue.md` for full detail; this entry summarizes).** Fresh Kraken 1h bars: the last completed bar (07:00-08:00Z) closed $5.631, breaking above the prior 1h swing high $5.628 (`current_above_prior_swing_high: True`) — a real but thin breakout. 4H Momentum independently confirms via a clean 6-bar monotonic improving MACD histogram, checked per §13.I regardless of the `StrongSell` 4h aggregate rating. Catalyst (same NYSE/Clear Street Avalanche tokenization story, still the most recent AVAX-specific item) and RS vs. BTC (+2.1 to +3.7pp across 12h/24h/48h windows) both clear item 2. **R:R fails**: using the breakout bar's own low as stop ($5.53 — the same methodology used for this pair's actual entry 3 cycles ago, chosen over the far-tighter "just beyond the broken level" stop since that distance sits well inside this pair's own ~$0.10 live spread and would be noise, not real protection) against a 1.5×ATR(1h) target ($5.718), R:R is only **0.86:1 even at the stale breakout-bar close** — before live-price staleness, it already fails; at the fresh mark ($5.617) it's 1.17:1, at the realistic ask ($5.671) it's 0.34:1. `validate_stop_distance()` confirms the stop itself is sound (1.54% of entry vs. a 2.59% ceiling, not flagged tight) — this is a reward-side failure (target too close given current ATR), not a risk-side one. **Not advanced; because the NEW-ENTRY PAUSE is active, this would have been rejected on item 4 regardless** — no WOULD-CLEAR candidate this cycle (AVAX failed on its own structural/economic merits, independent of the pause).
+
+**BTC, ETH, SOL, XRP, LINK, AAVE, HBAR — all 7 rejected with evidence, item 7 (1H execution trigger unmet).** None shows `current_above_prior_swing_high: True` on the 1h chart this cycle; LINK and AAVE both show improving 1h EMA/MACD structure (worth a closer look next cycle) but no actual breakout bar yet.
+
+**Stop-audit:** N/A (0 open positions). **TradingView:** Stage A succeeded (attempt #9 today, still `AVAILABLE`). **Robinhood MCP:** fully functional.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-16T08:37:22Z",
+  "timestamp_pacific": "2026-12-16T00:37:22-08:00",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "same_day_stop_out_count": 1,
+  "new_entry_pause_active": true,
+  "positions": {"mode_b_count": 0, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 7,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {
+    "reassessed": [],
+    "cleared": [],
+    "still_near_miss": [],
+    "invalidated": [],
+    "ineligible": [],
+    "expired": [],
+    "newly_added": ["AVAX"]
+  },
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 1,
+  "data_source": "mixed (tradingview stage A, recorded success; kraken_fallback for gating computation on all 8 pairs/both timeframes; live get_crypto_quotes + get_news for AVAX's item 2/4 evaluation)",
+  "tradingview_quota_status": "AVAILABLE",
+  "robinhood_mcp_connectivity": "functional (all Robinhood tool calls succeeded this cycle)",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
+
+**Confirmed:** no crypto order placed this cycle; current crypto position count 0/4 (cap); per-symbol coverage: AVAX evaluated (fails item 4, queued as a new near-miss), 7 pairs rejected with evidence (item 7); near-miss queue changed — AVAX newly added (`near_miss_queue.md` updated and committed alongside this entry); stop-audit N/A (no open positions); portfolio-heat-cap check: $0 heat, no block; coverage_state OBSERVE; new_entry_pause_active **true** (no candidate would-clear this cycle regardless — AVAX failed on its own merits); tvremix_consecutive_failed_cycles 0; Robinhood MCP connectivity functional; AVAX's stop-distance-validation result: not exceeding ceiling, not flagged tight — the failure is on R:R/reward, not stop placement; git push to follow.
