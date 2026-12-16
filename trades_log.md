@@ -120095,3 +120095,80 @@ missing); options/LEAPS stop-check N/A (0 positions); AMD/MU/STM/CRWV all reasse
 near-misses (item 7's daily leg still the sole blocker, item 2 now clears on real RS evidence for
 all four); §22 full 9/9 coverage, no COVERAGE_INCOMPLETE; Mode C ORB clean (4/4 no_breakout_yet,
 no MISSED_NOT_EVALUATED); git push to follow.
+
+### 2026-12-16T17:37:40Z — Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv) — 9:37am Pacific
+
+**§14 Status confirmed ACTIVE.** No kill phrase found. **NEW-ENTRY PAUSE remains ACTIVE**
+(unchanged since set).
+
+Account: Agentic Account (••••8058) equity $3,993.87, cash $2,835.63, 0 crypto positions (flat).
+No circuit breaker active. Market-shock check: SPY $692.66 (vs. $692.50 last cycle, +0.023%), QQQ
+$632.93 (vs. $633.21, -0.044%) — no shock, the equity rally has leveled off this hour. Same-day
+2-stop-out cooldown: not active. Portfolio heat: ~$36.82 (SPXU/TZA planned risk) vs. $239.63 cap
+— no block, moot regardless (0 crypto positions, pause active).
+
+**No open crypto positions — stop-audit N/A.**
+
+**Near-miss queue**: empty, unchanged — no edit to `near_miss_queue.md` this cycle.
+
+**Data sourcing**: `should_attempt_tradingview()` — still `False`/EXHAUSTED. 4h cache fresh for
+all 8 pairs (reused, no network call); fresh Kraken 1h pull for all 8 pairs — all `status: OK`
+(720 bars each), cache merged/saved. 0 TradingView calls this cycle.
+
+**Full allowlist screen — the broad crypto selloff from the prior two cycles continues, with two
+pairs (LINK, AVAX) newly confirming a 1H breakdown this cycle, joining the group rather than
+showing any recovery:**
+- **BTC, ETH, SOL, XRP, LINK, HBAR** — all six show `current_below_prior_swing_low: True` on 4h
+  (unchanged from last cycle); LINK's 1h now also confirms (`True`, new this cycle, volume 1.56x
+  baseline) — a second, independent-timeframe confirmation of its own decline. RSI readings
+  remain depressed across the board (17.68-37.87 on 1h). Rejected as ineligible direction for all
+  six (no bearish instrument path), consistent with the established rule.
+- **AAVE** — 4h still confirms the breakdown (unchanged); 1h shows no confirmation either
+  direction this cycle (neutral, RSI 36.46). Rejected, ineligible direction on the confirmed 4h
+  leg regardless.
+- **AVAX** — the pair that showed relative resilience the last two cycles has now **lost it**:
+  1h newly confirms `current_below_prior_swing_low: True` this cycle (RSI down to 37.87 from
+  44.95 last cycle) — AVAX has joined the broader decline rather than continuing to hold up.
+  Rejected as ineligible direction, same as the other seven; no longer a notable exception.
+
+**All 8 pairs now show a confirmed bearish breakdown on at least one timeframe** (4h for 7 of 8,
+with LINK/AVAX also now confirming on 1h) — the broad, decisive risk-off move first identified
+two cycles ago has not reversed and, if anything, has broadened slightly (AVAX joining). This
+continues to be directly relevant context for the standing NEW-ENTRY PAUSE: no sign yet of the
+kind of multi-cycle bullish reversal that would constitute the "change in market structure" the
+user is waiting to see — if anything, the structure has moved further in the opposite direction.
+No candidate cleared the full gate (all 8 rejected with evidence); the
+WOULD-CLEAR-BLOCKED-BY-PAUSE case does not apply this cycle.
+
+**No trade.** Robinhood MCP fully functional throughout.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-16T17:37:40Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "new_entry_pause_active": true,
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
+
+No crypto order placed (0 positions, 0 trades); all 8 pairs ineligible-direction (confirmed
+bearish breakdown, no instrument) — AVAX newly joined the group this cycle (1h breakdown,
+losing the relative resilience flagged the last two cycles), LINK also newly confirmed on 1h;
+near-miss queue unchanged (empty); stop-audit N/A; portfolio heat no block; coverage_state
+OBSERVE; new_entry_pause_active **true**; tvremix_consecutive_failed_cycles 0 (Kraken fully
+covered, no DATA_BLOCKED); TradingView EXHAUSTED; Robinhood MCP functional; git push to follow.
