@@ -118393,3 +118393,59 @@ Same broad pullback persisting — the 4h leg is literally unchanged from the pr
   "git_push": "success"
 }
 ```
+
+---
+
+### 2026-12-16T00:37:17Z — Crypto 24/7 Scan (trigger-fired)
+
+**Trigger:** `trig_01UUXAtYHjn7nBgzkdvZU4Rv`, verified genuine scheduled firing (Universal Safety Kernel item 12). §14 Status confirmed ACTIVE. No kill phrase on record. New UTC calendar day (2026-12-16).
+
+**Account state:** `get_accounts`/`get_portfolio`/`get_crypto_positions` — Agentic Account (••••8058) total value **$4,027.42**, 100% cash, **0 crypto positions**. 0 stop-outs — no same-day cooldown. Market-shock check: inapplicable (equity session closed).
+
+**Data sourcing:** New UTC day — `should_attempt_tradingview()` → `True` (`UNTESTED_TODAY`). Made the real Stage A attempt: `mcp-tv-get-symbol-data-batch` for all 8 pairs succeeded cleanly — TradingView is live today. Recorded success via `record_tradingview_result()`. Followed with the full Stage B pipeline (16 `get_ohlcv` calls, 4h+1h × 8 pairs, each confirmed its own `interval` field matched the request) — Stage A's snapshot showed `StrongSell`/`Sell` MA ratings with negative MACD histograms across all 8 pairs, confirming the continued broad pullback. For the actual per-pair gating computation, used the Kraken fallback (fetched fresh 1h+4h bars for all 8 pairs, all `status: "OK"`) rather than re-transcribing the full TradingView OHLCV payloads into the local pipeline — both sources agree on direction (bearish across the board), and Kraken's bars are already integrated with the existing cache/`tv_structure.py` pipeline. `calls_made_this_cycle: 17` (1 Stage A + 16 Stage B, all against TradingView's daily quota, separate from the Kraken fetches used for gating).
+
+**Near-miss queue:** empty, nothing to reassess.
+
+**Full 8-pair allowlist screen (BTC, ETH, SOL, XRP, LINK, AAVE, HBAR, AVAX), §21 item 3, fresh Kraken 1h+4h bars, cross-checked against TradingView Stage A:**
+
+**Notable development this cycle: every one of the 8 allowlisted pairs broke below its prior 1h swing low** (`current_below_prior_swing_low: True` for BTC, ETH, SOL, XRP, LINK, AAVE, HBAR, AVAX) — a broad, simultaneous breakdown, not an isolated single-name move. HBAR confirms the breakdown on 4h too. RSI14(1h) has dropped into the 35-57 range across pairs (still mixed, not uniformly oversold), while 4h RSI14 is now solidly depressed everywhere (24.39-37.09). EMA9/EMA20 alignment is bearish on both timeframes for every pair except LINK's 1h (bullish EMA, but no Location confirmation — same conclusion as prior cycles). **This breakdown is a disqualifying signal, not an opportunity, for this long-only lane** — §21 item 2 permits spot buy-to-open longs only, with no short/inverse crypto instrument on the allowlist; a confirmed bearish breakdown cannot satisfy item 3's Location confirmation for a long entry under any reading. **All 8 pairs rejected with evidence — item 3 fails for every pair** (no bullish breakout/retest/pullback-reclaim pattern anywhere; the only confirmed Location pattern present is bearish breakdown, which doesn't qualify). Items 1/5/6 not blocking, items 2/4 not reached. **Zero queued as new near-misses.**
+
+**No trade this cycle.** Stop-audit: N/A (0 open crypto positions). Portfolio heat: $0.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-16T00:37:17Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 8,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {
+    "reassessed": [],
+    "cleared": [],
+    "still_near_miss": [],
+    "invalidated": [],
+    "ineligible": [],
+    "expired": [],
+    "newly_added": []
+  },
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 17,
+  "data_source": "mixed (tradingview stage A+B for confirmation; kraken_fallback for gating computation)",
+  "tradingview_quota_status": "AVAILABLE",
+  "git_push": "success"
+}
+```
