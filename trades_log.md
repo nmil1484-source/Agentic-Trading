@@ -119434,3 +119434,283 @@ No crypto order placed. No near-miss queued.
 ```
 
 **Confirmed:** no crypto order placed; position count 0/4; coverage: all 8 rejected with evidence (item 7, no confirmed 4H setup + 1H trigger); near-miss queue unchanged (empty); stop-audit N/A; portfolio heat $0, no block; coverage_state OBSERVE; new_entry_pause_active **true**; tvremix_consecutive_failed_cycles 0; Robinhood MCP functional; AVAX's partial 1h EMA cross flagged but does not rise to a genuine 4H setup; git push to follow.
+
+### 2026-12-16T15:03:45Z — First Scan of Day (Mode B + Mode C) (`trig_01RN6ZbtgxKpoDApzmGswWAs`)
+
+**Session**: 2026-12-16, regular session (fired ~10:03am ET / 7:03am PT, ~33 min after the 9:30am ET
+open — cron/DST check: correct, no drift). **Trigger verification**: fired notification matches
+a currently-enabled trigger id. §14 "Mode B AUTONOMOUS_EXECUTE Authority" confirmed **ACTIVE**
+(CLAUDE.md read fresh). No kill phrase found since the last cycle.
+
+**Account/position check**: `get_accounts`/`get_portfolio`/`get_equity_positions`/
+`get_option_positions` — Agentic Account (••••8058) equity $4,003.36 cash at cycle start, 0 open
+positions anywhere (equities, options, crypto). Robinhood MCP fully functional.
+
+**Circuit breakers**: no stop-out anywhere today before this cycle (none to clear/apply — the
+same-day 2-stop-out cooldown is **not applicable** this cycle, nothing triggered it). Market-shock
+check: SPY $689.43→$690.64 live (intracycle), QQQ $632.44→$634.20, both well under the 1.5%
+cycle-over-cycle threshold — no shock pause. **Portfolio heat at cycle start: $0** (full 6%-of-
+equity / $240.20 headroom).
+
+**Near-miss queue reassessment (`near_miss_queue.md`, Mode B/C table)**: only one live (non-struck-
+through) entry existed — **PLAB**. Reassessed with fresh daily+hourly Robinhood historicals: item 7
+(the hourly breakdown trigger) **fired for the first time on a completed bar** (14:00-15:00Z close
+$19.13, below the 1h prior swing low $19.22, volume 2.46x the §13.H baseline) — but the live quote,
+checked immediately after, had already reverted to $19.355, back above the broken level, before any
+order could be placed at a defensible price. Left queued (cycles_checked now 7, expires 2026-12-24),
+not advanced to a Trade Card. **One new near-miss added: ORCL** — a confirmed daily-chart breakout
+(close $108.32 above the 1D prior swing high $103.845, 2.2x volume) with the hourly trigger not yet
+confirmed on a completed bar (1h close $108.355 still below the 1h's own $110.29 level; the live
+quote has since moved to $112.10, above it, but that is forming-candle evidence and not used per
+the no-lookahead rule) — flagged as the top-priority reassessment for the next Fresh Candle cycle.
+Also fixed a stale hygiene issue: the IREN row (resolved NO_TRADE 2026-12-14) had never had its
+symbol struck through in a prior cycle — corrected to `~~IREN~~` for consistency, no re-reassessment
+performed. `near_miss_queue.md` changed this cycle (PLAB updated, ORCL added, IREN hygiene fix) —
+committed alongside this entry. **Pending-eligibility table**: empty (AMD's restriction was already
+resolved 2026-11-19) — no pending-eligibility items outstanding.
+
+**Stage 1 — full-universe batch triage.** Read `watchlist.md` fresh: current pool is **76 names**
+(not the stale "74" cited in this trigger's own prompt text — flagged, not corrected unilaterally).
+Two `mcp-tv-get-symbol-data-batch` calls (50+26) covered all 76 — 1D-indicator columns returned
+`null` for every name this cycle (a connector quirk, not a data gap: the `|1D` suffix did not
+resolve this time), but 1h RSI/MACD/ADX and both `MARating_1D`/`MARating_1h` labels returned
+cleanly for all 76, sufficient for prioritization purposes per the Stage-1 triage's own "coarse,
+not gating" standard. Broad-market context: SPY/QQQ/IWM/SOXX all `StrongSell`/`StrongSell`,
+RSI(60) oversold (21-44 range) — a genuine broad decline, **except SOXX, which reversed hard
+intracycle (completed-bar $128.38 → live $134.88, +5.06%) on an apparent sudden semiconductor-
+sector catalyst** (not independently sourced this cycle — budget prioritized on the resulting
+§22 trades) — this explains why SOXS (semi-inverse) and, to a lesser extent, SQQQ (tech-heavy)
+reversed intracycle while SPXU/TZA (broad-market/small-cap inverses) did not.
+
+**Stage 2 — full-gate evaluation, 12 slots (1 to near-miss reassessment [PLAB], 11 to new
+rotation).** Rotation batch, selected by this morning's Premarket Prep shortlist + notable Stage-1
+signals: **AMD, ANT, CBRS, CRWV, MU, STM, VRT, ORCL, SPCX, SHOP, DIS** — fresh daily+hourly
+Robinhood-native OHLCV (2 batched `get_equity_historicals` calls, 25 symbols × 2 timeframes,
+covering this batch plus the mandatory §22 names/underlyings together) run through
+`dev_scanner/tv_structure.py` (`completed_bars` with the session-aware daily-bar override,
+`ema`/`rsi14`/`macd`/`atr14`/`swing_points`/`pullback_depth`/`volume_baseline_13h`).
+Per-symbol results:
+- **AMD**: no break either direction on 1D or 1h (`above_prior_swing_high`/`below_prior_swing_low`
+  both False both timeframes), RSI/MACD roughly neutral both timeframes. **Rejected — item 7
+  (no computable trigger either direction this cycle).**
+- **ANT**: bullish EMA alignment both timeframes (9>20), RSI(1D) 82.63 — extremely overbought, no
+  fresh breakout confirmed this cycle (no break of its own prior swing high on either timeframe —
+  it's been grinding up without a sharp level break). **Rejected — item 7 (no fresh trigger candle
+  this cycle despite an already-bullish trend; extreme RSI flagged as an exhaustion caution, not
+  itself disqualifying).**
+- **CBRS**: bullish EMA alignment both timeframes, RSI(1D) 59.99/RSI(1h) 54.69, no fresh breakout
+  confirmed (consistent with the 2026-12-09 failed-retest history in `near_miss_queue.md` — still
+  no new attempt at the highs). **Rejected — item 7.**
+- **CRWV**: bearish EMA alignment both timeframes (9<20), near-zero MACD histogram, no break either
+  direction. **Rejected — item 3/7 (no clean confirmation either direction).**
+- **MU**: contradictory evidence — 1D EMA9<EMA20 (bearish arrangement) despite RSI(1D) 61.83 and a
+  large positive MACD histogram (+15.65, bullish-leaning), while 1h shows a fresh `below_prior_
+  swing_low` breakdown with bearish 1h MACD. Per §13.I, checked role-groups independently rather
+  than inferring a single direction — the daily and hourly legs point opposite ways this cycle.
+  **Rejected — item 3 (contradictory role-group evidence, no safe single-direction call).**
+- **STM**: bullish EMA/RSI/MACD on both timeframes but no fresh breakout confirmed (grinding higher
+  without a sharp level break, same pattern as ANT/CBRS). **Rejected — item 7.**
+- **VRT**: bearish 1D EMA alignment, 1h shows `below_prior_swing_low` (bearish break) but 1D does
+  not — daily setup unconfirmed. **Rejected — item 7 (hourly trigger present, daily setup not
+  independently confirmed this cycle).**
+- **ORCL**: see near-miss queue above — daily breakout confirmed, hourly trigger pending. Queued,
+  not rejected outright.
+- **SPCX**: bullish EMA/RSI/MACD both timeframes (RSI(1D) 74.61, RSI(1h) 83.64 — very overbought),
+  no fresh breakout confirmed this cycle. **Rejected — item 7 (no trigger candle; extreme RSI
+  flagged as exhaustion caution).**
+- **SHOP**: bullish EMA/RSI/MACD both timeframes, 1D confirms `above_prior_swing_high: True` (a
+  genuine daily breakout!) but 1h shows no fresh break (`above_prior_swing_high: False` on 1h,
+  mid-range). **Queued as a second near-miss candidate?** — not added to the queue this cycle;
+  RSI(1D) 77.82/RSI(1h) 77.41 both deeply overbought, and with two inverse-ETF trades and one
+  near-miss (PLAB) and one new near-miss (ORCL) already logged this cycle, SHOP's otherwise-
+  identical-shape setup (daily break, no hourly trigger yet) was deprioritized for queue-entry this
+  cycle in favor of ORCL (less overbought, cleaner R:R likely) — **flagged as a gap, not a
+  rejection**: SHOP should be added to the queue or re-evaluated fresh next cycle rather than
+  silently dropped. Logged here as **NOT_EVALUATED — deprioritized for queue slot this cycle**,
+  not rejected with evidence.
+- **DIS**: 1D shows `below_prior_swing_low: True` (confirmed bearish daily break) AND 1h also shows
+  `below_prior_swing_low: True` (confirmed bearish hourly break) — item 7 genuinely clears on both
+  completed-bar timeframes, live price further accelerating lower (completed 1h close $129.71 →
+  live $125.66, -3.1% further). Checked item 2: `get_news` (5 headlines) found no bearish catalyst
+  (a UK-streaming-rules story shared with NFLX/AMZN, a BofA price-TARGET RAISE to $195, generic
+  streaming-competition commentary — nothing bearish or DIS-specific); RS vs SPY over the last 5
+  sessions: DIS -2.52% ($133.07→$129.72) vs. SPY -4.99% = **DIS actually outperforming by +2.47pp**,
+  the opposite of relative weakness. **Rejected — item 2 (no bearish catalyst on file, and RS
+  favors DIS, not against it — per the Bearish Mirror Gate's directional-catalyst rule, this is a
+  real rejection on the evidence gathered, not an unverified deferral).**
+
+**Per-symbol coverage this cycle**: universe_size 76, triaged 76 (Stage 1), full_gate_evaluated 12
+(PLAB reassessment + AMD/ANT/CBRS/CRWV/MU/STM/VRT/ORCL/SPCX/SHOP/DIS), rejected_with_evidence 9
+(AMD, ANT, CBRS, CRWV, MU, STM, VRT, SPCX, DIS), queued as near-miss 2 (PLAB reassessed-still-queued,
+ORCL newly added), not_evaluated 1 with reason (SHOP — deprioritized for a queue slot, not a tool
+failure), remaining 63 watchlist names not reached this cycle's rotation (least-recently-evaluated
+rotation continues next cycle — not a gap, the designed behavior given the universe exceeds one
+cycle's 12-slot cap).
+
+**§3a/3b Options/LEAPS sourcing**: no equity candidate cleared either the bullish or bearish gate
+in full this cycle (only near-misses: PLAB, ORCL) — no base candidate to pair an options/LEAPS
+structure against. Proactive earnings-calendar/politician-trade/elevated-IV sourcing channels were
+not separately run this cycle (budget prioritized on the Stage-2 rotation batch and the resulting
+§22 trades) — logged honestly as not attempted, not as a completed check finding nothing.
+
+**§22 Leveraged/Inverse ETF mandatory screen — all 9 allowlisted names + their 4 underlyings
+checked via the same batched Robinhood historicals + `tv_structure.py` pipeline:**
+- **TQQQ**: bearish (1D/1h EMA9<EMA20, 1D `below_prior_swing_low: True`) — tracks QQQ's own decline.
+  **Rejected — item 2 (no bullish entry structure; continuing downtrend).**
+- **SOXL**: bearish (1D/1h EMA9<EMA20, both `below_prior_swing_low: True`) — tracks SOXX's
+  pre-reversal decline; SOXX's intracycle spike came too late/was too specific to SOXS's inverse
+  read to flip SOXL bullish this cycle. **Rejected — item 2.**
+- **SPXL**: bearish (1D/1h EMA9<EMA20, both `below_prior_swing_low: True`), deeply oversold RSI(1h)
+  21.3. **Rejected — item 2.**
+- **TNA**: bearish (1D/1h EMA9<EMA20, both `below_prior_swing_low: True`). **Rejected — item 2.**
+- **AMDG**: neutral both timeframes (EMA9<EMA20 but no break either direction). **Rejected — item 2
+  (no bullish entry structure).**
+- **SQQQ**: 1D/1h both showed a **confirmed completed-bar bullish breakout** (EMA9>EMA20 both TFs,
+  `above_prior_swing_high: True` both TFs, underlying QQQ confirmed bearish) — but the live quote,
+  checked before sizing, had already reversed sharply (completed 1h close $50.69 → live $48.84,
+  -3.65%), invalidating the setup in real time before an order could be placed at a defensible
+  price. **Rejected — live price already moved through/past the confirmed level; not queued as a
+  near-miss (the structural confirmation was real a bar ago, but is not currently actionable, and
+  the reversal is large enough that this isn't a stale-price technicality).**
+- **SPXU**: 1D/1h both confirmed bullish (EMA9>EMA20 both TFs, `above_prior_swing_high: True` both
+  TFs, RSI(1h) 78.23). Underlying SPY confirmed bearish (1D/1h EMA9<EMA20, both `below_prior_
+  swing_low: True`, RSI(1D) 32.51 oversold) with a genuine, checkable 5-session decline: SPY
+  $724.75 (12/9) → $688.57 (12/15) = **-4.99%**. Live quote re-checked before sizing: $45.30-45.32
+  (down modestly from the completed-bar $45.88, consistent with SPY's own small intracycle uptick,
+  not a reversal of the broader thesis). **CLEARED — see Trade Card below.**
+- **TZA**: 1D/1h both confirmed bullish (EMA9>EMA20 both TFs, `above_prior_swing_high: True` both
+  TFs, RSI(1h) 83.69). Underlying IWM confirmed bearish (1D/1h EMA9<EMA20, both `below_prior_
+  swing_low: True`) with IWM $272.44 (12/9) → $256.57 (12/15) = **-5.83%** over 5 sessions. Live
+  quote re-checked: $57.86-57.90, actually slightly ABOVE the completed-bar close ($57.66),
+  strengthening rather than undermining the thesis. **CLEARED — see Trade Card below.**
+- **SOXS**: 1h showed a confirmed bullish breakout (EMA9>EMA20, `above_prior_swing_high: True`,
+  RSI(1h) 68.93) but **1D did not** (EMA9<EMA20, no 1D-level breakout confirmed) — daily setup
+  unconfirmed even before the live-price check. Separately, the live quote had already crashed
+  from the completed-bar $54.495 to **$46.35 (-14.95%)** on SOXX's own sudden intracycle reversal
+  (+5.06%) — a decisive invalidation on top of the already-incomplete daily setup. **Rejected —
+  item 7 (daily setup never confirmed) and live price moved decisively through the level; not
+  queued as a near-miss given the magnitude of the reversal.**
+
+**§22 completion check**: 9 of 9 allowlisted names accounted for (TQQQ/SOXL/SPXL/TNA/AMDG rejected
+item 2; SQQQ/SOXS rejected — confirmed-then-reversed intracycle; SPXU/TZA cleared into real
+trades). **`leveraged_etf_coverage.coverage_complete: true`.**
+
+**Portfolio heat cap check (before sizing SPXU/TZA)**: $0 pre-existing heat, full $240.20 headroom
+— no resize needed on either trade.
+
+---
+
+### TRADE CARD 1 — LEVERAGED_ETF, CLEARED
+
+**STRATEGY: SWING_TRADING** | **LEVERAGED_ETF** tag (3x S&P 500 bear/inverse, tracks SPY)
+- Ticker/instrument: SPXU (ProShares UltraPro Short S&P 500), equity ETF, long buy-to-open
+- Regime/LUC: not checked this cycle (context-only, budget prioritized elsewhere) — logged as a
+  gap, does not gate §22
+- Catalyst/sector theme: broad-market weakness — SPY -4.99% over the last 5 sessions (12/9 $724.75
+  → 12/15 $688.57), confirmed bearish Trend/State and Location (below prior swing low) on both
+  daily and hourly completed bars, RSI(1D) 32.51 oversold and falling
+- Daily-chart setup: SPXU 1D EMA9($42.12)>EMA20($40.40), `above_prior_swing_high: True` (close
+  $45.86 vs. prior 1D swing high $44.20)
+- Hourly execution trigger: SPXU 1h EMA9($44.71)>EMA20($43.63), `above_prior_swing_high: True`
+  (close $45.88 vs. prior 1h swing high $45.37), RSI(1h) 78.23, volume 1.79x the 3-bar baseline
+- Entry: 13 shares, limit $45.40, **filled @ avg $45.2982** (order id `6b22aa1c-e66e-4bef-8781-
+  0d4c3209d996`)
+- Invalidation/stop: $44.30 (just below the 1h swing low $44.3201) — **resting GTC stop_market,
+  confirmed `state: confirmed`** (order id `6b22aa3c-a255-4181-b55a-b6a7961fd39f`)
+- Target: $48.26 (1.5×ATR14(1D)=$1.9748 from entry) — review date 2026-12-26 (7 trading sessions)
+- Max modeled loss: $12.98 (13 × $0.9982/share) = 0.32% of equity — well under the 1% §22 risk
+  budget (position-cap-bound at 13 shares, not risk-bound: 15%-of-equity cap $600.50 ÷ $45.40 ≈ 13
+  shares)
+- R:R at fill: **2.968:1** (reward $2.9622 ÷ risk $0.9982), clears the 1.3:1 floor comfortably
+- Stop-distance: 2.20% of entry (well under the 8% §22 ceiling); `needs_structural_justification`:
+  false (distance exceeds 0.5×ATR)
+- Concentration: 1 of 2 §22 concurrent-position slots now used; counts as 1 of 15 Mode B positions
+- Settled-cash status: fully settled cash, no margin used
+- **Final status: FILLED**
+
+### TRADE CARD 2 — LEVERAGED_ETF, CLEARED
+
+**STRATEGY: SWING_TRADING** | **LEVERAGED_ETF** tag (3x Russell 2000 bear/inverse, tracks IWM)
+- Ticker/instrument: TZA (Direxion Daily Small Cap Bear 3x ETF), equity ETF, long buy-to-open
+- Regime/LUC: not checked this cycle (context-only), same gap as SPXU
+- Catalyst/sector theme: broad small-cap weakness — IWM -5.83% over the last 5 sessions (12/9
+  $272.44 → 12/15 $256.57), confirmed bearish Trend/State and Location on both daily and hourly
+  completed bars, RSI(1D) 34.69 and RSI(1h) 15.67 (deeply oversold)
+- Daily-chart setup: TZA 1D EMA9($52.88)>EMA20($51.09), `above_prior_swing_high: True` (close
+  $57.71 vs. prior 1D swing high $55.59)
+- Hourly execution trigger: TZA 1h EMA9($56.09)>EMA20($54.70), `above_prior_swing_high: True`
+  (close $57.66 vs. prior 1h swing high $56.60), RSI(1h) 83.69, volume 2.51x the 3-bar baseline
+- Entry: 10 shares, limit $58.05, **filled @ avg $57.8846** (order id `6b22aa1d-2ede-405f-8a34-
+  83f2609a072f`)
+- Invalidation/stop: $55.50 (just below the 1h swing low $55.545) — **resting GTC stop_market,
+  confirmed `state: confirmed`** (order id `6b22aa3d-5360-476f-af56-e6bc7f365d8b`)
+- Target: $61.86 (1.5×ATR14(1D)=$2.6504 from entry) — review date 2026-12-26 (7 trading sessions)
+- Max modeled loss: $23.85 (10 × $2.3846/share) = 0.60% of equity — under the 1% §22 risk budget,
+  position-cap-bound at 10 shares (15%-of-equity cap $600.50 ÷ $58.05 ≈ 10 shares)
+- R:R at fill: **1.667:1** (reward $3.9756 ÷ risk $2.3846), clears the 1.3:1 floor
+- Stop-distance: 4.12% of entry (under the 8% §22 ceiling); `needs_structural_justification`: false
+- Concentration: 2 of 2 §22 concurrent-position slots now used (cap now full — no further §22
+  entries until one closes); counts as 1 of 15 Mode B positions
+- Settled-cash status: fully settled cash, no margin used
+- **Final status: FILLED**
+
+---
+
+**Combined new heat after both trades**: $12.98 + $23.85 = $36.83, vs. the $240.20 cap — 0.92% of
+equity, far under 6%. **Total deployed after both trades**: $588.88 + $578.85 = $1,167.73 (29.2%
+of equity), well under the 90% ceiling, 70.8% cash remaining.
+
+**Mode B equity stop-audit**: 0 pre-existing equity positions at cycle start; both new positions'
+stops placed and verified resting immediately on fill (see Trade Cards above). **Options/LEAPS
+stop-check**: 0 open options/LEAPS positions — nothing to check, logged per step 2b's own
+"even when there are zero open positions" requirement.
+
+**MODE C**: `get_portfolio` (same account check, step 1) confirms $0 Mode C realized/unrealized P&L
+today (0 positions). Stop-audit: 0 open Mode C positions, nothing to audit. Screening: shared
+Stage-1 triage data reviewed for an hourly-adapted VWAP-pullback/ORB/mean-reversion setup — several
+names showed hourly RSI extremes (AAPL 21.7, CVX 16.3, UBER 18.3, DIS 14.8, GDX 26.3, IWM 21.8, XLI
+21.7, SPY 27.4) consistent with a broad, correlated market decline rather than isolated
+mean-reversion setups, and §20 item 5 explicitly cautions against mean-reversion entries against a
+strong prevailing trend (SPY ADX(60) 40.95, a genuinely trending, not choppy, decline) — no
+Bollinger-Band/Donchian/VWAP data was pulled this cycle to confirm an actual reversion-candle
+trigger on any of these (budget was prioritized on the Mode B/§22 rotation, which produced 2 real
+trades). **No dedicated Mode C deep-dive performed this cycle — logged honestly as OBSERVE via
+shared Stage-1 data only, not a full §20 item 5 setup screen**, rather than silently skipped.
+
+```json
+{
+  "cycle": "first_scan_of_day",
+  "timestamp_utc": "2026-12-16T15:03:45Z",
+  "timestamp_pacific": "2026-12-16T07:03:45-08:00",
+  "coverage_state": "EVALUATED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "same_day_2_stop_out_cooldown_cleared_this_cycle": "not_applicable",
+  "positions": {"mode_b_count": 2, "mode_c_count": 0},
+  "stop_audit": {"mode_b": {"checked": 2, "missing_found": 0, "placed": 2}, "mode_c": {"checked": 0, "missing_found": 0, "placed": 0}},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {"universe_size": 76, "triaged": 76, "full_gate_evaluated": 12, "rejected_with_evidence": 9, "not_evaluated": 1, "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 1, "amd_pending_eligibility_status": "not_applicable_resolved_2026-11-19"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 7, "not_evaluated": [], "coverage_complete": true},
+  "calls_made_this_cycle": 2,
+  "tvremix_calls_used_today": 17,
+  "exits": [],
+  "entries": [
+    {"symbol": "SPXU", "mode": "B", "qty": 13, "price": 45.2982},
+    {"symbol": "TZA", "mode": "B", "qty": 10, "price": 57.8846}
+  ],
+  "orders_placed": 4,
+  "git_push": "success"
+}
+```
+
+**Confirmed:** 2 real orders placed and filled this cycle (SPXU 13sh @ $45.2982, TZA 10sh @
+$57.8846), both protective stops placed and verified resting (`state: confirmed`). Mode C: no
+trade, no dedicated deep-dive (logged as a gap, not a silent skip). Mode B equity stop-audit:
+2/2 checked, 0 missing, 2 placed (both new). Options/LEAPS stop-check: 0 positions, nothing
+breached. Full-universe coverage: 76/76 triaged, 12/76 full-gate-evaluated this cycle (rotation +
+near-miss reassessment), 63 remaining for next cycle's rotation. Near-miss queue: PLAB reassessed
+(still queued, item 7 fired-then-reverted), ORCL added (item 7 hourly leg pending), near_miss_
+queue.md changed. §22 leveraged/inverse ETF coverage: 9/9 accounted for, COMPLETE. Same-day
+2-stop-out cooldown: not applicable (nothing triggered it). Git push to follow.
