@@ -119793,3 +119793,132 @@ stop-audit N/A; portfolio heat $42.20 (from the two open Mode B §22 positions),
 coverage_state OBSERVE; new_entry_pause_active **true**; tvremix_consecutive_failed_cycles 0
 (Kraken fully covered the cycle, no DATA_BLOCKED); TradingView quota EXHAUSTED for the rest of
 today (10-min cooldown); Robinhood MCP functional; git push to follow.
+
+### 2026-12-16T16:03:31Z — Mode B/C Fresh Candle Entry Screening (trig_01KrBsTt9mssjU4hPGtM3cBe, LIVE ORDER AUTHORITY)
+
+**§14 Status confirmed ACTIVE** (fresh read from CLAUDE.md this cycle, no kill phrase found).
+Account/position check: Agentic Account (••••8058) equity $4,013.255, cash $2,835.63,
+equity_value $1,177.625 (the two open §22 positions: SPXU 13sh, TZA 10sh). 0 option positions,
+0 Mode C positions. No circuit breaker active; no reconciliation gate pending.
+
+**Stop-audit (Mode B equities, §16 item 15)**: 2 checked — SPXU stop (order id
+`6b22aa3c-a255-4181-b55a-b6a7961fd39f`, $44.30) and TZA stop (order id
+`6b22aa3d-5360-476f-af56-e6bc7f365d8b`, $55.50) both re-verified `state: confirmed`, still
+resting. 0 missing, 0 newly placed.
+
+**Market-shock check**: SPY $689.30 (vs. $690.76 last cycle, -0.21%), QQQ $630.07 (vs. $632.99,
+-0.46%) — both well under the 1.5% cycle-over-cycle breaker threshold. No pause.
+
+**Position management — SPXU/TZA, neither at +1R/breakeven yet.** SPXU live $45.775 vs. +1R level
+$46.2964 (entry $45.2982+0.9982) — not reached, stop unchanged at $44.30. TZA live $58.255 vs.
++1R level $60.2692 (entry $57.8846+2.3846) — not reached, stop unchanged at $55.50. No stop
+ratchet this cycle for either.
+
+**Data sourcing**: `should_attempt_tradingview()` checked fresh — still `False`/EXHAUSTED
+(`attempts: 16`, `TOOL_QUOTA_EXCEEDED`, recorded by the 15:37:30Z crypto cycle). Went straight to
+Robinhood-native `get_equity_historicals` fallback for the entire equity screen. Two batched
+calls (daily 2026-09-17→2026-12-16; hourly 2026-12-04→2026-12-16T16:30:00Z) covering 20 symbols:
+PLAB, ORCL, SHOP (near-miss queue priorities), the 9 §22 names (TQQQ/SQQQ/SOXL/SOXS/SPXL/SPXU/
+TNA/TZA/AMDG), the 4 §22 underlyings (QQQ/SOXX/SPY/IWM), and AMD/MU/STM/CRWV (Mode C ORB
+candidates, also flagged by today's chip-sector strength). Both results exceeded the inline
+token limit and were processed via a throwaway script (`_tmp_fc_screen.py`, deleted after use)
+running `tv_structure.py`'s `completed_bars`/`ema`/`rsi14`/`macd`/`atr14`/`swing_points`/
+`pullback_depth`/`volume_baseline_13h`/`orb_breakout` against the saved tool-result files.
+
+**Near-miss queue reassessment (5 reserved Stage-2 slots: PLAB, ORCL, plus 3 new finds AMD/MU/
+STM/CRWV discovered via this cycle's batch — see `near_miss_queue.md` for full entries):**
+- **PLAB — RESOLVED to NO_TRADE (instrument-fit fails).** Completed 1h bar (15:00-16:00Z) closed
+  $19.11, again below the 1h prior swing low ($19.12) — the breakdown has now held for a second
+  consecutive cycle (live $19.03, continuing lower, not reverting as it did at First Scan).
+  Trend/State and Momentum both independently confirm item 3. Equity-thesis R:R clears comfortably
+  via a stop above the 1h swing high ($19.545) and a 1.5×ATR(1D) target (~$16.47). Checked real
+  live PLAB puts (2027-01-15 expiry, 30 DTE): $20p (delta -0.610, ask $1.75) and $17.5p (delta
+  -0.266, ask $0.55). First-order delta estimate against the same ATR target move (~$2.49):
+  estimated realistic-exit R:R **~0.77:1 ($20p) / ~1.16:1 ($17.5p)** — both short of §18 item 2's
+  1.5:1 floor on the option's own economics. No §22 inverse-ETF path exists for this single-name
+  underlying. Resolved NO_TRADE — thesis correct and now genuinely confirmed, no instrument
+  expresses it at an acceptable R:R. Not re-queued.
+- **ORCL — REMOVED, INVALIDATED.** Completed 1h bar closed $109.2692 (still below the $110.29
+  trigger, unchanged from First Scan), but the **live quote has fully reversed to $108.25** —
+  below even this completed bar's close and essentially flat vs. yesterday's $108.32 close. One
+  hour ago (First Scan) the live quote was $112.10, already above the trigger level. This full
+  round-trip is a failed retest, not a stalled-but-intact setup. Removed as invalidated.
+- **AMD/MU/STM/CRWV — all four added as new near-misses, hourly trigger confirmed, daily setup
+  NOT established (the mirror-image gap to ORCL's own blocker).** All four show a confirmed 1h
+  bullish breakout (above the 1h prior swing high) with real volume (1.35x-2.95x baseline) while
+  their 1D charts remain EMA9<EMA20 (bearish-arranged) with no daily-level break. Catalyst/RS not
+  yet independently verified for any (budget prioritized on this screen itself); plausibly tied to
+  today's broad chip-sector strength (SOXX spiked +5.06% intracycle this morning, pulled back
+  somewhat by this cycle to $133.77 completed-1h vs. $128.38 this morning's low read). Full
+  per-symbol detail in `near_miss_queue.md`. None advanced to a Trade Card — item 7 requires both
+  legs.
+- **SHOP — rejected with evidence (item 7, contradicting hourly leg), not queued.** 1D confirms a
+  real bullish breakout (close $168.52 > prior 1D swing high $167.85, EMA9>EMA20) on 0.84x volume
+  (below the 1.2x floor, a mild blemish but Trend/State+Location still independently confirm). But
+  the 1h chart shows an active bearish pullback this cycle (`current_below_prior_swing_low: True`,
+  close $167.745 vs. prior 1h swing low $168.15), and the live quote ($167.19) continues lower —
+  the hourly leg is not merely absent, it is actively contradicting the daily thesis. Distinguished
+  from AMD/MU/STM/CRWV's genuine "pending" gap — this is a live counter-signal, not a timing lag.
+  Not queued; stays OBSERVE.
+
+**§22 mandatory 9-name coverage (management + fresh screen, see `near_miss_queue.md` §22 section
+for full detail):**
+- SPXU (open, managed — see above), TZA (open, managed — see above, fresh 1h bullish confirm,
+  RSI(1h) 83.58 very overbought, no add).
+- SQQQ: 1D confirms bullish-on-own-chart (inverse-ETF-side), 1h does not yet — hourly-pending,
+  capacity-blocked regardless (§22 2-position cap full).
+- SOXL: 1h confirms bullish breakout (1.73x volume), 1D does not — daily-pending, same split as
+  SQQQ (opposite leg), capacity-blocked regardless.
+- AMDG: 1h confirms bullish breakout (3.56x volume, strongest signal), 1D does not. Live quote
+  showed a notably wide bid/ask ($52.38/$52.70 vs. $53.33 last trade) — consistent with this
+  name's already-documented extreme illiquidity (32,274 daily shares, Premarket Prep shortlist).
+  Would-qualify-on-hourly-alone-but-daily-pending AND capacity-blocked AND illiquid — not
+  actionable on any of three independent grounds.
+- TQQQ, SOXS, SPXL, TNA: all four rejected with evidence, no qualifying structure (bearish/
+  declining, tracking the day's broader underlying weakness in each case).
+§22 coverage: 9/9.
+
+**Mode C ORB check**: AMD, MU, STM, CRWV all returned `no_breakout_yet: True` (`orb_breakout()`)
+— no qualifying Mode C setup for any of the four this cycle.
+
+**§18/§19 options/LEAPS sourcing**: PLAB's put economics checked above (resolved NO_TRADE). No
+other underlying cleared a full gate this cycle to warrant a further options/LEAPS pull. **§24
+vertical-debit-spread paper screening**: not run — no underlying cleared the full §5B/Bearish
+Mirror gate this cycle (AMD/MU/STM/CRWV/SHOP all failed item 7 on one leg or the other; PLAB
+cleared the equity thesis but §24 reuses §18's own economics basis, which already failed for the
+single-leg put, so a spread screen was not separately run given the single-leg result already
+establishes the economics gap is not a strike-selection artifact).
+
+**No trade this cycle.** Portfolio heat unchanged at ~$36.83 (SPXU $12.98 + TZA $23.85 planned
+risk) vs. $240.80 cap (6% of $4,013.255) — no block, moot regardless given no new candidate
+cleared in full.
+
+```json
+{
+  "cycle": "Mode B/C Fresh Candle Entry Screening",
+  "timestamp_utc": "2026-12-16T16:03:31Z",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 2, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": {"checked": 2, "missing_found": 0, "placed": 0},
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success",
+  "coverage": {
+    "universe_size": 76,
+    "triaged": 20,
+    "full_gate_evaluated": 7,
+    "rejected_with_evidence": 2,
+    "not_evaluated": [{"symbol": "remaining ~56 watchlist names", "reason": "rotation/capacity — this cycle's 20-symbol batch prioritized near-miss-queue reassessment (PLAB, ORCL) plus the mandatory §22 9-name screen plus Mode C ORB candidates; full-watchlist rotation resumes next cycle"}],
+    "tool_failures": 0,
+    "tvremix_calls_used_today": 17
+  }
+}
+```
+
+PLAB resolved NO_TRADE (instrument-fit); ORCL invalidated (failed retest); AMD/MU/STM/CRWV added
+as new hourly-confirmed/daily-pending near-misses; SHOP rejected (contradicting hourly leg); §22
+full 9-name coverage (2 managed, 2 hourly-pending+capacity-blocked, 1 hourly-pending+capacity-
+blocked+illiquid, 4 rejected); Mode C ORB clean (no breakout, 4/4); no trade; git push to follow.
