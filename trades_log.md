@@ -118619,3 +118619,64 @@ Checked each role-group independently per §13.I rather than relying on the Stag
   "git_push": "success"
 }
 ```
+
+---
+
+### 2026-12-16T04:37:34Z — Crypto 24/7 Scan (trigger-fired) (Pacific: 2026-12-15T20:37:34-08:00)
+
+**Trigger:** `trig_01UUXAtYHjn7nBgzkdvZU4Rv`, verified genuine scheduled firing (Universal Safety Kernel item 12). §14 Status confirmed ACTIVE. No kill phrase on record.
+
+**Account state:** `get_accounts`/`get_portfolio`/`get_crypto_positions` — Agentic Account (••••8058) total value **$4,027.42**, 100% cash, **0 crypto positions**. 0 stop-outs today — no same-day cooldown active (last stop-outs on record: 2026-12-11, long since cleared by subsequent First Scan cycles). Market-shock check: inapplicable (equity session closed). Portfolio heat: $0 (no open Mode B/C/crypto positions anywhere).
+
+**Data sourcing:** `should_attempt_tradingview()` → `True` (`AVAILABLE`, 4 prior successes today). Made the Stage A batch call — broad recovery bounce continuing: 1h ratings now read `Buy` on AAVE/AVAX/ETH/HBAR/LINK/SOL (6 of 8), `StrongSell` on BTC/XRP; 4h remains `StrongSell` on 7 of 8. Recorded success via `record_tradingview_result()` (now 5 successes today). Fetched fresh Kraken bars for **both** timeframes this cycle (the 4h bar rolled for the first time in several cycles, new bar at 1797379200Z) and ran the full `tv_structure.py` pipeline on the Kraken bars for gating, cross-checked against Stage A. `calls_made_this_cycle: 1` (Stage A only).
+
+**Near-miss queue:** empty at cycle start, nothing to reassess. **One new entry added this cycle — see below.**
+
+**Full 8-pair allowlist screen (BTC, ETH, SOL, XRP, LINK, AAVE, HBAR, AVAX), §21 item 3, fresh Kraken 1h+4h bars, cross-checked against TradingView Stage A. Checked each role-group independently per §13.I, including multi-bar MACD-histogram trend on the 4h "setup" timeframe rather than relying on the single-bar value or the Stage A aggregate rating:**
+
+- **AAVE — the strongest candidate this cycle, and the first pair since LINK (2026-12-15, removed) to show a genuinely confirmed 4H-setup-plus-1H-trigger combination.** 4H Momentum confirms via a real 5-consecutive-bar improving MACD histogram (-0.5052 → -0.3463 → **-0.2312**, each bar less negative than the last) — Trend/State and Location do not confirm on 4h (EMA9<EMA20, no breakout), but Momentum alone clears the ≥1-of-5 floor. 1H: `current_above_prior_swing_high: True` (completed-bar close $87.12 vs. prior swing high $86.85) confirms Location, and breakout-bar volume 759.6 vs. the §13.H 3-bar baseline 331.35 = **2.29x** confirms Volume emphatically. Item 2 (RS vs. BTC, 24h): AAVE +2.482% vs. BTC -0.846% = **+3.33pp**, accepted as a genuine driver on the same basis as LINK's accepted +3.07pp precedent (2026-12-15). **Item 4 (R:R) is where this cycle's own staleness check — `finalize_candidate()`, the same function built after the 2026-11-12 AMDG incident — caught a real problem**: using the completed-bar close ($87.12) as "current price" (the naive approach) gives stop $86.42 (breakout bar's own low), target $88.595 (1.5×ATR(1h)=$1.475), R:R **2.11:1** — looks like a clean pass. But a fresh `get_crypto_quotes` call at evaluation time returned mark **$87.4589224** (ask $88.3178448 — a wide ~2% spread on Market Maker Routing), and recomputing against that live price with the same stop gives R:R **1.42:1 at mark, 0.78:1 at the realistic ask-fill price** — both below the 1.5:1 floor. The stale-bar figure was never the real executable price; the fresh-quote figure is. **Resolved NO_TRADE** on this correctly-caught stale-anchor basis, not a structural gate failure — every other item (1/2/3/5/6, and the stop-distance-ceiling check: $0.70-1.90 distance, 0.80-2.15% of entry, well inside the 2.5×ATR=$2.459 ceiling) clears cleanly. **Queued as a genuine single-item near-miss** (item 4 only) in `near_miss_queue.md`, at the mark-price R:R (1.42:1), with the ask-price figure logged alongside for honesty about the realistic-fill case.
+- **LINK — close but not there.** 4h Momentum is also now building (MACD histogram crossed from -0.0344 to **+0.00007** over the same 5-bar window, a genuine multi-bar improving trend, arguably even more advanced than AAVE's since it's crossed positive) — a real second 4h setup developing. But the 1h leg has not confirmed yet: close $7.03283 vs. prior 1h swing high $7.05669 (0.34% away, not broken). **Rejected with evidence — item 7's 1H-trigger leg unmet**, not queued (a trigger that hasn't fired yet is a structural absence per this file's own criteria, not itself a single-item near-miss) — worth a close look next cycle given how near this is.
+- **ETH** — 4h Momentum also building strongly (MACD histogram -11.97→-5.07 over the same window, still deeply negative but clearly trending), but 1h shows no breakout (`above_prior_high: False`, `below_prior_low: False`) — no trigger. Rejected with evidence.
+- **BTC, SOL, XRP, HBAR, AVAX** — each shows a broadly improving (less negative) 4h MACD trend consistent with the basket-wide bounce, but none has a confirmed 1h breakout trigger this cycle (HBAR's 1h breakout noted at 03:37Z has faded — `above_prior_high`/`below_prior_low` both False now, a pullback inside range). All rejected with evidence — item 7's 1H-trigger leg unmet for every one.
+
+**No trade this cycle** — AAVE cleared every structural item but failed R:R on the correctly-used fresh live price, exactly the kind of check `finalize_candidate()` exists to enforce. Stop-audit: N/A (0 open crypto positions). Portfolio heat: $0.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-16T04:37:34Z",
+  "timestamp_pacific": "2026-12-15T20:37:34-08:00",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 7,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {
+    "reassessed": [],
+    "cleared": [],
+    "still_near_miss": [],
+    "invalidated": [],
+    "ineligible": [],
+    "expired": [],
+    "newly_added": ["AAVE"]
+  },
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 1,
+  "data_source": "mixed (tradingview stage A; kraken_fallback for gating computation + live get_crypto_quotes for finalize_candidate staleness check)",
+  "tradingview_quota_status": "AVAILABLE",
+  "robinhood_mcp_connectivity": "functional (get_accounts/get_portfolio/get_crypto_positions/get_crypto_quotes/get_currency_pairs all succeeded this cycle)",
+  "git_push": "success"
+}
+```
