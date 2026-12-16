@@ -120249,3 +120249,74 @@ No order placed in Mode B or Mode C this cycle; stop-audit clean both modes; opt
 stop-check N/A; AMD/MU/STM/CRWV reassessed, no change (still near-misses, item 7's daily leg
 still the sole blocker); §22 full 9/9 coverage, no COVERAGE_INCOMPLETE; Mode C ORB clean (4/4
 no_breakout_yet); git push to follow.
+
+### 2026-12-16T18:37:27Z — Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv) — 10:37am Pacific
+
+**§14 Status confirmed ACTIVE.** No kill phrase found. **NEW-ENTRY PAUSE remains ACTIVE.**
+Robinhood MCP fully functional (verified via `get_portfolio` — the auth-required notice seen at
+cycle start was not an actual connectivity failure).
+
+Account: Agentic Account (••••8058) equity $3,987.905, cash $2,835.63, 0 crypto positions (flat).
+No circuit breaker active. Market-shock check: SPY $693.955 (vs. $692.78 at the last equity
+cycle's check, +0.17%), QQQ $635.05 (vs. $633.44, +0.25%) — no shock, the equity rally has
+resumed modestly. Portfolio heat ~$36.82 vs. $239.27 cap — no block, moot (0 crypto positions,
+pause active).
+
+**No open crypto positions — stop-audit N/A.**
+
+**Near-miss queue**: empty, unchanged.
+
+**Data sourcing**: `should_attempt_tradingview()` — still `False`/EXHAUSTED. 4h cache fresh for
+all 8 pairs (reused); fresh Kraken 1h pull for all 8 pairs — all `status: OK`, cache
+merged/saved. 0 TradingView calls.
+
+**Full allowlist screen — the broad selloff continues, with the specific pairs confirming on 1H
+rotating (SOL and XRP newly confirmed this cycle; LINK and AVAX, which confirmed last cycle, have
+both bounced back above their prior 1H swing lows) — the underlying 4H picture is unchanged:**
+- **BTC, ETH, SOL, XRP, LINK, AAVE, HBAR** — all seven still confirm `current_below_prior_swing_low:
+  True` on 4h (unchanged for the fourth consecutive cycle). On 1h, SOL and XRP newly confirm a
+  breakdown this cycle (both `True`); LINK and AVAX's 1h breakdowns from last cycle have reverted
+  (`False` now — a bounce back above the prior 1h swing low, not a reversal of the broader 4h
+  trend). Rejected as ineligible direction for all seven, same as every prior cycle.
+- **AVAX** — 4h still shows no confirmation either direction (`False`/`False`, unchanged across
+  all four cycles) — the one pair never confirming a 4h breakdown. Its 1h breakdown from last
+  cycle has reverted (RSI 36.72, roughly flat vs. last cycle's 37.87). Rejected, no setup — still
+  not a bullish case, but also still the one name showing no confirmed 4h decline.
+
+No candidate cleared the full gate (all 8 rejected with evidence) — the
+WOULD-CLEAR-BLOCKED-BY-PAUSE case does not apply. The broad decline shows no sign of reversing;
+the specific pairs confirming on the shorter 1H timeframe are rotating cycle to cycle (noise
+within an unchanged 4H downtrend), not evidence of a structural shift.
+
+**No trade.**
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-16T18:37:27Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "new_entry_pause_active": true,
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
+
+No crypto order placed (0 positions, 0 trades); all 8 pairs ineligible-direction/no-setup
+(7 confirmed on 4h unchanged for a 4th cycle, AVAX still neutral on 4h; 1h confirmations rotated
+— SOL/XRP newly confirmed, LINK/AVAX reverted); near-miss queue unchanged (empty); stop-audit
+N/A; portfolio heat no block; coverage_state OBSERVE; new_entry_pause_active **true**;
+tvremix_consecutive_failed_cycles 0 (Kraken fully covered); TradingView EXHAUSTED; Robinhood MCP
+functional (verified); git push to follow.
