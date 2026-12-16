@@ -120447,3 +120447,46 @@ No trade. No near-miss. Robinhood MCP fully functional (verified via `get_accoun
   "same_day_stop_outs": 1
 }
 ```
+
+
+### 2026-12-16T20:03:31Z — Mode B/C Fresh Candle Entry Screening (last cycle before close)
+
+**§14 Status: ACTIVE (confirmed).** No kill phrase. Session clock: 15:03 ET / 12:03 PT — regular session, ~57 minutes before the 4:00pm ET close. This is the final scheduled Fresh Candle cycle in today's 16:03-20:03 UTC window.
+
+**Account:** `get_portfolio` — total_value $3,971.651, equity_value $560.201 (TZA only), cash $3,411.45. 0 option positions (`get_option_positions(nonzero=true)` confirmed empty — step 2b N/A). Same-day stop-out count still 1 (SPXU) — cooldown not triggered. Market check: SPY $697.97 vs. last cycle's $696.90 (+0.15%), QQQ $640.87 vs. $639.32 (+0.24%) — no shock, rally continuing but no single cycle-to-cycle spike.
+
+**TZA (open §22 position) — stop-audit clean, now within ~0.7% of its own stop.** `get_equity_orders` confirms the resting stop (id `6b22aa3d-...`, $55.50) still `state: confirmed`. Live $55.91/$55.93 vs. entry $57.8846 — the closest TZA has been to its stop all session. 1h chart neutral this cycle (no fresh break, close $55.98 vs. swing high $58.465). Not at +1R (≈$59.27) — no breakeven/trailing action applies; flagging for the next cycle (End-of-Day Protective Check, 20:55 UTC) to pick up.
+
+**AMD/MU/STM/CRWV reassessed.** MU made another fresh intracycle high (1h close $802.09, `aboveSwH: True`, vol 1.11x). AMD/STM/CRWV each pulled back slightly from their own highs this specific hour (light volume, 0.69-0.70x on AMD/STM; CRWV 1.21x) but all three hold their original broken levels comfortably — not a reversal. Daily (1D) bars unchanged for all four — today's bar won't complete until the close, which no Fresh Candle cycle will see; resolves at tomorrow's First Scan (15:00 UTC) against today's now-complete daily bar. Item 7's daily leg remains the sole blocker for all four. cycles_checked → 5 for all four. Updated in `near_miss_queue.md`.
+
+**CRWV — fresh Mode C ORB breakout this cycle, evaluated and REJECTED.** `orb_breakout()`: opening range $43.24-$45.74, breakout bar = this cycle's own latest completed hourly bar (19:00 UTC close $46.369, `is_fresh: True`). Live ask $46.53. ATR14(1h) = $1.4197. Mid-range stop $44.49 → risk $2.04 (within the 1.5-2×ATR band, $2.13-$2.84). R:R checked two ways — measured-move target ($48.24): reward $1.71, R:R ≈0.84:1; 1.5×ATR(1h) target ($48.66): reward $2.13, R:R ≈1.04:1. **Both fail the 1.3:1 floor** — CRWV is already up +12.79% intraday, the largest move of the four, and has run too far ahead of any technically valid stop. Classified NO_TRADE for Mode C; does not affect CRWV's still-pending Mode B near-miss status. One-ORB-attempt-per-day now used for CRWV. **AMD**: same breakout bar as last cycle (`is_fresh: False`) — already evaluated and rejected on R:R last cycle, attempt used. **MU/STM**: `no_breakout_yet: True`.
+
+**§22 9-name mandatory screen:** no change in outcome from last cycle. SQQQ/SOXL/AMDG/TQQQ/SPXL all show the same minor intrahour pullback from their fresh highs as the equity side — still blocked by an unconfirmed/bearish-arranged daily chart. TNA/SOXS/SPXU remain rejected (no qualifying bullish structure on own chart). No new §22 entry. Coverage: 9/9.
+
+**No new entries this cycle (Mode B or Mode C).** Committed and pushed.
+
+```json
+{
+  "cycle": "Mode B/C Fresh Candle Entry Screening",
+  "timestamp_utc": "2026-12-16T20:03:31Z",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 1, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success",
+  "coverage": {
+    "universe_size": 17,
+    "triaged": 17,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 1,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "same_day_stop_outs": 1
+}
+```
