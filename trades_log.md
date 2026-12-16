@@ -118746,3 +118746,78 @@ Checked each role-group independently per §13.I rather than relying on the Stag
   "git_push": "success"
 }
 ```
+
+---
+
+### 2026-12-16T06:37:18Z — Crypto 24/7 Scan (trigger-fired) (Pacific: 2026-12-15T22:37:18-08:00)
+
+**Trigger:** `trig_01UUXAtYHjn7nBgzkdvZU4Rv`, verified genuine scheduled firing (Universal Safety Kernel item 12). §14 Status confirmed ACTIVE. No kill phrase on record.
+
+**First action this cycle, per the prior cycle's explicit flag: checked the AVAX limit-buy order placed last cycle.** `get_crypto_orders` showed it **filled** — 214 AVAX @ average $5.62972793, notional $1,204.76, filled 2026-12-16T06:21:53Z (between cycles). `get_crypto_positions` confirmed the resulting position (214 AVAX, cost basis $1,204.77).
+
+**Immediately attempted the planned protective stop** (`stop_loss`, sell, 214 units, stop $5.578 — the breakout bar's own low from last cycle's gate) — **rejected by the broker**: *"Stop sell orders can't have a stop price at or above the current bid price, or the order would trigger immediately."* A fresh `get_crypto_quotes` call explained why: bid **$5.51754**, mark $5.57084, ask $5.62415 — price had already fallen through the intended $5.578 stop level in the time between the fill and this cycle's stop-placement attempt (an intra-bar flush; the hourly candle that later closed this bar settled higher at $5.598, so this was live-price action ahead of the completed bar, not a confirmed breakdown bar). **This is the gap-rule-equivalent fallback scenario** (§16 item 3's principle, extended to crypto per §21 item 5): the invalidation level was already breached before a resting stop could be placed. Per policy — do not chase with a lower stop, do not wait for a bounce — **exited the full position immediately at market.**
+
+**Exit:** `preview_crypto_order` clean (no alerts) → `place_crypto_order`, market sell, 214 AVAX, filled **immediately** at average $5.51736252, net proceeds $1,180.72 (order id `6b2231e4-43d2-42c0-a875-5e581ac2f95d`). **Realized P&L: -$24.05** (-0.60% of equity). `get_crypto_positions` confirmed flat (0 positions) immediately after. Account value after: **$4,003.36** (down from $4,027.42).
+
+**Trade Card — AVAX (CRYPTO), full round-trip, this session:**
+| Field | Entry | Exit |
+|---|---|---|
+| Side/type | Buy, limit | Sell, market (gap-rule exit) |
+| Quantity | 214 AVAX | 214 AVAX |
+| Price | $5.62972793 (avg) | $5.51736252 (avg) |
+| Notional | $1,204.76 | $1,180.72 |
+| Time | 2026-12-16T06:21:53Z | 2026-12-16T06:38:28Z |
+| Stop planned | $5.578 (breakout-bar low) — never successfully resting; price breached it before placement |
+| Catalyst | NYSE/Clear Street tokenized-infrastructure news on Avalanche (2026-12-10/14) |
+| R:R at entry | 1.70:1 (limit $5.63 vs. plan) / 2.12:1 at the fill price $5.6297 |
+| Realized P&L | **-$24.05 (-0.60% of equity)** |
+| Reason for exit | Gap-rule equivalent: live price breached the planned stop before it could be placed as a resting order; exited immediately rather than chase or widen the stop |
+
+**Circuit breakers:** this is the account's **1st stop-out of UTC date 2026-12-16** — the §6 same-day 2-stop-out cooldown needs 2; not yet active.
+
+**Full 8-pair allowlist screen this cycle (post-exit), fresh Kraken 1h bars (4h cache still fresh, same bars), cross-checked against a fresh TradingView Stage A call:** the basket-wide 1h bounce that produced AVAX's breakout has broadly reversed — Stage A now reads `StrongSell` on 1h for 7 of 8 pairs (AVAX itself reads `Neutral`, the mildest). No pair shows a confirmed 1H breakout this cycle (`above_prior_high: False` for all 8) — **all 8 rejected with evidence, item 7's 1H-trigger leg unmet for every one.** No new entries.
+
+**Near-miss queue:** AAVE reassessed — **removed as invalidated.** Its 1h close pulled back to $86.76 (from $87.51 last cycle), `current_above_prior_swing_high` now `False` against the $87.77 swing high — the confirmed breakout that made this a near-miss is gone, the same basket-wide reversal that stopped out AVAX. Not re-queued.
+
+**Stop-audit:** N/A at cycle end (0 open positions after the exit). **Portfolio heat:** $0.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-16T06:37:18Z",
+  "timestamp_pacific": "2026-12-15T22:37:18-08:00",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "TRADE",
+  "circuit_breakers_active": [],
+  "same_day_stop_out_count": 1,
+  "positions": {"mode_b_count": 0, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": {"checked": 1, "missing_found": 1, "placed": 0, "note": "stop_loss rejected by broker (bid already below stop price); resolved via immediate market exit instead"},
+  "exits": [{"symbol": "AVAX", "mode": "crypto", "qty": 214, "entry_price": 5.62972793, "exit_price": 5.51736252, "reason": "gap_rule_equivalent_stop_breached_before_placement", "realized_pl": -24.05}],
+  "entries": [],
+  "orders_placed": 2,
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 8,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {
+    "reassessed": ["AAVE"],
+    "cleared": [],
+    "still_near_miss": [],
+    "invalidated": ["AAVE"],
+    "ineligible": [],
+    "expired": [],
+    "newly_added": []
+  },
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 1,
+  "data_source": "mixed (tradingview stage A; kraken_fallback for gating computation + live get_crypto_quotes for exit decision)",
+  "tradingview_quota_status": "AVAILABLE",
+  "robinhood_mcp_connectivity": "functional (all Robinhood tool calls succeeded this cycle)",
+  "git_push": "success"
+}
+```
