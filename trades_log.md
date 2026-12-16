@@ -119714,3 +119714,82 @@ near-miss reassessment), 63 remaining for next cycle's rotation. Near-miss queue
 (still queued, item 7 fired-then-reverted), ORCL added (item 7 hourly leg pending), near_miss_
 queue.md changed. §22 leveraged/inverse ETF coverage: 9/9 accounted for, COMPLETE. Same-day
 2-stop-out cooldown: not applicable (nothing triggered it). Git push to follow.
+
+### 2026-12-16T15:37:30Z — Crypto 24/7 Scan (`trig_01UUXAtYHjn7nBgzkdvZU4Rv`)
+
+**Trigger verification**: fired notification matches a currently-enabled trigger id. §14 Status
+confirmed **ACTIVE**. No kill phrase found. **NEW-ENTRY PAUSE remains ACTIVE** (unchanged).
+
+**Account/position check**: Agentic Account (••••8058) equity **$4,008.815** (up slightly from
+$4,003.36 at the start of the First Scan cycle, driven by SPXU/TZA both moving in favor), cash
+$2,835.63, equity_value $1,173.185 (the two §22 positions from the prior cycle). `get_crypto_
+positions` — 0 open crypto positions, 0/4 concurrent-position cap. Robinhood MCP fully functional.
+
+**Circuit breakers / heat cap**: no same-day stop-out anywhere today. SPY $690.76 vs. prior close
+$688.57 (+0.32%), QQQ $632.99 vs. $626.53 (+1.03%) — both under the 1.5% shock threshold. **Current
+portfolio heat (Mode B's two open §22 positions from the First Scan cycle)**: SPXU open risk
+($45.50 current − $44.30 stop) × 13 = $15.60; TZA open risk ($58.16 − $55.50) × 10 = $26.60 —
+neither has reached +1R yet (breakeven not due). **Total heat $42.20** vs. the $240.53 cap (6% of
+$4,008.815) — $198.33 headroom remains, no block (moot this cycle given the new-entry pause).
+
+**Near-miss queue reassessment**: Crypto (§21) table in `near_miss_queue.md` is empty. No change.
+
+**Data sourcing**: TradingView Stage A call failed this cycle — `TOOL_QUOTA_EXCEEDED` (daily quota
+exhausted, 10-minute connector cooldown). Recorded via `record_tradingview_result(success=False,
+quota_error=True)`. Went straight to **Kraken fallback** for all 8 pairs/both timeframes (all
+`status: OK`, cache stale for all 16, fresh network fetch for all 16).
+
+**Full 8-pair screen:**
+- **ETH, SOL, LINK, HBAR, AVAX**: all 5 show a **confirmed 1h breakdown** (`below_prior_swing_low:
+  True`) — EMA9<EMA20 bearish on both timeframes for ETH/SOL/LINK/HBAR; AVAX shows a contradictory
+  1h EMA9>EMA20 with RSI only 50.61 alongside the confirmed breakdown, and 4h remains bearish
+  (9<20) regardless. **All 5 rejected as ineligible direction** — §21 item 2 permits spot
+  buy-to-open longs only, with no bearish-mirror instrument path for crypto (no inverse/short
+  product on the allowlist), per the standing 2026-12-14 correction.
+- **BTC, XRP, AAVE**: bearish EMA alignment both timeframes, no breakout confirmed either
+  direction (`above_prior_swing_high`/`below_prior_swing_low` both False both timeframes for all
+  3). **Rejected with evidence — item 7 (no computable long entry this cycle).**
+
+No pair showed a qualifying long setup. No candidate reached stop-distance validation. No
+near-miss queued.
+
+**Stop-audit**: N/A — no open crypto positions.
+
+**Coverage**: universe_size 8, triaged 0 (TradingView Stage A failed before producing a
+prioritization read — not used this cycle), full_gate_evaluated 8 (Kraken Stage B, both
+timeframes, for all 8), rejected_with_evidence 8 (5 ineligible-direction + 3 no-trigger),
+not_evaluated 0, tool_failures 0 (TradingView's own failure is tracked via `tvremix_consecutive_
+failed_cycles`/`data_source`, not as a per-symbol tool failure, since Kraken fully covered every
+pair).
+
+```json
+{
+  "cycle": "crypto_24_7",
+  "timestamp_utc": "2026-12-16T15:37:30Z",
+  "timestamp_pacific": "2026-12-16T07:37:30-08:00",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "new_entry_pause_active": true,
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 0, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 1,
+  "data_source": "kraken_fallback (tradingview stage A failed, TOOL_QUOTA_EXCEEDED, recorded)",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
+
+**Confirmed:** no crypto order placed; position count 0/4; coverage: all 8 rejected with evidence
+(5 ineligible-direction confirmed breakdowns, 3 no-trigger); near-miss queue unchanged (empty);
+stop-audit N/A; portfolio heat $42.20 (from the two open Mode B §22 positions), no block;
+coverage_state OBSERVE; new_entry_pause_active **true**; tvremix_consecutive_failed_cycles 0
+(Kraken fully covered the cycle, no DATA_BLOCKED); TradingView quota EXHAUSTED for the rest of
+today (10-min cooldown); Robinhood MCP functional; git push to follow.
