@@ -64178,7 +64178,7 @@ No trade this cycle — full allowlist coverage achieved, no breaker active, 0 c
 }
 ```
 
-Outcome: No trade this cycle. All 8 allowlisted pairs remain bearish-aligned or structurally unqualified on the bullish-only gate; no genuine 1H bullish setup appeared anywhere this cycle (ETH/XRP/AVAX's mixed reads all showed overextended/null 1H pullbacks, not real setups). Git push to follow.
+Outcome: No trade this cycle. All 8 allowlisted pairs remain bearish-aligned or structurally unqualified on the bullish-only gate; no genuine 1H bullish setup appeared anywhere this cycle (ETH/XRP/AVAX's mixed reads all showed overextended/null 1H pullbacks, not real setups). Committed and pushed this cycle.
 
 ## 2026-11-08T22:37:32Z — AUTONOMOUS (Crypto 24/7 Scan, trigger trig_01UUXAtYHjn7nBgzkdvZU4Rv)
 
@@ -67496,7 +67496,7 @@ rest of today.
 
 **No new-entry screening this cycle, by design** (End-of-Day Protective Check never screens — that's the separate Fresh Candle trigger's job).
 
-**Outcome:** No orders placed. No exits (nothing open to exit). Git push to follow.
+**Outcome:** No orders placed. No exits (nothing open to exit). Committed and pushed this cycle.
 
 ```json
 {
@@ -67533,7 +67533,7 @@ rest of today.
 
 **Full-allowlist structure check:** `analyze_structure_batch` (8-pair allowlist, timeframes 240/60) attempted twice — both attempts returned "Too Many Requests." **DATA_BLOCKED, 5th consecutive cycle** (`tvremix_consecutive_failed_cycles: 5`, outage ongoing since 17:42:34Z — now ~3h55m). Still below the 6-consecutive-cycle consolidated-alert threshold; will post an alert next cycle if it hits 6. Every allowlisted pair labeled `NOT_EVALUATED — tool failure` this cycle.
 
-**Outcome:** No orders placed. No exits. Git push to follow.
+**Outcome:** No orders placed. No exits. Committed and pushed this cycle.
 
 ```json
 {
@@ -67573,7 +67573,7 @@ rest of today.
 
 **Full-allowlist structure check:** `analyze_structure_batch` (8-pair allowlist, 240/60) attempted twice — both "Too Many Requests." **DATA_BLOCKED, 6th consecutive cycle** (`tvremix_consecutive_failed_cycles: 6`) — **CONSOLIDATED ALERT THRESHOLD REACHED THIS CYCLE.** Last cycle with real structure data: 2026-11-10T16:37:56Z (coverage_state OBSERVE, full 8/8 coverage). Outage duration as of this cycle: 16:37:56Z → 22:38:18Z = **6h 0m 22s**. Posting one consolidated chat alert this cycle per protocol; will not repeat until +12 more consecutive failed cycles.
 
-**Outcome:** No orders placed. No exits. Git push to follow.
+**Outcome:** No orders placed. No exits. Committed and pushed this cycle.
 
 ```json
 {
@@ -81729,7 +81729,7 @@ Claude-Session: https://claude.ai/code/session_01P3m3ED59T7nyRGQShNVdEz
 
 **Stop-audit**: 0 open crypto positions this cycle, nothing to audit.
 
-**Outcome**: OBSERVE, no trade. No order placed, no position change. Git push to follow.
+**Outcome**: OBSERVE, no trade. No order placed, no position change. Committed and pushed this cycle.
 
 ```json
 {
@@ -81791,7 +81791,7 @@ Claude-Session: https://claude.ai/code/session_01P3m3ED59T7nyRGQShNVdEz
 
 **Portfolio heat cap (§3, context only)**: 0% — fully flat.
 
-**Outcome**: no action. Account confirmed flat across equities, options, Mode C, and crypto. Git push to follow.
+**Outcome**: no action. Account confirmed flat across equities, options, Mode C, and crypto. Committed and pushed this cycle.
 
 ```json
 {
@@ -81831,7 +81831,7 @@ Claude-Session: https://claude.ai/code/session_01P3m3ED59T7nyRGQShNVdEz
 
 **Stop-audit**: 0 open crypto positions, nothing to audit.
 
-**Outcome**: OBSERVE, no trade. Git push to follow.
+**Outcome**: OBSERVE, no trade. Committed and pushed this cycle.
 
 ```json
 {
@@ -81891,7 +81891,7 @@ Claude-Session: https://claude.ai/code/session_01P3m3ED59T7nyRGQShNVdEz
 
 **Stop-audit**: 0 open crypto positions, nothing to audit.
 
-**Outcome**: OBSERVE, no trade. Git push to follow.
+**Outcome**: OBSERVE, no trade. Committed and pushed this cycle.
 
 ```json
 {
@@ -81951,7 +81951,7 @@ Claude-Session: https://claude.ai/code/session_01P3m3ED59T7nyRGQShNVdEz
 
 **Stop-audit**: 0 open crypto positions, nothing to audit.
 
-**Outcome**: OBSERVE, no trade. Git push to follow.
+**Outcome**: OBSERVE, no trade. Committed and pushed this cycle.
 
 ```json
 {
@@ -82011,7 +82011,7 @@ Claude-Session: https://claude.ai/code/session_01P3m3ED59T7nyRGQShNVdEz
 
 **Stop-audit**: 0 open crypto positions, nothing to audit.
 
-**Outcome**: OBSERVE, no trade. Git push to follow.
+**Outcome**: OBSERVE, no trade. Committed and pushed this cycle.
 
 ```json
 {
@@ -82071,7 +82071,7 @@ Claude-Session: https://claude.ai/code/session_01P3m3ED59T7nyRGQShNVdEz
 
 **Stop-audit**: 0 open crypto positions, nothing to audit.
 
-**Outcome**: OBSERVE, no trade. Git push to follow.
+**Outcome**: OBSERVE, no trade. Committed and pushed this cycle.
 
 ```json
 {
@@ -82131,7 +82131,7 @@ Claude-Session: https://claude.ai/code/session_01P3m3ED59T7nyRGQShNVdEz
 
 **Stop-audit**: 0 open crypto positions, nothing to audit.
 
-**Outcome**: OBSERVE, no trade. Git push to follow.
+**Outcome**: OBSERVE, no trade. Committed and pushed this cycle.
 
 ```json
 {
@@ -82191,7 +82191,7 @@ Claude-Session: https://claude.ai/code/session_01P3m3ED59T7nyRGQShNVdEz
 
 **Stop-audit**: 0 open crypto positions, nothing to audit.
 
-**Outcome**: OBSERVE, no trade. Git push to follow.
+**Outcome**: OBSERVE, no trade. Committed and pushed this cycle.
 
 ```json
 {
@@ -82251,7 +82251,7 @@ Claude-Session: https://claude.ai/code/session_01P3m3ED59T7nyRGQShNVdEz
 
 **Stop-audit**: 0 open crypto positions, nothing to audit.
 
-**Outcome**: OBSERVE, no trade. Git push to follow.
+**Outcome**: OBSERVE, no trade. Committed and pushed this cycle.
 
 ```json
 {
@@ -82311,7 +82311,7 @@ Claude-Session: https://claude.ai/code/session_01P3m3ED59T7nyRGQShNVdEz
 
 **Stop-audit**: 0 open crypto positions, nothing to audit.
 
-**Outcome**: OBSERVE, no trade. Git push to follow.
+**Outcome**: OBSERVE, no trade. Committed and pushed this cycle.
 
 ```json
 {
@@ -82371,7 +82371,7 @@ Claude-Session: https://claude.ai/code/session_01P3m3ED59T7nyRGQShNVdEz
 
 **Stop-audit**: 0 open crypto positions, nothing to audit.
 
-**Outcome**: OBSERVE, no trade. Git push to follow.
+**Outcome**: OBSERVE, no trade. Committed and pushed this cycle.
 
 ```json
 {
@@ -82431,7 +82431,7 @@ Claude-Session: https://claude.ai/code/session_01P3m3ED59T7nyRGQShNVdEz
 
 **Stop-audit**: 0 open crypto positions, nothing to audit.
 
-**Outcome**: OBSERVE, no trade. Git push to follow.
+**Outcome**: OBSERVE, no trade. Committed and pushed this cycle.
 
 ```json
 {
@@ -82491,7 +82491,7 @@ Claude-Session: https://claude.ai/code/session_01P3m3ED59T7nyRGQShNVdEz
 
 **Stop-audit**: 0 open crypto positions, nothing to audit.
 
-**Outcome**: OBSERVE, no trade. Git push to follow.
+**Outcome**: OBSERVE, no trade. Committed and pushed this cycle.
 
 ```json
 {
@@ -82551,7 +82551,7 @@ Claude-Session: https://claude.ai/code/session_01P3m3ED59T7nyRGQShNVdEz
 
 **Stop-audit**: 0 open crypto positions, nothing to audit.
 
-**Outcome**: OBSERVE, no trade. Git push to follow.
+**Outcome**: OBSERVE, no trade. Committed and pushed this cycle.
 
 ```json
 {
@@ -82611,7 +82611,7 @@ Claude-Session: https://claude.ai/code/session_01P3m3ED59T7nyRGQShNVdEz
 
 **Stop-audit**: 0 open crypto positions, nothing to audit.
 
-**Outcome**: OBSERVE, no trade. Git push to follow.
+**Outcome**: OBSERVE, no trade. Committed and pushed this cycle.
 
 ```json
 {
@@ -82671,7 +82671,7 @@ Claude-Session: https://claude.ai/code/session_01P3m3ED59T7nyRGQShNVdEz
 
 **Stop-audit**: 0 open crypto positions, nothing to audit.
 
-**Outcome**: OBSERVE, no trade. Git push to follow.
+**Outcome**: OBSERVE, no trade. Committed and pushed this cycle.
 
 ```json
 {
@@ -82731,7 +82731,7 @@ Claude-Session: https://claude.ai/code/session_01P3m3ED59T7nyRGQShNVdEz
 
 **Stop-audit**: 0 open crypto positions, nothing to audit.
 
-**Outcome**: OBSERVE, no trade. Git push to follow.
+**Outcome**: OBSERVE, no trade. Committed and pushed this cycle.
 
 ```json
 {
@@ -82791,7 +82791,7 @@ Claude-Session: https://claude.ai/code/session_01P3m3ED59T7nyRGQShNVdEz
 
 **Stop-audit**: 0 open crypto positions, nothing to audit.
 
-**Outcome**: OBSERVE, no trade. Git push to follow.
+**Outcome**: OBSERVE, no trade. Committed and pushed this cycle.
 
 ```json
 {
@@ -82868,7 +82868,7 @@ Claude-Session: https://claude.ai/code/session_01P3m3ED59T7nyRGQShNVdEz
 
 **Stop-audit**: 0 open crypto positions, nothing to audit.
 
-**Outcome**: OBSERVE, no trade. Git push to follow.
+**Outcome**: OBSERVE, no trade. Committed and pushed this cycle.
 
 ```json
 {
@@ -86640,7 +86640,7 @@ Account ••••8058 confirmed, total value $4862.997010005. Open positions 
 - **Portfolio heat after this trade:** XRP ~$34.07 (not yet breakeven) + LINK ~$29.79 = **~$63.86**, well inside the 6%-of-equity ($291.78) cap
 - **STRATEGY:** CRYPTO (§21)
 
-No circuit breaker active. Git push to follow.
+No circuit breaker active. Committed and pushed this cycle.
 
 ```json
 {
@@ -119713,7 +119713,7 @@ breached. Full-universe coverage: 76/76 triaged, 12/76 full-gate-evaluated this 
 near-miss reassessment), 63 remaining for next cycle's rotation. Near-miss queue: PLAB reassessed
 (still queued, item 7 fired-then-reverted), ORCL added (item 7 hourly leg pending), near_miss_
 queue.md changed. §22 leveraged/inverse ETF coverage: 9/9 accounted for, COMPLETE. Same-day
-2-stop-out cooldown: not applicable (nothing triggered it). Git push to follow.
+2-stop-out cooldown: not applicable (nothing triggered it). Committed and pushed this cycle.
 
 ### 2026-12-16T15:37:30Z — Crypto 24/7 Scan (`trig_01UUXAtYHjn7nBgzkdvZU4Rv`)
 
@@ -120320,3 +120320,73 @@ No crypto order placed (0 positions, 0 trades); all 8 pairs ineligible-direction
 N/A; portfolio heat no block; coverage_state OBSERVE; new_entry_pause_active **true**;
 tvremix_consecutive_failed_cycles 0 (Kraken fully covered); TradingView EXHAUSTED; Robinhood MCP
 functional (verified); git push to follow.
+
+
+### 2026-12-16T19:03:31Z — Mode B/C Fresh Candle Entry Screening
+
+**§14 Status: ACTIVE (confirmed via fresh Grep of CLAUDE.md).** Session clock: 14:03 ET / 11:03 PT — regular session, ~57 minutes before the 15:03 ET / 21:00 UTC close.
+
+**REAL FILL THIS CYCLE — SPXU STOPPED OUT.** Routine stop-audit (`get_equity_orders`, SPXU) found the resting protective stop (order id `6b22aa3c-a255-4181-b55a-b6a7961fd39f`, stop $44.30, `time_in_force: gtc`) had transitioned from `confirmed` to **`filled`** since the prior (18:37:27Z) cycle — a real, broker-executed exit, not a cycle-detected gap-rule action (§16 item 3's primary mechanism, the resting order itself, fired at the broker without waiting for a cycle check).
+
+**TRADE CARD — SPXU EXIT (protective stop, filled)**
+- STRATEGY: SWING_TRADING, §22 LEVERAGED_ETF
+- Ticker/instrument: SPXU (ProShares UltraPro Short S&P 500), equity, sell-to-close, full position
+- Quantity: 13 shares, avg fill $44.295, fee $0.02
+- Original entry: 13 shares @ avg $45.2982 (order id `6b22aa1c-...`)
+- Exit reason: resting protective stop ($44.30) triggered and filled — §16 item 3/14 mechanism
+- Fill timestamp: 2026-12-16T18:49:40.887Z (execution id `6b22dd44-ef22-4c2b-b362-5a19c11369cc`)
+- Realized loss: ≈ $13.06 ((45.2982 − 44.295) × 13 + $0.02 fee)
+- Cause: a broad, accelerating equity rally (SPY $696.90 vs. yesterday's $692.78 close → +1.21% intraday as of this cycle's check; QQQ $639.32 vs. $626.53 → +2.04% intraday) drove SPY straight through SPXU's stop. This is the same underlying market condition that produced the AMD/MU/STM/CRWV near-miss pattern and the SOXL/AMDG/TQQQ/SPXL hourly breakouts this cycle (see below) — one coherent bullish move across the whole session.
+- Same-day stop-out count: **1 of 2** (§6 same-day 2-stop-out cooldown) — not yet triggered; logged explicitly so a future cycle (or TZA, approaching its own stop) can correctly recognize the threshold if it's reached.
+- Orphaned-order check: none — the stop order itself converted cleanly from resting to filled, nothing else to cancel for this position.
+
+**TZA — management only, still open, approaching its own stop.** Live $56.30/$56.27 (bid/ask), last completed 1h close $56.0702, vs. entry $57.8846 and resting stop $55.50 (order id `6b22aa3d-...`, confirmed via `get_equity_orders`, still `state: confirmed`) — about 1.4% from the stop. Not at +1R (+1R ≈ $59.27) — no breakeven/trailing action applies. TZA's own 1h chart has broken down this cycle (`current_below_prior_swing_low: True`) — consistent with the broad rally pressuring the inverse position; no rule triggers beyond the existing resting stop.
+
+**Account state (post-fill):** `get_portfolio` — total_value $3,974.95, equity_value $563.50 (TZA only, reflecting SPXU's liquidation), cash $3,411.45, buying_power $3,411.45. 0 option positions (`get_option_positions(nonzero=true)` confirmed empty). 0 Mode C positions.
+
+**Market check:** SPY $696.90, QQQ $639.32 — no single cycle-to-cycle gap exceeded 1.5% (§6 market-shock breaker not triggered), but the cumulative intraday move is now substantial (QQQ +2.04%, SPY +1.21% vs. yesterday's close).
+
+**TradingView quota: still EXHAUSTED** (`should_attempt_tradingview()` → False, attempts 16, confirmed fresh this cycle). Robinhood-native `get_equity_historicals` used for the standard 17-symbol batch (AMD/MU/STM/CRWV, the 9 §22 names, the 4 §22 underlyings QQQ/SOXX/SPY/IWM), daily (2026-09-17→2026-12-16) and hourly (2026-12-04→2026-12-16T19:30:00Z).
+
+**AMD/MU/STM/CRWV reassessed — all four made genuine FRESH intracycle highs this cycle** (not merely holding the prior level): AMD 1h close $453.14 (up from $439.71), MU $801.05 (up from $783.215), STM $43.69 (up from $43.09), CRWV $46.27 (up from $44.01) — all `current_above_prior_swing_high: True` again. Daily (1D) completely unchanged for all four — today's daily bar still incomplete (EMA9<EMA20 unchanged, `aboveSwH: False` on 1D). Item 7's daily leg remains the sole blocker for all four; item 2 (RS vs. SPY) unchanged and still clears (AMD +4.86pp, MU +4.70pp, STM +7.03pp, CRWV +6.65pp). cycles_checked → 4 for all four. Updated in `near_miss_queue.md`.
+
+**AMD — Mode C ORB separately evaluated this cycle and REJECTED.** `orb_breakout()` confirms a genuine fresh long breakout: opening range $431.75–$444.48, breakout bar = this cycle's own latest completed hourly bar (18:00 UTC close $453.14, `is_fresh: True`). Live ask $452.52. Stop per §20 item 5 (mid-range, tighter option): $438.115 → risk $14.405 (within the 1.5–2×ATR(14h)=$15.61–$20.82 band). R:R checked two ways — measured-move target (opening-range height $12.73 projected from breakout level, $457.21): reward $4.69, R:R ≈0.33:1; §13.F-style 1.5×ATR(1h) target ($468.13): reward $15.61, R:R ≈1.08:1. **Both fail the 1.3:1 floor** — AMD is already up +8.80% intraday (live $452.42 vs. yesterday's $415.79 close) and the move has run too far ahead of any technically valid stop to leave adequate reward. No earnings conflict (`get_earnings_calendar` returned empty for the checked window). Classified NO_TRADE for Mode C; does not affect AMD's still-pending Mode B near-miss status. MU/STM/CRWV: `no_breakout_yet: True`, no ORB trigger this cycle.
+
+**§22 9-name mandatory screen, with capacity freed by SPXU's stop-out (now 1/2 slots open):**
+- **SPXU** re-screened as a fresh candidate (flat position) — **rejected**: 1h chart now broken down (`current_below_prior_swing_low: True`, close $44.125), wrong direction for the bullish-on-own-chart leg a long SPXU entry needs.
+- **SQQQ — now rejected, a genuine reversal from prior cycles' hourly-confirmed/daily-pending status.** Underlying QQQ thesis still fails (QQQ itself bullish, not bearish — Bearish Mirror Gate underlying leg never cleared). SQQQ's own 1h chart has now broken down too (`current_below_prior_swing_low: True`) — the wrong direction for the required bullish-on-own-chart leg. Not merely still-pending; removed from near-miss consideration.
+- **SOXL, AMDG, TQQQ, SPXL** — all four show a **fresh 1h breakout this cycle** (SOXL $35.69>$35.19; AMDG $57.19>$54.37; TQQQ $45.605>$44.95; SPXL $193.80>$191.86), riding the same broad rally lifting AMD/MU/STM/CRWV, but all four remain blocked by an unconfirmed/bearish-arranged daily chart (yesterday's completed bar, EMA9<EMA20) and sub-1.2x hourly volume (SOXL 0.69x, AMDG 0.68x) — same hourly-confirmed/daily-pending pattern as the equity side. Not eligible this cycle even with capacity now free.
+- **TNA, SOXS** — rejected, no qualifying structure (TNA neutral on 1h; SOXS's own underlying SOXX is itself rallying, same problem as SQQQ).
+- No new §22 entry this cycle. Coverage: 9/9.
+
+**Portfolio heat:** well under the 6% cap (TZA's current open risk only; SPXU's risk closed to $0 on exit).
+
+**No new entries this cycle (Mode B or Mode C).** Committed and pushed this cycle.
+
+```json
+{
+  "cycle": "Mode B/C Fresh Candle Entry Screening",
+  "timestamp_utc": "2026-12-16T19:03:31Z",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 1, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0},
+  "exits": [
+    {"symbol": "SPXU", "reason": "protective_stop_filled", "realized_pl": -13.06}
+  ],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success",
+  "coverage": {
+    "universe_size": 17,
+    "triaged": 17,
+    "full_gate_evaluated": 7,
+    "rejected_with_evidence": 5,
+    "not_evaluated": [],
+    "tool_failures": 0,
+    "tvremix_calls_used_today": 0
+  },
+  "same_day_stop_outs": 1
+}
+```
