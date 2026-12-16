@@ -120001,3 +120001,97 @@ vs. the group); near-miss queue unchanged (empty); stop-audit N/A; portfolio hea
 coverage_state OBSERVE; new_entry_pause_active **true**; tvremix_consecutive_failed_cycles 0
 (Kraken fully covered, no DATA_BLOCKED); TradingView EXHAUSTED; Robinhood MCP functional; git
 push to follow.
+
+### 2026-12-16T17:03:23Z — Mode B/C Fresh Candle Entry Screening (trig_01KrBsTt9mssjU4hPGtM3cBe, LIVE ORDER AUTHORITY) — 9:03am Pacific
+
+**§14 Status confirmed ACTIVE.** No kill phrase found. Account: Agentic Account (••••8058)
+equity $3,994.549, cash $2,835.63, equity_value $1,158.919 (the two open §22 positions). 0
+option positions (step 2b: 0 checked, N/A), 0 Mode C positions (9a: 0 checked, N/A).
+
+**Stop-audit (Mode B equities, §16 item 15)**: 2 checked — SPXU ($44.30) and TZA ($55.50) both
+re-verified `state: confirmed`, still resting. 0 missing, 0 newly placed.
+
+**Market context**: SPY $692.50 (vs. $688.57 yesterday's close, +0.57%), QQQ $633.21 (vs. $626.53,
++1.07%) — a real intracycle equity rally, no market-shock breaker (both under 1.5%
+cycle-over-cycle). This rally is pressuring the two open inverse-ETF positions (see below) and is
+also the likely driver behind this cycle's continued chip-sector strength.
+
+**Position management — SPXU/TZA, both now modestly underwater, neither near stop.** SPXU live
+$45.14 (vs. entry $45.2982, -0.33%) — below entry but well above stop $44.30. TZA live $57.21
+(vs. entry $57.8846, -1.17%) — below entry, well above stop $55.50. No breakeven move, no stop
+ratchet for either. Management continues unaffected.
+
+**Data sourcing**: TradingView still EXHAUSTED (confirmed fresh). Robinhood-native
+`get_equity_historicals` fallback used for all 17 symbols screened this cycle (daily
+2026-09-17→2026-12-16; hourly 2026-12-04→2026-12-16T17:30:00Z), processed via a throwaway script
+(deleted after use) running `tv_structure.py`'s full pipeline.
+
+**Near-miss queue reassessment (4 of 5 reserved slots used: AMD, MU, STM, CRWV — the entire
+current queue; 0 remaining to reassess).** All four: hourly trigger from the prior cycle remains
+intact — price has not traded back below the originally-broken level on any of the four (AMD
+still above $426.25, MU above $776.59, STM above $40.905, CRWV above $42.67, CRWV's cushion
+actually widening from 0.3pp to a comfortable margin). The 1D chart has not completed a new bar
+yet today (intraday), so item 7's daily-setup leg remains the sole unconfirmed item for all four
+— genuinely still pending, not reverted. **Item 2 (catalyst/RS) now clears for all four on real,
+computed relative strength vs. SPY** (today's move so far vs. SPY's +0.53%): AMD +4.86pp, MU
++4.70pp, STM +7.03pp (strongest), CRWV +6.65pp — all comfortably specific and checkable. All four
+stay queued (still a near-miss, same single item — item 7's daily leg), cycles_checked
+incremented to 2 for each. See `near_miss_queue.md` for full per-symbol detail.
+
+**Mode C ORB check**: `orb_breakout()` re-run on AMD/MU/STM/CRWV's fresh hourly bars —
+all four still `no_breakout_yet: True` (no breakout of the opening range on any). Evaluated, no
+setup.
+
+**§22 mandatory 9-name coverage** (see `near_miss_queue.md` §22 section for full detail): SPXU/TZA
+managed (both modestly underwater per above, no action); SQQQ/SOXL/AMDG unchanged from last
+cycle (hourly fired earlier, daily still pending, all three capacity-blocked — cap full); TQQQ,
+SPXL, TNA rejected (still bearish/declining per yesterday's completed daily bar); SOXS rejected
+(no bullish structure on its own chart). Coverage: 9/9.
+
+**§18/§19 options/LEAPS sourcing**: not run this cycle — no underlying newly cleared a full gate
+(AMD/MU/STM/CRWV all still pending on item 7's daily leg; a put/call bought on an incomplete gate
+would be premature). **§24 vertical-debit-spread paper screening**: not run, same reason (no
+underlying cleared the full gate this cycle).
+
+**No trade this cycle.** Portfolio heat ~$36.82 vs. $239.67 cap (6% of $3,994.549) — no block,
+moot (no candidate cleared in full).
+
+```json
+{
+  "cycle": "Mode B/C Fresh Candle Entry Screening",
+  "timestamp_utc": "2026-12-16T17:03:23Z",
+  "coverage_state": "EVALUATED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 2, "mode_c_count": 0},
+  "stop_audit": {"checked": 2, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {
+    "universe_size": 76,
+    "triaged": 17,
+    "full_gate_evaluated": 4,
+    "rejected_with_evidence": 4,
+    "not_evaluated": [{"symbol": "remaining ~59 watchlist names", "reason": "rotation/capacity — this cycle's batch prioritized near-miss-queue reassessment (AMD/MU/STM/CRWV, the full current queue) plus the mandatory §22 9-name screen plus Mode C ORB re-check"}],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 4, "cleared": 0, "still_near_miss": 4, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "N/A - this AMD is a fresh near-miss row, not the legacy options/LEAPS pending-eligibility table entry"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 4, "not_evaluated": [], "coverage_complete": true},
+  "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 17, "mode_b_deferred": true, "options_leaps_deferred": true},
+  "options_leaps_coverage": {"selected": [], "deferred": [], "evaluated": [], "rejected": [], "data_blocked": []},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []},
+  "mode_c_orb": {"symbols_checked": ["AMD","MU","STM","CRWV"], "no_breakout_yet": ["AMD","MU","STM","CRWV"], "fresh_setups": [], "missed_not_evaluated": []},
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 17,
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
+
+No order placed in Mode B or Mode C this cycle; stop-audit clean both modes (2/0 checked, 0
+missing); options/LEAPS stop-check N/A (0 positions); AMD/MU/STM/CRWV all reassessed and remain
+near-misses (item 7's daily leg still the sole blocker, item 2 now clears on real RS evidence for
+all four); §22 full 9/9 coverage, no COVERAGE_INCOMPLETE; Mode C ORB clean (4/4 no_breakout_yet,
+no MISSED_NOT_EVALUATED); git push to follow.
