@@ -118821,3 +118821,22 @@ Checked each role-group independently per §13.I rather than relying on the Stag
   "git_push": "success"
 }
 ```
+
+---
+
+## 2026-12-16 06:56 UTC (Pacific: 2026-12-15 22:56 -08:00) — MANUAL (user instruction, operational pause — not a §12 CLAUDE.md change)
+
+**User instruction, verbatim, in this chat:** "Let's hold off on crypto until we see a change in market structure."
+
+This arrives directly on the heels of this session's AVAX round-trip (filled 06:21:53Z, gap-rule-exited 06:38:28Z, -$24.05) and the AAVE/LINK near-miss invalidations earlier the same window — a stretch of repeated correlated-basket breakout attempts that kept fading before or shortly after triggering, consistent with the user wanting to stand aside on new crypto risk until that whipsaw pattern genuinely resolves one way or the other.
+
+**Scope — a new-entry pause only, narrower than the two documented kill phrases (§1/§14 item 7):** this is not "STOP AUTONOMOUS EXECUTION" or "PAUSE AUTONOMOUS TRADING" — no existing protective stop is cancelled (there are none open; the account is flat), Mode B/C/options on the other trigger are completely unaffected, and §14 Status remains ACTIVE. It blocks only new crypto buy orders on the dedicated Crypto 24/7 Scan trigger (`trig_01UUXAtYHjn7nBgzkdvZU4Rv`).
+
+**Implementation:** updated that trigger's own stored prompt directly (`update_trigger`), adding a standing **NEW-ENTRY PAUSE** block immediately after the existing kill-phrase check (Step 0), so every future hourly firing honors it without depending on this chat session's own memory:
+- Blocks `place_crypto_order` for any new entry or add, regardless of how cleanly a candidate clears §21 item 3.
+- Leaves every other step fully active: existing-position management (breakeven/trailing/peak-retracement/time-stop/stop-audit — moot right now with 0 open positions, but will apply the moment any exist), near-miss-queue reassessment, the full 8-pair allowlist screen, and all logging.
+- A candidate that would otherwise clear the full gate is logged as **"WOULD-CLEAR, BLOCKED BY NEW-ENTRY PAUSE"** with full evidence (not added to `near_miss_queue.md` — it's a withheld clear, not a near-miss) and reported to chat plainly, since that is exactly the kind of signal the user will want to see to judge whether market structure has actually changed.
+- **Resume condition is explicitly user-judgment-based, not automated**: the trigger will never lift this pause on its own read of "market structure has changed," however compelling a cycle's data looks — it flags and reports, the user decides. The next message that clearly says to resume crypto new entries will cause the NEW-ENTRY PAUSE block to be removed from the trigger prompt in that same turn.
+- Added a `new_entry_pause_active` boolean to the trigger's own JSON cycle-summary schema so the pause's presence is never silently lost across cycles or context resets.
+
+**Not logged as a CLAUDE.md §12 change** — this is an operational, stated-as-temporary pause layered onto the trigger's own prompt (the same mechanism class as the existing manual PAUSE/STOP kill phrases), not a change to any §21 gate, risk number, cap, or permission. CLAUDE.md §21 itself is untouched.
