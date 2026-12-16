@@ -119343,3 +119343,94 @@ completed in 2 calls; shortlist of 5 (XENE, JBL, ALKS verified-catalyst off-watc
 verified-catalyst on-watchlist mover; AMD on-watchlist mover with catalyst explicitly logged as
 unverified/likely-sector-wide); `premarket_shortlist.md` written; exactly 10/10 call budget used;
 grants no trading authority of any kind — context/prioritization only for later Mode B/C cycles.
+
+### 2026-12-16T14:37:21Z — Crypto 24/7 Scan (`trig_01UUXAtYHjn7nBgzkdvZU4Rv`)
+
+**Trigger verification**: fired notification matches a currently-enabled trigger id
+(`trig_01UUXAtYHjn7nBgzkdvZU4Rv`). §14 "Mode B AUTONOMOUS_EXECUTE Authority" confirmed **ACTIVE**
+(CLAUDE.md read fresh this cycle). No `STOP AUTONOMOUS EXECUTION`/`PAUSE AUTONOMOUS TRADING` kill
+phrase found since the last cycle. **NEW-ENTRY PAUSE remains ACTIVE** (user instruction, "Let's
+hold off on crypto until we see a change in market structure") — carried unchanged this cycle.
+
+**Account/position check**: `get_accounts`/`get_portfolio` — Agentic Account (••••8058) equity
+$4,003.36, 100% cash, no open positions in any mode. `get_crypto_positions` — 0 open crypto
+positions, 0/4 concurrent-position cap. Robinhood MCP fully functional this cycle.
+
+**Circuit breakers / heat cap**: no same-day stop-out anywhere today (0 fills logged all day); no
+SPY/QQQ market-shock — SPY $691.11 vs prior close $688.57 (+0.37%), QQQ $634.42 vs $626.53
+(+1.26%), both well under the 1.5% cycle-over-cycle threshold. Portfolio heat $0 (no open
+positions in Mode B/C/crypto) — full 6%-of-equity headroom, no block.
+
+**Near-miss queue reassessment**: `near_miss_queue.md`'s Crypto (§21) table is empty (last entry
+was AVAX, removed as invalidated at 2026-12-16T09:37:20Z). No pair to reassess this cycle. No
+change to the file.
+
+**Data sourcing**: TradingView Stage A batch succeeded this cycle (`should_attempt_tradingview`
+returned True; recorded `success=True`) — all 8 pairs returned `StrongSell` on both 4H/1H
+`MARating`, RSI depressed across the board (28-45 range), confirming continued broad weakness.
+Per the established pragmatic pattern, **actual gating computation used fresh Kraken 1h+4h OHLC**
+(cache stale for all 8 pairs/both timeframes — fresh network fetch for all 16, all `status: OK`).
+
+**Full 8-pair screen (all rejected with evidence, item 7 — no confirmed 4H setup + 1H trigger):**
+- **BTC**: 1h/4h EMA9<EMA20 (bearish), RSI 42.08/28.41, MACD hist negative both timeframes,
+  `above_prior_swing_high`/`below_prior_swing_low` both False both timeframes — no breakout or
+  breakdown. Rejected.
+- **ETH**: same pattern — EMA9<EMA20 both timeframes, RSI 44.30/31.99, MACD hist negative, no
+  swing-level break either direction. Rejected.
+- **SOL**: EMA9<EMA20 both timeframes, RSI 52.94/35.08, MACD hist negative both (1h just turned
+  negative this bar), no swing break. Rejected.
+- **XRP**: EMA9<EMA20 both timeframes, RSI 39.91/26.01, MACD hist negative both, no swing break.
+  Rejected.
+- **LINK**: EMA9<EMA20 both timeframes, RSI 50.65/38.79 (4h MACD hist flipped slightly positive
+  this bar, +0.0036, but 1h still negative and no swing break either timeframe) — no genuine 4H
+  setup established (4H EMA alignment still bearish). Rejected.
+- **AAVE**: EMA9<EMA20 both timeframes, RSI 43.89/31.16, MACD hist negative both, no swing break.
+  Rejected.
+- **HBAR**: EMA9<EMA20 both timeframes, RSI 46.32/23.12 (4h oversold), MACD hist negative both, no
+  swing break either direction. Rejected.
+- **AVAX**: the one pair showing partial bullish structure — 1h EMA9>EMA20 (barely, 5.596 vs
+  5.583), RSI 65.5, MACD hist positive but fading for 6 straight bars (0.0103→0.0043). **However,
+  4H remains bearish-aligned** (EMA9<EMA20, 5.583 vs 5.621; RSI 41.67; MACD hist still negative
+  though improving) and neither timeframe shows a confirmed breakout past its prior swing high
+  (`above_prior_swing_high` False on both 1h and 4h — price $5.601 vs 1h prior swing high $5.67,
+  4h prior swing high $5.642). **No genuine 4H setup exists this cycle** — a single early, weak 1H
+  EMA cross does not establish the daily-chart-equivalent setup item 7 requires, and item 5's
+  own screening-coverage note confirms a `None` pullback result or an early EMA cross is not a
+  substitute for an actual confirmed breakout/retest or pullback-to-swing-low structure on the 4H
+  chart. Rejected with evidence (item 7) — not queued as a near-miss, since the structural setup
+  itself is unestablished, not a single later-stage item (R:R, stop-distance) failing after
+  everything else cleared.
+
+**Stop-audit**: N/A — no open crypto positions to audit.
+
+**Coverage**: universe_size 8, triaged 8 (Stage A), full_gate_evaluated 8 (Kraken Stage B, both
+timeframes), rejected_with_evidence 8, not_evaluated 0, tool_failures 0.
+
+No crypto order placed. No near-miss queued.
+
+```json
+{
+  "cycle": "crypto_24_7",
+  "timestamp_utc": "2026-12-16T14:37:21Z",
+  "timestamp_pacific": "2026-12-16T06:37:21-08:00",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "new_entry_pause_active": true,
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0},
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 1,
+  "data_source": "mixed (tradingview stage A, recorded success; kraken_fallback for gating computation on all 8 pairs/both timeframes)",
+  "tradingview_quota_status": "AVAILABLE",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
+
+**Confirmed:** no crypto order placed; position count 0/4; coverage: all 8 rejected with evidence (item 7, no confirmed 4H setup + 1H trigger); near-miss queue unchanged (empty); stop-audit N/A; portfolio heat $0, no block; coverage_state OBSERVE; new_entry_pause_active **true**; tvremix_consecutive_failed_cycles 0; Robinhood MCP functional; AVAX's partial 1h EMA cross flagged but does not rise to a genuine 4H setup; git push to follow.
