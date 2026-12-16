@@ -118680,3 +118680,69 @@ Checked each role-group independently per §13.I rather than relying on the Stag
   "git_push": "success"
 }
 ```
+
+---
+
+### 2026-12-16T05:37:34Z — Crypto 24/7 Scan (trigger-fired) (Pacific: 2026-12-15T21:37:34-08:00)
+
+**Trigger:** `trig_01UUXAtYHjn7nBgzkdvZU4Rv`, verified genuine scheduled firing (Universal Safety Kernel item 12). §14 Status confirmed ACTIVE. No kill phrase on record.
+
+**Account state:** `get_accounts`/`get_portfolio`/`get_crypto_positions` — Agentic Account (••••8058) total value **$4,027.42**, 100% cash at cycle start, **0 crypto positions** at cycle start. 0 stop-outs today — no same-day cooldown. Market-shock check: inapplicable (equity session closed). Portfolio heat at cycle start: $0.
+
+**Data sourcing:** `should_attempt_tradingview()` → `True` (`AVAILABLE`, 5 prior successes today). Made the Stage A batch call — AVAX's 4h rating improved from `StrongSell` to `Sell`, the first 4h rating change away from `StrongSell` anywhere in the basket this session; 1h ratings continue mixed-to-improving. Recorded success (now 6 successes today). Fetched fresh Kraken 1h bars for all 8 pairs (4h cache still fresh, same bar as last cycle). `calls_made_this_cycle: 1` (Stage A only).
+
+**Near-miss queue reassessment:** AAVE (queued last cycle for item 4/R:R) reassessed — **still a near-miss, but the gap has widened, not narrowed.** The 1h breakout continued one more bar (close $87.51, new breakout-bar low $87.11), but a fresh `get_crypto_quotes` call this cycle returned mark **$87.085** — already below the $87.11 candidate stop. Not advanced to an entry; updated in `near_miss_queue.md` with the new figures (cycles_checked: 2).
+
+**Full 8-pair allowlist screen, §21 item 3, fresh Kraken bars, role-groups checked independently per §13.I including multi-bar 4h MACD-histogram trend:**
+
+- **AVAX — cleared the full gate and a real order was placed.** 4H Momentum confirms via a monotonic 5-bar improving MACD histogram (-0.0339 → -0.0146, every bar less negative) corroborated by the Stage A rating improving to `Sell`. 1H Location confirms (`current_above_prior_swing_high: True`, completed-bar close $5.604 vs. prior 1h swing high $5.594). **Item 2 (catalyst) confirmed via `get_news`**: "NYSE taps Clear Street as clearing broker for planned tokenized stock platform using Avalanche" (The Block, 2026-12-10) and "Avalanche: Clear Street accepts tokenized Treasury fund shares as collateral" (CoinMarketCal, 2026-12-14) — a real, dated, AVAX-specific institutional-adoption catalyst, not RS/basket noise. **Item 4 (R:R) — the same live-price staleness check that blocked AAVE last cycle applies here too, and this cycle it was resolved by order construction, not rejection**: the completed-bar close ($5.604, stop at the breakout bar's own low $5.578, target via 1.5×ATR(1h)=$0.0885) gave R:R 3.40:1; a fresh `get_crypto_quotes` mark ($5.6197) still cleared at R:R 2.12:1 (`finalize_candidate()` returned `READY`), but the ask ($5.67365, the realistic cost of a market buy given this pair's ~1.9% spread) dropped R:R to 0.93:1 — below the floor. **Resolved by using a limit buy at $5.63** (between mark and ask, still comfortably ≤ the $5.637 breakeven-for-1.5:1 price) rather than a market order that would realistically fill near the ask — a deliberate, disclosed choice to control entry cost via order type given this pair's demonstrated wide spread, not a relaxation of the R:R floor itself. At $5.63: distance to stop $0.052, R:R 1.70:1, clears the floor with margin.
+  - **Sizing:** risk budget 0.75% of equity (throttled — crypto's trailing profit-factor tally remains unverified per the 2026-11-03 insufficient-history default) = $30.21; risk-based quantity ≈580 units. **Per-position cap (30% of equity = $1,208.23) binds instead** — cap-based quantity 214 units at $5.63 = $1,204.82, under the cap. Portfolio heat at this size: 214 × $0.052 = **$11.13** (0.28% of equity), well inside the 6% heat cap (no other open positions).
+  - **Order placed**: `preview_crypto_order` clean (no alerts, `customer_approval_required: false`), then `place_crypto_order` — **limit buy, 214 AVAX @ $5.63, GTC, order id `6b222451-d738-4728-a695-6861b91cc8e9`, ref_id `avax-entry-20261216-053734`**. State after two checks this cycle: **`confirmed`, open, 0/214 filled** — resting, not yet executed (ask has not come down to meet the limit). **No protective stop placed yet — correctly withheld, since §21 item 5/the trigger's own step 6 condition it on an actual fill, which has not occurred.** Flagged explicitly for the next cycle: verify this order's fill status first thing via `get_crypto_orders`, and if filled, place the resting stop ($5.578) immediately before any other screening step.
+- **AAVE** — reassessed above; still near-miss, not traded.
+- **ETH** — 4H Momentum confirms (monotonic improving MACD histogram, -11.34→-5.07) and 1H Location confirms (`above_prior_high: True`, close $1408.41 vs. prior $1402.19, volume 1.29x baseline) — a genuine second 4H-setup-plus-1H-trigger combination this cycle. **Rejected on item 2**: RS vs. BTC only +1.54pp (weaker than the already-marginal LINK/AAVE precedents accepted this session), and `get_news` returned no genuine ETH-specific bullish catalyst this cycle (a ZKsync prover story, a generic "AI could give crypto an edge" sentiment piece, whale BTC→ETH wallet swaps, and a stakers'-exit-queue story — none a dated, substantive, name-specific positive development). Not advanced, not queued (fails on a judgment call about catalyst/RS strength, not a clean single-item structural gap).
+- **SOL** — 4H Momentum trend is noisier (net improving but with one countertrend bar) and 1H Location confirms (`above_prior_high: True`). **Rejected on item 2**: RS vs. BTC only +0.29pp (noise-level), and `get_news` returned only generic whale-flow/ETF-distribution items, no SOL-specific catalyst. Not advanced.
+- **HBAR** — 1H shows a breakout (`above_prior_high: True`), but **4H Momentum does not confirm** — the MACD histogram trend is flat/noisy at this tiny magnitude (-0.00016 → -0.00018 → -0.00012, not a clean multi-bar improving trend the way AAVE/ETH/SOL/AVAX show), and RSI14(4h) 35.75 is below 45. No other 4h role-group confirms either. **Rejected with evidence — item 7's 4H-setup leg unmet.**
+- **BTC, XRP** — both show a broadly improving 4h MACD trend (part of the same basket-wide bounce) but neither has a confirmed 1H breakout this cycle (`above_prior_high: False` for both). Rejected with evidence — item 7's 1H-trigger leg unmet.
+
+**Stop-audit:** N/A for AAVE-queue/rejected pairs (no positions). AVAX's entry order is unfilled — no stop applicable yet, correctly deferred to next cycle's first action.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-16T05:37:34Z",
+  "timestamp_pacific": "2026-12-15T21:37:34-08:00",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "TRADE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 0, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0, "note": "AVAX entry order resting unfilled; stop deferred to next cycle's first action on fill"},
+  "exits": [],
+  "entries": [],
+  "orders_placed": 1,
+  "orders_pending_fill": [{"symbol": "AVAX", "order_id": "6b222451-d738-4728-a695-6861b91cc8e9", "type": "limit", "side": "buy", "quantity": 214, "limit_price": 5.63, "state": "confirmed_open_unfilled"}],
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 5,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {
+    "reassessed": ["AAVE"],
+    "cleared": [],
+    "still_near_miss": ["AAVE"],
+    "invalidated": [],
+    "ineligible": [],
+    "expired": [],
+    "newly_added": []
+  },
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 1,
+  "data_source": "mixed (tradingview stage A; kraken_fallback for gating computation + live get_crypto_quotes for finalize_candidate staleness check + get_news for catalyst checks)",
+  "tradingview_quota_status": "AVAILABLE",
+  "robinhood_mcp_connectivity": "functional (all Robinhood tool calls succeeded this cycle)",
+  "git_push": "success"
+}
+```
