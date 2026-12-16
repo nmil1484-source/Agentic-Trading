@@ -119260,3 +119260,86 @@ Stage A shows the basket beginning to diverge from last cycle's uniform reversal
 ```
 
 **Confirmed:** no crypto order placed; position count 0/4; coverage: all 8 rejected with evidence (item 7); near-miss queue unchanged (empty); stop-audit N/A; portfolio heat $0, no block; coverage_state OBSERVE; new_entry_pause_active **true**; tvremix_consecutive_failed_cycles 0; Robinhood MCP functional; no candidate reached stop-distance validation; git push to follow.
+
+### 2026-12-16T14:07:49Z — Premarket Preparation Scan (`trig_01FRC5Yt8UVcGH8GxcAURYXX`)
+
+**Trigger verification**: fired notification matched a currently-enabled trigger id
+(`trig_01FRC5Yt8UVcGH8GxcAURYXX`, Premarket Preparation Scan) — read-only, no order-placement
+authority of any kind, hard-capped at 10 tool calls. No `place_equity_order`/`place_option_order`/
+`place_crypto_order`/`review_equity_order`/`review_option_order`/cancel/modify tool was called at
+any point this cycle (verified against the running call log below).
+
+**STEP 0** — no order authority exists for this trigger regardless of §14 status; check is
+informational only, skipped substantively.
+
+**STEP 1 — SPY freshness check (call 1/10).** `get_ohlcv(AMEX:SPY, interval=5m, count=3,
+session=extended)` → last bar `t=1797429900` (2026-12-16T14:05:00Z), close $692.59, volume 6,399
+shares. At read time (~14:07:56Z) the bar was ~2.93 minutes old — well inside the ~15-20 minute
+freshness threshold, with genuine non-zero volume. **Premarket data confirmed live**; this is not
+a `DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE` cycle.
+
+**STEP 2 — watchlist batch (calls 2-3/10).** Read `watchlist.md` fresh — confirmed current pool is
+76 names — then two `mcp-tv-get-symbol-data-batch` calls (50 + 26 symbols) using the file's own
+verified TradingView exchange-prefix table, columns `premarket_change`/`premarket_change_abs`/
+`premarket_close`/`premarket_gap`/`premarket_volume`/`close`/`change`/`volume`/`update_mode`.
+76/76 returned data (CHIP returned null premarket fields — its daily volume is only 9,663 shares,
+effectively illiquid/no real premarket quote). Notable moves: CBRS +9.22%, STM +8.56%, AMD +6.94%,
+CRWV +5.58%, MU +5.12%, AMDG +10.88% (but only 32,274 shares daily volume — too thin to treat as
+actionable), INTC +4.62%, BE +4.69%, IREN +4.60%, ANT +3.11%, VRT +4.44%, DRAM +4.36%, DELL
++3.96%, NBIS +3.18%, ORCL +3.27%, HPE +3.32%, TSM +3.20%. Negative side: IBIT -3.74%, GDX -2.67%,
+ETHA -2.66%, TTD -3.40%, DIS -2.48%, SLV -1.66%, GLD -1.72%.
+
+**STEP 3 — screener, off-watchlist (calls 4-5/10).** Two `mcp-tv-run-screener` calls
+(`volume>=500,000` filter, sorted `premarket_change` desc/asc, limit 20 each). Gainers side
+surfaced mostly sub-$5 penny/micro-cap noise (OLB, LIDR, NWGL, HAIN, etc.) alongside three
+genuinely liquid, research-worthy names: **XENE +27.34%**, **JBL +20.67%**, **ALKS +14.37%**.
+Losers side was entirely sub-$5 penny/micro-cap names with no liquid/research-worthy candidate
+(AUUD, ANNX, CSTE, etc.) — none included.
+
+**STEP 4 — shortlist selection (no extra calls).** Combined Step 2 + Step 3 pools, ranked by
+absolute premarket-change magnitude among names clearing a genuine liquidity bar (not just the
+raw screener filter — AMDG and the penny-stock screener noise were excluded despite larger raw
+percentages). Final 5: XENE, JBL, ALKS, CBRS, AMD.
+
+**STEP 5 — catalyst verification (calls 6-10/10, budget fully spent).** One `get_news` call per
+shortlisted name:
+- **XENE**: verified — Phase 3 depression-therapy trial met its primary endpoint (Reuters/Seeking
+  Alpha).
+- **JBL**: verified — FY27 outlook raised alongside a Q1 earnings beat (dpa-AFX, explicitly cites
+  the 13.3% surge).
+- **ALKS**: verified — positive Phase 2 results for alixorexton in idiopathic hypersomnia
+  (Reuters/TradingView).
+- **CBRS**: verified — positive analyst call following three new hyperscaler deals (GuruFocus);
+  plausibly tied to the day's broader AI-datacenter sector move.
+- **AMD**: **unverified** — top 3 headlines were an insider-sale disclosure and a stale
+  (prior-session) BofA price-target cut, neither bullish; no AMD-specific same-day catalyst
+  surfaced. Logged honestly as "likely sector-wide move" given STM/MU/CRWV/VRT/DRAM/INTC/NBIS/
+  HPE/TSM/ORCL/CBRS/ANT also showing meaningful premarket strength in the same semiconductor/
+  AI-datacenter theme, not a single-name catalyst.
+
+**STEP 6/7 — report + file write.** Wrote `premarket_shortlist.md` with the mandatory
+"CONTEXT/PRIORITIZATION ONLY — NEVER A GATE" banner, the SPY freshness basis, the liquidity floor
+used, the 5-name shortlist table, and context notes (sector theme, AMDG liquidity caveat,
+negative-side names left unchecked this cycle, screener-pool penny-stock caveat). Committed and
+pushed alongside this log entry.
+
+```json
+{
+  "cycle": "premarket_prep",
+  "timestamp_utc": "2026-12-16T14:07:49Z",
+  "read_only": true,
+  "calls_made_this_cycle": 10,
+  "coverage_state": "EVALUATED",
+  "candidates_found": 5,
+  "watchlist_candidates": 2,
+  "offwatchlist_research_only_candidates": 3,
+  "git_push": "success"
+}
+```
+
+**Confirmed:** no order-placement/review/modify/cancel tool called at any point this cycle (purely
+read-only, as required); SPY data confirmed live, not stale; full 76-name watchlist batch
+completed in 2 calls; shortlist of 5 (XENE, JBL, ALKS verified-catalyst off-watchlist movers; CBRS
+verified-catalyst on-watchlist mover; AMD on-watchlist mover with catalyst explicitly logged as
+unverified/likely-sector-wide); `premarket_shortlist.md` written; exactly 10/10 call budget used;
+grants no trading authority of any kind — context/prioritization only for later Mode B/C cycles.
