@@ -120390,3 +120390,60 @@ functional (verified); git push to follow.
   "same_day_stop_outs": 1
 }
 ```
+
+
+### 2026-12-16T19:37:27Z — Crypto 24/7 Scan
+
+**§14 Status: ACTIVE (confirmed).** No kill phrase found. Session clock: 11:37 AM PT / 2:37 PM ET — crypto trades 24/7, no session boundary. **NEW-ENTRY PAUSE remains ACTIVE** (user chat instruction, "Let's hold off on crypto until we see a change in market structure") — unaffected by this cycle's findings.
+
+**Cross-mode circuit breakers:** same-day stop-out count = **1** (SPXU, Mode B, 18:49:40Z) — below the 2-stop-out cooldown threshold, not triggered. Market-shock check: SPY $696.83 vs. last cycle's $696.90 (flat), QQQ $639.17 vs. $639.32 (flat) — no shock.
+
+**Account/positions:** `get_accounts` confirms Agentic Account (••••8058) active, `agentic_allowed: true`; retail account untouched. `get_crypto_positions` → 0 open crypto positions. Nothing to manage this cycle (step 3 N/A). Stop-audit: N/A, 0 positions.
+
+**Portfolio heat cap:** no crypto positions open; Mode B's only open risk is TZA (not yet at breakeven). Well under the 6% cap — no block.
+
+**TradingView quota: still EXHAUSTED** (`should_attempt_tradingview()` → False, attempts 16, confirmed fresh). Routed straight to Kraken fallback for all 8 pairs — no TradingView calls spent this cycle.
+
+**Kraken fetch:** 4h cache fresh for all 8 pairs (reused, no network call). 1h required a fresh fetch for all 8 (`fetch_kraken_ohlc`, all returned `status: OK`, 720 bars each) — merged into the cache.
+
+**Full 8-pair allowlist screen — all 8 rejected, no bullish Location/breakout confirmation on either timeframe:**
+- **4h (setup leg):** BTC, ETH, SOL, XRP, LINK, AAVE, HBAR all bearish-arranged (EMA9<EMA20, RSI<45, MACD hist negative) and confirm `belowSwL: True` — still clearly bearish. **AVAX remains the lone 4h-neutral pair** (`belowSwL: False, aboveSwH: False`, RSI 35.46) — same pattern as every cycle this window, still no confirmed break either direction.
+- **1h (trigger leg):** all 8 pairs now read **neutral** — none show `aboveSwH: True` (the bullish trigger this spot-long-only instrument needs) and none show `belowSwL: True` either (BTC/ETH/SOL/XRP/LINK/AAVE/HBAR's earlier intracycle breakdowns have stabilized rather than extending). AVAX 1h RSI 45.64 is the closest to a momentum turn but still lacks the required Location/breakout confirmation and would need the full 4H-setup-plus-1H-trigger pairing regardless.
+- Since every allowlisted pair lacks a qualifying bullish 1h trigger (the only direction this instrument can express), **no candidate reaches the point of needing the NEW-ENTRY PAUSE to block it this cycle** — this is an ordinary gate rejection, not a would-clear-but-paused case.
+- Per-symbol labels: all 8 **evaluated, rejected with evidence** (§21 item 3 — no Location/breakout confirmation, no qualifying 1H trigger).
+
+**Near-miss queue:** empty — reassessed (0 entries to reassess), no change. `near_miss_queue.md` not modified this cycle.
+
+No trade. No near-miss. Robinhood MCP fully functional (verified via `get_accounts`/`get_crypto_positions`). Committed and pushed this cycle.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-16T19:37:27Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "new_entry_pause_active": true,
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 8,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success",
+  "same_day_stop_outs": 1
+}
+```
