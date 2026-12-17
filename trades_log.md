@@ -123449,3 +123449,77 @@ Committed and pushed.
   "same_day_stop_outs": 2
 }
 ```
+
+## 2026-12-17 21:37 UTC / 1:37 PM PT — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+- §14 Status confirmed ACTIVE. No kill phrase. **NEW-ENTRY PAUSE remains ACTIVE** (2026-12-16
+  user instruction). **Additionally, the same-day 2-stop-out cooldown (TZA + AMD, logged at the
+  20:55:17Z End-of-Day Protective Check) is now also active** — no new entries in any mode for
+  the rest of today, a second, independent reason no crypto order could be placed this cycle.
+- `get_accounts` confirmed both accounts. `get_crypto_positions`: 0 open. Equity market closed
+  (regular session ended 21:00 UTC) — market-shock check inapplicable outside equity hours.
+- TradingView: still EXHAUSTED — skipped straight to Kraken. 4h cache fresh for all 8 pairs; 1h
+  cache stale for all 8 — refetched fresh via `fetch_kraken_ohlc`, all 8 `status: "OK"`, merged
+  into cache. 8 Kraken calls this cycle, 0 TradingView calls.
+- **Near-miss queue reassessment (ETH, LINK, XRP — all 3 reassessed):**
+  - **ETH**: item 7 still pending (1h close $1,488.41 vs. prior 1h high $1,508.91). Item 3 still
+    clears via Trend/State. RS vs. BTC +4.87pp (still decisive). **Still a near-miss.**
+  - **LINK**: item 7 still pending (1h close $7.64354 vs. prior 1h high $7.67162). Item 3 still
+    clears via Trend/State. RS vs. BTC +6.04pp (still decisive). **Still a near-miss.**
+  - **XRP — item shifted from 7 to 4.** The 1H trigger fired this cycle (close $0.78814 vs.
+    prior 1h high $0.78265, 1.27x volume baseline) — item 7 fully clears, alongside item 3's
+    already-doubly-confirmed 4H Location + Trend/State. `finalize_candidate()` run from a fresh
+    mark ($0.779110535 — price pulled back ~1.2% from the breakout bar's close) with the
+    structural stop (1h prior swing low $0.76555) and 1.5×ATR target ($0.79240) gives **R:R
+    0.98:1 — below the 1.5:1 floor** (`status: "NO_TRADE", reason: "risk_reward_below_floor"`).
+    Stop distance (1.74% of entry) is clean, not flagged tight — a genuine reward-side shortfall.
+    **Not a WOULD-CLEAR candidate** — stays a near-miss, same category of development as AVAX's
+    18:37:48Z shift two cycles ago.
+  - 3 reassessed, 0 cleared, 3 still-near-miss, 0 invalidated, 0 ineligible, 0 expired.
+- **Full allowlist screen, remaining 5 pairs:**
+  - **BTC**: 4h EMA bearish, no confirmed breakout either leg. **Rejected with evidence — item 7.**
+  - **SOL**: both legs bullish EMA, no confirmed breakout either leg (58.04 vs. prior 1h high
+    58.59). RS vs. BTC +2.54pp. **Rejected with evidence — item 7, not queued.**
+  - **AAVE**: both legs bullish EMA, no confirmed breakout either leg (94.27 vs. prior 1h high
+    94.64). RS vs. BTC +5.30pp (decisive, consistent all session). **Rejected with evidence —
+    item 7, not queued** (standing pattern, no Location anchor).
+  - **HBAR**: both legs bullish EMA, no confirmed breakout either leg (0.04778 vs. prior 1h high
+    0.04792). RS vs. BTC +2.69pp. **Rejected with evidence — item 7, not queued.**
+  - **AVAX**: both legs bullish EMA, no confirmed breakout either leg (6.035 vs. prior 1h high
+    6.07 — the same level that invalidated it two cycles ago, still not re-broken). RS vs. BTC
+    +2.74pp. **Rejected with evidence — item 7, not re-queued.**
+- **Outcome: OBSERVE — no trade.** No pair cleared the full gate this cycle. XRP's item-7-to-4
+  shift is the notable development — structurally the strongest of the three queued near-misses
+  now, but the live-price pullback since the breakout bar leaves its R:R short of the floor.
+- Stop-audit: N/A (0 open crypto positions).
+
+```json
+{
+  "cycle": "crypto_24_7_scan",
+  "timestamp_utc": "2026-12-17T21:37:33Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": ["same_day_2_stop_out_cooldown"],
+  "new_entry_pause_active": true,
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 5,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 3, "cleared": 0, "still_near_miss": 3, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 8,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success",
+  "same_day_stop_outs": 2
+}
+```
