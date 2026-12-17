@@ -121471,3 +121471,95 @@ No trade. Committed and pushed.
   "same_day_stop_outs": 1
 }
 ```
+
+---
+
+### 2026-12-17T09:37:20Z — Crypto 24/7 Scan
+**Cycle time:** 09:37:20Z UTC / 01:37:20 PT (2026-12-17). §14 Status: ACTIVE, confirmed via fresh
+grep. No kill phrase found. Robinhood MCP connectivity confirmed live via real calls.
+
+**Account/positions:** 0 open crypto positions (unchanged). SPY $704.55/$696.15 close, QQQ
+$651.22/$638.94 close — cycle-over-cycle change from 08:37:19Z's $702.19/$647.70 reads (+0.34%/
++0.54%) is well under 1.5%. No market-shock breaker. Same-day 2-stop-out cooldown: 1 stop-out
+(SPXU) carried, not active. No position management needed (0 positions) — stop-audit checked: 0.
+
+**Near-miss queue:** empty, no reassessment needed.
+
+**TradingView quota exhausted this cycle** — `mcp-tv-get-symbol-data-batch` returned
+`TOOL_QUOTA_EXCEEDED` (10-minute MCP cooldown). Recorded via `record_tradingview_result(...,
+success=False, quota_error=True, ...)` — `tradingview_quota_status` now `EXHAUSTED` for today.
+**Switched to the Kraken fallback path for the full 8-pair allowlist, both timeframes** — all 16
+calls (`fetch_kraken_ohlc`) returned `status: "OK"`, fresh (last 1H bar t=1797494400, last 4H bar
+t=1797480000, both genuinely completed and within the 2×interval freshness window), no cache
+reuse needed. This is the **first live Kraken-fallback engagement this session window** —
+confirms the 2026-11-17 fallback path works end-to-end on a real quota exhaustion, not just in
+testing.
+
+**Full-allowlist structure check via Kraken bars + `tv_structure.py` functions (rsi14/macd/ema/
+swing_points):**
+- **AVAX**: last completed 1H close $5.866 (a modest pullback off the recent $5.897 high, not a
+  breakdown). EMA9>EMA20 (bullish Trend/State intact), MACD histogram +0.0212 (still positive).
+  RSI(1H) 89.1 — extremely extended, logged as context per §13.F (no automatic RSI-exhaustion
+  veto). Price below its most recent 1H swing high ($5.881) but well above the prior swing low
+  ($5.783) — normal pullback within the uptrend, structure not invalidated. Already fully
+  gate-cleared and logged (00:37:20Z/01:37:43Z). **WOULD-CLEAR, BLOCKED BY NEW-ENTRY PAUSE** —
+  unchanged.
+- **AAVE**: last completed 1H close $91.66 (pullback from $92.7 4H close / recent highs). EMA9>
+  EMA20, MACD histogram +0.6815 (still strongly positive). RSI(1H) 80.8 — hot but structurally
+  unbroken (price above prior swing low $88.93). Already fully gate-cleared and logged
+  (01:37:43Z). **WOULD-CLEAR, BLOCKED BY NEW-ENTRY PAUSE** — unchanged.
+- **LINK**: last completed 1H close $7.399, EMA9>EMA20, MACD histogram +0.0544, RSI(1H) 96.8 —
+  the most extended of the three. Structure intact (above prior swing low $7.129). Still not
+  given a full independent Stage-2 gate evaluation (catalyst/relative-strength leg not yet
+  checked) — labeled not-evaluated again, consistent with every prior cycle.
+- **BTC/ETH/SOL/XRP/HBAR**: all five still show EMA9<EMA20 on the 4H (bearish/neutral trend
+  alignment) despite improving MACD histograms on BTC/ETH/SOL/XRP (momentum turning up but
+  Trend/State role-group still fails). Rejected with evidence — §21 item 3 Trend/State
+  confirmation not established on the required 4H timeframe.
+
+**Per-symbol labels:** AVAX, AAVE — evaluated (continuation confirmed via Kraken fallback,
+structure intact through a modest pullback; would-clear, blocked by pause). LINK — not evaluated,
+reason: "structure intact, still no full Stage-2 catalyst/RS evaluation this cycle." BTC, ETH,
+SOL, XRP, HBAR — rejected with evidence (4H EMA9<EMA20, Trend/State role-group fails).
+
+**No order placed. NEW-ENTRY PAUSE remains fully in force.** Brief chat note on the TradingView
+quota exhaustion + successful Kraken fallback, since that's a real operational change worth
+flagging even though the trading picture itself (AVAX/AAVE pulling back modestly within an
+intact uptrend, no new clears) isn't materially different from recent cycles.
+
+**Portfolio heat cap:** not binding, 0 crypto positions.
+
+No trade. Committed and pushed.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-17T09:37:20Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "new_entry_pause_active": true,
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 0,
+    "rejected_with_evidence": 5,
+    "not_evaluated": [{"symbol": "LINK", "reason": "structure intact via Kraken, still no full Stage-2 catalyst/RS evaluation"}],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 17,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "would_clear_blocked_by_pause": ["AVAX", "AAVE"],
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success",
+  "same_day_stop_outs": 1
+}
+```
