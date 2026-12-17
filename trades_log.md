@@ -123105,3 +123105,100 @@ Committed and pushed.
   "same_day_stop_outs": 1
 }
 ```
+
+## 2026-12-17 19:37 UTC — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+- §14 Status confirmed ACTIVE (`grep -n "Status: ACTIVE" CLAUDE.md`). No kill phrase found.
+  **NEW-ENTRY PAUSE remains ACTIVE** (user instruction 2026-12-16, "Let's hold off on crypto
+  until we see a change in market structure") — no new crypto entry may be placed this cycle
+  regardless of screen results.
+- `get_accounts`: both accounts confirmed, retail (••••7533) untouched, Agentic (••••8058)
+  agentic_allowed=true. `get_crypto_positions`: 0 open crypto positions.
+- Circuit breakers (§6): same-day stop-outs still 1 (TZA) — below the 2-stop-out cooldown.
+  Market shock: SPY $716.505 vs. last check $716.37 (+0.02%), QQQ $664.28 vs. $664.05 (+0.03%) —
+  clean, well inside the 1.5% threshold.
+- Portfolio heat cap (§3): 0 crypto positions; STM/TNA stops unchanged since the last Mode B/C
+  cycle — heat unaffected and moot regardless since no new crypto entry can be placed this cycle.
+- TradingView: `should_attempt_tradingview()` returned False (state already EXHAUSTED today, 11
+  attempts, last success 09:16 UTC) — skipped straight to Kraken fallback per the no-re-attempt
+  rule. Kraken fallback: 4h cache fresh for all 8 pairs (`is_cache_fresh_enough`); 1h cache stale
+  for all 8 — refetched fresh via `fetch_kraken_ohlc`, all 8 `status: "OK"`, merged into cache.
+  8 Kraken calls this cycle, 0 TradingView calls.
+- **Near-miss queue reassessment (ETH, LINK, AVAX — all 3 reassessed):**
+  - **ETH**: 4H Location still confirms (`current_above_prior_swing_high: True`, close $1,465.33
+    vs. prior 4h high $1,440.96). 1H leg still pending (close $1,486.11 vs. prior 1h swing high
+    $1,508.91 — wider gap than last cycle). RS vs. BTC recomputed +4.37pp (BTC's own 24h move
+    strengthened to +6.47%, narrowing ETH's edge from +5.06pp, still decisive). **Still a
+    near-miss, item 7 unchanged.**
+  - **LINK**: 4H Location + Trend/State both still confirm (close $7.51753 vs. prior 4h high
+    $7.50; EMA9>EMA20 both timeframes). 1H leg still pending (close $7.57905 vs. prior 1h swing
+    high $7.67162). RS vs. BTC +4.41pp (stable). **Still a near-miss, item 7 unchanged.**
+  - **AVAX — INVALIDATED, removed from the queue.** The bar that fired last cycle's marginal 1H
+    breakout (close $6.038, high $6.068) is now itself the new prior-swing-high reference — this
+    cycle's completed bar closed $6.051, which does not exceed $6.068, so `swing_points()` now
+    reads `current_above_prior_swing_high: False` and item 7 has reverted to pending. Separately,
+    item 4's R:R recomputed fresh (stop = 1h prior swing low $5.914, target = 1.5×ATR14(1h)
+    $0.0525→$6.1324) came in at **0.594:1** (worse than last cycle's 0.664:1), and
+    `validate_stop_distance()` now shows the stop distance (2.26% of entry) marginally
+    **exceeding** the 2.5×ATR ceiling for the first time (`exceeds_ceiling: True`). Two items (7
+    and 4) now fail simultaneously, and the confirming evidence that made this a single-item gap
+    last cycle has itself reversed — both independently meet this file's invalidated criterion.
+    Not re-queued.
+  - 3 reassessed, 0 cleared, 2 still-near-miss, 1 invalidated, 0 ineligible, 0 expired.
+- **Full allowlist screen, remaining 5 pairs:**
+  - **BTC**: 4h EMA bearish (EMA9 44,928.01 < EMA20 45,223.26), no confirmed 4h breakout either
+    direction; 1h EMA bullish but no confirmed 1h breakout either (close $46,157.50 vs. prior 1h
+    high $46,394.20). **Rejected with evidence — item 7 (no confirmed 4H setup at all).**
+  - **SOL**: 4h EMA bearish, no confirmed 4h breakout (close $57.08 vs. prior high $57.23); 1h
+    EMA bullish but no confirmed 1h breakout (close $57.87 vs. prior high $58.59). **Rejected
+    with evidence — item 7 (no confirmed 4H setup).**
+  - **XRP**: 4h EMA bearish, close $0.76773 essentially at but not above the prior 4h high
+    $0.76782 — no confirmed breakout. RS vs. BTC +0.07pp, negligible. **Rejected with evidence —
+    items 2 and 7.**
+  - **AAVE**: both 4h and 1h EMA bullish, but neither leg shows a confirmed breakout (4h $92.71
+    vs. prior high $93.42; 1h $93.91 vs. prior high $94.56). RS vs. BTC +4.32pp (would clear item
+    2 — a real driver, same as the prior several cycles). **Rejected with evidence — item 7 (no
+    fresh trigger on either leg), not queued** (lacks the already-confirmed 4H Location
+    breakout that distinguishes ETH/LINK's queued situation).
+  - **HBAR**: 4h EMA bearish but Location independently confirms (`current_above_prior_swing_high:
+    True`, close $0.04673 vs. prior 4h high $0.04637, per §13.I — a role-group can confirm
+    despite the aggregate EMA bias reading the other way). 1h leg not yet fired (close $0.04721
+    vs. prior 1h high $0.04792). **But RS vs. BTC is -0.23pp — HBAR is underperforming BTC again**
+    (consistent with the last two cycles' -0.15pp/+0.23pp readings — a real, recurring driver
+    failure, not a transient blip). **Rejected with evidence — item 2, not queued.**
+- **Outcome: OBSERVE — no trade.** No pair cleared the full gate this cycle (and the NEW-ENTRY
+  PAUSE would have blocked any order regardless). The most notable development is AVAX's
+  reversal — a brief, marginal gate clear two cycles ago has now fully unwound on both the
+  trigger and the R:R math, underscoring how thin that earlier break actually was.
+- Stop-audit: N/A (0 open crypto positions).
+
+```json
+{
+  "cycle": "crypto_24_7_scan",
+  "timestamp_utc": "2026-12-17T19:37:37Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "new_entry_pause_active": true,
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 5,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 3, "cleared": 0, "still_near_miss": 2, "invalidated": 1, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 8,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success",
+  "same_day_stop_outs": 1
+}
+```
