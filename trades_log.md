@@ -121063,3 +121063,65 @@ No trade. Committed and pushed.
   "same_day_stop_outs": 1
 }
 ```
+
+### 2026-12-17T03:37:30Z — Crypto 24/7 Scan
+**UTC 2026-12-17T03:37:30Z / Pacific 2026-12-16T19:37:30 PST.** §14 Status: ACTIVE. Repo clean.
+0 crypto positions. SPY $699.54-$699.62 / QQQ $644.30-$644.36 (vs. prior $700.02/$645.18 — a
+slight pullback, no shock either direction). Same-day stop-out count: 1 (SPXU), below threshold.
+**NEW-ENTRY PAUSE remains active** — no user message has lifted it.
+
+TradingView AVAILABLE (4th consecutive success today). Stage A batch succeeded, recorded.
+
+**AVAX, AAVE, and LINK all continue to hold their breakouts — third consecutive confirming
+cycle for AVAX/AAVE, second for LINK.** Fresh completed 1H bars (t=1797472800):
+- AVAX: $5.795 (prior cycle $5.802) — flat/consolidating, still well clear of the $5.687-$5.8
+  breakout zone.
+- AAVE: $89.34 (prior cycle $89.66) — mild pullback from the $90.13 intracycle high, still well
+  clear of the $86.40-$87.65 breakout zone.
+- LINK: $7.138 (prior cycle $7.066) — continuing to extend, strong volume (100,575 vs. the prior
+  bar's 88,893).
+- BTC/ETH/SOL/XRP/HBAR: still predominantly Sell/StrongSell on the 4H rating, no change in
+  disposition.
+
+No new WOULD-CLEAR evidence beyond what's already logged for AVAX/AAVE (continuation only, not
+re-verified at full Trade-Card depth this cycle — the structural picture is unchanged from the
+last two cycles' full computations). **No order placed. The NEW-ENTRY PAUSE remains fully in
+force.** Not re-narrating the full case again this cycle in chat — a brief continuation note only,
+consistent with "don't wake the user for a routine repeat of what's already been reported."
+
+**Near-miss queue:** empty, no change. **Portfolio heat cap:** not binding, 0 crypto positions.
+
+No trade. Committed and pushed.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-17T03:37:30Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "new_entry_pause_active": true,
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 0,
+    "rejected_with_evidence": 5,
+    "not_evaluated": [{"symbol": "AVAX", "reason": "continuation check only, full gate already confirmed prior cycles"}, {"symbol": "AAVE", "reason": "continuation check only, full gate already confirmed prior cycles"}, {"symbol": "LINK", "reason": "continuation check only, not yet given full Trade-Card depth"}],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 4,
+  "data_source": "tradingview",
+  "tradingview_quota_status": "AVAILABLE",
+  "would_clear_blocked_by_pause": ["AVAX", "AAVE"],
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success",
+  "same_day_stop_outs": 1
+}
+```
