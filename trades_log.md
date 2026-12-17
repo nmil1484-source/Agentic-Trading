@@ -121765,3 +121765,76 @@ No trade. Committed and pushed.
   "same_day_stop_outs": 1
 }
 ```
+
+---
+
+### 2026-12-17T12:37:27Z — Crypto 24/7 Scan
+**Cycle time:** 12:37:27Z UTC / 04:37:27 PT (2026-12-17). §14 Status: ACTIVE, confirmed via fresh
+grep. No kill phrase found. Robinhood MCP connectivity confirmed live via real calls.
+
+**Account/positions:** 0 open crypto positions (unchanged). SPY $704.98/$696.15 close, QQQ
+$650.85/$638.94 close — cycle-over-cycle change from 11:37:35Z's reads is negligible. No
+market-shock breaker. Same-day 2-stop-out cooldown: 1 stop-out (SPXU) carried, not active. No
+position management needed (0 positions) — stop-audit checked: 0.
+
+**Near-miss queue:** empty, no reassessment needed.
+
+**TradingView still EXHAUSTED today** — skipped straight to Kraken fallback, full 8-pair
+allowlist, both timeframes (16 calls, all `status: "OK"`, fresh).
+
+**Broad rally continues** — BTC +4.06% over 24h, with ETH (+4.25%) and XRP (+4.23%) essentially
+tracking BTC 1:1 (both within +0.2pp, not a decisive RS edge) and SOL (+3.11%)/HBAR (+3.05%)
+now underperforming BTC. Same conclusion as last cycle: **BTC/ETH/SOL/XRP/HBAR all rejected** —
+BTC still has no catalyst/RS path available (can't RS-vs-itself, no catalyst lookup this cycle),
+ETH/XRP's RS edge vs. BTC is within noise, SOL/HBAR actively underperform BTC. Several of these
+continue breaking fresh 4H/1H swing highs technically, but none clear the catalyst-or-RS leg.
+
+**AVAX/AAVE/LINK**: all three continue extending — AVAX $5.953 (fresh 1H swing-high break this
+cycle, re-confirming the already-logged clear), AAVE $92.09 (holding), LINK $7.4404 (holding
+near its recent highs). RS vs. BTC remains clearly decisive for all three (AVAX +6.38%, AAVE
++7.24%, LINK +7.14%, all several points clear of BTC's +4.06%) — these three are leading this
+rally, not following it. **WOULD-CLEAR, BLOCKED BY NEW-ENTRY PAUSE** — unchanged, now 7
+consecutive cycles for AVAX/AAVE, 3 for LINK.
+
+**Per-symbol labels:** AVAX, AAVE, LINK — evaluated (continuation confirmed, would-clear, blocked
+by pause). BTC, ETH, SOL, XRP, HBAR — rejected with evidence (catalyst/RS driver insufficient).
+
+**No order placed. NEW-ENTRY PAUSE remains fully in force.** No chat report — no new full-gate
+clear, no fill, no breaker; same picture as last cycle with the broad-market rally still intact.
+
+**Portfolio heat cap:** not binding, 0 crypto positions.
+
+No trade. Committed and pushed.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-17T12:37:27Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "new_entry_pause_active": true,
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 3,
+    "rejected_with_evidence": 5,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 16,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "would_clear_blocked_by_pause": ["AVAX", "AAVE", "LINK"],
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success",
+  "same_day_stop_outs": 1
+}
+```
