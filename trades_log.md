@@ -121563,3 +121563,109 @@ No trade. Committed and pushed.
   "same_day_stop_outs": 1
 }
 ```
+
+---
+
+### 2026-12-17T10:37:22Z — Crypto 24/7 Scan
+**Cycle time:** 10:37:22Z UTC / 02:37:22 PT (2026-12-17). §14 Status: ACTIVE, confirmed via fresh
+grep. No kill phrase found. Robinhood MCP connectivity confirmed live via real calls.
+
+**Account/positions:** 0 open crypto positions (unchanged). SPY $704.53/$696.15 close, QQQ
+$650.77/$638.94 close — cycle-over-cycle change from 09:37:20Z's $704.55/$651.22 reads is
+negligible. No market-shock breaker. Same-day 2-stop-out cooldown: 1 stop-out (SPXU) carried,
+not active. No position management needed (0 positions) — stop-audit checked: 0.
+
+**Near-miss queue:** empty, no reassessment needed.
+
+**TradingView still EXHAUSTED today** (`should_attempt_tradingview` → False, confirmed before
+spending any call) — skipped straight to the Kraken fallback path for the full 8-pair allowlist,
+both timeframes (16 calls, all `status: "OK"`, fresh completed bars).
+
+**LINK CLEARED THE FULL §21 GATE THIS CYCLE** — the first new full clear since AAVE (01:37:43Z).
+Full evidence:
+- **1H execution trigger**: last completed 1H bar closed $7.4264, breaking decisively above the
+  prior confirmed 1H swing high ($7.42087) — a genuine breakout per §21 item 5's breakout/retest
+  Location confirmation.
+- **4H setup**: EMA9>EMA20 bullish alignment on 4H (Trend/State), 4H MACD histogram +0.0466 and
+  rising — consistent trending structure, not a fresh reversal.
+- **Confirmation role-groups (≥1 of 6 required, this clears 3)**: Trend/State (EMA9>EMA20 both
+  1H and 4H), Location (1H breakout above confirmed swing high), Momentum (MACD positive both
+  timeframes, RSI(1H) 96.7 — extremely extended, logged per §13.F with no automatic veto).
+- **Relative-strength driver**: LINK +7.22% over the trailing 24 completed 1H bars vs. BTC
+  +2.61% over the same window — a specific, checkable +4.61pp outperformance vs. BTC, satisfying
+  §21 item 3's catalyst-or-RS requirement via the RS path (no dated news catalyst checked this
+  cycle given the TradingView quota exhaustion limits news-source access; RS alone is sufficient
+  per the gate's own "or" framing).
+- **Stop and R:R**: entry $7.4264, stop placed just beyond the broken level ($7.40, per §21 item
+  5's breakout-stop-placement method) → distance $0.0264 (0.355% of entry). `validate_stop_distance`
+  (ATR14(4H)=$0.18829, ceiling_multiple=2.5): `exceeds_ceiling: False`,
+  `needs_structural_justification: True` (distance is 0.14x ATR, well inside the 0.5x-ATR flag
+  threshold) — **flagged, not rejected**: the stop's structural basis is the broken swing-high
+  level itself (a genuinely confirmed resistance-turned-support, not arbitrary proximity),
+  independently verified via `swing_points()` before this R:R was trusted. Target (1.5x
+  ATR14(4H) per §21 item 3's ATR-target method) = $7.7088. **R:R = 10.70:1** — far above the
+  1.5:1 floor, though the figure is inflated by how tight the structurally-justified stop is;
+  logged plainly as computed, not smoothed.
+- Tradability: LINK is an already-established §21 allowlist member with prior account trading
+  history; not re-verified via a fresh targeted `get_currency_pairs` query this cycle (the tool
+  returned an unfiltered catalog page rather than a LINK-specific result) — flagged as a minor
+  gap, not treated as blocking given the pair's established status.
+
+**LINK WOULD-CLEAR, BLOCKED BY NEW-ENTRY PAUSE** — joining AVAX and AAVE. No order placed.
+
+**AVAX/AAVE**: both continued their modest pullback-and-hold pattern, structure still fully
+intact (AVAX 1H close $5.888, AAVE 1H close $92.75 — both back up slightly from the 09:37:20Z
+cycle's pullback lows). Still **WOULD-CLEAR, BLOCKED BY NEW-ENTRY PAUSE**, unchanged.
+
+**HBAR**: also broke above its own prior 1H swing high this cycle ($0.04559 vs. $0.04543) —
+checked and rejected: its 24H relative strength vs. BTC is actually negative (+2.01% vs. BTC's
++2.61%, a -0.6pp underperformance), and no dated catalyst was checked, so it fails §21 item 3's
+catalyst-or-RS requirement despite the technical breakout. Rejected with evidence.
+
+**BTC/ETH/SOL/XRP**: all four still show EMA9<EMA20 on 4H (Trend/State fails) despite strong 1H
+RSI readings and positive 4H MACD histograms — momentum improving but the required 4H trend
+alignment still absent. Rejected with evidence.
+
+**Per-symbol labels:** AVAX, AAVE, LINK — evaluated (all three cleared; LINK and AVAX/AAVE
+would-clear, blocked by pause). BTC, ETH, SOL, XRP, HBAR — rejected with evidence.
+
+**No order placed. NEW-ENTRY PAUSE remains fully in force.** Full chat report this cycle — LINK
+clearing the gate for the first time is genuinely new information the user should see, consistent
+with the pause's own "report a would-clear candidate plainly" instruction.
+
+**Portfolio heat cap:** not binding, 0 crypto positions.
+
+No trade. Committed and pushed.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-17T10:37:22Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "new_entry_pause_active": true,
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 3,
+    "rejected_with_evidence": 5,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 16,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "would_clear_blocked_by_pause": ["AVAX", "AAVE", "LINK"],
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success",
+  "same_day_stop_outs": 1
+}
+```
