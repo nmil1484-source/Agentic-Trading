@@ -122029,3 +122029,147 @@ No trade. Committed and pushed.
   "same_day_stop_outs": 1
 }
 ```
+
+---
+
+## 2026-12-17T15:08:42Z — Mode B/C First Scan of Day (AUTONOMOUS, trig_01RN6ZbtgxKpoDApzmGswWAs)
+
+**§14 Status confirmed ACTIVE** (CLAUDE.md grep, start of cycle). No kill phrase. NEW-ENTRY PAUSE
+on crypto remains in force (unaffected by this trigger, Mode B/C-scoped only).
+
+**Account/position check — real, previously-unreported account change discovered.**
+`get_portfolio`: total_value $3,962.43, equity_value $0.00, options_value $0.00 — **100% cash.**
+`get_equity_positions`/`get_option_positions` both empty, confirming no open Mode B/§18/§19
+positions. The account's last-known open position (TZA, 10 shares) is gone. `get_equity_orders`
+explains why:
+
+**TZA stopped out TODAY, 2026-12-17T14:30:00.533Z** — resting protective `stop_market` sell
+(stop $55.50, `placed_agent: "agentic"`, `agent_initiated: true` — the standing §16 item 14
+resting stop from entry) triggered and filled at the broker on its own, no action by this
+session. 10 shares, filled **$55.10**.
+
+**TZA Trade Card (exit, after-the-fact — §16 item 11):**
+- STRATEGY: SWING_TRADING, instrument: equity (§22 leveraged/inverse ETF, 3x bear small-cap)
+- Entry: 10 sh @ $57.8846 limit, filled 2026-12-16
+- Exit: 10 sh @ $55.10, stop_market triggered 2026-12-17T14:30:00.533Z at stop price $55.50
+- Planned loss (at $55.50 stop): $23.85 (4.12% of entry value)
+- **Actual realized loss: $27.85** (4.81% of entry value) — **slippage $4.00 / ~$0.40 per share
+  worse than the resting stop price**, consistent with a fast-moving break through the stop
+  rather than an exact fill (§16 item 3's gap/slippage note: a `stop_market` order is not a
+  guaranteed fill price)
+- Rule that triggered the exit: §16 item 14 resting broker stop (via §22 item 5, same mechanic)
+- Exit submitted successfully: yes (order confirmed filled)
+- No re-entry same-day on TZA (§17 item 4 principle, carried to §22)
+
+**Same-day-2-stop-out-cooldown correction (§6).** Every crypto-cycle JSON this entire UTC day
+(06:37:29Z through 14:37:27Z, 9 entries) logged `"same_day_stop_outs": 1` attributed narratively
+to "SPXU." Re-checked via `get_equity_orders` this cycle: **SPXU's stop-out was actually
+2026-12-16 (yesterday)**, not today. Today's (2026-12-17) real stop-out, only discovered just
+now, is **TZA**, filled 14:30:00Z. So the raw count (1) was coincidentally still correct through
+this point, but the cause-attribution in every prior cycle's log was wrong (should have shown 0
+same-day stop-outs until 14:30Z, then 1 — TZA — from 14:30Z onward, not a carried-forward "1
+(SPXU)" the whole day). **Corrected here, not retroactively rewritten in those entries** —
+today's actual same-day-stop-out count is **1 (TZA)**. The §6 cooldown (triggers at 2) is **not
+active** — only 1 stop-out today.
+
+**FTA Regime Dashboard check — endpoint returned an unexpected gated response**, not the normal
+JSON schema: `curl https://fta-regime-dashboard.onrender.com/api/dashboard-data` →
+`{"error":"member entry required"}`. This is neither the normal live JSON nor a connection
+failure/placeholder-HTML case already documented in §8 item 2 — it's a new response shape
+(apparent auth/membership gate on the endpoint itself). Classified **UNKNOWN_DEGRADED** per the
+general rule (§8 item 2's broadened trigger: "unreachable, errors, stale, missing required
+fields, OR an internal placeholder value" — an unexpected auth-gate error qualifies). Logged for
+the record; does not block Mode B (regime is a risk modifier only, §5B Regime Rule) — reduced
+sizing would apply to any new swing entry priced this cycle, consistent with every
+UNKNOWN_DEGRADED cycle already logged this session.
+
+**CYCLE HALTED — Robinhood MCP connector lost authentication mid-cycle.** Immediately after the
+account/position/order checks above, every subsequent `mcp__Robinhood_Agentic__*` tool call began
+returning an authentication-required state (the connector itself, not a specific tool, per the
+runtime's own notice — this requires the user to reauthorize via claude.ai connector settings;
+this session cannot initiate that OAuth flow). This blocks every remaining mandatory step for
+this cycle that depends on live Robinhood data:
+
+- Mode B equity stop-audit (§16 item 15) — **NOT RUN.** Moot in substance (0 open equity
+  positions to audit, confirmed moments before the auth loss), but the standing per-cycle audit
+  call itself could not execute.
+- §18/§19 options/LEAPS stop-check — **NOT RUN.** Also moot in substance (0 open option
+  positions, confirmed moments before the auth loss).
+- Near-miss-queue reassessment (AMD, MU, STM, CRWV — 4 active Mode B/C equity entries) —
+  **NOT RUN.** Requires fresh quotes/technicals this cycle; none obtained.
+- Pending-eligibility AMD recheck — **NOT RUN** (same reason; last resolved 2026-11-19, not due
+  for a fresh pending-eligibility cycle regardless).
+- Mandatory §22 leveraged/inverse-ETF 9-name screen (TQQQ, SQQQ, SOXL, SOXS, SPXL, SPXU, TNA,
+  TZA, AMDG) — **NOT RUN.** Needs both a fresh equity-technicals source (TradingView confirmed
+  EXHAUSTED this UTC day — would need the Robinhood fallback per the trigger's own
+  exhaustion-handling note) and fresh Robinhood quotes/tradability for sizing — neither reachable.
+- Stage 1 full-74-name watchlist batch triage + Stage 2 12-name rotation — **NOT RUN.** Same
+  dual blocker: TradingView exhausted, Robinhood fallback unauthenticated.
+- §18 item 11/§19 item 8 options/LEAPS proactive sourcing — **NOT RUN** (depends on the same
+  blocked data sources).
+
+**Per Conflict Resolution item 4**: this is exactly the documented case — an unknown/unverifiable
+broker state blocks new risk. No candidate was screened past this point, nothing was proposed,
+and nothing resembling a trade decision was made on stale or substitute data. **No order was
+placed this cycle, before or after the auth loss.** The one real, time-sensitive fact this cycle
+surfaced (the TZA stop-out) was captured from data already in hand before the connector dropped,
+not after.
+
+**coverage_state: AUTH_BLOCKED** (for every step after the account/order checks; those checks
+themselves completed with live data before the connector dropped).
+
+**Portfolio heat cap:** not binding — 0 open positions anywhere (Mode B/C: 0; crypto: 0, pause
+active).
+
+**ACTION NEEDED FROM USER:** the Robinhood MCP connector (`robinhood-trading`) needs to be
+reauthorized via claude.ai connector settings before this system can resume screening, stop
+audits, or any order-related function. Until reauthorized, every subsequent scheduled cycle
+(crypto and Mode B/C alike) will hit the same block for any step requiring live account/order/
+quote data — expect this to repeat on the next hourly firings and to be reported again if it
+persists, not silently retried in a loop.
+
+**Full chat report delivered** (this trigger requires one every firing) — see chat message, led
+with the TZA stop-out as the headline real-account event, followed by the connector-authentication
+blocker and what it stops this and future cycles from doing until resolved.
+
+Committed and pushed.
+
+```json
+{
+  "cycle": "Mode B/C First Scan of Day",
+  "timestamp_utc": "2026-12-17T15:08:42Z",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "AUTH_BLOCKED",
+  "circuit_breakers_active": [],
+  "new_entry_pause_active": false,
+  "positions": {"mode_b_count": 0, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0, "note": "not_run_auth_blocked_but_moot_zero_positions"},
+  "coverage": {
+    "universe_size": 74,
+    "triaged": 0,
+    "full_gate_evaluated": 0,
+    "rejected_with_evidence": 0,
+    "not_evaluated": [{"symbol": "ALL", "reason": "Robinhood MCP connector lost authentication mid-cycle; TradingView already EXHAUSTED for the day"}],
+    "tool_failures": 1
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 4, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0},
+  "leveraged_etf_screen": {"universe_size": 9, "evaluated": 0, "reason": "auth_blocked"},
+  "fta_regime": "UNKNOWN_DEGRADED",
+  "fta_regime_note": "endpoint returned {\"error\":\"member entry required\"} instead of normal JSON",
+  "same_day_stop_outs": 1,
+  "same_day_stop_outs_correction": "prior cycles today mislabeled this as SPXU (actually 2026-12-16); today's real stop-out is TZA, filled 2026-12-17T14:30:00.533Z",
+  "same_day_2_stop_out_cooldown_cleared_this_cycle": false,
+  "same_day_2_stop_out_cooldown_active": false,
+  "tvremix_consecutive_failed_cycles": 1,
+  "calls_made_this_cycle": 5,
+  "data_source": "robinhood_then_auth_blocked",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [{"symbol": "TZA", "reason": "resting_stop_triggered", "realized_pl": -27.85}],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success",
+  "connector_auth_blocked": "robinhood-trading",
+  "action_needed_from_user": "reauthorize robinhood-trading connector via claude.ai connector settings"
+}
+```
