@@ -120978,3 +120978,88 @@ No trade. Committed and pushed.
   "same_day_stop_outs": 1
 }
 ```
+
+### 2026-12-17T02:37:21Z — Crypto 24/7 Scan
+**UTC 2026-12-17T02:37:21Z / Pacific 2026-12-16T18:37:21 PST.** §14 Status: ACTIVE (confirmed
+fresh). Repo clean, up to date. `get_crypto_positions` → 0 open crypto positions. SPY $700.02-
+$700.07 / QQQ $645.18-$645.25 (vs. prior cycle $697.70/$641.30 — SPY +0.33%, QQQ +0.60%, neither
+exceeds the 1.5% shock threshold, though both continuing a broad after-hours rally alongside
+crypto). Same-day stop-out count: 1 (SPXU) — below the 2-stop-out threshold. **NEW-ENTRY PAUSE
+remains active, unchanged.**
+
+**TradingView remained AVAILABLE** (third consecutive successful cycle). Stage A batch succeeded,
+recorded. Pulled fresh Stage B 1H bars for AVAX, AAVE (the two full clears from last cycle, to
+check continuation) and LINK (newly promoted to StrongBuy/Buy on Stage A).
+
+**AVAX and AAVE both continued to extend — a second consecutive completed bar holding and
+building on last cycle's breakout, not a single intrabar spike that's already fading.** This is
+exactly the "clean multi-bar trend reversal holding across several cycles" pattern the NEW-ENTRY
+PAUSE's own text asks to be flagged, not acted on:
+- **AVAX:** a new completed 1H bar (t=1797469200) closed **$5.802** (up from $5.733 last cycle),
+  making a fresh swing high ($5.804) and still above the now-higher prior swing high ($5.8) —
+  `current_above_prior_swing_high: True` again. Volume on this follow-through bar: 1.46x the
+  (now higher) 3-bar baseline — still confirming, if less dramatically than the original 2.34x
+  breakout bar.
+- **AAVE:** a new completed 1H bar (t=1797469200) closed **$89.66** (up from $87.53 last cycle),
+  swing high now $89.7, still above the updated prior swing high ($87.65) —
+  `current_above_prior_swing_high: True` again. Volume ratio on this bar: 1.11x baseline (lower
+  than the original 5.72x breakout bar, as is typical for a follow-through bar, but not negative).
+- **LINK — a third pair has now independently broken its own 1H structure this cycle**, not
+  previously flagged: last completed bar (t=1797469200) closed $7.066, above its prior 1H swing
+  high $7.023 (+0.61%), with the following (forming) bar printing even higher ($7.134 live).
+  RSI14 computed at a reasonable level; MACD/volume-baseline were not independently verified this
+  cycle (insufficient bar depth pulled for LINK specifically) — **not advanced to a WOULD-CLEAR
+  determination**, flagged as building and worth a full-depth check next cycle, not yet given the
+  same Trade-Card-level evidence as AVAX/AAVE.
+- **BTC, ETH, SOL, XRP, HBAR** — Stage A still shows predominantly Sell/StrongSell on the 4H
+  rating for BTC/ETH/SOL/XRP (RSI14(4h) all still sub-50, in the 42-48 range) despite improving
+  1H reads; HBAR remains StrongSell/StrongSell, the one pair showing no part of this move at all.
+  Not independently re-verified via Stage B this cycle (reduced-depth pass, consistent with the
+  prior cycle's approach once the clearest candidates were identified) — rejected with evidence
+  from Stage A alone this cycle, to be re-verified at full depth on a future cycle.
+
+**No order placed for AVAX, AAVE, or any pair — the NEW-ENTRY PAUSE remains fully in force.** This
+is the second consecutive cycle both AVAX and AAVE would clear; neither this trigger's own
+judgment about how compelling the continuation looks, nor the broadening to a third pair (LINK),
+is treated as authorization to act. Narrated to the user in chat per the pause's own explicit
+instruction for exactly this situation.
+
+**Near-miss queue:** empty, no change (AVAX was upgraded to a full clear last cycle and not
+re-queued).
+
+**Portfolio heat cap:** 0 crypto positions open; not a binding constraint this cycle.
+
+No trade. Committed and pushed.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-17T02:37:21Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "new_entry_pause_active": true,
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 2,
+    "rejected_with_evidence": 5,
+    "not_evaluated": [{"symbol": "LINK", "reason": "building breakout, partial confirmation only this cycle - full depth deferred to next cycle"}],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 7,
+  "data_source": "tradingview",
+  "tradingview_quota_status": "AVAILABLE",
+  "would_clear_blocked_by_pause": ["AVAX", "AAVE"],
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success",
+  "same_day_stop_outs": 1
+}
+```
