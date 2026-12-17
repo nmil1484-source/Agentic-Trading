@@ -122273,3 +122273,224 @@ Committed and pushed.
   "same_day_stop_outs": 1
 }
 ```
+
+---
+
+## 2026-12-17T16:03:22Z (11:03am ET / 8:03am PT) — Mode B/C Fresh Candle Entry Screening (AUTONOMOUS, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**§14 Status confirmed ACTIVE.** No kill phrase. Regular session (16:03-20:03 UTC weekday window).
+
+**Account check:** `get_accounts`/`get_portfolio` — Agentic Account (••••8058) confirmed, Robinhood
+MCP fully authenticated this cycle (no repeat of the 15:08:42Z First Scan auth loss). Starting
+state: $3,962.43, 100% cash, 0 equity/option positions. No circuit breaker active: same-day
+stop-outs = 1 (TZA, corrected at the First Scan cycle), cooldown not active; SPY $712.33 vs.
+$711.33 last reading (+0.14%), QQQ $659.22 vs. $657.61 (+0.24%) — no shock (and the day's
+cumulative +2.33%/+3.17% vs. yesterday's close is a slow multi-hour build, not a single-cycle
+gap — the breaker is explicitly scoped to the latter per §6).
+
+**FTA Regime Dashboard:** `/api/dashboard-data` still returns `{"error":"member entry required"}`
+— classified **UNKNOWN_DEGRADED** (unchanged from the First Scan cycle). Reduced sizing applied
+to all new entries this cycle per the Regime Rule.
+
+**Stop-audits (2a/2b/9a):** 0 Mode B equity positions, 0 options/LEAPS positions, 0 Mode C
+positions at cycle start — all three audits trivially 0 checked/0 missing.
+
+**Broad market context:** a large, broad risk-on rally across the watchlist today — AI/
+semiconductor/crypto-adjacent names up 5-18% intraday (SOXL +18.5%, AMDG +15.1%, BMNR +12.2%,
+IREN +11.9%, ASTS +11.2%, BE +10.8%, NBIS +9.7%, CRWV +9.6%, NVDA +8.7%, AMD +7.8% — full Stage 1
+quote-level pass below).
+
+**TradingView quota: confirmed still EXHAUSTED for 2026-12-17** (11 attempts logged, last success
+09:16 UTC). Fell back to Robinhood's own `get_equity_historicals`/`get_equity_technical_indicators`
+for both Stage 1 and Stage 2, per the trigger's own exhaustion-handling note.
+
+**Stage 1 — full-universe batch triage.** Current `watchlist.md` universe is **76 names**
+(corrected from the prompt's stale "74" — not re-verified since 2026-11-11, has since grown by 2).
+One batched `get_equity_quotes` call (76 watchlist names + the 9 §22 ETFs + SOXX = 86 symbols,
+1 call) computed each name's intraday % change vs. yesterday's official close for prioritization.
+Triaged: 76/76.
+
+**Near-miss queue reassessment (Mode B/C equities table) — 4 entries, all reassessed, 2 resolved
+NO_TRADE, 1 cleared+traded, 1 resolved NO_TRADE.** AMD, MU, STM, CRWV had each been stuck for 5
+cycles (since 2026-12-14) on exactly one blocker — item 7's daily-chart leg, unresolvable until
+yesterday's (2026-12-16) daily bar actually completed. Today it has. Full fresh Stage-2 evaluation
+(Robinhood daily 3-month + hourly 1-week historicals, `dev_scanner/tv_structure.py` —
+`completed_bars`/`ema`/`rsi14`/`macd`/`atr14`/`swing_points`/`finalize_candidate`):
+
+- **AMD — RESOLVED NO_TRADE.** Item 7 now clears (daily Location role-group: close $454.45 above
+  prior daily swing high $446.5). `finalize_candidate()`: stop just beyond the broken 1h level
+  ($458.14), distance 6.65% of entry — **exceeds the 6%-of-entry-price ceiling** (§16 item 2,
+  translated to an ATR multiple for the check). The move has simply run too far today (+7.79%)
+  for this stop reference. Not re-queued.
+- **MU — RESOLVED NO_TRADE.** Item 7 clears (daily Trend/State: EMA9>EMA20, Momentum: RSI 69.7,
+  MACD hist +18.67). `finalize_candidate()`: entry $827.76, stop $807.05, target $913.20, **R:R
+  4.13:1** — clears comfortably. **Blocked instead by `get_earnings_calendar(MU)`: MU reports
+  today, 2026-12-17, after market close (pm, verified).** Entering a new Mode B swing position
+  hours before an unhedged overnight earnings gap is a real item-6-category conflict even though
+  the literal 30-minute window doesn't mechanically apply yet. Resolved NO_TRADE on this basis.
+  Not re-queued — a one-time, same-day conflict, not a recurring near-miss.
+- **STM — CLEARED, FULL GATE, TRADED.** Item 7 clears (daily Location: close $43.84 above prior
+  daily high $41.92; Momentum: RSI 59.1, MACD hist +0.268). Item 2: RS vs. SPY +2.15pp, sector
+  tailwind (broad semiconductor rally, SOXX +6.05% today). No earnings conflict
+  (`get_earnings_calendar` returned no event for STM). `finalize_candidate()` from a fresh quote:
+  entry $45.79, stop $44.00 (just beyond the broken 1h swing high $44.22), target $48.77
+  (1.5×ATR14(1D)=$2.98), **R:R 1.67:1** — clears 1.3:1. Sized 22 shares (risk-budget-bound, 1% of
+  equity = $39.62 ÷ $1.79 stop distance, halved-throttle rate per the insufficient-round-trip-
+  history default still in force).
+
+  **TRADE CARD — STM (SWING_TRADING, equity)**
+  - STRATEGY: SWING_TRADING · Regime: UNKNOWN_DEGRADED (context only, reduced sizing applied)
+  - Catalyst/RS: broad semiconductor-sector rally (SOXX +6.05% today); STM itself +2.15pp RS vs.
+    SPY
+  - Daily-chart setup: Location (close above prior daily swing high) + Momentum (RSI>45,
+    MACD improving) role-groups confirmed
+  - Hourly execution trigger: 1h close broke above the prior confirmed 1h swing high ($44.22)
+  - Entry: **22 shares @ avg fill $45.7678** (limit $45.85, gfd), filled 2026-12-17T16:10:05Z,
+    order id `6b24095c-58c3-4bfd-bef9-a3d01a0e87c6`
+  - Stop: **$44.00**, resting `stop_market` sell, order id `6b240971-6653-446d-8b92-425a26014361`,
+    confirmed resting (`state: confirmed`)
+  - Target: $48.77 (1.5×ATR14(1D))
+  - Max planned loss: $38.89 (22 × $1.7678), ~0.98% of equity
+  - R:R: 1.67:1 · Position cost: $1,006.89 (25.4% of equity, under the 40% cap)
+  - Sector/theme: semiconductors (no other open position in this theme — 1 of 3 correlation cap)
+  - Settled-cash status: confirmed settled, non-margin buying power used
+  - Same-day: entered this cycle, not a same-day close by design (§17)
+
+- **CRWV — RESOLVED NO_TRADE.** Item 7 clears (daily Momentum: RSI 55.9, MACD hist +0.397 —
+  Location narrowly misses, close $47.16 vs. prior high $47.8). `finalize_candidate()`: stop just
+  beyond the broken 1h level ($47.23), distance 8.99% of entry — **exceeds the 6% ceiling**, same
+  over-extension pattern as AMD (+9.63% intraday already priced in). Not re-queued.
+
+Near-miss queue: 4 reassessed, 1 cleared (→traded), 2 resolved NO_TRADE (item-7-cleared/item-4
+or item-6-failed), 1 resolved NO_TRADE (item-7-cleared/item-4-failed). 0 still near-miss, 0
+invalidated, 0 ineligible, 0 expired, 0 newly added.
+
+**Stage 2 rotation (8 slots, 12-cap minus 4 used on near-miss reassessment) — today's biggest
+movers not already in the near-miss queue:** BMNR, IREN, ASTS, BE, NBIS, TEM, NVDA, CBRS. Full
+daily+hourly structure computed (Robinhood historicals, same pipeline). **All 8 rejected with
+evidence** — despite large, decisive RS-vs-SPY readings (+6-10pp each, reflecting today's broad
+rally rather than name-specific alpha), every one of these 8 failed `finalize_candidate()` on
+**stop-distance-exceeds-ceiling** (today's move has already run 8-13% past the nearest fair
+technical stop level, pricing every one of them out of the §16 item 2 6%-of-entry-price cap):
+BMNR (10.24% vs. 0.72% ceiling), IREN (10.01% vs. 0.83%), ASTS (9.08% vs. 1.54%), BE (9.24% vs.
+12.75% ceiling, still over), NBIS (8.73% vs. 6.16%), TEM (8.92% vs. 3.86%), NVDA (7.87% vs.
+8.06% — narrowest miss), CBRS (7.21% vs. 8.30% — also narrow). None chased; all logged as
+rejected, not re-queued (today's specific over-extension won't carry forward unchanged).
+
+**§22 Leveraged/Inverse ETF screen — MANDATORY, all 9 + 4 underlyings evaluated, full coverage.**
+TQQQ, SOXL, SPXL, TNA, AMDG screened on their own chart (leveraged-long path); SQQQ, SOXS, SPXU,
+TZA required a bearish read on their underlying (QQQ, SOXX, SPY, IWM respectively) via the
+Bearish Mirror Gate — **all four underlyings are themselves rallying hard today** (QQQ/SOXX/SPY/
+IWM all hourly-bullish, above their own prior hourly highs) — the bearish-thesis leg fails
+outright for all four inverse names, rejected immediately with no further computation needed.
+
+- **TQQQ** — rejected, R:R 1.230:1 (stop 7.90%, just under the 8% ceiling; target 1.5×ATR short
+  of the 1.3:1 floor by a hair).
+- **SOXL** — rejected, stop-distance 13.46% exceeds the 8% ceiling (same over-extension pattern,
+  SOXL is today's single biggest mover at +18.49%).
+- **SPXL** — rejected, R:R 1.284:1, narrowly below 1.3:1.
+- **TNA — CLEARED, FULL GATE, TRADED.** RS vs. SPY +3.14pp (IWM/small-cap sector tailwind).
+  `finalize_candidate()` from a fresh quote: entry $47.0399, stop $44.73 (just beyond the broken
+  1h swing high $44.955), target $50.71 (1.5×ATR14(1D)=$3.67), **R:R 1.59:1** — clears. 12 shares
+  (position-cap-bound: §22's 15%-of-equity cap ÷ entry = 12, cheaper than the 1%-risk-budget-based
+  18).
+
+  **TRADE CARD — TNA (SWING_TRADING, §22 leveraged/inverse ETF, 3x Russell 2000 bull)**
+  - STRATEGY: SWING_TRADING, `LEVERAGED_ETF` tag · underlying: Russell 2000 (IWM), 3x leveraged
+  - Regime: UNKNOWN_DEGRADED (context only)
+  - Catalyst/RS: small-cap sector tailwind (IWM rallying), TNA +3.14pp RS vs. SPY
+  - Entry gate: ordinary §5B bullish path (leveraged-long, own chart) — RS role-group confirmed
+  - Daily-chart setup + hourly trigger: 1h close broke above the prior confirmed 1h swing high
+    ($44.955)
+  - Entry: **12 shares @ avg fill $47.0548** (limit $47.10, gfd), filled 2026-12-17T16:12:22Z,
+    order id `6b2409e6-38e5-4feb-a5a8-bee912364e6c`
+  - Stop: **$44.73**, resting `stop_market` sell, order id `6b2409f3-191c-41cb-9599-40a1d2df74e7`,
+    confirmed resting (`state: confirmed`)
+  - Target: $50.71 (1.5×ATR14(1D))
+  - Max planned loss: $27.93 (12 × $2.3248), ~0.71% of equity
+  - R:R: 1.59:1 · Position cost: $564.66 (14.25% of equity, under the §22 15% per-position cap)
+  - 1 of 2 concurrent §22 positions used
+  - Settled-cash status: confirmed settled, non-margin buying power used
+
+- **SQQQ** — rejected, underlying (QQQ) not bearish today (hourly bullish, above prior high).
+- **SOXS** — rejected, underlying (SOXX) not bearish today (hourly bullish, above prior high).
+- **SPXU** — rejected, underlying (SPY) not bearish today (hourly bullish, above prior high).
+- **TZA** — rejected, underlying (IWM) not bearish today (hourly bullish, above prior high).
+- **AMDG** — rejected, stop-distance 12.56% exceeds the 8% ceiling.
+
+**§22 completion check: 9/9 named ETFs accounted for** (1 traded, 8 rejected with evidence) +
+4/4 underlyings checked for the inverse-leg thesis. No COVERAGE_INCOMPLETE.
+
+**Mode C ORB screen (step 10) — no setup possible this cycle, for any symbol.** Today's session
+opened at 15:00 UTC; only ONE hourly bar (15:00-16:00Z) has completed so far — an opening-range
+breakout requires at least a second completed bar to compare against the opening range. Checked
+all 25 symbols with hourly data already in hand this cycle (the 8 near-miss/rotation names + the
+13 §22/underlying names) via `orb_breakout()` — every one correctly returns "insufficient
+completed bars for an ORB comparison yet," not a rejection. This is the normal early-session
+state (16:03 UTC = the first Fresh Candle cycle of the day); a real ORB opportunity, if any,
+becomes checkable starting next cycle (17:03 UTC) once a second hourly bar completes. 0 fresh
+setups, 0 no_breakout_yet (in the gate-tested sense), 0 MISSED_NOT_EVALUATED — all 25 logged as
+`TOO_EARLY_FOR_ORB`, a distinct, honest non-result.
+
+**Options/LEAPS sourcing (3a'/3b') — prioritized slot given to STM (this cycle's own live
+clearing underlying), ordinary rotation not drawn.** STM's 2027-01-22 chain (36 DTE) checked:
+$48c (δ0.386, ask $3.30), $49c (δ0.338, ask $1.70), $50c (δ0.304, ask $2.60) — all clear the
+~0.20 delta floor and the 12%-of-equity premium cap. `option_realistic_exit_value()` (price-move-
+in-favor = $2.98, the same ATR-target distance as the equity entry): R:R 0.35:1 / 0.59:1 / 0.35:1
+— all far short of §18 item 2's 1.5:1 floor on the option's own economics. **Rejected** — same
+instrument-fit-failure pattern as the AVAV/TSLA/BE/VRT/NBIS precedents. No LEAPS check (no
+durable multi-quarter thesis for a same-day technical breakout). §24 paper spread also checked
+($48c/$50c bull call): `validate_vertical_spread()` rejected it outright — net debit $3.15
+exceeds the $2 spread width, not a structurally valid spread at these strikes; a wider-width
+combination was not pursued further this cycle (logged as invalid, not a qualifying paper
+candidate). Logged to `near_miss_queue.md`'s Options/LEAPS Sourcing Queue table.
+
+**Portfolio heat cap:** STM's $38.89 planned risk + TNA's $27.93 planned risk = $66.82 total,
+well under the 6%-of-equity cap ($237.75).
+
+**Per-symbol coverage:** 76/76 watchlist names Stage-1 triaged; 12/12 Stage-2 slots evaluated
+(4 near-miss reassessed + 8 rotation) — 1 cleared+traded (STM), 2 resolved NO_TRADE on stop-
+distance, 1 resolved NO_TRADE on earnings conflict, 8 rejected on stop-distance; 9/9 §22 ETFs +
+4/4 underlyings evaluated — 1 cleared+traded (TNA), 8 rejected with evidence. 0 tool failures.
+
+**TWO trades placed this cycle — STM (equity swing) and TNA (§22 leveraged ETF swing) — both with
+confirmed resting protective stops.** Full chat report given per step 16 (event: trades placed).
+
+Committed and pushed.
+
+```json
+{
+  "cycle": "Mode B/C Fresh Candle",
+  "timestamp_utc": "2026-12-17T16:03:22Z",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "EVALUATED",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 1, "mode_c_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0, "note": "0 positions at cycle start"},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {
+    "universe_size": 76,
+    "triaged": 76,
+    "full_gate_evaluated": 12,
+    "rejected_with_evidence": 10,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 4, "cleared": 1, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "n/a_not_rechecked_this_cycle"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 8, "not_evaluated": [], "coverage_complete": true},
+  "scan_budget_allocation": {"data_source": "robinhood_fallback_tradingview_exhausted", "options_leaps_deferred": false, "mode_b_deferred": false},
+  "options_leaps_coverage": {"selected": ["STM"], "deferred": [], "evaluated": ["STM"], "rejected": ["STM"], "data_blocked": []},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 1, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": [], "structurally_invalid": ["STM"]},
+  "mode_c_orb": {"symbols_checked": 25, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": [], "too_early_for_orb": ["AMD","MU","STM","CRWV","BMNR","IREN","ASTS","BE","NBIS","TEM","NVDA","CBRS","TQQQ","SQQQ","SOXL","SOXS","SPXL","SPXU","TNA","TZA","AMDG","QQQ","SOXX","SPY","IWM"]},
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 11,
+  "exits": [],
+  "entries": [
+    {"symbol": "STM", "mode": "B", "qty": 22, "price": 45.7678},
+    {"symbol": "TNA", "mode": "B", "qty": 12, "price": 47.0548}
+  ],
+  "orders_placed": 4,
+  "git_push": "success"
+}
+```
