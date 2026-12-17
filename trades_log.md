@@ -121947,3 +121947,85 @@ persist).
   "git_push": "success"
 }
 ```
+
+---
+
+### 2026-12-17T14:37:27Z — Crypto 24/7 Scan
+**Cycle time:** 14:37:27Z UTC / 06:37:27 PT (2026-12-17). §14 Status: ACTIVE, confirmed via fresh
+grep. No kill phrase found. Robinhood MCP connectivity confirmed live via real calls. Regular
+equity session now open (SPY/QQQ showing real `last_trade_price`, no longer non-reg).
+
+**Account/positions:** 0 open crypto positions (unchanged). SPY $707.01 vs prior cycle's $703.47
+read (+0.50%), QQQ $653.09 vs $648.72 (+0.67%) — well under the 1.5% market-shock threshold. No
+breaker. Same-day 2-stop-out cooldown: 1 stop-out (SPXU) carried, not active. No position
+management needed (0 positions) — stop-audit checked: 0.
+
+**Near-miss queue:** empty, no reassessment needed.
+
+**TradingView still EXHAUSTED today** — skipped straight to Kraken fallback, full 8-pair
+allowlist, both timeframes (16 calls, all `status: "OK"`, fresh).
+
+**ETH broke both its 1H and 4H prior swing highs this cycle** ($1445.88 1H close vs. prior 1H
+high; 4H close above its prior 4H swing high $1408.6) — a genuine dual-timeframe breakout
+structurally (Trend/State + Location + Momentum role-groups all confirm). RS vs. BTC: +5.66% vs.
+BTC's own +4.03% over 24h = +1.63pp, modestly positive but not decisive. **Computed R:R fails the
+floor**: stop placed just beyond the broken 4H level (~$1404-1408, a small buffer below $1408.6)
+→ distance ~$38-42 (2.6-2.9% of entry), target (1.5x ATR14(4H)=$36.92) = $1501.25 → R:R comes out
+**~1.33-1.46:1**, below the 1.5:1 floor depending on exact stop placement within that narrow
+range — never above it. **Rejected on R:R**, same category of near-miss as XRP two cycles ago;
+not added to the near-miss queue since this data point (prior swing high broken, stop computed
+fresh) won't carry forward unchanged next cycle.
+
+**BTC/SOL/XRP/HBAR**: no fresh 1H breakout this cycle; RS vs. BTC itself n/a (BTC) or modest/
+negative (SOL +3.56% vs. BTC's +4.03% = -0.47pp; XRP +4.08% = +0.05pp; HBAR +3.90% = -0.13pp — all
+essentially flat to BTC). Rejected with evidence.
+
+**AVAX/AAVE/LINK**: all three continue extending — AVAX $5.948 (slight pullback), AAVE $92.50
+(new high), LINK $7.47693 (new high). RS vs. BTC remains clearly decisive (AVAX +2.17pp, AAVE
++4.86pp, LINK +3.91pp over BTC's +4.03%) — still the clear leaders of this rally, unlike ETH's
+marginal edge. **WOULD-CLEAR, BLOCKED BY NEW-ENTRY PAUSE** — unchanged, now 9 consecutive cycles
+for AVAX/AAVE, 5 for LINK.
+
+**Per-symbol labels:** AVAX, AAVE, LINK — evaluated (continuation confirmed, would-clear, blocked
+by pause). BTC, ETH, SOL, XRP, HBAR — rejected with evidence (ETH on R:R despite clearing every
+other leg; the other four on missing trigger/RS).
+
+**No order placed. NEW-ENTRY PAUSE remains fully in force.** No chat report — no new full-gate
+clear (ETH came close but failed cleanly on R:R), no fill, no breaker.
+
+**Portfolio heat cap:** not binding, 0 crypto positions.
+
+No trade. Committed and pushed.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-17T14:37:27Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "new_entry_pause_active": true,
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 3,
+    "rejected_with_evidence": 5,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 16,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "would_clear_blocked_by_pause": ["AVAX", "AAVE", "LINK"],
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success",
+  "same_day_stop_outs": 1
+}
+```
