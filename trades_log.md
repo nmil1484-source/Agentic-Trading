@@ -121238,3 +121238,95 @@ No trade. Committed and pushed.
   "same_day_stop_outs": 1
 }
 ```
+
+---
+
+### 2026-12-17T06:37:29Z — Crypto 24/7 Scan
+**Cycle time:** 06:37:29Z UTC / 22:37:29 PT (2026-12-16). §14 Status: ACTIVE, confirmed via fresh
+grep. No kill phrase found. Robinhood MCP connectivity confirmed live via real calls
+(`get_crypto_positions`, `get_equity_quotes`) despite a stale "requires authentication" system
+notice — notice disregarded per established pattern.
+
+**Account/positions:** `get_crypto_positions` → 0 open crypto positions (unchanged). SPY
+$701.25/$696.15 close, QQQ $647.50/$638.94 close — both non-reg-hours reads, cycle-over-cycle
+change from the 05:37:17Z cycle's $700.32-700.38/$645.97-646.01 reads is well under 1.5%. No
+market-shock breaker. Same-day 2-stop-out cooldown: 1 stop-out (SPXU) carried, not yet 2, not
+active. No position management needed (0 positions) — stop-audit checked: 0.
+
+**Near-miss queue:** empty, no reassessment needed.
+
+**Screen — Stage A batch (all 8 pairs), then lightweight Stage B continuation check on
+AVAX/AAVE/LINK** (TradingView AVAILABLE, 6th/7th consecutive-day success; usage_notice flagged
+<10% of daily quota remaining — noted for future-cycle budgeting, not yet a quota error):
+
+- **AVAX**: last completed 1H bar (05:00-06:00Z) closed $5.86, a new high vs. the 05:37:17Z
+  cycle's $5.824 — resumed extending after that cycle's brief consolidation. Volume on the
+  completed bar (44,386) came in slightly below its 3-bar baseline (~48,136, 0.92x) — price still
+  climbing but without a fresh outsized-volume confirmation this bar. Still `MARating_1h`/`_4h`
+  both StrongBuy per Stage A. Already fully gate-cleared and logged (00:37:20Z/01:37:43Z) — this
+  is a continuation re-check, not a fresh full-gate evaluation. **WOULD-CLEAR, BLOCKED BY
+  NEW-ENTRY PAUSE** — unchanged from prior cycles.
+- **AAVE**: last completed 1H bar closed $90.52, up from $89.63 (05:37:17Z) — also resumed
+  extending. Volume on the completed bar (7,150) below its 3-bar baseline (~8,745, 0.82x). RSI(1H)
+  now 75.8 per Stage A — increasingly extended/hot. StrongBuy both timeframes. Already fully
+  gate-cleared and logged (01:37:43Z) — continuation re-check only. **WOULD-CLEAR, BLOCKED BY
+  NEW-ENTRY PAUSE** — unchanged.
+- **LINK**: last completed 1H bar closed $7.394, up from $7.336 (05:37:17Z) — continuing to
+  extend, volume on the completed bar (121,774) roughly in line with its 3-bar baseline (~130,000,
+  0.94x). StrongBuy(1H)/Buy(4H) per Stage A. This pair has not yet received a full independent
+  Stage-2 gate evaluation (only the 1H-breakout observation from 02:37:21Z onward) — flagged again
+  as "building, continuing to extend, still not fully gate-checked" rather than advanced as a
+  third clear this cycle, consistent with how it's been labeled every prior cycle.
+- **BTC/ETH/SOL/XRP**: still 4H Sell per `MARating_4h` (BTC/ETH Buy on 1H, Sell on 4H — the daily-
+  setup leg still fails). Rejected with evidence — §21 item 3 structural setup not established on
+  the required 4H timeframe.
+- **HBAR**: 4H StrongSell, 1H Neutral. Rejected with evidence — no bullish setup on either
+  timeframe.
+
+**Per-symbol labels this cycle:** AVAX, AAVE — evaluated (continuation-confirmed, not re-run
+through full Stage-2 since already cleared and logged; would-clear, blocked by pause). LINK —
+not evaluated, reason: "building/extending, not yet given full Stage-2 gate evaluation." BTC, ETH,
+SOL, XRP, HBAR — rejected with evidence (4H structural setup not established).
+
+**No order placed. NEW-ENTRY PAUSE remains fully in force.** Brief chat update only — AVAX/AAVE
+resumed extending to fresh highs after the prior cycle's pause, LINK still building; nothing
+materially different from the picture already reported (no new pair cleared, no circuit breaker,
+no connector outage). Noting the TradingView daily-quota warning for awareness on future cycles.
+
+**Portfolio heat cap:** not binding, 0 crypto positions.
+
+No trade. Committed and pushed.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-17T06:37:29Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "new_entry_pause_active": true,
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 0,
+    "rejected_with_evidence": 5,
+    "not_evaluated": [{"symbol": "LINK", "reason": "building/extending, not yet given full Stage-2 gate evaluation"}],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 4,
+  "data_source": "tradingview",
+  "tradingview_quota_status": "AVAILABLE",
+  "tradingview_quota_warning": "<10% of daily quota remaining per usage_notice",
+  "would_clear_blocked_by_pause": ["AVAX", "AAVE"],
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success",
+  "same_day_stop_outs": 1
+}
+```
