@@ -123523,3 +123523,98 @@ Committed and pushed.
   "same_day_stop_outs": 2
 }
 ```
+
+## 2026-12-17T22:37:51Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Step 0 gate check**: §14 Status confirmed ACTIVE (`grep -n "Status: ACTIVE" CLAUDE.md`).
+`get_accounts`: retail (••••7533) untouched, agentic_allowed=false. Agentic (••••8058)
+agentic_allowed=true, unsettled_funds $2,047.94 (AMD sale proceeds settling). `get_crypto_positions`:
+0 open crypto positions.
+
+**NEW-ENTRY PAUSE on crypto remains fully active** (user chat instruction, 2026-12-16 — "Let's
+hold off on crypto until we see a change in market structure"). **Same-day 2-stop-out cooldown
+also active** (TZA earlier today + AMD @ 20:50:00Z) — no new entries in any mode for the
+remainder of today's calendar day, per §6. Both independently block any new crypto entry this
+cycle regardless of what the scan finds.
+
+**TradingView budget check**: `should_attempt_tradingview()` → False. `tradingview_status_summary()`:
+EXHAUSTED, 11 attempts today, last success 09:16 UTC — unchanged from every prior cycle today.
+**Kraken fallback used for all 8 pairs.** Cache freshness: 4h fresh for all 8 (901 bars each,
+no 4h boundary roll this cycle); 1h stale for all 8 → refetched via `fetch_kraken_ohlc` (8 calls,
+all `status: "OK"`, nbars=720, last_t=1797541200), merged into cache.
+
+**Full structure computed (`completed_bars`/`ema`/`swing_points`) for all 8 allowlisted pairs:**
+
+| Pair | 4H Trend/State | 4H Location | 1H Trend/State | 1H Location | RS vs. BTC (24h) |
+|---|---|---|---|---|---|
+| BTC | bearish (EMA9<EMA20) | no breakout | bullish | no breakout | — (self) |
+| ETH | bullish | no breakout (close $1,487.56 vs. prior high $1,494.98) | bullish | no breakout (close $1,489.07 vs. prior high $1,508.91) | +5.82pp |
+| SOL | bullish | no breakout | bullish | no breakout | +2.64pp |
+| XRP | bullish | **confirmed** (close $0.77974 > prior high $0.77872) | bullish | no breakout (close $0.77889 vs. prior high $0.79039 — 1H trigger reverted from last cycle) | +2.41pp |
+| LINK | bullish | no breakout (close $7.63589 vs. prior high $7.63633 — same $0.00044 gap) | bullish | no breakout | +6.67pp |
+| AAVE | bullish | no breakout | bullish | no breakout | +5.96pp |
+| HBAR | bullish | no breakout | bullish | no breakout | +3.95pp |
+| AVAX | bullish | no breakout (close $6.024 vs. prior high $6.036) | bullish | no breakout (close $6.023 vs. prior high $6.07) | +2.56pp |
+
+**Near-miss queue reassessment (ETH, LINK, XRP):**
+- **ETH**: still a near-miss, item 7 unchanged (1H trigger not fired). Item 3 confirms via
+  Trend/State. RS vs. BTC +5.82pp, still decisive. Items 5/6 clean.
+- **LINK**: still a near-miss, item 7 unchanged. Item 3 confirms via Trend/State; 4H Location
+  still sits right at the edge, same $0.00044 gap as last cycle (not confirmed). RS vs. BTC
+  +6.67pp, still decisive. Items 5/6 clean.
+- **XRP**: **failing item shifted back 4→7.** Last cycle's fired 1H trigger ($0.78814 close) has
+  reverted — this cycle's 1H close ($0.77889) sits below the new prior 1H swing high ($0.79039,
+  the prior breakout bar itself having rolled into the lookback window) — `current_above_
+  prior_swing_high: False` again. Item 3 remains intact and doubly confirmed (4H Location still
+  holds, close $0.77974 > prior 4h high $0.77872; 4H Trend/State still bullish) — neither
+  reversed, only the 1H leg slipped back, so last cycle's R:R-floor failure (item 4) no longer
+  applies since there's no fired trigger to compute it from. RS vs. BTC +2.41pp (real, same tier
+  as the original queuing driver, weaker than ETH/LINK). Only one item (7) fails and item 3 is
+  intact — does not meet the invalidation criterion (two items failing, or confirming evidence
+  itself reversing). Stays queued as a near-miss.
+
+**Full allowlist screen, remaining 5 pairs (BTC, SOL, AAVE, HBAR, AVAX) — all rejected with
+evidence:**
+- **BTC**: 4H Trend/State fails (EMA9<EMA20 bearish); no breakout either timeframe. Rejected —
+  item 3 role-group fails and no trigger.
+- **SOL**: no breakout either timeframe. RS +2.64pp, real but below the decisive range and no
+  Location anchor to justify queuing on RS alone. Rejected — item 7.
+- **AAVE**: no breakout either timeframe despite decisive RS (+5.96pp) — no Location anchor,
+  same standing pattern as every prior AAVE rejection this session. Rejected — item 7.
+- **HBAR**: no breakout either timeframe. RS +3.95pp, moderate, no Location anchor. Rejected —
+  item 7.
+- **AVAX**: no breakout either timeframe (close4 $6.024 vs. prior high $6.036; close1 $6.023 vs.
+  prior high $6.07) — same unbroken level as its 19:37:37Z invalidation; not re-queued, consistent
+  with its invalidation terms (a fresh, independently-confirmed breakout would be required to
+  re-qualify from scratch). Rejected — item 7.
+
+**No trade.** NEW-ENTRY PAUSE and the same-day 2-stop-out cooldown both remain in force
+independent of today's scan results.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-17T22:37:51Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": ["same_day_2_stop_out_cooldown"],
+  "new_entry_pause_active": true,
+  "positions": {"mode_b_count": 2, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": null,
+  "exits": [],
+  "entries": [],
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 5,
+    "rejected_with_evidence": 5,
+    "not_evaluated": [],
+    "tool_failures": 0,
+    "tradingview_quota_status": "EXHAUSTED",
+    "data_source": "kraken_fallback"
+  },
+  "orders_placed": 0,
+  "git_push": "success",
+  "same_day_stop_outs": 2
+}
+```
