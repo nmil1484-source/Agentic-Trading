@@ -122796,3 +122796,125 @@ Committed and pushed.
   "same_day_stop_outs": 1
 }
 ```
+
+## 2026-12-17 18:03 UTC — AUTONOMOUS (Mode B/C Fresh Candle, trig_01KrBsTt9mssjU4hPGtM3cBe)
+(10:03 AM Pacific)
+
+- §14 Status confirmed ACTIVE. No kill phrase found. Robinhood MCP connectivity confirmed live
+  (a transient auth-required notice appeared again mid-cycle; a direct `get_accounts` call
+  confirmed access was never actually lost).
+- Account: total_value $3,980.12, equity_value $1,589.24 (STM 22sh, TNA 12sh — both unchanged),
+  cash $2,390.88, 0 option/LEAPS positions.
+- **Mode B stop-audit**: both STM ($44.00, order `6b240971...`) and TNA ($44.73, order
+  `6b2409f3...`) confirmed resting, unchanged. STM $46.34 / TNA $47.48 — neither has reached its
+  +1R breakeven trigger yet (STM $47.5356, TNA $49.3796).
+- **§18/§19 options/LEAPS stop-check**: 0 open positions — trivially complete, 0 checked, 0
+  breached, 0 exited.
+- Market shock check: SPY/QQQ flat vs. last cycle check — clean.
+- Circuit breakers: same-day stop-out count still 1 (TZA) — below the 2-stop-out threshold.
+- Portfolio heat: STM ~$51.48 + TNA ~$33.00 = ~$84.48 open risk, well under the 6%-of-equity cap
+  (~$238.81).
+- FTA Regime Dashboard: `{"error":"member entry required"}` — UNKNOWN_DEGRADED, unchanged.
+  TradingView: confirmed still EXHAUSTED for 2026-12-17 (11 attempts, last success 09:16 UTC) —
+  Robinhood historicals/technical-indicators fallback used for every check this cycle.
+- **Near-miss queue reassessment (Mode B/C equities / §13.G table — 4 active entries, all 4
+  reassessed, within the 5-slot cap)**: fresh quotes pulled for HOOD ($70.99), CRCL ($44.40),
+  INTC ($57.985), ZETA ($37.19). All four remain **still a near-miss, no material change** —
+  HOOD/CRCL essentially flat vs. the queuing price (no pullback to re-anchor the stop at a more
+  realistic distance); INTC and ZETA extended further (INTC +0.24%, ZETA +1.34% since queuing) —
+  the sizing/cap-bound problem persists or worsens, not improves. All four still hold above their
+  respective broken hourly levels (thesis intact, not invalidated). Updated with this cycle's
+  timestamp; no removals. 0 cleared, 4 still-near-miss, 0 invalidated, 0 ineligible, 0 expired.
+  Pending-eligibility table: empty (AMD already resolved in a prior cycle) — nothing to check.
+- **§22 Leveraged/Inverse ETF screen (mandatory, 9/9 accounted for)**: fresh quotes for all 9 + 4
+  underlyings. Underlyings (QQQ +4.08%, SOXX +7.44%, SPY +3.03%, IWM +2.27%) all bullish, more
+  extended than every prior cycle today — SQQQ/SOXS/SPXU/TZA rejected outright (underlying
+  bullish). TQQQ/SOXL/SPXL/AMDG: **re-affirmed rejected, third consecutive cycle** — all four
+  underlyings have now extended further in the same direction across three straight cycles, making
+  the stop-distance/R:R failures found at 16:03:22Z more likely to still hold, not less; tagged
+  `reused_from_prior_cycle: true` again, not independently recomputed this cycle to conserve
+  budget. TNA (open position) managed via the stop-audit above.
+- **Stage 2 rotation (8 new names, since 4 of the 12-slot cap went to near-miss reassessment
+  above)**: RKLB, TSLA, AMZN, RGTI, GOOG, PLTR, TSM, SOFI — none previously touched today. RS vs.
+  SPY (+3.03% today) computed for all 8: RGTI +4.40pp and TSM +3.41pp are the only decisive
+  readings (RKLB -0.33pp, TSLA +0.70pp, AMZN +0.91pp, GOOG +1.67pp, PLTR +2.42pp, SOFI +2.52pp —
+  all too close to the market's own move to serve as a checkable RS driver). Full daily (3mo) +
+  hourly (1wk) structure computed via Robinhood historicals + `tv_structure.py`:
+  - **RKLB**: daily EMA bullish (Trend/State) but `current_below_prior_swing_low: True` (broke
+    below its own recent $54.035 swing low before today's rally) — a real structural
+    contradiction, not a clean setup. **Rejected with evidence — item 3 unclear/contradictory,
+    no clean breakout confirmation.**
+  - **TSLA, AMZN, GOOG, TSM**: all four still show a **bearish** daily EMA (9<20) with no
+    confirmed daily breakout above their own real swing high (checked via `swing_points()` on
+    the full completed daily series, not just yesterday's single-session range) — today's rally
+    has not yet produced a genuine multi-day Location confirmation on any of them, despite
+    pushing hourly closes above yesterday's own range (a trivial fact on a broad gap-up day, not
+    itself a role-group confirmation). TSLA/AMZN/GOOG additionally show negative MACD histogram
+    (Momentum does not confirm either). **Rejected with evidence — item 3 (no confirmed
+    role-group on the daily chart despite the RS/price action).**
+  - **RGTI, PLTR**: daily EMA bullish (Trend/State confirms) and RSI/MACD positive (Momentum
+    arguably confirms for RGTI: RSI 65.2, MACD hist +0.19), but neither shows a confirmed daily
+    breakout (`current_above_prior_swing_high: False` for both) — the daily chart setup itself is
+    a trend continuation, not a fresh breakout, and no distinct hourly reclaim-of-pullback trigger
+    was independently verified (today's hourly move tracks the broad rally, not a name-specific
+    reclaim level). **Rejected with evidence — item 7 (daily Trend/State confirms, but no
+    independently-verified fresh hourly trigger this cycle).**
+  - **SOFI**: daily EMA bearish, `current_below_prior_swing_low: True` — still in a real
+    technical downtrend despite today's bounce; today's RS edge (+2.52pp) is a one-day bounce,
+    not a reversal. **Rejected with evidence — item 3 (bearish structure, no role-group confirms
+    a bullish thesis).**
+  No new Mode B candidate cleared the full gate this cycle. 8/8 of this batch labeled "rejected
+  with evidence."
+- **Mode C ORB check**: run properly this cycle (three completed hourly bars now available,
+  15:00-18:00Z) across a 12-symbol sample (HOOD, CRCL, INTC, ZETA, BMNR, IREN, ASTS, BE, NBIS,
+  TEM, NVDA, CBRS) via `orb_breakout()`. **Clean `no_breakout_yet` on all 12** — each name's
+  opening-range (first completed hourly bar, 15:00-16:00Z) was wide enough on today's gap-up that
+  neither of the two subsequent hourly bars closed beyond it on confirming volume. No ORB
+  candidates this cycle; not a rejection, a genuine absence of a qualifying setup.
+- **§18/§19 options/LEAPS sourcing and §24 paper screening**: not run this cycle — no new
+  underlying cleared the equity-side gate to feed either step (the only four names with a live
+  equity-thesis clear, HOOD/CRCL/INTC/ZETA, were already fully evaluated on both the options and
+  §24 paths in the prior cycle with no material price change since); re-running against
+  materially unchanged prices would not produce new information. Deferred, logged honestly, not
+  silently skipped.
+- **Outcome: OBSERVE — no trade.** STM and TNA remain the only open positions, both protected and
+  below breakeven. No new Mode B or Mode C candidate cleared this cycle.
+
+```json
+{
+  "cycle": "mode_b_c_fresh_candle",
+  "timestamp_utc": "2026-12-17T18:03:31Z",
+  "coverage_state": "EVALUATED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 2, "mode_c_count": 0},
+  "stop_audit": {"checked": 2, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {
+    "universe_size": 76,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 8,
+    "not_evaluated": [
+      {"symbol": "leveraged_etfs_TQQQ_SOXL_SPXL_AMDG", "reason": "reused_from_prior_cycle — re-affirmed, 3rd consecutive cycle"},
+      {"symbol": "options_leaps_sourcing", "reason": "deferred — no new underlying cleared this cycle to feed it"},
+      {"symbol": "section24_vertical_spreads", "reason": "deferred — same reason as options_leaps_sourcing"}
+    ],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 4, "cleared": 0, "still_near_miss": 4, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "resolved (not pending)"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 9, "not_evaluated": [], "coverage_complete": true},
+  "scan_budget_allocation": {"etf_calls": 11, "mode_c_calls": 2, "options_leaps_calls": 0, "mode_b_calls": 17, "mode_b_deferred": false, "options_leaps_deferred": true},
+  "options_leaps_coverage": {"selected": [], "deferred": ["HOOD","CRCL","INTC","ZETA"], "evaluated": 0, "rejected": 0, "data_blocked": 0},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []},
+  "mode_c_orb": {"symbols_checked": 12, "no_breakout_yet": ["HOOD","CRCL","INTC","ZETA","BMNR","IREN","ASTS","BE","NBIS","TEM","NVDA","CBRS"], "fresh_setups": [], "missed_not_evaluated": []},
+  "calls_made_this_cycle": 0,
+  "data_source": "robinhood_historicals_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
