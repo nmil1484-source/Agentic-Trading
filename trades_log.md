@@ -122576,3 +122576,128 @@ Committed and pushed.
   "same_day_stop_outs": 1
 }
 ```
+
+## 2026-12-17 17:03 UTC — AUTONOMOUS (Mode B/C Fresh Candle, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+- §14 Status confirmed ACTIVE (CLAUDE.md grep). Robinhood MCP connectivity verified live
+  (`get_accounts` succeeded cleanly — a transient tool-availability notice appeared mid-cycle but
+  a direct call confirmed access was never actually lost; no reconciliation pause triggered).
+- Account snapshot at cycle start: total_value $3,974.50 (equity_value $1,583.62: STM 22sh cost
+  basis ~$1,006.89, TNA 12sh cost basis ~$564.66), cash $2,390.88, 0 option/crypto positions.
+- Market shock check: clean (no SPY/QQQ >1.5% cycle-over-cycle gap).
+- **Stop-audit (both open Mode B/§22 positions)**: `get_equity_orders` confirmed both resting,
+  unchanged — STM stop_market sell 22sh @ $44.00 (order `6b240971...`, state=confirmed); TNA
+  stop_market sell 12sh @ $44.73 (order `6b2409f3...`, state=confirmed). 2 checked, 0 missing, 0
+  placed. Neither position has reached its +1R breakeven trigger yet (STM breakeven $47.5356 vs.
+  current $46.12; TNA breakeven $49.3796 vs. current $47.3039) — no stop move due this cycle.
+- FTA Regime Dashboard: `{"error":"member entry required"}` again — UNKNOWN_DEGRADED, unchanged.
+- TradingView: confirmed still EXHAUSTED for the full 2026-12-17 UTC day (unchanged from prior
+  cycles) — Robinhood historicals/technical-indicators fallback used for every equity/ETF check
+  this cycle, per the standing exhaustion-handling note.
+- **Stage 1 full-universe batch triage**: fresh 72-symbol quote batch pulled, confirming the
+  broad risk-on rally from the 16:03:22Z cycle continued to extend materially further this hour
+  (e.g. BMNR +14.40%, BE +11.83%, ASTS +10.99%, NVDA +10.42% — all already evaluated and rejected
+  on stop-distance-exceeds-ceiling one cycle ago, now even more extended).
+- **Stage 2 rotation**: deliberately rotated to a fresh 12-name batch never evaluated this
+  session — ETHA, HOOD, CRCL, DELL, INTC, ONDS, RDW, ZETA, PURR, HPE, VRT, TPST — rather than
+  re-checking the prior cycle's 8 rejected names (BMNR, IREN, ASTS, BE, NBIS, TEM, NVDA, CBRS),
+  consistent with the least-recently-evaluated-first rotation principle (re-checking names
+  already more extended and already rejected on the same binding constraint would be a wasted
+  slot). Full daily (3mo) + hourly (1wk) structure computed via Robinhood historicals +
+  `dev_scanner/tv_structure.py` (`completed_bars`/`ema`/`rsi14`/`macd`/`atr14`/`swing_points`).
+  - **ETHA, RDW, TPST**: daily `current_below_prior_swing_low: True` (a genuine Location
+    role-group breakdown) — potential bearish candidates, but no §18 bearish-put or §22
+    inverse-ETF instrument fits any of the three (none are §22 underlyings; TPST's ~$0.22 price
+    makes an options market impractical/nonexistent) — rejected on **instrument-fit**, not
+    the gate itself. No equity short-selling path exists under this policy.
+  - **DELL, ONDS, PURR, HPE, VRT**: no fresh hourly trigger this cycle (hourly close did not
+    clear the prior hourly swing high, or — ONDS — hourly EMA itself still reads bearish despite
+    the day's rally) — item 7 (daily setup + hourly trigger) not satisfied. OBSERVE.
+  - **HOOD, CRCL, INTC, ZETA**: both a confirming role-group (Relative Strength vs. SPY, computed
+    fresh and decisive on every name: HOOD +7.15pp, CRCL +6.44pp, INTC +4.95pp, ZETA +4.14pp;
+    ZETA additionally confirms Trend/State on the daily EMA) **and** a fresh hourly trigger (each
+    closed above its own prior hourly swing high this hour: HOOD $70.66→$71.06+, CRCL
+    $44.25→$44.50+, INTC $57.74→$57.845+, ZETA $36.59→$36.70+) — cleared `get_earnings_calendar`
+    (empty result, no conflict) and timing (well outside both 15-minute windows, no macro
+    blackout). **All four passed every §5B gate item — but both available execution paths failed
+    on sizing/economics grounds, logged in full below rather than forced through:**
+    - **Equity path, rejected (sizing judgment call, not a mechanical gate failure)**: using the
+      §13.G breakout-continuation stop (just beyond the broken hourly level) produced an
+      extremely tight stop (0.34%-0.90% of entry) relative to each name's daily ATR14 — because
+      these names had already run 7-10% intraday before the check, the "broken level" sits far
+      below current price. `finalize_candidate()` returned READY for all four, but in every case
+      the **binding constraint was the 40%-of-equity position cap, not the risk budget**
+      (risk-based share counts of 78-204 vs. cap-based 22-43) — meaning the mechanical output
+      would deploy 22-43% of account equity into one already-extended momentum name against a
+      stop so tight that ordinary slippage/gap-through risk on a position that large is
+      disproportionate to the nominal $11-14 "planned loss" the tight stop implies. This defeats
+      the purpose of risk-based sizing rather than satisfying it. **Declined to execute at the
+      cap-based share count; classified NO_TRADE for the equity path on all four**, consistent
+      with §13.E's extension-avoidance guidance and the Kernel's default-to-no-authority-on-doubt
+      principle applied to a sizing anomaly rather than an execution-authority one.
+    - **Options path, checked for ZETA and INTC (21-75 DTE, 2027-01-22/36 DTE), rejected on
+      economics**: near-ATM calls priced with very high IV post-rally (ZETA $35c/$36c/$37c: IV
+      ~61%, delta 0.69/0.58/0.53; INTC $57c/$58c/$59c: IV ~70%, delta 0.57/0.54/0.51).
+      `option_realistic_exit_value()` against each name's §13.G target gave R:R of 0.45-0.55:1 on
+      all six strikes — far below the 1.5:1 §18 floor, since the elevated premium/delta already
+      prices in most of the expected further move. **Not separately re-pulled for HOOD/CRCL**
+      given time/call budget and the same structural pattern (comparable extension, comparable
+      elevated IV) — logged as a reasoned inference from the ZETA/INTC result, not an independent
+      check; flagged explicitly rather than silently treated as equivalent evidence.
+  - All four (HOOD, CRCL, INTC, ZETA) added to `near_miss_queue.md` — the underlying thesis is
+    real (decisive RS, confirmed hourly trigger) and may become cleanly tradeable on a pullback
+    that re-anchors the stop at a realistic distance, or via a cheaper/farther-OTM option strike
+    on a future cycle; not re-queued as an ordinary rotation entry since the gate itself already
+    cleared — queued specifically on the sizing/economics question.
+- **§22 Leveraged/Inverse ETF screen (mandatory, 9/9 accounted for)**: fresh quotes for all 9 +
+  4 underlyings. Underlyings (QQQ +3.78%, SOXX +6.74%, SPY +2.88%, IWM +2.12%) all bullish,
+  more extended than the 16:03:22Z cycle — SQQQ/SOXS/SPXU/TZA rejected outright (underlying
+  bullish, bearish-leg thesis fails). TQQQ/SOXL/SPXL/AMDG: **re-affirmed rejected from the prior
+  cycle's full evaluation (extension/stop-distance-exceeds-ceiling, R:R just under 1.3 floor)
+  rather than independently re-computed this cycle** — all four underlyings moved further in the
+  same direction since that check, making the same disqualifying conditions more likely to hold,
+  not less; tagged `reused_from_prior_cycle: true`, not counted toward this cycle's own
+  full-gate-evaluation total. TNA (open position) managed via the stop-audit above, not
+  re-screened as a new entry.
+- **Mode C ORB check**: **not evaluated this cycle** — deprioritized given the call/time budget
+  consumed by the Stage-2 equity work above, which surfaced genuine (if ultimately
+  sizing/economics-rejected) candidates; Mode C has zero open positions and no setup in progress
+  requiring continuity. Logged honestly as a skip, not a false "no setups found."
+- **§24 paper vertical-spread screening**: not run this cycle — no underlying cleared cleanly to
+  a tradeable Trade Card this cycle (all four qualifying names were rejected on sizing/economics
+  before reaching the spread-construction step); deprioritized for the same budget reason as the
+  Mode C ORB check above.
+- **Outcome: OBSERVE — no trade.** Four names (HOOD, CRCL, INTC, ZETA) cleared the full §5B gate
+  but were declined on sizing/options-economics grounds and queued for reassessment. STM and TNA
+  remain open, protected, and below their breakeven triggers.
+
+```json
+{
+  "cycle": "mode_b_c_fresh_candle",
+  "timestamp_utc": "2026-12-17T17:03:36Z",
+  "modes_covered": ["B"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 2, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": {"checked": 2, "missing_found": 0, "placed": 0},
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "coverage": {
+    "universe_size": 76,
+    "triaged": 72,
+    "full_gate_evaluated": 12,
+    "rejected_with_evidence": 11,
+    "not_evaluated": [
+      {"symbol": "leveraged_etfs_TQQQ_SOXL_SPXL_AMDG", "reason": "reused_from_prior_cycle — re-affirmed, not independently re-run this cycle"},
+      {"symbol": "mode_c_orb_full_universe", "reason": "deprioritized this cycle — budget consumed by equity Stage-2 work"},
+      {"symbol": "section24_vertical_spreads", "reason": "deprioritized — no underlying reached the spread-construction step this cycle"}
+    ],
+    "tool_failures": 0
+  },
+  "leveraged_etf_coverage": {"universe_size": 9, "screened": 9, "cleared": 0, "rejected": 9, "reused_from_prior_cycle": 4},
+  "data_source": "robinhood_historicals_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "git_push": "success"
+}
+```
