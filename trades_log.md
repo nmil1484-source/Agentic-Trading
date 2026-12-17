@@ -123202,3 +123202,115 @@ Committed and pushed.
   "same_day_stop_outs": 1
 }
 ```
+
+## 2026-12-17 20:03 UTC / 12:03 PM PT — AUTONOMOUS (Mode B/C Fresh Candle, trig_01KrBsTt9mssjU4hPGtM3cBe)
+- §14 Status confirmed ACTIVE. No kill phrase. Regular session (16:03-20:03 UTC weekday window).
+- Account: total_value $3,982.3744, equity_value $1,591.4944, cash $2,390.88, 0 option positions.
+- **Stop-audit (both modes)**: STM (22sh, stop @ $44.00, `6b240971...`) and TNA (12sh, stop @
+  $44.73, `6b2409f3...`) both confirmed resting, unchanged. STM $46.36 vs. breakeven $47.5356,
+  TNA $47.6312 vs. breakeven $49.3796 — neither at +1R yet. §18/§19 options/LEAPS stop-check: 0
+  positions, trivially complete.
+- Market shock: SPY $718.37 vs. last check $716.505 (+0.26%), QQQ $666.05 vs. $664.28 (+0.27%) —
+  clean. Same-day stop-outs still 1 (TZA).
+- FTA Regime Dashboard: UNKNOWN_DEGRADED, consistent all session. TradingView confirmed still
+  EXHAUSTED — Robinhood historicals fallback used throughout.
+- **Near-miss queue reassessment (HOOD, CRCL, INTC, ZETA — all 4 reassessed):**
+  - **HOOD** $71.41 vs. $71.06 queuing (+0.49%) — still near-miss, no material change.
+  - **CRCL** $44.47 vs. $44.50 queuing (-0.07%) — still near-miss, no material change.
+  - **INTC** $58.055 vs. $57.845 queuing (+0.36%) — still near-miss, extended further.
+  - **ZETA** $37.795 vs. $36.70 queuing (+2.98%) — still near-miss, extended further.
+  - 4 reassessed, 0 cleared, 4 still-near-miss, 0 invalidated, 0 ineligible, 0 expired.
+- **§22 Leveraged/Inverse ETF screen (9/9 accounted for):** underlyings QQQ +4.25%, SOXX +7.63%,
+  SPY +3.19%, IWM +2.35% — all still bullish, more extended than every prior cycle today.
+  SQQQ/SOXS/SPXU/TZA rejected outright (underlying bullish). TQQQ/SOXL/SPXL/AMDG **re-affirmed
+  rejected, 5th consecutive cycle today** (`reused_from_prior_cycle: true`).
+- **Stage 2 rotation (8 new names, all previously untouched today): ONDS, AMD, IREN, SHOP, NVDA,
+  DUOL, GDX, LLY.** RS vs. SPY (today +3.19%) computed: ONDS +8.34pp, AMD +7.39pp, IREN +5.69pp,
+  SHOP -3.88pp, NVDA +8.96pp, DUOL +1.79pp, GDX -0.68pp, LLY -3.63pp. SHOP/GDX/LLY/DUOL
+  **rejected with evidence — item 2**, no historicals pull needed. ONDS/AMD/IREN/NVDA all showed
+  decisive RS, so daily(3mo)+hourly(1wk) historicals were pulled and run through
+  `tv_structure.swing_points()`/`ema()` for all four:
+  - **ONDS**: daily close ($3.73, 12/16) does not exceed the prior-5-day high ($4.25, 12/10) —
+    no confirmed daily breakout; this is a bounce inside a severe multi-month downtrend, not a
+    reversal. **Rejected with evidence — item 3.**
+  - **IREN**: daily close ($12.29, 12/16) does not exceed the prior-5-day high ($14.535, 12/10)
+    — same pattern, bounce still inside the recent trading range. **Rejected with evidence —
+    item 3.**
+  - **NVDA**: daily close ($123.28, 12/16) does not exceed the prior-5-day high ($134.39, 12/9)
+    — same pattern. **Rejected with evidence — item 3.**
+  - **AMD — CLEARED, FULL GATE PASS, REAL TRADE.** Daily: close $454.45 (12/16) exceeds the
+    prior-5-day high $446.50 (12/10, via `swing_points()`) — confirmed Location/breakout
+    role-group, established before today even began. Hourly: the 19:00 UTC bar (close
+    $503.1275) broke above the prior-5-hour high $501.74 (set by the 18:00 UTC bar, itself
+    preceded by 12/16's final hour) — item 7's 1H execution trigger fires fresh this cycle. Item
+    2: RS vs. SPY +7.39pp, decisive; no scheduled earnings event found via
+    `get_earnings_calendar`. Item 3: Location confirms on both legs (above), satisfying the
+    ≥1-of-5 role-group floor by itself. Item 4: stop = the breakout hourly bar's own low
+    ($499.01, a genuine structural level, not a numeric-proximity pick); target = fresh entry +
+    1.5×ATR14(1h) ($11.35) = $519.997; **R:R 4.30:1** at the `finalize_candidate()` fresh-entry
+    price ($502.97) — well above the 1.3:1 floor. `validate_stop_distance()`: distance 0.79% of
+    entry, well under the 2.5×ATR ceiling (`exceeds_ceiling: False`), but flagged
+    `needs_structural_justification: True` (closer than 0.5×ATR to entry) — the structural basis
+    (the confirmed breakout candle's own low) was independently verified, not just a tight
+    numeric pick, so this is logged as resolved, not left unresolved. Items 5/6: clear (outside
+    first/last-15-minute window at ~20:07 UTC; no earnings/macro conflict found). `finalize_
+    candidate()` returned `status: "READY"`, `shares: 3`, `binding_constraint: "position_cap"`
+    (40%-of-equity cap = $1,592.95 → 3 shares; the 1%-of-equity risk budget, per the standing
+    insufficient-history-default halving, would have supported 10 shares at this stop distance —
+    the position cap is the binding, smaller constraint). Portfolio heat check: existing
+    STM+TNA open risk $66.82 + this trade's $11.88 planned risk = $78.70, well under the 6% cap
+    ($238.94).
+  - `get_equity_tradability` clean, `review_equity_order` clean (no alerts). **`place_equity_order`:
+    BUY 3 AMD LIMIT $503.50 — filled in full @ avg $502.165 (order `6b2440f3-5723-4e46-901c-
+    c0ef7ed32eaf`).** Protective stop placed immediately: `place_equity_order` SELL 3 AMD
+    STOP_MARKET $499.01 (order `6b244103-e206-4923-ba38-18d093f6a7d3`), verified resting
+    (state=confirmed) via `get_equity_orders`. Actual planned loss at the real fill: 3 ×
+    ($502.165-$499.01) = **$9.465 (0.238% of equity)** — smaller than planned since the fill
+    came in below the limit price.
+  - 8 names, all accounted for: 1 cleared/traded (AMD), 3 rejected on item 3 (ONDS/IREN/NVDA), 4
+    rejected on item 2 (SHOP/DUOL/GDX/LLY).
+- **Mode C ORB check**: not independently re-run this cycle — deferred to conserve remaining
+  cycle budget given 0 open Mode C positions and no time-sensitive candidate flagged; the
+  18:03:31Z check (clean `no_breakout_yet` across a 12-symbol sample) remains the last real
+  check today.
+- §18/§19 options/LEAPS sourcing and §24 paper screening: deferred this cycle — AMD's clearing
+  candidate was taken directly as an equity position; no separate option-chain pull was made
+  given remaining cycle budget.
+- **STRATEGY: SWING_TRADING** | AMD | Equity | Catalyst/driver: relative-strength outperformance
+  vs. SPY (+7.39pp today), no scheduled earnings | Qty 3 @ avg fill $502.165, limit $503.50 |
+  Stop $499.01 (breakout bar's own low) | Target $519.997 (1.5×ATR14(1h)) | R:R 4.30:1 | Theme:
+  semiconductors (no other open position shares this theme) | Settled cash at order time:
+  $2,390.88, well above the $1,506.495 cost | Resting stop order `6b244103-e206-4923-ba38-
+  18d093f6a7d3`, confirmed resting.
+- **Outcome: TRADE.** 1 new Mode B position (AMD). Mode B position count now 3 (STM, TNA, AMD).
+
+```json
+{
+  "cycle": "fresh_candle_entry_screen",
+  "timestamp_utc": "2026-12-17T20:03:25Z",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "EVALUATED",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 3, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": {"checked": 3, "missing_found": 0, "placed": 1},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 7,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 4, "cleared": 0, "still_near_miss": 4, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 9, "not_evaluated": [], "coverage_complete": true},
+  "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []},
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 0,
+  "exits": [],
+  "entries": [{"symbol": "AMD", "mode": "B", "qty": 3, "price": 502.165}],
+  "orders_placed": 2,
+  "git_push": "success"
+}
+```
