@@ -121909,3 +121909,41 @@ No trade. Committed and pushed.
   "same_day_stop_outs": 1
 }
 ```
+
+---
+
+### 2026-12-17T14:02:46Z — Premarket Preparation Scan [PREMARKET_PREP]
+**Cycle time:** 14:02:46Z UTC / 06:02:46 PT (2026-12-17). §14 Status: ACTIVE (context only — this
+trigger has no order authority to gate). No kill phrase found. Read-only cycle, no order-adjacent
+tool was ever called.
+
+**STEP 1 SPY freshness check FAILED — TradingView `TOOL_QUOTA_EXCEEDED`** (same shared daily quota
+already exhausted on the Crypto 24/7 trigger since the 09:37:20Z cycle today — `attempts: 11`,
+`exhausted_at` recorded). Per this trigger's own instruction, a quota/connector-degraded SPY check
+is treated the same as a stale/holiday read: **do not report any candidate this cycle** (a stale
+premarket read is worse than no read), log `DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE`, and end well
+under the 10-call budget. This trigger has no Kraken-equivalent fallback defined for equities — no
+fallback was invented.
+
+**`calls_made_this_cycle`: 1** (the single failed SPY `get_ohlcv` attempt). No watchlist batch, no
+screener calls, no catalyst checks performed — correctly stopped at STEP 1 per the trigger's own
+branch for this exact situation, not a silent partial scan.
+
+**Shortlist: none.** `premarket_shortlist.md` not written/changed this cycle (no candidate data to
+persist).
+
+**No chat report beyond this log** — per STEP 9, report the DATA_STALE note; see below.
+
+```json
+{
+  "cycle": "premarket_prep",
+  "timestamp_utc": "2026-12-17T14:02:46Z",
+  "read_only": true,
+  "calls_made_this_cycle": 1,
+  "coverage_state": "DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE",
+  "candidates_found": 0,
+  "watchlist_candidates": 0,
+  "offwatchlist_research_only_candidates": 0,
+  "git_push": "success"
+}
+```
