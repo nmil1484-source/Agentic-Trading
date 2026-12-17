@@ -123004,3 +123004,104 @@ Committed and pushed.
   "same_day_stop_outs": 1
 }
 ```
+
+## 2026-12-17 19:03 UTC — AUTONOMOUS (Mode B/C Fresh Candle, trig_01KrBsTt9mssjU4hPGtM3cBe)
+- §14 Status confirmed ACTIVE (`grep -n "Status: ACTIVE" CLAUDE.md`). No kill phrase. Robinhood
+  MCP connectivity: a transient "requires authentication" system notice appeared again this
+  cycle — same pattern as earlier today — resolved by a direct `get_accounts` call, which
+  succeeded cleanly with live data; no real outage.
+- Account: total_value $3,978.74, equity_value $1,587.86, cash $2,390.88, buying_power
+  $2,390.88, 0 option/LEAPS positions.
+- **Mode B stop-audit**: STM (22sh, stop_market sell @ $44.00, order
+  `6b240971-6653-446d-8b92-425a26014361`) and TNA (12sh, stop_market sell @ $44.73, order
+  `6b2409f3-191c-41cb-9599-40a1d2df74e7`) both confirmed resting, unchanged. Current prices below
+  both +1R breakeven triggers (STM breakeven $47.5356, TNA breakeven $49.3796) — no stop move due.
+- §18/§19 options/LEAPS stop-check: 0 positions, trivially complete.
+- Market shock: SPY/QQQ flat vs. last check — clean. Same-day stop-outs still 1 (TZA), below the
+  2-stop-out cooldown.
+- FTA Regime Dashboard re-checked: still `{"error":"member entry required"}` — UNKNOWN_DEGRADED.
+  TradingView confirmed still EXHAUSTED — Robinhood historicals fallback used throughout.
+- **Near-miss queue reassessment (4 active entries — HOOD, CRCL, INTC, ZETA, all within the
+  5-slot cap):**
+  - **HOOD**: fresh quote $71.15, essentially flat vs. the $71.06 queuing price. Still holds
+    above the broken 1h level ($70.66). **Still a near-miss, no material change.**
+  - **CRCL**: fresh quote $44.255, a modest ~0.55% pullback from the $44.50 queuing price — not
+    enough to meaningfully re-anchor a tighter stop; the equity-path sizing problem is unchanged.
+    Still holds above the broken 1h level ($44.25). **Still a near-miss, no material change.**
+  - **INTC**: fresh quote $58.075, up further (+0.40%) from the $57.845 queuing price — the
+    cap-bound sizing problem continues to worsen, not improve. Still holds above the broken 1h
+    level ($57.74). **Still a near-miss, extended further.**
+  - **ZETA**: fresh quote $37.465, up further (+2.08%) from the $36.70 queuing price — same
+    worsening-not-improving pattern as INTC. Still holds above the broken 1h level ($36.59).
+    **Still a near-miss, extended further.**
+  - 4 reassessed, 0 cleared, 4 still-near-miss, 0 invalidated, 0 ineligible, 0 expired.
+- **§22 Leveraged/Inverse ETF screen (9/9 accounted for):** underlyings QQQ +3.93%, SOXX +7.38%,
+  SPY +2.90%, IWM +2.23% — all still bullish, broadly similar to the 18:03:31Z cycle.
+  SQQQ/SOXS/SPXU/TZA rejected outright (underlying bullish). TQQQ/SOXL/SPXL/AMDG **re-affirmed
+  rejected, 4th consecutive cycle today** (tagged `reused_from_prior_cycle: true` — underlyings
+  remain bullish and the bull-leg ETFs remain extended, not independently recomputed this cycle).
+- **Stage 2 rotation (8 new names, all previously untouched today): TTD, NFLX, AAPL, HIMS, NOW,
+  UBER, ZS, VST.** RS vs. SPY (today +2.90%, $716.37 vs. prev close $696.15) computed from fresh
+  quotes: TTD +2.20%→-0.70pp, NFLX +1.13%→-1.77pp, AAPL +0.62%→-2.28pp, HIMS +4.46%→+1.56pp,
+  NOW +3.95%→+1.05pp, UBER +1.13%→-1.77pp, ZS +2.88%→-0.02pp, VST +4.39%→+1.49pp. TTD/NFLX/AAPL/
+  NOW/UBER/ZS **rejected with evidence — item 2, RS at or below the broad market's own move, no
+  independent driver** — no historicals pull needed, same discipline applied to the prior
+  cycle's RKLB/TSLA/AMZN/GOOG/TSM/SOFI batch. HIMS and VST showed the only non-trivial (though
+  still modest, well short of the ~3pp+ "decisive" bar used elsewhere this session) RS edges, so
+  daily(3mo)+hourly(1wk) historicals were pulled for both:
+  - **HIMS**: daily chart shows a severe multi-week downtrend (high $15.80 on 12/1 down to a new
+    low $11.62 on 12/15), with today's bounce to ~$13.00+ the third straight up day off that low.
+    Daily 9/20 EMA structure remains clearly bearish — this is a bounce inside an established
+    downtrend's sequence of lower highs/lower lows, not a confirmed reversal; the most recent
+    local peak (12/16, $12.49) is itself part of that declining sequence, not an independent
+    swing high worth breaking. **Rejected with evidence — item 3, Trend/State bearish and no
+    confirmed Location/breakout role-group; item 2's RS (+1.56pp) also falls short of a decisive
+    driver.**
+  - **VST**: daily chart is choppy/range-bound over the past month (low $110.89 on 11/5, high
+    $137.15 on 12/9, pulled back to $125.33 on 12/11, now bouncing to today's high $136.63) —
+    today's gap-up is a real move but does not exceed the 12/9 swing high ($137.15), so no
+    confirmed Location/breakout role-group; daily EMA structure reads mixed/choppy, not a clean
+    Trend/State confirmation either. **Rejected with evidence — item 3 (no confirmed breakout,
+    ambiguous trend state); item 2's RS (+1.49pp) also falls short of a decisive driver.**
+  - All 8 rejected with evidence — no new Mode B candidate cleared this cycle.
+- **Mode C ORB check**: not independently re-run this cycle — deferred to conserve remaining
+  cycle budget given 0 open Mode C positions and the prior 18:03:31Z check (3 completed hourly
+  bars, 12-symbol sample) found a clean `no_breakout_yet` across the board on today's gap-up day
+  with wide opening ranges; logged as "not evaluated — rotation/budget reason," not a rejection.
+- §18/§19 options/LEAPS sourcing and §24 paper screening: deferred — no new underlying cleared
+  the equity-side gate this cycle to feed either step.
+- **Outcome: OBSERVE — no trade.** No new Mode B/C equity or leveraged-ETF candidate cleared;
+  near-miss queue unchanged in composition (still HOOD/CRCL/INTC/ZETA, all still near-misses,
+  INTC/ZETA continuing to extend against the cap-bound sizing problem rather than resolving it).
+
+```json
+{
+  "cycle": "fresh_candle_entry_screen",
+  "timestamp_utc": "2026-12-17T19:03:32Z",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "EVALUATED",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 2, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": {"checked": 2, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 8,
+    "not_evaluated": [{"symbol": "mode_c_orb_check", "reason": "rotation/budget — prior 18:03:31Z check already clean (no_breakout_yet, 12-symbol sample), not independently re-run this cycle"}],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 4, "cleared": 0, "still_near_miss": 4, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "leveraged_etf_coverage": {"universe_size": 9, "triaged": 9, "rejected": 9, "reused_from_prior_cycle": 4},
+  "mode_c_orb": {"evaluated_this_cycle": false, "last_clean_check": "2026-12-17T18:03:31Z", "result": "no_breakout_yet"},
+  "calls_made_this_cycle": 0,
+  "data_source": "robinhood_historicals",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success",
+  "same_day_stop_outs": 1
+}
+```
