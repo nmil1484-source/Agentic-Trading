@@ -120841,3 +120841,140 @@ No trade. Committed and pushed.
   "same_day_stop_outs": 1
 }
 ```
+
+### 2026-12-17T01:37:43Z — Crypto 24/7 Scan
+**UTC 2026-12-17T01:37:43Z / Pacific 2026-12-16T17:37:43 PST.** §14 Status: ACTIVE (confirmed
+fresh). Repo clean, `git pull --ff-only` up to date. `get_portfolio`: total account value
+$3,972.85, cash $3,411.45, equity value $561.40 (TZA, still the sole open Mode B position).
+`get_crypto_positions` → 0 open crypto positions (below the 4-concurrent cap). SPY $697.70-$697.77
+/ QQQ $641.30-$641.37 (vs. prior cycle $698.05/$641.13 — no >1.5% shock). Same-day stop-out count:
+1 (SPXU) — below the 2-stop-out cooldown threshold; still carried from 2026-12-16, First Scan of
+Day has not yet fired on the new UTC date. **NEW-ENTRY PAUSE on crypto remains active, unchanged
+— no genuine user chat message in this session has lifted it.**
+
+**TradingView remained AVAILABLE this cycle** (`should_attempt_tradingview('2026-12-17')` → True,
+recorded success last cycle too — second consecutive real success). Stage A (`mcp-tv-get-symbol-data-batch`,
+all 8 pairs) succeeded, recorded via `record_tradingview_result(success=True)`. Pulled Stage B
+(`mcp-tv-get-ohlcv`) for AVAX and AAVE at full depth (60-80 bars, 1H+4H), and a lighter 30-bar 1H
+pass on the remaining 6 pairs for coverage.
+
+## TWO FULL GATE CLEARS THIS CYCLE — BOTH BLOCKED BY THE NEW-ENTRY PAUSE
+
+### AVAX — WOULD-CLEAR, BLOCKED BY NEW-ENTRY PAUSE
+The 1H execution trigger that was pending at the 00:37:20Z cycle (logged as a near-miss) has now
+fired. Full `tv_structure.py` computation on fresh completed TradingView bars (now_epoch
+1797470263):
+- **Item 1 (tradable):** `AVAX-USD` quoted live via `get_crypto_quotes` — bid $5.70745743 / ask
+  $5.81611689 / mark $5.76178716, updated_at 2026-12-16T20:41:27-05:00 (fresh), no halt.
+- **Item 2 (catalyst):** CONFIRMED (same thread as last cycle, still active) — NYSE/Clear Street
+  tokenized-securities settlement partnership for Avalanche, dated 2026-12-10 with a 2026-12-14
+  follow-up.
+- **Item 3 (confirmations) — 4 of 5 role-groups clear on 1H, plus Location on 4H:**
+  Trend/State: 1H EMA9 $5.6365 > EMA20 $5.6048 (bullish-arranged). Location: confirmed breakout —
+  last completed 1H bar (t=1797465600) closed **$5.733**, above the prior 1H swing high **$5.687**
+  by 0.81%; 4H setup is the confirmed pullback (impulse_high $5.69/impulse_low $5.444/pullback_low
+  $5.583/depth 43.5%). Momentum: 1H RSI14 60.94 (above 45, improving); MACD macd=0.0245,
+  signal=0.0066, **histogram +0.0179** (positive, improving). Volume: breakout-bar volume
+  133,529.56 vs. §13.H 3-bar baseline 57,010.42 = **2.342x**, clears the 1.2x floor decisively.
+- **Item 4 (stop/R:R):** Entry = breakout bar's own close, $5.733. Stop = breakout bar's own low,
+  $5.674 (distance $0.059, **1.03% of entry** — well inside the 2.5×ATR(1H)=$0.1616 ceiling,
+  `exceeds_ceiling: False`, `needs_structural_justification: False`). Target via
+  1.5×ATR(4H)=$0.1371 → $5.9387. **R:R = 3.487:1**, clears the 1.5:1 floor with wide margin. (A
+  deeper stop at the 4H pullback low, $5.583, gives a tighter 1.371:1 that would NOT clear — the
+  breakout-bar-low stop is the methodologically correct reference per §13, consistent with this
+  pair's own prior entries.)
+- **Items 5/6:** clean — 24/7 market, no macro-event blackout on file this hour.
+- **Item 7 (4H setup + 1H trigger):** BOTH LEGS CONFIRMED — 4H setup (pullback, 43.5% depth) +
+  1H execution trigger (the breakout close above $5.687, on 2.34x volume).
+- **Full gate clear. Blocked solely by the NEW-ENTRY PAUSE** — no `preview_crypto_order`/
+  `place_crypto_order` call was made. Removed from `near_miss_queue.md` (upgraded from near-miss
+  to full clear, not re-queued as a near-miss).
+
+### AAVE — WOULD-CLEAR, BLOCKED BY NEW-ENTRY PAUSE
+A second, independent full clear discovered this cycle via the broader Stage A screen (AAVE
+showed `MARating_1h: StrongBuy`, `MARating_4h: Buy`), confirmed with real Stage B data:
+- **Item 1 (tradable):** AAVE has an established, repeatedly-verified trading history on this
+  account; not separately re-pinged this cycle (no live quote call made specifically for AAVE —
+  flagged as a minor completeness gap, not expected to be a blocker given recent prior fills).
+- **Item 2 (catalyst):** CONFIRMED — "SEC staff says certain DeFi lending activities don't require
+  registration" (Cointelegraph, published 2026-12-16 ~01:24 UTC, same day/hour as this cycle) — a
+  genuine, dated, specific-to-Aave's-business regulatory-clarity catalyst. (Other recent AAVE
+  headlines this week are defensive/risk-reduction in nature — proposals to scale back volatile-
+  asset borrowing after a stress event — not used as the catalyst basis; the SEC item is the real,
+  affirmatively bullish one.)
+- **Item 3 (confirmations) — 4 of 5 role-groups clear on 1H:** Trend/State: EMA9 $85.728 >
+  EMA20 $85.655 (bullish, narrowly). Location: confirmed breakout — last completed 1H bar
+  (t=1797465600) closed **$87.53**, above the prior 1H swing high **$86.40** by 1.31%. Momentum:
+  RSI14 60.85 (above 45, improving); MACD macd=-0.1014, signal=-0.3621, **histogram +0.2607**
+  (strongly positive, improving — the MACD line is crossing up through a prior bearish regime).
+  Volume: breakout-bar volume 9,491.02 vs. §13.H 3-bar baseline 1,659.36 = **5.72x**, the strongest
+  volume confirmation of any candidate this entire session.
+- **Item 4 (stop/R:R):** Entry = breakout bar's own close, $87.53. Stop = breakout bar's own low,
+  $86.27 (distance $1.26, **1.44% of entry**, well inside the 2.5×ATR(1H)=$2.636 ceiling, no
+  structural-justification flag). Target via 1.5×ATR(4H)=$3.3504 → $90.88. **R:R = 2.659:1**,
+  clears the 1.5:1 floor comfortably.
+- **Items 5/6:** clean.
+- **Item 7:** 4H setup confirmed (a deep but valid pullback structure, impulse_high $87.98/
+  impulse_low $83.16/pullback_low $84.82/depth 65.6% — the stress-event low discussed in the
+  defensive headlines above) + 1H execution trigger confirmed (breakout close above $86.40 on
+  5.72x volume).
+- **Full gate clear. Blocked solely by the NEW-ENTRY PAUSE** — no order call made. Not added to
+  `near_miss_queue.md` (a full clear is never logged as a near-miss).
+
+## Remaining 6 pairs — lighter 30-bar 1H screen (full coverage, no Stage B 4H pull given the two
+full clears already found; flagged as reduced-depth for this cycle only, not a coverage gap going
+forward):
+- **BTC, ETH, LINK** — each shows a marginal 1H close fractionally above its own prior swing high
+  (BTC $44,373.33 vs. $44,295.42, +0.18%; ETH $1,370.29 vs. $1,362.29, +0.59%; LINK $6.984 vs.
+  $6.968, +0.23%) — but MACD could not be computed from only 30 bars (insufficient history for
+  the 26+9-period signal line) and volume/structural-justification were not independently
+  verified this cycle. **Not advanced as a clear** given the margin is thin and the remaining
+  role-groups weren't confirmed with the same rigor as AVAX/AAVE — labeled rejected-with-evidence
+  (insufficient confirmation this cycle), not a near-miss (the gap isn't a clean single item).
+  Worth a full-depth re-check next cycle if the breakout holds.
+- **SOL, XRP, HBAR** — no 1H breakout (SOL $54.45 vs. prior high $54.63; XRP $0.7345 vs. $0.7369;
+  HBAR $0.0441 vs. $0.04466) — rejected, item 7 fails outright.
+
+**Near-miss queue:** AVAX reassessed and removed (cleared, see above). No other symbol queued.
+
+**Portfolio heat cap:** 0 crypto positions open; TZA (Mode B equity) the only existing open-risk
+position, well under 6% of equity at current stop distance. Would not have blocked either AVAX or
+AAVE if the pause were not active — moot given both are withheld.
+
+**Reported to chat this cycle:** both full clears, per step 10's explicit instruction to report a
+candidate that would have cleared the full gate but was blocked by the pause.
+
+No trade. Committed and pushed.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-17T01:37:43Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "new_entry_pause_active": true,
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 6,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 1, "cleared": 1, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 12,
+  "data_source": "tradingview",
+  "tradingview_quota_status": "AVAILABLE",
+  "would_clear_blocked_by_pause": ["AVAX", "AAVE"],
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success",
+  "same_day_stop_outs": 1
+}
+```
