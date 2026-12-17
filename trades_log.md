@@ -123618,3 +123618,87 @@ independent of today's scan results.
   "same_day_stop_outs": 2
 }
 ```
+
+## 2026-12-17T23:37:33Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Step 0 gate check**: §14 Status confirmed ACTIVE. No kill phrase found in recent history.
+`get_accounts`: retail (••••7533) untouched, agentic_allowed=false. Agentic (••••8058)
+agentic_allowed=true, unsettled_funds $2,047.94. `get_crypto_positions`: 0 open crypto positions.
+
+**NEW-ENTRY PAUSE on crypto remains fully active** (user chat instruction, 2026-12-16). **Same-day
+2-stop-out cooldown also remains active** (TZA + AMD, both stopped out earlier today) — lifts only
+at tomorrow's First Scan of Day trigger, not automatically at UTC midnight. Both independently
+block any new crypto entry this cycle.
+
+**TradingView budget check**: `should_attempt_tradingview()` → False. Status EXHAUSTED, 11
+attempts today, last success 09:16 UTC — unchanged. **Kraken fallback used for all 8 pairs.**
+Cache freshness: 4h fresh for all 8 (no 4h boundary roll this cycle); 1h stale for all 8 →
+refetched via `fetch_kraken_ohlc` (8 calls, all `status: "OK"`, nbars=720, last_t=1797544800),
+merged into cache.
+
+**Full structure computed for all 8 allowlisted pairs:**
+
+| Pair | 4H Trend/State | 4H Location | 1H Location | RSI(1h) | RS vs. BTC (24h) |
+|---|---|---|---|---|---|
+| BTC | bearish (EMA9<EMA20) | no breakout | no breakout | 61.07 | — (self) |
+| ETH | bullish | no breakout ($1,487.56 vs. $1,494.98) | no breakout ($1,471.59 vs. $1,508.91) | 75.27 | +4.59pp |
+| SOL | bullish | no breakout | no breakout | 60.67 | +1.31pp |
+| XRP | bullish | **confirmed** ($0.77974 > $0.77872) | no breakout ($0.77623 vs. $0.79145, gap widened) | 65.74 | +1.72pp |
+| LINK | bullish | no breakout ($7.63589 vs. $7.63633, same $0.00044 gap) | no breakout | 64.89 | +5.26pp |
+| AAVE | bullish | no breakout | no breakout | 59.61 | +5.61pp |
+| HBAR | bullish | no breakout | no breakout | 78.06 | +3.66pp |
+| AVAX | bullish | no breakout ($6.024 vs. $6.036) | no breakout ($5.99 vs. $6.07) | 67.03 | +1.70pp |
+
+**Near-miss queue reassessment (ETH, LINK, XRP):**
+- **ETH**: still a near-miss, item 7 unchanged (1H trigger not fired). Item 3 confirms via
+  Trend/State. RS vs. BTC +4.59pp — still decisive, though narrowing from +5.82pp two cycles ago.
+  Items 5/6 clean.
+- **LINK**: still a near-miss, item 7 unchanged. Item 3 confirms via Trend/State; 4H Location
+  still sits at the exact same $0.00044 gap (unchanged 4h bar). RS vs. BTC +5.26pp, still decisive.
+  Items 5/6 clean.
+- **XRP**: still a near-miss, item 7 unchanged from last cycle's reverted state (the 1H gap has
+  widened further: close $0.77623 vs. prior 1h high $0.79145). Item 3 remains intact and doubly
+  confirmed (4H Location + Trend/State). RS vs. BTC +1.72pp, real but weaker than ETH/LINK, same
+  tier as its original queuing driver. Items 5/6 clean.
+
+**Full allowlist screen, remaining 5 pairs (BTC, SOL, AAVE, HBAR, AVAX) — all rejected with
+evidence:**
+- **BTC**: 4H Trend/State fails (EMA9<EMA20 bearish); no breakout either timeframe. Rejected.
+- **SOL**: no breakout either timeframe. RS +1.31pp, weak, no Location anchor. Rejected — item 7.
+- **AAVE**: no breakout either timeframe despite decisive RS (+5.61pp) — no Location anchor, same
+  standing pattern as every prior AAVE rejection this session. Rejected — item 7.
+- **HBAR**: no breakout either timeframe. RS +3.66pp, moderate, no Location anchor. Rejected —
+  item 7.
+- **AVAX**: no breakout either timeframe (close4 $6.024 vs. prior high $6.036; close1 $5.99 vs.
+  prior high $6.07) — same unbroken level as its invalidation; not re-queued. Rejected — item 7.
+
+**No trade.** NEW-ENTRY PAUSE and the same-day 2-stop-out cooldown both remain in force
+independent of today's scan results.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-17T23:37:33Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": ["same_day_2_stop_out_cooldown"],
+  "new_entry_pause_active": true,
+  "positions": {"mode_b_count": 2, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": null,
+  "exits": [],
+  "entries": [],
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 5,
+    "rejected_with_evidence": 5,
+    "not_evaluated": [],
+    "tool_failures": 0,
+    "tradingview_quota_status": "EXHAUSTED",
+    "data_source": "kraken_fallback"
+  },
+  "orders_placed": 0,
+  "git_push": "success",
+  "same_day_stop_outs": 2
+}
+```
