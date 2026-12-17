@@ -123314,3 +123314,88 @@ Committed and pushed.
   "git_push": "success"
 }
 ```
+
+## 2026-12-17 20:37 UTC / 12:37 PM PT — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+- §14 Status confirmed ACTIVE. No kill phrase. **NEW-ENTRY PAUSE remains ACTIVE** (2026-12-16
+  user instruction) — no new crypto entry may be placed this cycle regardless of screen results.
+- `get_accounts` confirmed both accounts, retail untouched. `get_crypto_positions`: 0 open.
+- Circuit breakers: same-day stop-outs still 1 (TZA). Market shock: SPY $717.895 vs. last check
+  $718.37 (-0.07%), QQQ $665.60 vs. $666.05 (-0.07%) — clean.
+- Portfolio heat: moot, no new crypto entry can be placed this cycle regardless.
+- TradingView: still EXHAUSTED (`should_attempt_tradingview` False) — skipped straight to Kraken.
+  4h AND 1h cache both stale for all 8 pairs this cycle (a new 4h bar boundary rolled at 20:00
+  UTC) — refetched fresh via `fetch_kraken_ohlc` for both timeframes × 8 pairs, all 16
+  `status: "OK"`, merged into cache. 16 Kraken calls this cycle, 0 TradingView calls.
+- **Near-miss queue reassessment (ETH, LINK — 2 reassessed; 1 new add):**
+  - **ETH**: item 7 (1H trigger) still pending, unchanged. Item 3's confirming role-group
+    shifted — the 4H Location breakout that anchored this near-miss has reverted (close
+    $1,487.56 vs. a now-higher prior 4h high $1,494.98, as the rolling 5-bar lookback window
+    advanced past the earlier breakout bar) — but item 3 still clears via **Trend/State** (4H
+    EMA9>EMA20 flipped bullish this cycle). Not an invalidation: item 3 still passes (via a
+    different role-group), and item 7 was always the sole failing item — unchanged. RS vs. BTC
+    recomputed +5.34pp (still decisive). **Still a near-miss.**
+  - **LINK**: item 7 still pending, unchanged. 4H Location is now right at the edge, not
+    confirmed this cycle (close $7.63589 vs. prior 4h high $7.63633 — a $0.00044 gap), but
+    Trend/State still confirms. RS vs. BTC +6.23pp (strengthened). **Still a near-miss.**
+  - **XRP — NEW ADD.** 4H Location confirmed (`current_above_prior_swing_high: True`, close
+    $0.77974 vs. prior 4h high $0.77872) plus Trend/State — doubly confirmed on item 3. Item 7's
+    1H trigger is extremely close but not yet fired (close $0.77974 vs. prior 1h high $0.77999 —
+    a $0.00025 gap). RS vs. BTC +1.84pp — real and positive, though weaker than ETH/LINK's
+    decisive range, comparable to AVAX's original queuing driver (+2.25pp). Added to the queue.
+  - 2 reassessed, 0 cleared, 2 still-near-miss, 0 invalidated, 0 ineligible, 0 expired, 1 new add.
+- **Full allowlist screen, remaining 5 pairs:**
+  - **BTC**: 4h EMA bearish, no confirmed breakout either leg (close $45,847.50 vs. prior 4h high
+    $46,267.90; vs. prior 1h high $46,455.40). **Rejected with evidence — item 7.**
+  - **SOL**: both legs now bullish EMA (flipped from bearish earlier this session) but no
+    confirmed breakout either leg (close $57.66 vs. prior 4h high $57.99; vs. prior 1h high
+    $58.59). RS vs. BTC +2.41pp — real but below the decisive range. **Rejected with evidence —
+    item 7, not queued** (lacks the Location-confirmed breakout that distinguishes ETH/LINK/XRP's
+    queued situation — same pattern as AAVE's standing rejection).
+  - **AAVE**: both legs bullish EMA, no confirmed breakout either leg (close $94.09 vs. prior 4h
+    high $94.35; vs. prior 1h high $94.64). RS vs. BTC +6.09pp (decisive, consistent all
+    session). **Rejected with evidence — item 7, not queued** (same standing pattern).
+  - **HBAR**: both legs bullish EMA (RS flipped positive again, +2.27pp, after two cycles
+    negative), no confirmed breakout either leg (close $0.04739 vs. prior 4h high $0.04757; vs.
+    prior 1h high $0.04792). **Rejected with evidence — item 7, not queued** (same AAVE/SOL
+    pattern — no Location anchor).
+  - **AVAX**: both legs bullish EMA, no confirmed breakout either leg (close $6.024 vs. prior 4h
+    high $6.036; vs. prior 1h high $6.068 — the same level that invalidated its near-miss status
+    last cycle, still not re-broken). RS vs. BTC +3.21pp. **Rejected with evidence — item 7, not
+    re-queued** (per the invalidation entry's own terms — a fresh, independently-confirmed
+    breakout is required to re-qualify from scratch).
+- **Outcome: OBSERVE — no trade.** No pair cleared the full gate this cycle (and the NEW-ENTRY
+  PAUSE would have blocked any order regardless). XRP is the most notable development — a fresh,
+  doubly-confirmed 4H setup with its 1H trigger now extremely close (a $0.00025 gap).
+- Stop-audit: N/A (0 open crypto positions).
+
+```json
+{
+  "cycle": "crypto_24_7_scan",
+  "timestamp_utc": "2026-12-17T20:37:35Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "new_entry_pause_active": true,
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 5,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 2, "cleared": 0, "still_near_miss": 2, "invalidated": 0, "ineligible": 0, "expired": 0, "new_adds": 1},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 16,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success",
+  "same_day_stop_outs": 1
+}
+```
