@@ -120738,3 +120738,106 @@ No trade. Committed and pushed.
   "same_day_stop_outs": 1
 }
 ```
+
+### 2026-12-17T00:37:20Z — Crypto 24/7 Scan
+**UTC 2026-12-17T00:37:20Z / Pacific 2026-12-16T16:37:20 PST.** §14 Status: ACTIVE (confirmed fresh).
+New day (container restarted for 2026-12-17 UTC; `git status`/`git log -1`/`git pull --ff-only`
+all clean, `9da5cc3` still HEAD before this entry). `get_crypto_positions()` → 0 open crypto
+positions. SPY $698.05 / QQQ $641.13 (vs. prior cycle $697.38/$640.50 — no >1.5% shock).
+Same-day stop-out count: 1 (SPXU, 18:49:40Z) — below the 2-stop-out cooldown threshold; this
+count resets at the next Mode B/C First Scan of Day, which has not yet fired on the new UTC date.
+**NEW-ENTRY PAUSE on crypto remains active, unchanged — still no genuine user chat message in
+this session lifting it.**
+
+**TradingView quota reset for 2026-12-17 — first live TradingView success since the quota was
+recorded exhausted on 2026-12-16.** `should_attempt_tradingview(state, '2026-12-17')` correctly
+returned `True` (untested-today default, not assumed-exhausted-forever). Real Stage A attempt
+(`mcp-tv-get-symbol-data-batch`, all 8 pairs) succeeded — recorded via
+`record_tradingview_result(success=True, quota_error=False)` + `save_state()`. Pulled real Stage B
+OHLCV (80 bars, 4h + 1h) for all 8 allowlisted pairs via `mcp-tv-get-ohlcv` — no Kraken fallback
+needed this cycle, first all-TradingView cycle since 2026-12-15.
+
+**Per-pair screening (full `tv_structure.py` pipeline: `completed_bars`, `swing_points`,
+`pullback_depth`, `rsi14`, `macd`, `ema`, `atr14`, `volume_baseline_13h`):**
+
+- **AVAX — closest ever to a full clear, but item 7's 1H leg still has not fired.** 4H: last
+  completed bar (t=1797451200) close $5.684, vs. prior 4H swing high $5.69 (0.1% below —
+  `current_above_prior_swing_high: False`). `pullback_depth()` on 4H now returns a **genuine
+  pullback structure for the first time this session** (impulse_high $5.69, impulse_low $5.444,
+  pullback_low $5.583, depth 43.5%) — previously `None` every prior cycle. 1H: last completed bar
+  (t=1797462000) close $5.684, vs. prior 1H swing high $5.687 (0.05% below, also
+  `current_above_prior_swing_high: False`); `pullback_depth()` (1H) = {impulse_high 5.687,
+  impulse_low 5.551, pullback_low 5.653, depth 25.0%}. **Item 2 (catalyst): CONFIRMED** — `get_news`
+  shows an active, dated, protocol-specific thread: NYSE/Clear Street tokenized-securities
+  settlement partnership (2026-12-10, 2026-12-14 follow-ups), not stale or generic. **Item 3
+  (confirmations): at least 3 of 5 role-groups clear** — Trend/State (1H EMA9 $5.6124 > EMA20
+  $5.5913, bullish-arranged), Location (confirmed pullback structure, both TFs), Momentum (1H
+  RSI14 60.59, above 45 and improving; MACD histogram +0.0131, positive/improving). Volume does
+  NOT confirm (1H vol ratio 0.957, 4H 0.87 — both below the 1.2x floor). **Item 7: 4H setup
+  confirmed (the pullback); 1H execution trigger has NOT fired** — neither completed bar has
+  actually closed above its own prior swing high yet, on either timeframe, though both are within
+  ~0.1% of doing so. Live (forming-bar) price from Stage A ($5.752) is already above both levels,
+  but a forming/live print is never a completed-bar confirmation per the no-lookahead rule — not
+  treated as a trigger. **Projected item 4 (R:R), for reference only, not a confirmed trade
+  basis since no trigger has fired:** entry near the $5.69 breakout level; stop at the 4H pullback
+  low ($5.583, distance 1.88% of entry) → R:R via 1.5×ATR(4H)=$0.2055 target ($5.896) = **1.92:1**,
+  clears the 1.5:1 floor; a tighter stop at the 1H pullback low ($5.653, 0.65% of entry) gives
+  R:R ≈5.55:1. Both scenarios clear comfortably if the trigger fires — not advanced to a real
+  entry computation, since item 7 is the precondition that hasn't been met.
+  **This is the single clearest, most fully-confirmed near-miss this session — every item but the
+  1H leg of item 7 is independently confirmed. Added to `near_miss_queue.md`.**
+- **BTC, ETH, SOL, XRP, LINK, AAVE, HBAR — all rejected on item 3/item 7, no qualifying bullish
+  4H setup.** All 7 remain within broader multi-week declines (net change over the 80-bar 4H
+  window: BTC -13.5%, ETH -12.7%, SOL -18.1%, XRP -13.1%, LINK -16.6%, AAVE -2.0%, HBAR -10.5%);
+  Stage A `MARating_4h` reads predominantly Sell/StrongSell (BTC StrongSell, AAVE Sell, others
+  mixed-to-bearish), consistent with no confirmed 4H pullback-to-uptrend structure on any of the
+  7. LINK and AAVE each show a minor multi-bar 1H bounce off a local low, but neither breaks a
+  prior 1H or 4H swing high on a completed bar, and neither has a confirmed 4H setup behind it —
+  rejected on the same item-3/item-7 basis as the rest, not logged as a near-miss (no single
+  isolated gap — structural absence, not a one-item miss). This is a long-only, spot-only policy
+  (§21 item 2) — a bearish/declining chart is simply not a tradable setup here, not a short
+  opportunity.
+
+**Portfolio heat cap:** 0 crypto positions open; no new crypto risk to size regardless (pause
+active). No block relevant this cycle.
+
+**Near-miss queue:** AVAX added (see above — item 7, 1H leg pending). No other symbol queued.
+
+**Reported to chat this cycle:** TradingView quota recovery (first real success since exhaustion)
+and AVAX's progression to its closest-ever state (pullback structure now confirmed on both
+timeframes, ~0.05-0.1% from a genuine trigger) — flagged plainly per the NEW-ENTRY PAUSE's own
+instruction to narrate without acting.
+
+No trade. Committed and pushed.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-17T00:37:20Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "new_entry_pause_active": true,
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 7,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 1},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 17,
+  "data_source": "tradingview",
+  "tradingview_quota_status": "AVAILABLE",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success",
+  "same_day_stop_outs": 1
+}
+```
