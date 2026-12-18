@@ -123865,3 +123865,66 @@ independent of today's scan results.
   "same_day_stop_outs": 2
 }
 ```
+
+## 2026-12-18T02:37:20Z (6:37 PM PT, 12/17) — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Step 0 gate check**: `grep -n "Status: ACTIVE" CLAUDE.md` confirmed §14 ACTIVE. No kill phrase issued since last cycle.
+
+**Account check**: `get_accounts` — retail (••••7533) untouched (`agentic_allowed: false`); Agentic (••••8058) `agentic_allowed: true`, unsettled_funds $2,047.94. `get_crypto_positions` — 0 open crypto positions.
+
+**NEW-ENTRY PAUSE still in force** (set 2026-12-16 — no chat message has lifted it). **Same-day 2-stop-out cooldown still in force** (TZA + AMD stop-outs, 2026-12-17) — not yet cleared by a "Mode B/C First Scan of Day" trigger entry. Both continue to block any new crypto entry this cycle regardless of scan results. Market-shock check (SPY/QQQ) inapplicable — outside equity market hours.
+
+**TradingView budget check**: `should_attempt_tradingview()` → True, `status: AVAILABLE` (2 prior successful attempts today). Stage A (`mcp-tv-get-symbol-data-batch`, all 8 pairs) succeeded cleanly. Stage B (`mcp-tv-get-ohlcv`) began — **TradingView's daily quota was exhausted mid-cycle** partway through Stage B: BTC (4h+1h), ETH (1h only — 4h call hit quota), SOL (4h only — 1h call hit quota), XRP (4h+1h), LINK (4h only — 1h call hit quota) succeeded before the quota hit; AAVE, HBAR, AVAX (all calls) and the three missing legs above returned `TOOL_QUOTA_EXCEEDED`. Recorded via `record_tradingview_result(success=False, quota_error=True)` — `tradingview_quota_status` now `EXHAUSTED` for 2026-12-18. **Fell through to the Kraken fallback path for every pair/timeframe not yet covered** (ETH 4h, SOL 1h, LINK 1h, AAVE 4h+1h, HBAR 4h+1h, AVAX 4h+1h) — all 8 Kraken calls returned `status: OK`, merged into the shared candle cache. **Total this cycle: 11 TradingView calls (8 succeeded, 3 quota-rejected) + 8 Kraken calls = 19 calls.** Per the outage-reporting definition, this is NOT a DATA_BLOCKED cycle — every pair ultimately got usable structure data from one source or the other; `data_source: "mixed"` logged per-pair below.
+
+**Full-allowlist Stage 2 structure screen** (`dev_scanner/tv_structure.py::completed_bars`/`ema`/`rsi14`/`swing_points`, mixed TradingView/Kraken bars, no lookahead):
+
+| Pair | Data source (4h/1h) | 4h EMA9/EMA20 | 4h RSI14 | 1h close vs. prior 1h swing high | 1h RSI14 |
+|---|---|---|---|---|---|
+| BTC | TV / TV | 44781.85 / 44923.90 (bearish) | 48.7 | $45,246.19 vs. $46,230.53 — below | 43.9 |
+| ETH | Kraken / TV | 1404.93 / 1397.05 (bullish) | 56.7 | $1,450.33 vs. $1,496.64 — below | 54.8 |
+| SOL | TV / Kraken | 55.71 / 55.69 (~flat) | 53.5 | $56.12 vs. $58.09 — below | 43.3 |
+| XRP | TV / TV | 0.7518 / 0.7486 (bullish) | 57.5 | $0.7718 vs. $0.7923 — below | 52.4 |
+| LINK | TV / Kraken | 7.2619 / 7.0993 (bullish) | 63.8 | $7.57562 vs. $7.65987 — below | 58.4 |
+| AAVE | Kraken / Kraken | 89.79 / 87.95 (bullish) | 61.2 | $92.06 vs. $94.87 — below | 49.8 |
+| HBAR | Kraken / Kraken | 0.0456 / 0.0456 (~flat) | 59.6 | $0.0473 vs. $0.04827 — below | 58.7 |
+| AVAX | Kraken / Kraken | 5.81 / 5.67 (bullish) | 68.3 | $5.965 vs. $6.048 — below | 51.4 |
+
+**No pair confirms a 1H breakout this cycle** (`current_above_prior_swing_high: False` for all 8) — the basket-wide pullback continues into its third consecutive cycle. BTC has drifted slightly weaker (1h RSI14 43.9, EMA9<EMA20 1h, and Stage A's batch snapshot showed BTC/SOL rated StrongSell on both timeframes) — noted as a modest broadening of the pullback, not a structural reversal. §21 item 3 (4H Trend/State) clears on ETH/XRP/LINK/AAVE/AVAX; item 7 (1H execution trigger) fails for all 8 — no candidate reaches a full gate evaluation.
+
+**Near-miss queue reassessment** (ETH, LINK, XRP): all three **still near-miss, item 7 unchanged** — full detail and updated RS-vs-BTC figures logged in `near_miss_queue.md`. LINK is now the closest (1.10% below its swing high, tighter than last cycle's 1.24%); XRP 2.59% away, ETH 3.09% away, both roughly flat vs. last cycle. No invalidations, no new near-misses queued.
+
+**Stop-audit**: 0 open crypto positions — nothing to audit.
+
+**No trade. Routine cycle — basket-wide pullback persists for a third cycle; both blocking conditions remain in force regardless.**
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-18T02:37:20Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": ["same_day_2_stop_out_cooldown"],
+  "new_entry_pause_active": true,
+  "positions": {"mode_b_count": 2, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 0,
+    "rejected_with_evidence": 8,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 3, "cleared": 0, "still_near_miss": 3, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 19,
+  "data_source": "mixed",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success",
+  "same_day_stop_outs": 2
+}
+```
