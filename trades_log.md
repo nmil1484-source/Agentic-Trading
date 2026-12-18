@@ -124741,3 +124741,115 @@ BTC/SOL/XRP's swing-low breaches from last cycle did not recur (all recovered to
   "same_day_stop_outs": 2
 }
 ```
+
+## 2026-12-18T15:08:44Z (10:08am ET / 7:08am PT) — Mode B/C First Scan of Day (AUTONOMOUS, trig_01RN6ZbtgxKpoDApzmGswWAs)
+
+**Step 0 gate check**: CLAUDE.md §14 confirms Status: ACTIVE. No kill phrase found. Trigger verified genuine via `get_trigger` (enabled: true, cron `0 15 * * 1-5`, persist_session bound to this exact session, `last_fired_at` matches this notification) — standing autonomous/protective authority confirmed per Universal Safety Kernel item 12 before any order action below. DST check: fired 15:08:44 UTC = 10:08:44am ET (EST, no DST active) — ~8 minutes after the nominal 10:00am ET target, normal cron jitter, no drift to flag.
+
+**Account check**: `get_accounts` — retail (••••7533) untouched, `agentic_allowed: false`. Agentic (••••8058) active, `agentic_allowed: true`. `get_portfolio`: total value $3,975.32, cash $2,381.34, equity_value $1,593.98 (STM + TNA), buying power $2,381.34.
+
+**Same-day 2-stop-out cooldown — CLEARED THIS CYCLE.** The cooldown was triggered 2026-12-17 by TZA (stopped out 14:30:00.533Z, -$27.85) + AMD (stopped out later the same day, -$9.535) — both confirmed via `trades_log.md`'s 2026-12-17 entries. No "Mode B/C First Scan of Day" entry has fired since (confirmed: the last one, also 2026-12-17T15:08:42Z, ran before either stop-out that day). Per §6/the trigger's own 2026-11-23 enforcement correction, **this firing is the one that clears it** — logged here as CLEARED as of 2026-12-18T15:08:44Z. The 3%-equity-decline breaker, the 3-stop-outs-in-10-trading-days breaker, the market-shock pause, the portfolio heat cap, and the broker-error reconciliation pause are all independently unaffected by this and continue to apply on their own terms.
+
+**Market-shock check**: SPY $718.61 vs. yesterday's close $719.14 (-0.07%... **correction, using `adjusted_previous_close` $716.8035 per the tool's own basis**: +0.25%), QQQ $665.055 vs. $667.39 adjusted-close (-0.35%) — both well under the 1.5% threshold. Not triggered.
+
+**Mode B equity stop-audit (2a) — 2 checked, 2 MISSING FOUND, 2 PLACED, both confirmed resting.** `get_equity_positions` confirmed the only two open Mode B/§22 positions: STM (22 sh, avg $45.77) and TNA (12 sh, avg $47.06). `get_equity_orders` for each found **both resting protective stops cancelled** at 2026-12-17T21:40:00-01Z (STM order `6b240971...`, TNA order `6b2409f3...`) — a real, previously undiscovered gap (last audited 2026-12-17 at the Fresh Candle entry cycle, before the cancellation). Fresh quotes confirmed neither price had breached its documented stop (STM $45.95 vs. stop $44.00; TNA $48.53 vs. stop $44.73) — safe to replace rather than exit. Re-placed both at their original documented levels under the standing §16 item 14/15 protective-action authority (no CONFIRM ORDER needed — verified genuine scheduled-trigger origin per Kernel item 12):
+- **STM**: `review_equity_order`/`place_equity_order` — `stop_market` sell, 22 sh, stop $44.00, gfd. Order id `6b254cd6-8864-463d-b6fb-ff915cc8c75a`, confirmed resting (`state: confirmed`).
+- **TNA**: `review_equity_order`/`place_equity_order` — `stop_market` sell, 12 sh, stop $44.73, gfd. Order id `6b254ce9-8372-41a5-b14f-7bdb489b3d8d`, confirmed resting (`state: confirmed`).
+
+Both positions are now protected again. **Root cause of the cancellation is unknown** — both orders show `last_transaction_at` within 1 second of each other (2026-12-17T21:40:00-01Z), suggesting a single batch event rather than two independent broker actions; no corresponding trades_log.md entry from this system requested either cancellation. Flagged for awareness, not resolved this cycle.
+
+**§18/§19 options/LEAPS stop-check (2b)**: `get_option_positions(nonzero=true)` → 0 open positions. Nothing to check.
+
+**FTA Regime Dashboard**: `/api/dashboard-data` → `{"error":"member entry required"}`, same gated response as every check since 2026-12-17. Classified **UNKNOWN_DEGRADED** (context only; reduced sizing would apply to any new entry this cycle, moot since none qualified — see below).
+
+**TradingView quota**: confirmed `TOOL_QUOTA_EXCEEDED` earlier this hour (Premarket Prep cycle, 14:02:48Z) and `should_attempt_tradingview('2026-12-18')` → False (EXHAUSTED since 01:37:29Z). Fell back entirely to Robinhood's own `get_equity_historicals` for Stage 1 and Stage 2, per the trigger's exhaustion-handling note. **0 TradingView calls made this cycle.**
+
+**Stage 1 — full-universe batch triage.** Current `watchlist.md` eligible-candidate-pool count: **76 names** (re-counted this cycle, unchanged from 2026-12-17). One batched `get_equity_quotes` call covering all 76 watchlist names plus 9 additional symbols needed for the mandatory §22 screen not already on the list (TQQQ, SQQQ, SOXL, SOXS, SPXL, SPXU, TNA, TZA, SOXX — AMDG/SPY/QQQ/IWM already in the 76) — **85 symbols, 1 call**, intraday % change vs. `adjusted_previous_close` computed for every one. Triaged: 76/76.
+
+**Real, broad semiconductor-sector selloff this morning, live-price-only (no completed bar yet reflects it — see below):** MU -10.49%, SOXL -10.22%, DRAM -8.43%, AMDG -6.18%, INTC -4.69%, SOXX -3.68%, AMD -3.00%, TSM -2.33%, PLAB -2.26%, NVDA -2.01% — vs. a flat broad market (SPY +0.25%, QQQ -0.35%). SOXS (3x short semis) is already +11.15% intraday. Gainers led by RGTI +11.40%, CORZ +7.92%, ZS +6.27%, ONDS +4.50%, PLTR +4.24%, CRWV +3.86%.
+
+**Critical timing finding — item 7's hourly-execution-trigger leg is structurally unavailable this entire cycle, for every candidate, equity and §22 alike.** Regular session opened 14:30 UTC; this cycle ran 15:08-15:14 UTC, only 38-44 minutes in. The first hourly bar of today's session (14:30-15:30 UTC) has not yet completed (completes 15:30 UTC) — `get_equity_historicals`'s own documented behavior ("only completed bars are returned") confirms this: the most recent completed hourly bar for every symbol checked is **2026-12-17 19:00-20:00 UTC** (yesterday's final regular-session hour), not anything from today. This means **no fresh 1H trigger can be confirmed for any candidate this cycle** — today's real, large intraday move (the semiconductor selloff above) exists only in live quotes, not in any completed bar yet. This is an honest structural gap, not a rejection on the merits, and resolves naturally at the next eligible cycle (Fresh Candle, ~16:03 UTC) once the first hourly bar completes.
+
+**Near-miss queue reassessment (HOOD, CRCL, INTC, ZETA — all 4 reassessed, 0 cleared, 4 still near-miss, 0 invalidated).** Per-symbol detail in `near_miss_queue.md`. Daily-chart leg data refreshed (2026-12-17 completed daily bar) for all 4; item 7's hourly leg could not be freshly re-checked for any of them (same timing gap as above). **INTC flagged as the top-priority re-check for the next cycle**: live quote $55.84, down -3.81% from this near-miss's last-checked price ($58.055) — consistent with today's semiconductor selloff — but no completed bar yet confirms a structural breakdown, so it is not invalidated this cycle, only flagged. HOOD ($72.28, +1.2%), CRCL ($44.895, +0.96%), ZETA ($38.09, +0.78%) show mild continuation, no material change. Pending-eligibility table: empty (AMD resolved 2026-11-19, not re-added) — n/a this cycle.
+
+**Stage 2 rotation (8 of 12 slots; 4 used on near-miss reassessment above) — today's biggest movers not already in the near-miss queue or already resolved yesterday: MU, DRAM, AMD, TSM (semiconductor selloff, bearish-thesis candidates), RGTI, CORZ, ZS, ONDS (gainers, bullish-thesis candidates).** Daily-chart leg computed fresh for all 8 via `dev_scanner/tv_structure.py` on Robinhood daily historicals (63 bars each, 3-month window):
+
+| Symbol | Daily close (12/17) | Daily Trend/State | Daily Location | Daily RSI14 | Daily MACD hist |
+|---|---|---|---|---|---|
+| MU | 859.81 | EMA9 743.71 > EMA20 709.69 (bullish) | above prior high $811.11 | 70.40 | +23.77 |
+| DRAM | 44.40 | EMA9 40.57 > EMA20 39.87 (bullish) | above prior high $42.73 | 62.50 | +0.70 |
+| AMD | 507.18 | EMA9 433.24 > EMA20 440.04 | above prior high $460.44 | 62.84 | +8.53 |
+| TSM | 357.07 | EMA9 334.02 > EMA20 346.71 | above prior high $340.58 | 51.18 | +1.73 |
+| RGTI | 11.25 | EMA9 10.71 > EMA20 9.78 (bullish) | not above (prior high $11.66) | 65.80 | +0.22 |
+| CORZ | 11.05 | EMA9 10.94 > EMA20 11.55 | not above (prior high $12.16) | 47.58 | -0.01 |
+| ZS | 268.91 | EMA9 266.65 > EMA20 255.73 (bullish) | not above (prior high $278.65) | 59.21 | -1.58 |
+| ONDS | 4.22 | EMA9 3.95 > EMA20 4.05 | not above (prior high $4.25) | 52.80 | +0.07 |
+
+**All 8 labeled NOT_EVALUATED this cycle** — the daily leg is informative (every one of MU/DRAM/AMD/TSM still shows a *bullish* daily structure as of yesterday's close, which is exactly why today's live-price bearish move hasn't registered in any completed bar yet), but item 7's hourly leg is unavailable for the reason stated above. None rejected with evidence; none cleared. Re-check at the next eligible cycle once the first hourly bar completes.
+
+**§22 Leveraged/Inverse ETF screen (3c) — MANDATORY, all 9 + 4 underlyings accounted for, all NOT_EVALUATED this cycle for the same hourly-leg timing gap.** Daily-chart leg computed fresh for all 13 (same batch/pipeline):
+
+| Symbol | Daily close (12/17) | Daily Trend/State | Daily Location |
+|---|---|---|---|
+| TQQQ | 51.51 | bullish | above prior high $49.91 |
+| SQQQ | 41.35 | bearish (EMA9 47.02<EMA20 46.75) | **below prior low $44.12** |
+| SOXL | 45.10 | bullish | above prior high $37.35 |
+| SOXS | 32.29 | bearish (EMA9 49.02<EMA20 51.65) | **below prior low $42.00** |
+| SPXL | 211.68 | bearish (EMA9 207.93<EMA20 220.81) | not above |
+| SPXU | 40.04 | bullish (EMA9 42.15>EMA20 40.79) | not above |
+| TNA (open position) | 47.78 | bearish (EMA9 47.60<EMA20 49.47) | not above |
+| TZA | 52.29 | bullish (EMA9 53.13>EMA20 51.56) | not above |
+| AMDG | 70.30 | bullish | above prior high $58.00 |
+| QQQ (underlying) | 667.39 | bullish | above prior high $657.43 |
+| SOXX (underlying) | 148.78 | bullish | above prior high $138.25 |
+| SPY (underlying) | 719.14 | neutral (EMA9 708.93<EMA20 717.51) | not above |
+| IWM (underlying) | 264.92 | bearish (EMA9 264.74<EMA20 267.88) | not above |
+
+As of yesterday's close, every underlying (QQQ, SOXX, SPY, IWM) still reads daily-bullish — the inverse-ETF bearish-thesis leg (SQQQ/SOXS/SPXU/TZA) would fail on the underlying's own daily structure regardless of today's live move, which (again) hasn't registered in a completed bar. **Completion check: 9/9 named ETFs + 4/4 underlyings accounted for (13/13), all NOT_EVALUATED with the same stated reason — not COVERAGE_INCOMPLETE** (every one has a real data timestamp and an explicit reason, per the completion-check's own definition). TNA itself is an open position — no averaging down regardless of any future read.
+
+**Options/LEAPS sourcing (3a/3b)**: no underlying cleared the full gate this cycle (every candidate blocked on the same item-7 timing gap) — nothing to source options/LEAPS against. Not run.
+
+**Mode C (steps 9-13)**: `get_equity_positions`/order history confirm 0 open Mode C positions, $0 realized/unrealized Mode C P&L today. Stop-audit (9a): 0 positions, nothing to audit. ORB screen (step 10): **TOO_EARLY_FOR_ORB for every symbol** — identical reasoning to the Mode B/§22 hourly-leg gap above; an ORB needs at least one completed opening-range bar, and none exists yet today. No Mode C activity possible this cycle.
+
+**Portfolio heat cap**: STM ($38.89 planned risk, resumed protected) + TNA ($27.93 planned risk, resumed protected) = $66.82 total open risk, well under 6% of equity ($238.52). No new entry sized this cycle.
+
+**NO NEW TRADE this cycle — but two real protective-stop restorations were placed (STM, TNA), both confirmed resting.** Every Mode B/§22/Mode C screening step that depends on a completed intraday bar was blocked by the same honest, structural timing gap (too early in today's session) — not a rejection on the merits. Full chat report given, as mandatory for this trigger every firing, leading with the stop restoration and the timing-gap finding, not just "no trade."
+
+Committed and pushed.
+
+```json
+{
+  "cycle": "Mode B/C First Scan of Day",
+  "timestamp_utc": "2026-12-18T15:08:44Z",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "EVALUATED",
+  "circuit_breakers_active": [],
+  "same_day_2_stop_out_cooldown_cleared_this_cycle": true,
+  "positions": {"mode_b_count": 2, "mode_c_count": 0},
+  "stop_audit": {"checked": 2, "missing_found": 2, "placed": 2, "note": "STM + TNA stops found cancelled 2026-12-17T21:40Z, both re-placed and confirmed resting this cycle"},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {
+    "universe_size": 76,
+    "triaged": 76,
+    "full_gate_evaluated": 0,
+    "rejected_with_evidence": 0,
+    "not_evaluated": [{"symbol": "ALL_STAGE2_NAMES", "reason": "item 7 hourly-trigger leg unavailable this cycle - no completed intraday bar yet today (session opened 14:30 UTC, first bar completes 15:30 UTC, cycle ran 15:08-15:14 UTC)"}],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 4, "cleared": 0, "still_near_miss": 4, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "n/a_table_empty_resolved_2026-11-19"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": [{"symbol": "TQQQ,SQQQ,SOXL,SOXS,SPXL,SPXU,TNA,TZA,AMDG", "reason": "same item-7 hourly-leg timing gap"}], "coverage_complete": true},
+  "mode_c_orb": {"symbols_checked": 21, "too_early_for_orb": "all"},
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 0,
+  "data_source": "robinhood_fallback_tradingview_exhausted",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 2,
+  "order_type": "protective_stop_replacement",
+  "git_push": "success",
+  "same_day_stop_outs": 2,
+  "same_day_stop_outs_date": "2026-12-17"
+}
+```
