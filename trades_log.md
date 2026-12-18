@@ -124054,3 +124054,68 @@ independent of today's scan results.
   "same_day_stop_outs": 2
 }
 ```
+
+## 2026-12-18T05:37:28Z (9:37 PM PT, 12/17) — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Step 0 gate check**: CLAUDE.md §14 confirms Status: ACTIVE. No kill phrase found in recent trades_log.md history. **NEW-ENTRY PAUSE remains ACTIVE** (set 2026-12-16, lifted only by explicit future user chat instruction — none received). **Same-day 2-stop-out cooldown remains ACTIVE** (triggered 2026-12-17 by TZA+AMD stop-outs; lifts only at the next "Mode B/C First Scan of Day" trigger cycle, which has not yet fired since).
+
+**Accounts**: retail (••••7533) untouched. Agentic (••••8058) active, `agentic_allowed: true`. **Crypto positions**: 0 open — nothing to manage, stop-audit n/a (0 checked).
+
+**Portfolio heat cap**: no new entry sized this cycle — N/A.
+
+**Data sourcing**: `should_attempt_tradingview('2026-12-18')` → False (recorded EXHAUSTED since the 01:37:29Z cycle). Skipped TradingView entirely, went straight to Kraken fallback for all 8 pairs. 4h bars for all 8 pairs were cache-fresh (still inside the same 4h candle as the last fetch) — no network call needed. 1h bars for all 8 pairs required a fresh fetch (all `status: "OK"`). **calls_made_this_cycle: 8** (all Kraken, 1h only; 4h served from cache).
+
+**Structure screen, all 8 pairs (4h/1h EMA9/EMA20, RSI14, swing_points vs. prior 5-bar fractal high/low):**
+
+| Pair | 4h close | 4h EMA9/20 | 1h close | 1h EMA9/20 | 1h RSI14 | 1h above prior high | 1h below prior low |
+|---|---|---|---|---|---|---|---|
+| BTC | 44,676.50 | 44,935.79 / 44,766.63 (bullish) | 44,575.90 | 45,168.96 / 45,448.95 (bearish) | 34.78 | False | False |
+| ETH | 1,426.44 | 1,417.52 / 1,396.06 (bullish) | 1,425.41 | 1,450.51 / 1,454.33 (bearish) | 32.86 | False | False |
+| SOL | 55.47 | 55.85 / 55.55 (bullish) | 55.46 | 56.45 / 56.90 (bearish) | 32.88 | False | False |
+| XRP | 0.76558 | 0.75595 / 0.74768 (bullish) | 0.76128 | 0.77058 / 0.76941 (bearish) | 43.68 | False | False |
+| LINK | 7.53472 | 7.33787 / 7.11242 (bullish) | 7.51289 | 7.55512 / 7.53855 (bearish) | 44.52 | False | False |
+| AAVE | 92.18 | 90.72 / 88.14 (bullish) | 91.88 | 92.57 / 92.79 (bearish) | 36.61 | False | False |
+| HBAR | 0.04714 | 0.04591 / 0.04561 (bullish) | 0.04684 | 0.04742 / 0.04702 (bullish) | 48.95 | False | False |
+| AVAX | 5.910 | 5.855 / 5.682 (bullish) | 5.893 | 5.954 / 5.965 (bearish) | 37.25 | False | False |
+
+**Basket-wide 1h softening this cycle**: every pair's fresh 1h close came in below (or flat vs.) its unchanged 4h close, and 1h EMA9<EMA20 flipped bearish on 7 of 8 (all but HBAR) — a short-term pullback on the hourly timeframe, 4h structure still bullish across the board. No pair shows a confirmed 1H breakout (`above_prior_high`) or breakdown (`below_prior_low`) — **item 7 fails for all 8, same as every cycle this episode.**
+
+**Per-symbol coverage labels**: BTC, SOL, AAVE, HBAR, AVAX — **rejected with evidence** (item 7 — no 1H breakout/breakdown confirmed, full re-check this cycle). ETH, LINK, XRP — **near-miss queue reassessment** (below). All 8 triaged, 0 tool failures.
+
+**Near-miss queue reassessment** (ETH, LINK, XRP): all three **still near-miss, item 7 unchanged**. Mixed, modest movement in the gap-to-breakout this cycle: ETH narrowed (4.28%→3.18%, swing-high reference rolled forward lower), LINK narrowed (1.53%→1.18%, same effect), XRP widened slightly (1.77%→1.94%). RS vs. BTC essentially flat for all three (ETH +3.03pp, LINK +4.33pp, XRP +3.30pp). Full detail in `near_miss_queue.md`. No invalidations, no new near-misses queued.
+
+**Stop-audit**: 0 open crypto positions — nothing to audit.
+
+**No trade. Routine cycle — basket pulled back modestly on the hourly timeframe while 4h structure holds bullish; no pair confirms a 1H trigger; both blocking conditions remain in force regardless.**
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-18T05:37:28Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": ["same_day_2_stop_out_cooldown"],
+  "new_entry_pause_active": true,
+  "positions": {"mode_b_count": 2, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 0,
+    "rejected_with_evidence": 8,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 3, "cleared": 0, "still_near_miss": 3, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 8,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success",
+  "same_day_stop_outs": 2
+}
+```
