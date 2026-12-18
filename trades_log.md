@@ -123702,3 +123702,103 @@ independent of today's scan results.
   "same_day_stop_outs": 2
 }
 ```
+
+## 2026-12-18T00:37:42Z (4:37 PM PT, 12/17) — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Step 0 gate check**: §14 Status confirmed ACTIVE. No kill phrase found in recent history.
+`get_accounts`: retail (••••7533) untouched, agentic_allowed=false. Agentic (••••8058)
+agentic_allowed=true, unsettled_funds $2,047.94. `get_crypto_positions`: 0 open crypto positions.
+
+**NEW-ENTRY PAUSE on crypto remains fully active** (user chat instruction, 2026-12-16). **Same-day
+2-stop-out cooldown also remains active** into this new UTC calendar day (2026-12-18) — TZA + AMD
+both stopped out on 2026-12-17; per the standing enforcement correction, this clears only at
+today's "Mode B/C First Scan of Day" trigger, which has not yet fired. Both independently block
+any new crypto entry this cycle. SPY/QQQ market-shock check: inapplicable, well outside equity
+market hours.
+
+**TradingView budget check**: new UTC date (2026-12-18) → `should_attempt_tradingview()` → True
+(untested today). Real Stage A call made (`mcp-tv-get-symbol-data-batch`, all 8 allowlist pairs) —
+succeeded cleanly, no quota error. Recorded success via `record_tradingview_result`. **Full
+TradingView Stage A + Stage B pipeline run this cycle** — 1 Stage A + 16 Stage B calls (8 pairs ×
+2 timeframes, `mcp-tv-get-ohlcv`, 60 bars each, interval strings `"4h"`/`"1h"` per the documented
+values) = **17 TradingView calls this cycle**. All succeeded; each response's own `interval` field
+verified to match what was requested before use. `tradingview_quota_status`: AVAILABLE (1 attempt
+today, last success this cycle) — first real TradingView success since yesterday's exhaustion.
+
+**Full structure computed for all 8 allowlisted pairs (completed bars only, forming candle
+dropped):**
+
+| Pair | 4H Trend/State | 4H Location | 1H Location | RSI(1h) | RS vs. BTC (24h) |
+|---|---|---|---|---|---|
+| BTC | bearish (EMA9<EMA20) | no breakout ($44,843.37 vs. $46,493.32) | no breakout | 48.71 | — (self) |
+| ETH | bullish | no breakout ($1,437.69 vs. $1,508.54) | no breakout ($1,437.69 vs. $1,496.64) | 58.82 | +3.85pp |
+| SOL | bullish | no breakout | no breakout | 48.24 | +1.68pp |
+| XRP | bullish | no breakout ($0.7624 vs. $0.7835) | no breakout ($0.7624 vs. $0.7923) | 54.40 | +2.10pp |
+| LINK | bullish | no breakout ($7.46 vs. $7.676) | no breakout | 51.85 | +5.32pp |
+| AAVE | bullish | no breakout | no breakout | 43.87 | +4.36pp |
+| HBAR | bullish | no breakout | no breakout | 64.57 | +4.13pp |
+| AVAX | bullish | no breakout ($5.92 vs. $6.078, same unbroken level as the invalidation) | no breakout | 53.18 | +2.32pp |
+
+A broad pullback across the basket this cycle (BTC RSI back to neutral ~48-49, every pair's
+completed-bar close well off its recent swing high) — consistent with a real, basket-wide move,
+not a data anomaly; cross-checked against the prior cycle's Kraken-sourced reads, which showed
+the same pairs already retreating from their earlier highs before this cycle's further decline.
+
+**Near-miss queue reassessment (ETH, LINK, XRP):**
+- **ETH**: still a near-miss, item 7 unchanged (1H trigger not fired). Item 3 confirms via
+  Trend/State. RS vs. BTC +3.85pp — still real, narrower than prior cycles (cross-venue variance
+  switching from Kraken to TradingView/Binance data, not a structural change). Items 5/6 clean.
+- **LINK**: still a near-miss, item 7 unchanged. Item 3 confirms via Trend/State; 4H Location
+  shows a wider gap on this cycle's TradingView dataset than the near-edge Kraken read last
+  cycle — cross-venue variance. RS vs. BTC +5.32pp, still decisive. Items 5/6 clean.
+- **XRP**: still a near-miss, item 7 unchanged. **Item 3's confirming role-group shifted** —
+  Location no longer confirms on this cycle's data (close $0.7624 vs. prior 4h high $0.7835), but
+  Trend/State does (EMA9>EMA20 bullish) — item 3 still clears overall via that role-group, the
+  same non-invalidating substitution pattern already established for ETH. RS vs. BTC +2.10pp,
+  real, same tier as the original queuing driver. Items 5/6 clean.
+
+**Full allowlist screen, remaining 5 pairs (BTC, SOL, AAVE, HBAR, AVAX) — all rejected with
+evidence:**
+- **BTC**: 4H Trend/State fails (EMA9<EMA20 bearish); no breakout either timeframe. Rejected.
+- **SOL**: no breakout either timeframe. RS +1.68pp, weak, no Location anchor. Rejected — item 7.
+- **AAVE**: no breakout either timeframe despite decisive RS (+4.36pp) — no Location anchor, same
+  standing pattern as every prior AAVE rejection this session. Rejected — item 7.
+- **HBAR**: no breakout either timeframe. RS +4.13pp, moderate-decisive, no Location anchor.
+  Rejected — item 7.
+- **AVAX**: no breakout either timeframe, same unbroken level ($6.078) as its standing
+  invalidation — not re-queued. Rejected — item 7.
+
+**No trade.** NEW-ENTRY PAUSE and the same-day 2-stop-out cooldown both remain in force
+independent of today's scan results.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-18T00:37:42Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": ["same_day_2_stop_out_cooldown"],
+  "new_entry_pause_active": true,
+  "positions": {"mode_b_count": 2, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 5,
+    "rejected_with_evidence": 5,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 3, "cleared": 0, "still_near_miss": 3, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 17,
+  "data_source": "tradingview",
+  "tradingview_quota_status": "AVAILABLE",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success",
+  "same_day_stop_outs": 2
+}
+```
