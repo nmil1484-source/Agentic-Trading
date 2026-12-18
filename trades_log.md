@@ -123928,3 +123928,66 @@ independent of today's scan results.
   "same_day_stop_outs": 2
 }
 ```
+
+## 2026-12-18T03:37:36Z (7:37 PM PT, 12/17) — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Step 0 gate check**: `grep -n "Status: ACTIVE" CLAUDE.md` confirmed §14 ACTIVE. No kill phrase issued since last cycle.
+
+**Account check**: `get_accounts` — retail (••••7533) untouched (`agentic_allowed: false`); Agentic (••••8058) `agentic_allowed: true`, unsettled_funds $2,047.94. `get_crypto_positions` — 0 open crypto positions.
+
+**NEW-ENTRY PAUSE still in force** (set 2026-12-16). **Same-day 2-stop-out cooldown still in force** (TZA + AMD stop-outs, 2026-12-17) — not yet cleared by a "Mode B/C First Scan of Day" trigger entry. Both continue to block any new crypto entry this cycle. Market-shock check (SPY/QQQ) inapplicable — outside equity market hours.
+
+**TradingView budget check**: `should_attempt_tradingview()` → False (already recorded `EXHAUSTED` for 2026-12-18 as of the prior cycle). Per the data-budget handling rules, skipped TradingView Stage A/Stage B entirely this cycle — went straight to the Kraken fallback path for all 8 pairs. 4 of the 8 pairs' 4H series (ETH, AAVE, HBAR, AVAX) were still cache-fresh from the prior cycle's fallback fetch and reused with no network call; the remaining 12 pair/timeframe combinations were fetched fresh via `fetch_kraken_ohlc` — all 12 returned `status: "OK"`, merged into the shared candle cache. **0 TradingView calls, 12 Kraken calls this cycle. `data_source: "kraken_fallback"`.**
+
+**Full-allowlist Stage 2 structure screen** (`dev_scanner/tv_structure.py::completed_bars`/`ema`/`rsi14`/`swing_points`, Kraken bars, no lookahead):
+
+| Pair | 4h EMA9/EMA20 | 4h RSI14 | 1h close vs. prior 1h swing high/low | 1h RSI14 |
+|---|---|---|---|---|
+| BTC | 44726.88 / 44871.27 (bearish) | 48.6 | $44,478.20 vs. high $46,180.30 — below; **not below low** | 38.7 |
+| ETH | 1404.93 / 1397.05 (bullish) | 56.7 | $1,420.06 vs. high $1,493.56 — below; **BELOW PRIOR 1H SWING LOW ($1,427.93) — confirmed breakdown** | 44.7 |
+| SOL | 55.64 / 55.62 (~flat) | 53.5 | $55.30 vs. high $58.09 — below; **BELOW PRIOR 1H SWING LOW ($55.67) — confirmed breakdown** | 39.1 |
+| XRP | 0.7509 / 0.7478 (bullish) | 57.4 | $0.76154 vs. high $0.79145 — below; not below low | 48.3 |
+| LINK | 7.251 / 7.0911 (bullish) | 63.3 | $7.50285 vs. high $7.65762 — below; not below low | 52.2 |
+| AAVE | 89.79 / 87.95 (bullish) | 61.2 | $91.56 vs. high $94.45 — below; not below low | 49.2 |
+| HBAR | 0.0456 / 0.0456 (~flat) | 59.6 | $0.04702 vs. high $0.04827 — below; not below low | 57.9 |
+| AVAX | 5.81 / 5.67 (bullish) | 68.3 | $5.902 vs. high $6.048 — below; not below low | 44.7 |
+
+**Notable this cycle: ETH and SOL both show a confirmed 1H swing-low breakdown** (`current_below_prior_swing_low: True`) — the first genuine structural breakdown (not merely a stall below resistance) logged for either this episode. BTC's 1h RSI14 also dropped to 38.7 (from 43.9 last cycle), and the broader basket's RS figures narrowed across the board (BTC's own 24h change turned negative, -0.52%). This reads as a modest broadening/deepening of the pullback that's persisted across the last several cycles, not a reversal in either direction — **flagged to the user below since it's a real shift in the data, though it does not change anything actionable while the NEW-ENTRY PAUSE and cooldown both already block new entries regardless.** No pair confirms a 1H breakout; §21 item 7 fails for all 8.
+
+**Near-miss queue reassessment** (ETH, LINK, XRP): all three **still near-miss, item 7 unchanged** by this file's own single-item criterion — full detail in `near_miss_queue.md`. **ETH flagged explicitly** for the new 1H swing-low breach described above (item 3's 4H Trend/State confirmation is unchanged, so this does not formally invalidate the entry, but it is a real deterioration worth noting). LINK and XRP both drifted further from their breakout levels this cycle (LINK 1.10%→2.02%, XRP 2.59%→3.78%), reversing the tightening trend of the prior several cycles. No invalidations, no new near-misses queued.
+
+**Stop-audit**: 0 open crypto positions — nothing to audit.
+
+**No trade. Routine cycle — basket-wide pullback has broadened slightly (ETH/SOL confirmed 1H breakdowns); both blocking conditions remain in force regardless.**
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-18T03:37:36Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": ["same_day_2_stop_out_cooldown"],
+  "new_entry_pause_active": true,
+  "positions": {"mode_b_count": 2, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 0,
+    "rejected_with_evidence": 8,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 3, "cleared": 0, "still_near_miss": 3, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 12,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success",
+  "same_day_stop_outs": 2
+}
+```
