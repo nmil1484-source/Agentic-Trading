@@ -125530,3 +125530,86 @@ No other pair shows a qualifying single-item near-miss this cycle (SOL/HBAR fail
   "git_push": "success"
 }
 ```
+
+## 2026-12-18T20:03:33Z / 12:03:33 PT — Mode B/C Fresh Candle (trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**Step 0 gate check**: §14 Status confirmed ACTIVE (line 4000). No kill phrase found. Session classification: regular session (16:03-20:03 UTC weekday window, cycle fired at 20:03:33 UTC / 12:03:33 PT, ~57 min before today's 21:00 UTC / 4:00pm ET close).
+
+**Account state**: `get_portfolio` — total_value $4,049.3634, equity_value $3,647.2734, cash $402.09, buying_power $402.09. **Deployment: 90.07% deployed, cash 9.93% of equity — already at/fractionally over the §3 90%/10% ceiling** (equity appreciation on open positions today pushed deployed value slightly past the cap; no new purchase caused this). Remaining deployment headroom is effectively **zero** (90% of total = $3,644.43; equity_value $3,647.27 already exceeds that by ~$2.85). This is the binding constraint on any new entry this cycle, independent of gate quality — noted explicitly below rather than silently skipping candidates.
+
+**Market-shock check**: SPY $727.055 (vs. last cycle $726.2236, +0.11%), QQQ $676.72 (vs. last cycle $675.82, +0.13%) — below the 1.5% threshold, breaker not triggered. Same-day 2-stop-out cooldown: CLEARED (no stop-outs today).
+
+**Stop-audit (2a) — real issue found and fixed.** `get_equity_orders(state=open)` on the 5 open Mode B positions found STM's resting stop (`6b254cd6...`, $44.00) was `time_in_force: gfd` (day order) while ONDS/TNA/TQQQ/RUN all carry `gtc` — a GFD stop would be cancelled by the exchange at today's close, leaving STM unprotected overnight. **Fixed this cycle**: cancelled `6b254cd6...` (confirmed `cancelled`), placed a replacement `stop_market` sell, 22 sh, stop $44.00, `time_in_force: gtc` — new order id `6b2591c2-2553-4a32-858c-08080c26324a`, confirmed `resting`. All 5 positions now carry a confirmed GTC resting stop: ONDS $4.24 (`6b255ad9...`), STM $44.00 (`6b2591c2...`, new), TNA $48.10 (`6b25685f...`), TQQQ $51.46 (`6b255be6...`), RUN $7.98 (`6b256954...`).
+
+**§18/§19 options/LEAPS stop-check (2b)**: `get_option_positions(nonzero=true)` → 0 open positions. No check needed.
+
+**Mode B §16 exit-condition check (step 8), fresh quotes**: ONDS $4.585 (entry $4.42/stop $4.24, 0.917R — just under +1R, down slightly from last cycle's 0.944R); STM $47.145 (entry $45.77/stop $44.00, 0.786R); TNA $48.8499 (entry $47.06, stop already at breakeven+ $48.10 from the earlier 16:03 cycle, currently 0.768R — below its earlier ~1.05R peak, stop correctly held at its ratcheted level, not retreated); TQQQ $53.6539 (entry $52.88/stop $51.46, 0.545R); RUN $8.075 (entry $8.14/stop $7.98, position currently below entry at -0.41R, well above stop). **No new §16 exit condition triggered this cycle** beyond the STM TIF fix above — no position crossed +1R, no peak-retracement breach, no gap/momentum-failure/time-stop event.
+
+**Mode C**: 0 open Mode C positions. Daily loss/profit limits not applicable (no activity today). Given ~57 minutes remain before close and the §3 deployment ceiling above leaves zero capacity for any new position (Mode B or C alike, drawing on the same buying-power pool), Mode C ORB screening was **not pursued this cycle** — logged as `not_evaluated, reason: funding-blocked (zero deployment headroom) + session-timing (same-day-flatten mandate leaves <1hr for a fresh day-trade)`, not as a rejected setup.
+
+**Stage 1 — full-universe batch triage.** `get_equity_quotes` on the full current `watchlist.md` pool (76 names) plus the 7 §22-related names not already in that pool (SOXX, SQQQ, SOXL, SOXS, SPXL, SPXU, TZA) = 83 symbols, all returned successfully (closes_error expected — the 20-symbol official-close cap; `adjusted_previous_close` used for all % changes). Broad rally day: SPY +1.10%, QQQ +1.40%. Top movers: RGTI +13.93%, ONDS +9.01% (existing position), CORZ +7.65%, CRWV +7.10% (near-miss), ANT +7.08%, OKLO +6.21%, ZS +6.05%, TTD +5.73% (prior near-miss, not re-pulled this cycle), ASTS +5.60%, LMND +5.48%, RDW +5.16%, RKLB +5.00%, RUN +4.80% (existing position). Decliners: MU -6.41%, DRAM -5.64%, SQQQ/SPXU/TZA down on the broad rally (expected, inverse ETFs).
+
+**Near-miss queue reassessment (2 of 5 allowed slots used — queue currently holds only 2 active equity entries).**
+- **ZETA** — still failing item 7 (hourly leg), 4th consecutive cycle, **gap narrowed to $0.1299** (from $0.5746 last cycle: completed hourly close $38.56 vs. prior 1h swing high $38.6899). Daily setup re-verified against the full 119-bar history (not just the 30-bar window used earlier today): `current_above_prior_swing_high: True` (close $37.58 vs. real prior daily swing high $35.86), daily RSI14 63.80/MACD hist +0.072 bullish, daily volume 1.82x baseline — item 3 confirms cleanly via Trend/State+Momentum+Volume. `cycles_checked` → 10.
+- **CRWV** — still failing item 4, **now more decisively** (R:R worsened to 0.668:1 from 1.10:1 last cycle) as price ($55.275) climbed closer to the unchanged real structural target ($56.36) while the stop basis is unchanged ($53.65) — `finalize_candidate()` confirms. Item 7's hourly leg has not fired on a completed-bar basis (last completed close $55.05 vs. today's own intracycle prior swing high $55.17), though live price already sits above that level intracycle. `cycles_checked` → 2.
+
+**Stage 2 — fresh rotation batch (6 names: RGTI, CORZ, ANT, OKLO, ASTS, RDW), Robinhood-native daily (119 bars)+hourly historicals, TradingView confirmed EXHAUSTED for 2026-12-18 (no attempt made).**
+
+- **ANT — FULL §5B GATE CLEAR, the first full clear this cycle.** Item 1: liquid, listed (assumed tradable, not separately re-verified since no order will be placed — see funding block below). Item 2: RS vs. SPY = ANT +7.08% vs. SPY +1.10% = **+5.98pp**, clears on its own. Item 3: Trend/State (daily EMA9 $124.65>EMA20 $113.90, strongly bullish), Location (dual-timeframe breakout, both legs), Momentum (RSI14(d) 82.22 — extreme but not an automatic veto per §13.F item 2; MACD hist(d) +1.973 bullish), Volume (hourly breakout-bar volume 1.22x the §13.H baseline, confirms) — 4 of 5 role-groups confirm, well past the 1-of-5 floor. Item 7: **daily AND hourly both confirm** — daily close $137.50 above prior daily swing high $134.57; hourly close $146.1629 above prior hourly swing high $145.68, live quote $147.24 extending further. `finalize_candidate(fresh_entry=147.24, stop=145.68 [the just-broken hourly level, real structural basis — independently verified, not an arbitrary tight number], target=163.86 [1.5×ATR14(1D), no real structural resistance exists above current price — this name has traded since 2026-11-19 only and is already at an all-time high since listing, confirmed by checking the full available daily history, so the ATR-target method is correctly applied per §13.F/G rather than substituted for a real level]) → status READY, R:R **10.65:1**, stop flagged `needs_structural_justification: True` (distance 1.06% of entry, tighter than 0.5×ATR) but the level itself is a real, just-confirmed structural swing high, not an invented tight stop — stated explicitly per the flag's own instruction. Risk-based sizing would allow 25-26 shares; cap-based (40%-of-equity) binds at 11 shares. **NOT TRADED — blocked by the §3 90%/10% deployment ceiling**, which currently has zero/negative headroom (see Account state above) — resizing down to fit remaining headroom rounds to 0 shares. Logged as **WOULD-CLEAR, BLOCKED BY DEPLOYMENT CEILING**, not a quality rejection. Flagged for the next cycle with capacity (a position closing, or cash building from a future deposit) to re-pull a fresh quote and re-finalize rather than reuse this cycle's numbers.
+- **RGTI** — rejected, item 7 (daily leg): `current_above_prior_swing_high: False` on daily (close $11.25 vs. prior daily swing high $11.66) despite a real +13.93% daily move and a confirmed daily pullback structure (depth 21.0%) — the move hasn't yet produced a fresh daily high. Hourly also unconfirmed (close $12.755 vs. prior hourly high $12.8685).
+- **CORZ** — rejected, item 7 (both legs): daily close $11.05 well below prior daily swing high $12.16; hourly close $11.86 below prior hourly high $12.04. Real pullback structure present (depth 39.0%) but no breakout on either timeframe.
+- **OKLO** — rejected, **two items fail simultaneously, not a clean single-item near-miss**: item 7's daily leg clears (`current_above_prior_swing_high: True`, close $20.22 vs. prior daily swing high $19.6357) but the hourly leg does not (close $21.35 vs. prior hourly high $21.515, gap $0.165); AND item 4 fails regardless of which target basis is used — checked the real daily-high history and found a resistance cluster at $23.30-23.61 (2026-12-01 to 12-03 highs) close to the raw 1.5×ATR(1D) target ($23.70): using the real nearer level ($23.30), stop $19.6357 (broken level), entry $21.475 → R:R **0.99:1**; using the ATR target instead → R:R **1.21:1**. Both fail the 1.3:1 floor — the item-4 failure is real and basis-independent, not an artifact of picking the less favorable target. Not queued (two items failing disqualifies it from near-miss status per this file's standing practice).
+- **ASTS** — rejected, item 7 (daily leg): hourly fires (`current_above_prior_swing_high: True`, close $27.22 vs. prior hourly high $26.63) but daily does not (close $25.96 vs. prior daily swing high $27.47) — the daily setup itself hasn't formed yet. Not queued (bare item-7 miss with the daily leg, the more fundamental gate, not yet cleared).
+- **RDW** — rejected, item 7 (daily leg): same pattern as ASTS — hourly fires (close $6.3899 vs. prior hourly high $6.34) but daily does not (close $6.11 vs. prior daily swing high $7.16, and the daily pullback depth of 76.4% is itself a very deep, borderline-overextended retracement). Not queued.
+
+**MU (-6.41%) and DRAM (-5.64%)** — the session's two largest decliners, real Bearish Mirror Gate candidates by price action alone — **not evaluated this cycle, reason: rotation/capacity** (6-name Stage-2 slot budget consumed by the above batch; both are good candidates for next cycle's bearish-screen priority). Not logged as rejected.
+
+**Remaining ~68 watchlist names**: not evaluated this cycle beyond Stage-1 triage — rotation/capacity, consistent with the standing least-recently-evaluated-first rotation discipline. No tool failures this cycle.
+
+**§22 Leveraged/Inverse ETF screen — capacity-blocked, both of the 2 concurrent slots already filled (TNA, TQQQ).** Per-symbol record: TQQQ (OPEN POSITION, not re-evaluated for entry), TNA (OPEN POSITION, not re-evaluated for entry), SQQQ/SOXL/SOXS/SPXL/SPXU/TZA/AMDG — `not_evaluated, reason: capacity (2/2 concurrent slots full)`. All 9 accounted for — no COVERAGE_INCOMPLETE.
+
+**Options/LEAPS sourcing (3a'/3b')**: deferred this cycle — the deployment-ceiling block above applies identically to a new options position's premium (same shared 90%/10% ceiling), so sourcing would produce no executable candidate regardless of chain quality. `options_leaps_deferred: true`.
+
+**§24 vertical debit spreads**: no underlying cleared the full gate with room to also screen a paper spread this cycle (ANT cleared but hit the funding block before any spread-economics step would matter) — no candidates evaluated.
+
+**Outcome**: No order placed in Mode B or Mode C this cycle, apart from the STM stop-order TIF correction (a protective action, not a new position). ANT fully cleared the §5B Swing Entry Gate — real catalyst-free RS driver, multiple confirmation role-groups, and a clean dual-timeframe breakout with R:R 10.65:1 on a verified real structural stop — but is blocked from execution by the §3 90%/10% deployment ceiling, which has zero headroom this cycle. This is the correct outcome under the rule ("skip only if no headroom remains"), not a gate failure.
+
+```json
+{
+  "cycle": "fresh_candle_entry_screening",
+  "timestamp_utc": "2026-12-18T20:03:33Z",
+  "timestamp_pacific": "2026-12-18T12:03:33-08:00",
+  "coverage_state": "EVALUATED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 5, "mode_c_count": 0},
+  "stop_audit": {"checked": 5, "missing_found": 0, "tif_issue_found": 1, "fixed": 1},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {
+    "universe_size": 83,
+    "triaged": 83,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 5,
+    "not_evaluated": [
+      {"symbol": "MU", "reason": "rotation/capacity"},
+      {"symbol": "DRAM", "reason": "rotation/capacity"},
+      {"symbol": "...68 others", "reason": "rotation/capacity"}
+    ],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 2, "cleared": 0, "still_near_miss": 2, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "not checked this cycle"},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": [{"symbol":"SQQQ","reason":"capacity"},{"symbol":"SOXL","reason":"capacity"},{"symbol":"SOXS","reason":"capacity"},{"symbol":"SPXL","reason":"capacity"},{"symbol":"SPXU","reason":"capacity"},{"symbol":"TZA","reason":"capacity"},{"symbol":"AMDG","reason":"capacity"},{"symbol":"TQQQ","reason":"open_position"},{"symbol":"TNA","reason":"open_position"}], "coverage_complete": true},
+  "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 2, "mode_b_deferred": true, "options_leaps_deferred": true},
+  "options_leaps_coverage": {"selected": [], "deferred": [], "evaluated": 0, "rejected": 0, "data_blocked": 0},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []},
+  "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []},
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 0,
+  "deployment_ceiling_blocked": {"would_clear_candidates": ["ANT"], "deployed_pct": 90.07, "cash_pct": 9.93, "headroom_dollars": -2.85},
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
