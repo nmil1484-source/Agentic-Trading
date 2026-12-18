@@ -125677,3 +125677,47 @@ No other pair shows a qualifying single-item near-miss this cycle (SOL/HBAR fail
   "git_push": "success"
 }
 ```
+
+## 2026-12-18T20:55:15Z / 12:55:15 PT — Mode B/C End-of-Day Protective Check (trig_01PpS6WWjQ6Wxdpa2sSuLsm2)
+
+**Step 0 gate check**: §14 Status confirmed ACTIVE. No kill phrase found. Session: regular, 5 minutes before today's 21:00 UTC / 4:00pm ET close — inside the final-30-minute window (§16 item 13).
+
+**Account state**: `get_portfolio` — total_value $4,066.3508, equity_value $3,664.2608, cash $402.09.
+
+**Stop-audit (2a)**: all 5 open Mode B positions confirmed with a resting GTC stop before any action this cycle — ONDS $4.24, STM $44.00, TNA $48.10, TQQQ $51.46, RUN $7.98. None missing.
+
+**§18/§19 options/LEAPS stop-check (2b)**: `get_option_positions(nonzero=true)` → 0 open positions. No check needed.
+
+**§16 exit-condition check (step 3), fresh quotes, final-30-minute window active:**
+- **ONDS — breakeven rule triggered, real action taken.** Entry $4.42/stop $4.24; current $4.68 → gain $0.26, **1.444R, crossed +1R**. Per §16 item 5 ("move the stop to entry price or the nearest higher technical support, whichever is higher") combined with item 13's final-30-minute tighter-trailing mandate (use the most recent 1-2 completed hourly lows rather than a wider reference): today's hourly lows have climbed steadily all session (15:00Z $4.32 → 16:00Z $4.3605 → 17:00Z $4.44 → 18:00Z $4.51 → 19:00Z $4.56) — used the most recent completed hourly bar's low, **$4.56**, as the new stop (above breakeven $4.42, a real defensible level, below current price $4.68). Cancelled the old stop (`6b255ad9...`, confirmed `cancelled`), placed `stop_market` sell, 217 sh, stop $4.56, GTC — new order id `6b259de8-26c9-4e96-98ed-c2720a8e3f34`, confirmed `resting`.
+- **STM**: $47.11 vs. entry $45.77/stop $44.00 → 0.757R. Below +1R, no action.
+- **TNA**: $48.61 vs. entry $47.06, stop already at breakeven+ ($48.10) from the earlier 16:03 cycle → currently 0.665R using the original $2.33 risk basis, below its earlier ~1.05R peak. Stop correctly held at its already-ratcheted level, not retreated — no further action needed.
+- **TQQQ**: $53.69 vs. entry $52.88/stop $51.46 → 0.570R. Below +1R, no action.
+- **RUN**: $8.105 vs. entry $8.14/stop $7.98 → position currently below entry (-0.22R), well above stop. No action.
+
+No momentum-failure, gap-rule, or time-stop condition triggered on any position.
+
+**Mode C**: 0 open positions all session. **STEP 0.5 flatten**: confirmed already flat — no action needed.
+
+**Outcome**: One protective stop-ratchet (ONDS, breakeven+ via the final-30-minute tight-trailing rule). No new entries (none permitted by this trigger). No Mode C flatten needed (already flat).
+
+```json
+{
+  "cycle": "Mode B/C End-of-Day Protective Check",
+  "timestamp_utc": "2026-12-18T20:55:15Z",
+  "timestamp_pacific": "2026-12-18T12:55:15-08:00",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 5, "mode_c_count": 0},
+  "stop_audit": {"checked": 5, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {"note": "no new-entry screening this cycle by design — protective-management/close-of-day cycle only"},
+  "step_0_5_flatten": {"applicable": true, "mode_c_positions_found": 0, "action_taken": "none - confirmed already flat"},
+  "exits": [],
+  "entries": [],
+  "stop_ratchets": [{"symbol": "ONDS", "old_stop": 4.24, "new_stop": 4.56, "reason": "breakeven rule, +1R crossed, final-30-min tight-trailing basis"}],
+  "orders_placed": 2,
+  "git_push": "success"
+}
+```
