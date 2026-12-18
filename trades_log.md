@@ -124444,3 +124444,76 @@ No pair confirms a bullish 1H breakout — **item 7 fails for all 8.**
   "same_day_stop_outs": 2
 }
 ```
+
+## 2026-12-18T11:37:38Z (3:37 AM PT, 12/18) — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Step 0 gate check**: CLAUDE.md §14 confirms Status: ACTIVE. No kill phrase found. **NEW-ENTRY PAUSE remains ACTIVE** (set 2026-12-16). **Same-day 2-stop-out cooldown remains ACTIVE** (triggered 2026-12-17; lifts only at the next First Scan of Day cycle, not yet fired).
+
+**Accounts**: retail (••••7533) untouched. Agentic (••••8058) active, `agentic_allowed: true`. **Crypto positions**: 0 open — nothing to manage, stop-audit n/a.
+
+**Portfolio heat cap**: no new entry sized this cycle (blocked by pause regardless) — N/A.
+
+**Data sourcing**: `should_attempt_tradingview('2026-12-18')` → False (EXHAUSTED since 01:37:29Z). Skipped TradingView, went straight to Kraken fallback. 4h bars for all 8 pairs cache-fresh; 1h bars for all 8 pairs required a fresh fetch, all `status: "OK"`. **calls_made_this_cycle: 8.**
+
+**Structure screen, all 8 pairs:**
+
+| Pair | 4h close | 4h Trend/State | 1h close | 1h RSI14 | 1h above prior high | 1h below prior low |
+|---|---|---|---|---|---|---|
+| BTC | 44,771.50 | bullish | 44,576.50 | 29.18 | False | False |
+| **ETH** | 1,429.75 | bullish | **1,439.30** | 32.22 | **True** | False |
+| SOL | 55.58 | bullish | 55.35 | 22.61 | False | False |
+| XRP | 0.75938 | bullish | 0.76142 | 30.82 | False | False |
+| LINK | 7.59125 | bullish | 7.58608 | 45.71 | False | False |
+| AAVE | 92.58 | bullish | 92.29 | 37.84 | False | False |
+| HBAR | 0.04680 | bullish | 0.04679 | 38.07 | False | False |
+| AVAX | 5.913 | bullish | 5.895 | 32.59 | False | False |
+
+BTC/SOL/XRP's swing-low breaches from last cycle did not recur (all recovered to `below_prior_low: False`).
+
+**ETH CLEARED THE FULL §21 ITEM 3 GATE THIS CYCLE — WOULD-CLEAR, BLOCKED BY NEW-ENTRY PAUSE.** Full evidence, same depth as a Trade Card:
+- **Item 1 (liquid, not halted)**: verified live via `get_currency_pairs` — ETH-USD `tradability: "tradable"`, individual-account tradable, `halted: false`.
+- **Item 2 (catalyst/RS)**: RS vs. BTC over 24h = **+3.00pp** (ETH +1.23% vs. BTC -1.77%) — a real, checkable driver. No separate dated catalyst sourced this cycle; RS alone is sufficient per §21 item 3's "either/or" text.
+- **Item 3 (≥1 of 5 confirmation role-groups, current floor)**: clears on **3 of 5** — Trend/State (4H EMA9 1426.34>EMA20 1398.37, bullish), Momentum (4H RSI14 57.28, MACD hist +8.81, both bullish), Location (1H breakout itself). Volume does **not** independently confirm on the breakout bar (1,148.67 vs. the §13.H 3-bar baseline 1,145.93 = 1.00x, below the 1.2x bar). 1H Momentum also does not confirm (RSI14 32.22, MACD hist -4.80, both bearish on the shorter timeframe) — irrelevant since the 4H read and Location already clear item 3.
+- **Item 4 (stop + R:R)**: stop placed at the breakout bar's own low ($1,420.28) — distance $19.02 (1.32% of entry), `validate_stop_distance()` against 2.5×ATR14(1h) ceiling ($41.68): `exceeds_ceiling: False`, `needs_structural_justification: False` (well outside the 0.5×ATR tight-stop flag zone). R:R computed two ways, both clearing the 1.5:1 floor by a wide margin: **3.25:1** via the 1.5×ATR14(4h) target ($1,501.10), **3.66:1** via the real structural 4H swing high ($1,508.91, 9+ bars back).
+- **Item 5/6 (timing)**: no first/last-15-minute rule applies to crypto. Macro-event blackout **not independently verified this cycle** — no economic-calendar data source was available (TradingView exhausted, no Robinhood crypto-calendar equivalent) — flagged honestly rather than assumed clean; irrelevant to the outcome since no order is being placed regardless.
+- **Item 7 (4H setup + 1H trigger)**: 4H setup established via Trend/State + Momentum (above); 1H trigger fired this cycle — completed 1h bar (t=1797588000) closed $1,439.30, breaking the prior 1h swing high $1,435.66 by 0.25%.
+
+**No order placed — `preview_crypto_order`/`place_crypto_order` not called, per the standing NEW-ENTRY PAUSE.** Removed from `near_miss_queue.md` (full clear, not a near-miss) and logged there with the same evidence, cross-referenced to this entry.
+
+**Remaining near-miss queue** (LINK, XRP): both **still near-miss, item 7 unchanged**, both tightened sharply this cycle — LINK to 0.62% below its swing high (from 1.41%), XRP to 0.30% (from 1.44%, and XRP's own swing-low breach from last cycle did not recur). Worth watching closely next cycle.
+
+**Per-symbol coverage labels**: BTC, SOL, AAVE, HBAR, AVAX — rejected with evidence. ETH — evaluated, full gate clear (WOULD-CLEAR). LINK, XRP — near-miss queue reassessment. All 8 triaged, 0 tool failures.
+
+**Stop-audit**: 0 open crypto positions — nothing to audit.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-18T11:37:38Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": ["same_day_2_stop_out_cooldown"],
+  "new_entry_pause_active": true,
+  "positions": {"mode_b_count": 2, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 1,
+    "rejected_with_evidence": 7,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 3, "cleared": 1, "still_near_miss": 2, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 8,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success",
+  "same_day_stop_outs": 2
+}
+```
