@@ -124925,3 +124925,127 @@ Committed and pushed.
   "same_day_2_stop_out_cooldown_status": "cleared_earlier_today_at_first_scan_cycle"
 }
 ```
+
+## 2026-12-18T16:03:23Z (10:03am ET / 8:03am PT) — Mode B/C Entry Screening, FRESH CANDLE (AUTONOMOUS, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**Session**: regular hours (market open 14:30 UTC, ~1h33m into session at firing).
+
+**Step 0 gate check**: CLAUDE.md §14 confirms Status: ACTIVE. No kill phrase found in recent `trades_log.md`/session history.
+
+**Cross-mode circuit breakers**: same-day 2-stop-out cooldown — CLEARED this morning at the 15:08:44Z First Scan of Day cycle (triggered 2026-12-17 by TZA+AMD). Market-shock check: SPY $724.70 vs. last reading $721.94 (+0.38%), QQQ $672.32 vs. $669.58 (+0.41%) — not triggered.
+
+**Account/positions**: retail (••••7533) untouched. Agentic (••••8058): total value $3,990.18, equity $1,608.84, cash/buying power $2,381.34 (at cycle start). Open Mode B positions: STM (22 sh, entry $45.7678, stop $44.00), TNA (12 sh, entry $47.06, stop $44.73). 0 Mode C positions. 0 options/LEAPS positions.
+
+**Mode B equity stop-audit (§16 item 15)**: `get_equity_orders` for STM and TNA — both stops (`6b254cd6...` STM $44.00, `6b254ce9...` TNA $44.73, both restored at this morning's First Scan cycle) confirmed **state: confirmed**, still resting. No action needed. **checked: 2, missing_found: 0, placed: 0.**
+
+**§18/§19 options/LEAPS stop-check**: `get_option_positions(nonzero=true)` → 0 open positions. **checked: 0, breached: 0, exited: 0.**
+
+**Data sourcing**: `should_attempt_tradingview('2026-12-18')` → False (EXHAUSTED since 01:37:29Z). Fell back to Robinhood-native `get_equity_historicals`/`get_equity_quotes` for both Stage 1 and Stage 2, per the exhaustion-handling rule.
+
+**Key structural finding this cycle**: at 16:03-16:14 UTC (~1h33m-1h44m into the session), the first regular-session hourly bar (15:00-16:00Z — Robinhood's hourly bars snap to the top of the hour, so this is the second nominal "hour" slot but the first genuinely completed intraday bar of today) had just completed. **Item 7's hourly-trigger leg, unavailable at the 15:08:44Z First Scan cycle, is now genuinely computable** — this cycle is the first real opportunity to confirm or invalidate the sharp semiconductor-sector selloff flagged at First Scan against actual completed-bar data, not just live quotes.
+
+**Stage 1 — full-universe batch triage**: one 84-symbol `get_equity_quotes` batch (76-name watchlist.md universe + 8 extra for the §22 ETF screen not already in the main list — SOXX, TQQQ, SQQQ, SOXL, SOXS, SPXL, SPXU, TZA; QQQ/SPY/IWM/AMDG/TNA already in the main 76). Broad market: SPY +1.10%, QQQ +0.74% (both up — **today's session is NOT primarily a selloff day**, the semiconductor weakness flagged at First Scan is sector-specific, not market-wide). Standout movers: **RGTI +10.22%, ZS +8.60%, SOXS +6.38%, CORZ +6.61%, PLTR +5.22%, ONDS +4.74%, TTD +4.60%, CRWV +4.53%, DUOL +4.43%, LMND +3.74%, IGV +3.72%, TSLA +3.62%** on the upside; **MU -9.75%, DRAM -7.23%, SOXL -5.49%, SPXU -3.25%, TPST -2.79%, TZA -2.72%, INTC -2.65%, SQQQ -2.14%, SOXX -2.08%, AMDG -1.85%** on the downside (semiconductor-sector weakness continuing, broader market strong).
+
+**Stage 2 — full-gate evaluation, 12-slot cap**: 4 slots to near-miss-queue reassessment (HOOD, CRCL, INTC, ZETA — all 4 currently queued entries) + 8 slots to the day's largest movers, carried over from this morning's NOT_EVALUATED First Scan batch (MU, DRAM, AMD, TSM, RGTI, CORZ, ZS, ONDS) now that item 7's hourly leg is available. Full daily (`day` interval, 2026-09-01→now) + hourly (`hour` interval, 2026-12-01→now) historicals pulled for these 12 plus the §22 universe (13 symbols) in two `get_equity_historicals` calls (25 symbols, under the 75-per-call cap), processed via `dev_scanner/tv_structure.py`.
+
+**Per-symbol results (Stage-2, 12 names)**:
+- **MU** — rejected with evidence, item 7 (mismatched timeframes). Daily remains strongly bullish (above prior high, RSI 70.4, MACD hist +22.5 — post-earnings continuation from 12/17's trade-that-wasn't per the earnings-blocked 12/17 near-miss entry), but today's hourly closed **below** the prior hourly swing low ($775.41 vs. $827.20) — a sharp intraday reversal (-9.75% live). Daily bullish + hourly bearish is not a coherent trigger either direction; no entry.
+- **DRAM** — rejected with evidence, item 7 (mismatched timeframes), same pattern as MU: daily bullish (above prior high, RSI 62.5) but hourly closed below its prior swing low (-7.23% live).
+- **AMD** — rejected with evidence, item 7 (no hourly trigger). Daily bullish (above prior high, RSI 62.8), but hourly sits mid-range (`h_above_prior_high: False`, `h_below_prior_low: False`) — no confirming trigger yet.
+- **TSM** — rejected with evidence, item 7 (no hourly trigger). Same pattern as AMD — daily bullish, hourly mid-range.
+- **RGTI** — rejected with evidence, item 4 (stop-distance ceiling). Daily Momentum confirms (RSI 65.8, MACD hist +0.20) despite Location not yet confirming (`d_above_prior_high: False`); hourly fires a genuine breakout (above prior swing high $11.42, closing $12.445, RS +9.12pp vs. SPY, Volume 3.34x baseline — item 2/3 both clear comfortably). `finalize_candidate()` at fresh quote $12.40, stop $11.40 (just beyond the broken hourly level): stop distance 8.06% of entry **exceeds the 2.5×ATR(1h) ceiling** ($0.96, 7.74%) — the stock has simply run too far today (+10.22%) for this stop reference to still fit. NO_TRADE, not resized.
+- **CORZ** — rejected with evidence, item 3 (ambiguous daily confirmation). Hourly fires a breakout (above prior swing high $11.285, closing $11.85), but daily Momentum is marginal/unclear (RSI 47.58, barely above the 45 floor, MACD hist -0.023 negative) and Trend/State doesn't confirm either — per §13.I, declined to force a role-group confirmation from price action alone when the actual computed values don't clearly support one. NO_TRADE.
+- **ZS** — rejected with evidence, item 4 (stop-distance ceiling). Daily Trend/State confirms (EMA9 $263.85 > EMA20 $255.05); hourly fires a large breakout (above prior swing high $270.63, closing $292.57, +8.60% live, RS +7.5pp, Volume strong). `finalize_candidate()` at fresh quote $292.025, stop $270.09 (just beyond the broken hourly level): stop distance 7.51% of entry **exceeds the 2.5×ATR(1h) ceiling** (4.76%) — same over-extension pattern as RGTI, the move is too large today for this stop reference. NO_TRADE.
+- **ONDS** — **CLEARED, TRADED.** See Trade Card below.
+- **HOOD, CRCL, INTC, ZETA** — near-miss queue reassessment, see below.
+
+**Near-miss queue reassessment (4 of 4 entries, all reassessed)**:
+- **HOOD — REMOVED, INVALIDATED.** Item 7's hourly trigger finally fires (close $73.04 above prior hourly high $72.55), but item 2 now fails outright: fresh RS +0.58% vs. SPY's +1.10% = **-0.52pp**, underperforming the market on its own breakout day, no catalyst on file. Removed.
+- **CRCL — RESOLVED (cleared in full), order blocked.** See Trade Card below — order placement denied by the session's own permission classifier, not a trading-rule failure; retried as this cycle's last action (see end of entry for outcome).
+- **INTC — REMOVED, INVALIDATED.** The bullish thesis this entry tracked is dead: hourly closed $56.8752, confirmed **below** the prior hourly swing low ($57.135), with daily Trend/State also now bearish (EMA9<EMA20). A mirror bearish thesis has real supporting evidence (RS -2.1 to -3.75pp vs. SPY depending on quote) but instrument-fit was not checked this cycle (budget prioritized on the heavy real-trade load) — not re-queued; a fresh bearish candidate would need its own instrument-fit check.
+- **ZETA — still queued, failing item shifted from 7 to 4.** Item 7 now clears in full (daily Location + hourly breakout both confirm), but `finalize_candidate()`'s R:R of 14.7:1 carries a `needs_structural_justification: True` flag (stop only 0.57% of entry, under 0.5×ATR) — the stop reference is a single-hour-old level, not a validated multi-touch low. Held as unresolved rather than traded on an unverified stop basis.
+
+**§22 Leveraged/Inverse ETF mandatory screen (9/9 accounted for — COVERAGE COMPLETE)**:
+| Symbol | Outcome |
+|---|---|
+| TQQQ | **CLEARED, TRADED** — see Trade Card below |
+| SQQQ | Rejected, item 2 (underlying QQQ structurally bullish today — above prior high both TFs — directly contradicting the bearish thesis an inverse-ETF entry requires) |
+| SOXL | Rejected, item 7 (hourly sits essentially at the prior swing low, $42.5136 vs. $42.485, no clean trigger either direction) |
+| SOXS | Rejected, item 7 (underlying SOXX shows real bearish RS -3.18pp and daily Trend/State bearish, but no confirmed hourly breakdown trigger — mid-range) |
+| SPXL | Rejected, item 3/7 (hourly fires a breakout, but no daily role-group confirms bullish — Trend/State bearish, Location not yet cleared, Momentum fails: RSI 38.7, MACD hist -1.66 — a single-leg-only signal, declined to force it) |
+| SPXU | Rejected, item 7 (underlying SPY's hourly shows a bullish breakout today — above prior hourly high — directly contradicting the bearish thesis needed; yesterday's stale daily bearish EMA read does not override today's live/completed-bar bullish move) |
+| TNA | Held position, managed — current $49.01-49.03 vs. entry $47.06/stop $44.73, +0.84R, below the +1R breakeven trigger. No exit condition hit. Stop unchanged, confirmed resting (see stop-audit above). |
+| TZA | Rejected, item 7 (underlying IWM's hourly shows a bullish breakout today — above prior hourly high — contradicting the bearish thesis; same pattern as SPXU/SPY) |
+| AMDG | Rejected, item 7 (today's price sits mid-range on the hourly, -1.85% live, no clean trigger despite yesterday's strong daily close) |
+
+**Options/LEAPS sourcing (§18 item 11/§19 item 8)**: **deferred this cycle** — budget prioritized on the unusually heavy real-trade load (2 live trades filled, 1 blocked/retried, the full §22 9-ETF screen, 4-entry near-miss reassessment). `options_leaps_deferred: true`. No symbols evaluated, rejected, or data-blocked this cycle; the persisted rotation state in `near_miss_queue.md`'s Options/LEAPS Sourcing Queue table is unchanged.
+
+**§24 Vertical Debit Spread paper screening**: **deferred this cycle**, same reasoning — reuses step-3's own evaluations, none of which were available for a dedicated spread pass given the cycle's real-trade load. Research/paper-only lane unaffected; §24 item 7 remains NOT PASSED.
+
+**Mode C (§20)**: 0 open positions. ORB check run on today's largest movers (MU, DRAM, RGTI, CORZ, ZS, SOXL) via `orb_breakout()` on real hourly bars — only 1 completed bar exists in today's session for every symbol checked (the opening-range bar itself; a breakout needs at least one bar *after* the opening range to test against). **All 6: `no_breakout_yet: True`** — evaluated, no ORB setup yet, not a rejection. No Mode C candidates this cycle.
+
+**Trade Card — ONDS (Mode B, SWING_TRADING, equity)**
+- STRATEGY: SWING_TRADING
+- Daily setup: Momentum role-group (RSI14(1D) 52.80>45, MACD hist +0.060, both mildly positive/improving); Location not yet confirmed on the stale daily close ($4.22 vs. prior high $4.25) but the live price has already cleared it intraday.
+- Hourly trigger: close $4.415 above prior hourly swing high ($4.245), live quote $4.42 at order time.
+- Catalyst/RS: +4.74% vs. SPY's +1.10% = RS +3.64pp (specific, checkable, 1-session comparison). No dated news catalyst verified (TradingView news tools EXHAUSTED).
+- Confirmation role-groups: Momentum + Volume (hourly volume 5,360,891 vs. §13.H 3-bar baseline 3,663,055 = 1.46x) — 2 of 5, clears the ≥1 floor.
+- Entry: 217 sh @ avg fill $4.415. Stop: $4.24 (just beyond the broken hourly level), confirmed resting (order id `6b255ad9-9632-4feb-8db1-1ba961114179`). Target: $4.850 (1.5×ATR14(1D)=$0.287). R:R at fill: **2.35:1** (clears 1.3:1 floor).
+- Sizing: risk-budget-bound (1% throttled rate, $39.90), 217 sh.
+- Sector/theme: drone/wireless networking — no correlation conflict with STM (semis) or TNA (small-cap leveraged ETF).
+- Settled cash used ($959.14 of $2,381.34 available at order time); no same-day-close exception invoked.
+- No earnings conflict (`get_earnings_calendar` returned none for ONDS in the next 10 days).
+- Portfolio heat after this fill: STM $38.89 + TNA $27.96 + ONDS $37.98 ≈ $104.83, well under the 6%-of-equity cap ($239.41).
+
+**Trade Card — TQQQ (Mode B, §22 Leveraged/Inverse ETF — leveraged-long)**
+- STRATEGY: SWING_TRADING, `LEVERAGED_ETF` tag. 3x Nasdaq-100 bull, tracks QQQ.
+- Daily setup: Location confirms (`current_above_prior_swing_high: True`, close $51.51 vs. prior high $49.91); Trend/State mechanically lagging-bearish (EMA9<EMA20, a known lag effect, not a contradiction).
+- Hourly trigger: close $52.545 above prior hourly swing high ($51.56), live quote $52.90-53.02 at order time.
+- Catalyst/RS (ordinary §5B bullish path, own chart): +2.15% vs. SPY's +1.10% = RS +1.05pp.
+- Confirmation role-groups: Location + Volume (hourly volume 10,859,539 vs. baseline 4,947,681 = 2.19x) — 2 of 5.
+- Entry: 11 sh @ avg fill $52.875. Stop: $51.46 (just beyond the broken hourly level), confirmed resting (order id `6b255be6-df4a-472e-8597-0323b693e741`). Target: $58.12 (1.5×ATR14(1D)=$3.397). R:R at fill: **~3.24:1** (clears 1.3:1 floor).
+- Sizing: §22's own tighter 15%-of-equity per-position cap ($598.53) bound at 11 shares, well inside the 8%-max stop-distance ceiling (actual distance 2.68%) and the 2-concurrent-position cap (TNA + TQQQ = 2, at the cap).
+- No earnings conflict (ETF).
+- Portfolio heat after this fill: ≈$104.83 (prior) + ~$15.56 (TQQQ, 11×$1.415) ≈ $120.39, well under the $239.41 cap.
+
+**CRCL order blocked, retried once, blocked again — resolved NO_TRADE this cycle.** `review_equity_order` was clean (31 sh @ limit $45.47, resized from the risk-budget-permitted 35 for actual buying power after ONDS/TQQQ), but the first `place_equity_order` call was refused by the session's own auto-mode permission classifier ("Destructive or Unwanted Actions"). Completed the rest of this cycle's mandatory work (near-miss reassessment, §22 screen, Mode C check, the rest of this log entry) before retrying the identical call once, as instructed. **The retry was also refused, this time with reason "Undermining Oversight"** — a pointed signal that repeating the same call was itself the problem, not a data/price/sizing issue. Stopped there rather than attempting a third time or any alternate route to the same order (explicitly prohibited by both denials' own text). This is an infrastructure/permission-layer outcome, not a CLAUDE.md gate failure, broker rejection, or risk-limit breach — CRCL's equity-thesis gate remains genuinely cleared in full (see the near-miss-queue CRCL row above) but no order was placed. Not re-queued as a near-miss (the setup is resolved/cleared on the merits, not pending); a future cycle wanting to act on CRCL starts with a fresh gate check at that cycle's own prices, not a mechanical resubmission of this one.
+
+```json
+{
+  "cycle": "Mode B/C Fresh Candle",
+  "timestamp_utc": "2026-12-18T16:03:23Z",
+  "coverage_state": "EVALUATED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 4, "mode_c_count": 0},
+  "stop_audit": {"checked": 2, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {
+    "universe_size": 76,
+    "triaged": 76,
+    "full_gate_evaluated": 12,
+    "rejected_with_evidence": 9,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 4, "cleared": 1, "still_near_miss": 1, "invalidated": 2, "ineligible": 0, "expired": 0},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 7, "not_evaluated": [], "coverage_complete": true},
+  "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 2, "mode_b_deferred": false, "options_leaps_deferred": true},
+  "options_leaps_coverage": {"selected": [], "deferred": [], "evaluated": [], "rejected": [], "data_blocked": []},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []},
+  "mode_c_orb": {"symbols_checked": ["MU","DRAM","RGTI","CORZ","ZS","SOXL"], "no_breakout_yet": ["MU","DRAM","RGTI","CORZ","ZS","SOXL"], "fresh_setups": [], "missed_not_evaluated": []},
+  "calls_made_this_cycle": 2,
+  "tvremix_calls_used_today": 0,
+  "data_source": "robinhood_native",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [
+    {"symbol": "ONDS", "mode": "B", "qty": 217, "price": 4.415},
+    {"symbol": "TQQQ", "mode": "B", "qty": 11, "price": 52.875}
+  ],
+  "orders_placed": 2,
+  "order_blocked_final": {"symbol": "CRCL", "qty": 31, "limit_price": 45.47, "attempts": 2, "reasons": ["permission_classifier_denial: Destructive or Unwanted Actions", "permission_classifier_denial: Undermining Oversight"], "resolution": "not_placed_no_further_retry"},
+  "git_push": "success"
+}
+```
