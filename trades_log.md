@@ -125471,3 +125471,62 @@ No candidate cleared the full gate. No WOULD-CLEAR case this cycle.
   "git_push": "success"
 }
 ```
+
+## 2026-12-18T19:37:30Z — Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Step 0 gate check**: §14 Status confirmed ACTIVE (line 4000). No kill phrase found in recent log. NEW-ENTRY PAUSE on crypto remains active (set 2026-12-16, awaiting explicit user chat instruction to lift — this cycle found no candidate that would have cleared the gate anyway, so the pause did not bind any real decision this cycle).
+
+**Account/risk state**: `get_crypto_positions` → 0 open crypto positions. Market-shock check: SPY $726.2236 (vs. last cycle $726.67, -0.06%), QQQ $675.82 (vs. last cycle $676.48, -0.10%) — below the 1.5% cycle-over-cycle threshold, breaker not triggered. Same-day 2-stop-out cooldown: CLEARED (no stop-outs today). Portfolio heat: 0% crypto contribution (no open crypto positions); equity-side heat unaffected by this trigger.
+
+**Data sourcing**: TradingView confirmed `EXHAUSTED` for UTC date 2026-12-18 (`should_attempt_tradingview` → False, attempts=4, unchanged all day) — no TradingView call attempted. Kraken fallback used for all 8 allowlisted pairs. 4H cache fresh for all 8 (no re-fetch needed). 1H cache stale for all 8 — fetched fresh via `fetch_kraken_ohlc(pair, '1h', now_epoch=now_epoch)`: **8/8 `status: "OK"`, 720 bars each** (BTC, ETH, SOL, XRP, LINK, AAVE, HBAR, AVAX). Merged and saved to cache.
+
+**Full structural pipeline** (`completed_bars`/`ema`/`rsi14`/`macd`/`swing_points`/`volume_baseline_13h`/`pullback_depth` on 4H+1H bars, all 8 pairs):
+
+| Pair | 4H close | 1H close | 4H breakout | 1H breakout |
+|---|---|---|---|---|
+| BTC | 45323.9 | 45751.1 | No (vs. 46455.4) | No (vs. 45900.0) |
+| ETH | 1495.4 | 1499.71 | No (vs. 1508.91) | No (vs. 1509.99) |
+| SOL | 56.25 | 57.87 | No (vs. 58.59) | **Yes** (vs. 57.43) |
+| XRP | 0.76573 | 0.77049 | No (vs. 0.79145) | No (vs. 0.77153) |
+| LINK | 7.76898 | 7.74577 | **Yes** (vs. 7.67162) | No (vs. 7.82903) |
+| AAVE | 93.55 | 95.33 | No (vs. 94.87) | No (vs. 96.08) |
+| HBAR | 0.0469 | 0.0475 | No (vs. 0.04827) | **Yes** (vs. 0.04743) |
+| AVAX | 5.989 | 6.016 | No (vs. 6.07) | No (vs. 6.028) |
+
+**Item 7 (4H setup + 1H trigger, both required) — no pair clears**: SOL and HBAR show a 1H breakout alone with no confirming 4H setup (fails the compound requirement on the 4H leg); LINK shows a confirmed 4H setup alone with no confirming 1H trigger (fails on the 1H leg — see near-miss update below); BTC/XRP/AAVE/AVAX confirm neither leg. **0 of 8 pairs clear the full gate this cycle.**
+
+**Near-miss queue reassessed (full gate re-run fresh, not just the prior failing item):**
+- **ETH** — still failing item 7 (1H leg). Prior swing high unchanged at $1,509.99, current 1h close $1,499.71 — gap narrowed to $10.28 (from $15.41 last cycle). Item 2 (RS vs. BTC) recomputed fresh via live quotes: ETH +5.33% vs. BTC +2.52% (open $1,425.595→mark $1,501.58 ETH; open $44,591.15→mark $45,712.71 BTC) = **+2.82pp**, still clears. Item 3 unchanged/clears. `cycles_checked` → 8. Queue row updated.
+- **LINK** — still failing item 7 (1H leg). Prior swing high unchanged at $7.82903, current 1h close $7.74577 — gap narrowed to $0.08326 (from $0.12393 last cycle). Item 2 recomputed: LINK +3.43% vs. BTC +2.52% = **+0.92pp**, still clears. Item 3 unchanged/clears. `cycles_checked` → 27. Queue row updated. **Housekeeping note**: found a stale duplicate LINK row left over from the 17:37:36Z cycle's update (an older cycles_checked=25 row that should have been replaced in place rather than appended alongside the newer cycles_checked=26 row) — removed the stale duplicate this cycle so the queue carries one current row per symbol going forward.
+
+No other pair shows a qualifying single-item near-miss this cycle (SOL/HBAR fail on the 4H leg with no other item independently confirmed; BTC/XRP/AAVE/AVAX fail item 7 outright with no breakout on either leg) — none queued, consistent with this file's standing practice.
+
+**Outcome**: No trade. 0 of 8 pairs clear §21 item 3's full gate. ETH and LINK remain the closest, both narrowing their gap to the 1H trigger level versus last cycle but neither confirming a completed-bar breakout. NEW-ENTRY PAUSE remains in force and was not the binding constraint this cycle (no candidate reached the point of needing it).
+
+```json
+{
+  "cycle": "crypto_24_7_scan",
+  "timestamp_utc": "2026-12-18T19:37:30Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "new_entry_pause_active": true,
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": 5, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": null,
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 8,
+    "not_evaluated": [],
+    "tool_failures": 0,
+    "tvremix_calls_used_today": 0
+  },
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "git_push": "success"
+}
+```
