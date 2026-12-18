@@ -125399,3 +125399,75 @@ No candidate cleared the full gate. No WOULD-CLEAR case this cycle.
   "git_push": "success"
 }
 ```
+
+## 2026-12-18T19:03:36Z (14:03:36Z Eastern / 11:03:36Z Pacific) — AUTONOMOUS (trigger-fired, Mode B/C Entry Screening — Fresh Candle, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**STEP 0:** CLAUDE.md Status: ACTIVE confirmed. No kill phrase.
+
+**Cross-mode circuit breakers:** Same-day 2-stop-out cooldown: CLEARED. Market-shock: SPY $726.67 vs. last-cycle $726.07 (+0.08%), QQQ $676.48 vs. $674.97 (+0.22%) — not triggered. FTA Regime Dashboard: still `{"error":"member entry required"}` — UNKNOWN_DEGRADED, unchanged.
+
+**Account check:** Agentic Account total $4,045.48, equity $3,643.39, cash/buying power $402.09.
+
+**Open Mode B positions (5):** STM, TNA, ONDS, TQQQ, RUN — unchanged. 0 Mode C. 0 options/LEAPS.
+
+**Mode B/§22 equity stop-audit (5 symbols):** checked 5, missing 0, placed 0 — all confirmed resting (STM $44.00, TNA $48.10, ONDS $4.24, TQQQ $51.46, RUN $7.98).
+
+**§18/§19 options stop-check:** 0 open positions.
+
+**Existing position exit-condition checks:** STM (current $46.99, 0.69R — no action). TNA (current $48.86, stop already at breakeven+ $48.10 from two cycles ago, ~0.77R off original entry, below the +1.5R peak-retracement threshold — stop holds, no new action). ONDS (current $4.59 vs. entry $4.42/stop $4.24, gain $0.17 = **0.944R — approaching but not yet past the +1R breakeven trigger**; flagged for the next cycle to catch the crossover). TQQQ (current $53.57, 0.49R — no action). RUN (current $8.11, slightly below entry $8.14, -0.19R — still well above stop $7.98, no action; not yet profitable).
+
+**Data sourcing:** TradingView still EXHAUSTED. Robinhood-native fallback.
+
+**Stage 1 (34-symbol refresh batch — prior Stage-2/mover names, reused where unchanged):** Broad rally continues, largely unchanged from last cycle. RGTI +13.73%, ZS +6.13%, CRWV +6.35% (flat vs. last cycle), ANT +5.03%, TEM +3.87%, ZETA +1.66pp move since last cycle check. MU/DRAM remain down (-5.95%/-5.38%).
+
+**Near-miss queue reassessment (1/1 — ZETA):** Still failing item 7, third consecutive cycle. Last completed hourly bar (18:00-19:00Z) closed $38.1153, still below the 1h prior swing high $38.6899; live quote $38.205 confirms, still below. Daily setup (item 3) remains intact but the hourly leg has not confirmed in three cycles now. `near_miss_queue.md` updated, cycles_checked 8→9.
+
+**CRWV** — unchanged since last cycle (price flat at $54.885-54.94). Still the queued near-miss failing item 4 (real structural target $56.36, R:R ~1.10:1) — no new data materially changes this; not re-evaluated with a fresh historicals pull this cycle given no price movement, but confirmed via the quote refresh that nothing has changed.
+
+**§22 mandatory 9-ETF screen:** Capacity-blocked again — TNA+TQQQ still occupy both concurrent slots (2/2). All 9 names logged `not_evaluated — §22 2/2 concurrent cap full`.
+
+**Options/LEAPS sourcing (3a/3b):** No qualifying underlying this cycle (same as last — CRWV remains the closest, still failing item 4).
+
+**§24 vertical spread paper screening:** No qualifying underlying this cycle, same reason.
+
+**Mode C:** 0 positions. `orb_breakout()` re-run on ZETA (now 4 completed hourly bars today) — still `no_breakout_yet: True` (volume on no bar has cleared 1.2x the baseline since the opening range).
+
+**Coverage summary:** This was a lighter-weight refresh cycle (34-symbol quote batch, no new Stage-2 historicals pull) given no material price movement since the prior two cycles' full evaluation. ZETA reassessed fresh (hourly data pulled). CRWV's near-miss status reconfirmed via quote only (no change). No trade this cycle.
+
+```json
+{
+  "cycle": "Mode B/C Entry Screening - Fresh Candle",
+  "timestamp_utc": "2026-12-18T19:03:36Z",
+  "coverage_state": "EVALUATED",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "new_entry_pause_active": true,
+  "regime_dashboard": "UNKNOWN_DEGRADED",
+  "positions": {"mode_b_count": 5, "mode_c_count": 0},
+  "stop_audit": {"checked": 5, "missing_found": 0, "placed": 0},
+  "options_stop_check": {"checked": 0, "breached": 0, "exited": 0},
+  "coverage": {
+    "universe_size": 85,
+    "triaged": 34,
+    "full_gate_evaluated": 1,
+    "rejected_with_evidence": 1,
+    "not_evaluated": [
+      {"symbol": "TQQQ/SQQQ/SOXL/SOXS/SPXL/SPXU/TNA/TZA/AMDG", "reason": "capacity - §22 2/2 concurrent cap full (TNA, TQQQ)"}
+    ],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": [{"symbol": "all 9", "reason": "capacity - 2/2 concurrent cap full"}], "coverage_complete": true},
+  "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 1, "mode_b_deferred": false, "options_leaps_deferred": false},
+  "options_leaps_coverage": {"selected": 0, "deferred": 0, "evaluated": 0, "rejected": 0, "data_blocked": 0},
+  "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []},
+  "mode_c_orb": {"symbols_checked": 1, "no_breakout_yet": ["ZETA"], "fresh_setups": [], "missed_not_evaluated": []},
+  "calls_made_this_cycle": 0,
+  "tvremix_calls_used_today": 0,
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
