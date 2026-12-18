@@ -125721,3 +125721,67 @@ No momentum-failure, gap-rule, or time-stop condition triggered on any position.
   "git_push": "success"
 }
 ```
+
+## 2026-12-18T21:37:47Z / 13:37:47 PT — Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Step 0 gate check**: §14 Status confirmed ACTIVE. No kill phrase found. NEW-ENTRY PAUSE remains active.
+
+**Account/risk state**: `get_crypto_positions` → 0 open crypto positions. Market-shock check (regular-close basis): SPY $727.32 (vs. last cycle $726.94, +0.05%), QQQ $677.80 (vs. last cycle $676.52, +0.19%) — breaker not triggered. Same-day 2-stop-out cooldown: CLEARED. Note: equity markets are now closed for the day (last regular print 20:59:59Z); this check uses the official close consistently with the prior cycle's basis.
+
+**Data sourcing**: TradingView confirmed `EXHAUSTED` for 2026-12-18 (attempts=4, unchanged) — no attempt made. 4H cache fresh for all 8 pairs (same 4-hour window as last cycle, no re-fetch needed). 1H cache stale for all 8 — fetched fresh via Kraken: **8/8 `status: "OK"`, 720 bars each.**
+
+**Full structural pipeline, all 8 pairs — 4H legs unchanged from last cycle (same 4H bar); 1H legs re-checked fresh:**
+
+| Pair | 4H breakout | 1H breakout |
+|---|---|---|
+| BTC | No (unchanged) | No (vs. 45947.0) |
+| ETH | **Yes** (unchanged, vs. 1497.15) | No (vs. 1509.99, gap $12.76) |
+| SOL | No (unchanged) | No (vs. 58.03) |
+| XRP | No (unchanged) | No (vs. 0.77364) |
+| LINK | No, gap $0.00662 (unchanged) | No (vs. 7.82903, gap $0.12115, widened) |
+| AAVE | **Yes** (unchanged, vs. 94.87) | No (vs. 96.12, gap $1.55, widened) |
+| HBAR | No (unchanged) | No (vs. 0.04766) |
+| AVAX | No (unchanged) | No (vs. 6.037) |
+
+**Item 7 — 0 of 8 pairs clear.** ETH and AAVE's 4H setups remain confirmed from last cycle; both pulled back further from their 1H trigger levels this hour rather than advancing.
+
+**Near-miss queue reassessed (full gate re-run fresh):**
+- **ETH** — still item 7. 4H unchanged. RS vs. BTC +2.99pp (fresh). 1H gap $12.76, essentially flat vs. last cycle's $11.99. `cycles_checked` → 10.
+- **LINK** — still item 7. 4H unchanged. RS vs. BTC +0.53pp (fresh, thinner than last cycle's +0.64pp). 1H gap widened to $0.12115 (from $0.06366) — price pulled back this hour. `cycles_checked` → 29.
+- **AAVE** — still item 7. 4H unchanged. RS vs. BTC +0.61pp (fresh, thinner than last cycle's +0.73pp). 1H gap widened to $1.55 (from $1.07) — price pulled back this hour. `cycles_checked` → 2.
+
+**Remaining 5 pairs (BTC, SOL, XRP, HBAR, AVAX)** — rejected with evidence, item 7, no confirmed setup on either leg, not queued.
+
+**Outcome**: No trade. 0 of 8 pairs clear the gate. ETH and AAVE remain the closest but moved further from their 1H trigger this hour. NEW-ENTRY PAUSE remains in force, not the binding constraint.
+
+```json
+{
+  "cycle": "crypto_24_7_scan",
+  "timestamp_utc": "2026-12-18T21:37:47Z",
+  "timestamp_pacific": "2026-12-18T13:37:47-08:00",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "new_entry_pause_active": true,
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 5,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 3, "cleared": 0, "still_near_miss": 3, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
