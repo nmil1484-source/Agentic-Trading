@@ -125206,3 +125206,63 @@ Committed and pushed.
   }
 }
 ```
+
+## 2026-12-18T17:37:36Z (12:37:36Z Eastern / 09:37:36Z Pacific) — AUTONOMOUS (trigger-fired, Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0:** CLAUDE.md Status: ACTIVE confirmed. No kill phrase. **NEW-ENTRY PAUSE still active** (2026-12-16, user chat instruction) — blocks new crypto entries only; position management/screening/logging continue per the pause block's own terms.
+
+**Account check:** 0 open crypto positions (`get_crypto_positions`, rhs_account_number 748688058) — no stop-audit or position management needed this cycle.
+
+**Cross-mode circuit breakers:** Same-day 2-stop-out cooldown: CLEARED (confirmed at First Scan 15:08:44Z, no new stop-outs since). Market-shock: SPY $727.28 vs. last-cycle $727.60 (-0.04%), QQQ $676.01 vs. $676.01 (flat) — not triggered.
+
+**Data sourcing:** `should_attempt_tradingview('2026-12-18')` → `False` (status EXHAUSTED, attempts=4, unchanged from prior cycles). Went straight to Kraken fallback for all 8 pairs. 4H cache fresh for all 8 (no re-fetch needed); 1H cache stale for all 8 — fetched fresh via `fetch_kraken_ohlc(pair, "1h")`, all 8/8 `status: "OK"` (720 bars each), merged and saved to cache.
+
+**Near-miss queue reassessment (ETH, LINK — 2/2 reassessed):**
+- **ETH** — still a near-miss, failing item 4 again, now on two compounding grounds. Item 2 clears (RS +2.60pp vs. BTC: ETH +5.01% vs. BTC +2.41% from midnight-ET open). Item 3 clears (Trend/State, Momentum, Volume 2.12x baseline). Item 7 clears (4H pullback pattern + confirmed 1H breakout, close $1,498.14 above prior 1h high $1,497.15). **Item 4 fails**: `finalize_candidate(entry=1497.11, stop=1487.77, target=1508.91 [real 4H structural resistance])` → R:R **1.263:1** (below 1.5:1 floor) AND `needs_structural_justification: True` (stop distance 0.62% of entry, under 0.5×ATR(1h)) — the structural target has narrowed to just 0.72% above price while the stop basis has simultaneously become too thin. Rejected item 4. `near_miss_queue.md` updated, cycles_checked 5→6.
+- **LINK** — still a near-miss, failing item **reverted from item 4 to item 7**. 4H setup is now doubly confirmed (breakout above prior 4H swing high $7.67162, AND an independent `pullback_depth()` read: impulse $7.40307→$7.65987, pullback to $7.47124, 73.5% retracement). Item 3 clears (Trend/State, Momentum RSI 71.78, Volume 1.86x baseline). **Item 7's 1H leg fails this cycle**: 1h close $7.77136 sits $0.00063 below the prior 1h swing high $7.77199 — no completed-bar breakout confirmed. No stop/R:R attempted (no trigger to anchor against). `near_miss_queue.md` updated, cycles_checked 24→25.
+
+**Full 8-pair allowlist screen (coverage 8/8):**
+- **BTC** — rejected item 7: no 4H setup (`sw4_above: False`, `pullback_depth(): None` — no breakout, retest, range-contraction, or pullback pattern detected on either timeframe).
+- **SOL** — rejected item 7: same, no 4H setup detected (`sw4_above: False`, `pullback_depth(): None`).
+- **XRP** — rejected item 7: same, no 4H setup detected.
+- **HBAR** — rejected item 7: same, no 4H setup detected.
+- **AAVE** — rejected item 7 (consistent with the prior cycle's invalidation): `sw4_above: False`, `pullback_depth(): None` — no 4H setup of any named shape. 1H shows a minor move (close $95.34 above 1h prior high $94.13) but with no 4H setup to anchor it, this is not a valid breakout-continuation trigger per item 7's dual-timeframe requirement.
+- **AVAX** — rejected item 7: `sw4_above: False` (4h close $5.989 below prior 4h high $6.07), 1H also below its own prior high ($5.995 vs. $6.002) — no setup on either timeframe.
+- **ETH, LINK** — see near-miss reassessment above; both rejected item 4/item 7 respectively, neither cleared.
+
+No candidate cleared the full gate this cycle — the NEW-ENTRY PAUSE did not need to block anything real (no WOULD-CLEAR case).
+
+**Portfolio heat cap:** Not applicable — no new crypto entry attempted (0 positions, nothing to size).
+
+**No order placed.** Crypto position count: 0/4.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-18T17:37:36Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "new_entry_pause_active": true,
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 6,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 2, "cleared": 0, "still_near_miss": 2, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
