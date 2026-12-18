@@ -125785,3 +125785,104 @@ No momentum-failure, gap-rule, or time-stop condition triggered on any position.
   "git_push": "success"
 }
 ```
+
+## 2026-12-18T22:37:47Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Gate check**: §14 Status ACTIVE, no kill phrase. **NEW-ENTRY PAUSE on crypto remains in force**
+(user chat instruction, "Let's hold off on crypto until we see a change in market structure,"
+active since 2026-12-16) — honored this cycle per its own standing text: noticing a full gate
+clear is never treated as authorization to act on it.
+
+**Account/market check**: `get_portfolio` — total_value $4,071.7202, cash $402.09, 0 crypto
+positions open. SPY/QQQ flat vs. last cycle (markets closed for the day) — no §6 shock trigger.
+
+**Data sourcing**: TradingView confirmed `EXHAUSTED` for UTC 2026-12-18 (data_budget state,
+4 attempts recorded) — no new attempt made. 4H cache fresh for all 8 allowlisted pairs; 1H cache
+stale for all 8 — refreshed via Kraken fallback (8/8 `status: OK`, 720 bars each), merged and
+cached.
+
+**Full-allowlist Stage-2 coverage (all 8 pairs, full gate run on each):**
+
+| Pair | Item 2 (catalyst/RS) | Item 3 (confirmations) | Item 7 (4H+1H) | Result |
+|---|---|---|---|---|
+| BTC | — | — | 1H fired, 4H not confirmed | REJECTED — item 7 (4H leg not confirmed) |
+| SOL | — | — | 1H fired, 4H not confirmed | REJECTED — item 7 |
+| XRP | — | — | 1H fired, 4H not confirmed | REJECTED — item 7 |
+| HBAR | — | — | 1H fired, 4H not confirmed | REJECTED — item 7 |
+| AVAX | — | — | 1H fired, 4H not confirmed | REJECTED — item 7 |
+| LINK | — | — | 4H unchanged; 1H close $7.82878 vs. required $7.82903 | REJECTED — item 7 by $0.00025 (near-miss, 29th→30th consecutive cycle) |
+| **ETH** | **+3.820pp RS vs. BTC** (ETH +6.567% vs. BTC +2.747% from today's open) | Trend/State, Momentum, Volume, Location all confirming | **Both legs clear** (4H swing-high break + 1H trigger) | **FULL CLEAR — WOULD-CLEAR, BLOCKED BY NEW-ENTRY PAUSE** |
+| **AAVE** | **+2.305pp RS vs. BTC** (AAVE +5.051% vs. BTC +2.747%) | Trend/State, Momentum, Volume, Location all confirming | **Both legs clear** (4H swing-high break + 1H trigger) | **FULL CLEAR — WOULD-CLEAR, BLOCKED BY NEW-ENTRY PAUSE** |
+
+**ETH full Trade-Card-depth evidence (PAPER — NOT EXECUTED, blocked by NEW-ENTRY PAUSE):**
+- Entry (fresh quote): $1,519.265302055 (mark). Stop: $1,509.99 (the just-broken 4H swing-high
+  level, now support). ATR(4H) = 43.5386; ATR(1H) = 22.2893.
+- §13.F target selection: the nearest real historical 4H resistance ($1,527.2) is now only $7.93
+  above the fresh entry — functionally already touched/exhausted, no usable R:R room left at that
+  level (checked: R:R against it would be 0.86:1, below floor). Next real historical 4H high
+  found in cached structure: **$1,541.45** — used as target per §13.F's real-target-first rule
+  (raw 1.5×ATR projection would be $1,584.57; the real level is preferred and still clears the
+  floor).
+- Stop distance: $9.275 (0.61% of entry) — well inside the 2.5×ATR(4H) ceiling ($108.85);
+  `needs_structural_justification: True` flagged by `finalize_candidate()` since the stop sits
+  far tighter than the ATR-scaled ceiling allows — structural basis is the confirmed 4H swing
+  high itself, a real level, not an arbitrary tight stop.
+- Reward-to-risk: **2.392:1** (clears the 1.5:1 floor).
+- Sizing (for logging only — `finalize_candidate()` floors to whole units, which misapplies
+  equity-style whole-share logic to crypto's fractional-order capability; corrected manually):
+  risk-based quantity 3.292 ETH; position-cap-based quantity (30%-of-equity, $1,221.52) 0.804 ETH
+  — **binding constraint: position cap**, ~0.804 ETH (~$1,221.52 notional).
+- `finalize_candidate()` verdict (whole-unit basis, informational only): READY on every check
+  except the whole-unit floor artifact noted above.
+
+**AAVE full Trade-Card-depth evidence (PAPER — NOT EXECUTED, blocked by NEW-ENTRY PAUSE):**
+- Entry (fresh quote): $96.55694254 (mark). Stop: $96.12 (the just-broken 4H swing-high level).
+  ATR(4H) = 2.4007; ATR(1H) = 1.2186.
+- §13.F target selection: the nearest real historical level found ($97.03, a cluster tested
+  2026-11-27 and 2026-12-02) is now only $0.47 above the fresh entry — functionally already
+  touched/exhausted (R:R against it would be 1.08:1, below floor). No further real structural
+  level was found in the cached history between $97.03 and the raw ATR projection (only a stale,
+  distant October high near $182-187, judged too far to be a meaningful near-term target) — per
+  §13.F's own fallback clause, used the **raw 1.5×ATR(4H) projection: $100.158**.
+- Stop distance: $0.437 (0.45% of entry) — well inside the 2.5×ATR(4H) ceiling ($6.00);
+  `needs_structural_justification: True` flagged for the same reason as ETH (real confirmed
+  level, not arbitrary).
+- Reward-to-risk: **8.241:1** (clears the 1.5:1 floor with substantial margin).
+- Sizing (corrected for crypto's fractional capability, same basis as ETH): risk-based quantity
+  69.89 AAVE; position-cap-based quantity (30%-of-equity, $1,221.52) 12.651 AAVE — **binding
+  constraint: position cap**, ~12.651 AAVE (~$1,221.52 notional).
+- `finalize_candidate()` verdict: **READY**.
+
+**Disposition**: both ETH and AAVE are removed from `near_miss_queue.md` — a full clear is not a
+near-miss, it is a full clear being deliberately withheld under the standing user-instructed
+NEW-ENTRY PAUSE. LINK remains queued (still failing item 7 by a shrinking margin). No order was
+placed for any pair. This is flagged to the user in chat this cycle per the crypto trigger's own
+standing instruction, since two genuine full clears during an active pause is exactly the kind of
+development the user asked to be told about.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-18T22:37:47Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "new_entry_pause_active": true,
+  "positions": {"mode_b_count": 5, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": null,
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 6,
+    "would_clear_blocked_by_pause": ["ETH", "AAVE"],
+    "not_evaluated": [],
+    "tool_failures": 0,
+    "tvremix_calls_used_today": 0
+  },
+  "git_push": "success"
+}
+```
