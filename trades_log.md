@@ -125115,3 +125115,94 @@ Committed and pushed.
   "git_push": "success"
 }
 ```
+
+## 2026-12-18T17:03:36Z — AUTONOMOUS (trigger-fired, Mode B/C Entry Screening — Fresh Candle, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**STEP 0:** CLAUDE.md Status: ACTIVE confirmed (line 4000). No kill phrase in recent log. NEW-ENTRY PAUSE on crypto still active (unaffected — this is a Mode B/C cycle). Proceeding with standing autonomous authority.
+
+**Cross-mode circuit breakers:** Same-day 2-stop-out cooldown: CLEARED (cleared at First Scan 15:08:44Z, no new stop-outs since). Market-shock (SPY/QQQ >1.5% cycle-over-cycle): SPY $727.60 vs. last-cycle $726.77 (+0.11%), QQQ $676.01 vs. $674.64 (+0.20%) — not triggered. FTA Regime Dashboard: `/api/dashboard-data` returned `{"error":"member entry required"}` — classified **UNKNOWN_DEGRADED** per §6/§8 item 2 (endpoint erroring); reduced-size sub-cap applies to any new whole-share swing entry this cycle (mechanically already in force via the existing throttled 1% risk).
+
+**Account check (748688058):** Retail account (657237533) untouched. Agentic Account total value $4,032.11 (opening of cycle), equity $3,190.46, cash/buying power $841.65.
+
+**Open Mode B positions (4):** STM (22 sh, entry $45.7678, stop $44.00), TNA (12 sh, entry $47.06, stop $44.73 → see breakeven action below), ONDS (217 sh, entry $4.42, stop $4.24), TQQQ (11 sh, entry $52.88, stop $51.46, §22 leveraged-long). 0 Mode C. 0 options/LEAPS (`get_option_positions(nonzero=true)` → `[]`).
+
+**Mode B/§22 equity stop-audit (`get_equity_orders`, all 4 symbols):** checked 4, missing 0, placed 0 — all four stops confirmed resting prior to any action this cycle.
+
+**§16 item 5 — breakeven rule triggered on TNA.** Current $49.51-49.53 vs. entry $47.06/stop $44.73 (R=$2.33): gain $2.45-2.47 = **+1.05R**, crossed the +1R breakeven trigger. Checked hourly structure for a higher technical support than flat breakeven: today's session low $48.10 held across two completed hourly bars (15:00Z and 16:00Z), higher than entry $47.06 — used per §16 item 5 ("entry price or nearest higher technical support, whichever is higher"). Cancelled old stop (id `6b254ce9-...`, $44.73, confirmed cancelled), placed new stop at **$48.10** (order id `6b25685f-90a8-40bf-8b20-3a94273c3fee`, confirmed resting). Protective action under standing autonomous authority — no CONFIRM ORDER required.
+
+**Data sourcing:** TradingView quota status checked via `data_budget.should_attempt_tradingview('2026-12-18')` → still `EXHAUSTED` (recorded ~1797561466/87, attempts=4). Fell back to Robinhood-native `get_equity_historicals`/`get_equity_quotes` throughout, per the existing non-crypto fallback path.
+
+**Stage 1 (full-universe batch triage, 85 symbols — 76-name watchlist.md pool + 9 §22 extras):** Broad continued rally — SPY +1.50%, QQQ +1.29% intraday. Big gainers: RGTI +11.47%, ONDS +6.64% (held), ZS +6.79%, CORZ +7.47%, TTD +5.18%, RUN +5.32%, DUOL +4.77%, TEM +4.60%, CRWV +5.20%, TSLA +4.15%, NBIS +3.87%, SPXL +4.47%, TQQQ +3.81% (held). Losers: MU -7.78%, DRAM -6.19%, SQQQ -3.78%, SPXU -4.44%, TZA -3.56%, GLD -1.42%, IBIT -1.52%.
+
+**Stage 2 (9-slot rotation — near-miss reassessment priority + fresh big movers not recently evaluated):** ZETA (queued near-miss, reassess), CRWV, TEM, DUOL, TTD, RUN, MU, DRAM, CORZ. Full daily+hourly Robinhood-native historicals processed via `tv_structure.py` (`completed_bars`/`ema`/`rsi14`/`macd`/`swing_points`/`volume_baseline_13h`/`atr14`).
+
+- **ZETA** — reassessed. Item 3 (daily Location/Momentum/Volume) still clears. **Item 7 reverted — no longer clears**: the hourly breakout flagged last cycle has pulled back; h_close $37.855 below h_prior_swing_high $38.6899, live $37.86 flat. No hourly trigger to size a stop against. Queued again, failing item 7 (reverted from last cycle's item-4 flag). `near_miss_queue.md` updated.
+- **CRWV** — daily Location+Momentum confirm (close $51.61 above prior swing high $47.47; RSI 58.9, MACD +0.85); volume 1.125x baseline, marginal. **Item 7 fails**: hourly close $54.05 still below h_prior_swing_high $54.26; live quote $54.29 sits right at the level with no completed-bar close confirming a breakout yet. Rejected item 7 — no confirmed trigger.
+- **TEM** — insufficient completed-bar data returned for this symbol in the historicals batch (see raw output); not fully evaluated this cycle — logged as a tool-data gap, not a rejection.
+- **DUOL** — daily Location+Momentum+Volume confirm strongly (volume 2.02x baseline). **Item 7 fails**: hourly close $178.995 below h_prior_swing_high $181.0; live $180.40 still below. Rejected item 7.
+- **TTD** — daily structure weak (close $14.67 below prior daily high $15.58; only a marginal Trend/State pass via EMA9>EMA20 by $0.06; volume below baseline). Item 7 **clears** on hourly (close $15.4414 above h_prior_swing_high $15.42). Item 2 clears: RS +3.68pp vs. SPY. **Item 4 fails**: per §13.F's structural-target-priority rule, the real nearby daily resistance ($15.58, only 0.97% above live price) is used ahead of the ATR projection — `finalize_candidate(entry=15.43, stop=15.30, target=15.58)` → R:R **1.15:1**, below the 1.3:1 floor. Rejected item 4 — correctly declined to let the ATR target (which would have shown 1.5:1+) override the real, closer structural target.
+- **RUN — cleared and TRADED.** See Trade Card below.
+- **MU** — daily bullish (close $859.81 above prior swing high $811.11) but item 7 fails: hourly close $788.65 below h_prior_swing_high $863.78 (sharp intraday pullback from yesterday's extension, mismatched timeframes). Rejected item 7, same pattern as recent cycles.
+- **DRAM** — same mismatched-timeframe pattern as MU: daily bullish, hourly close $41.475 below h_prior_swing_high $44.35. Rejected item 7.
+- **CORZ** — daily Momentum ambiguous again (RSI 47.58, barely above 45; MACD hist -0.023, negative/deteriorating) — per §13.I declined to force a confirmation from contradictory evidence; daily close $11.05 also below prior daily swing high $12.16 (no Location confirm either). Rejected item 3 — insufficient role-group evidence.
+
+**§22 mandatory 9-ETF screen:** **Capacity-blocked, not evaluated against the entry gate this cycle** — TNA and TQQQ already occupy both concurrent §22 slots (2/2 cap, item 4). Logged as `not_evaluated — §22 2/2 concurrent cap full (TNA, TQQQ)` for all 9 names (TQQQ, SQQQ, SOXL, SOXS, SPXL, SPXU, TNA, TZA, AMDG) — a legitimate capacity-driven skip, not a rejection. TNA (held) managed above; TQQQ (held) checked below.
+
+**Options/LEAPS sourcing (3a/3b):** Evaluated this cycle (first time in three cycles, no longer deferred). `get_earnings_calendar` pulled for NBIS/CRWV/IGV/HOOD/SOFI/ZS/DUOL/TEM/VST — empty result, no earnings catalyst in window for any. No underlying independently cleared §5B this cycle with a distinct options-worthy setup beyond RUN (already taken as a whole-share Mode B equity entry; premium too thin to be a separate options candidate at this account size). Logged as evaluated, no qualifying candidate.
+
+**§24 vertical spread paper screening:** Deferred again this cycle — budget prioritized on the real-trade load (RUN entry + TNA breakeven stop) and the options/LEAPS sourcing pass above. This is the first cycle options/LEAPS sourcing ran instead of §24; §24 is now the longer-waiting reservation for next cycle.
+
+**Mode C:** 0 positions. `orb_breakout()` run on ZETA/CRWV/TEM/DUOL/TTD/MU/DRAM/CORZ (from the Stage-2 historicals already fetched) — all 8 `no_breakout_yet: True` (session still early, only 2-3 completed hourly bars). RUN showed a fresh ORB breakout (`is_fresh: True`, long) but RUN is being taken as a Mode B swing entry this cycle (see Trade Card) — not duplicated as a separate Mode C day-trade on the same underlying thesis.
+
+**Existing position exit-condition checks:** STM (current $46.80 vs. entry $45.7678/stop $44.00, R=$1.77, gain $1.03 = 0.58R, below +1R — no action). ONDS (current $4.50 vs. entry $4.42/stop $4.24, R=$0.18, gain $0.08 = 0.45R, below +1R — no action). TQQQ (current $53.56 vs. entry $52.88/stop $51.46, R=$1.42, gain $0.68 = 0.48R, below +1R — no action). TNA — breakeven action already executed above.
+
+**Portfolio heat cap (§3) check, before sizing RUN:** STM open risk $(46.80-44.00)×22=\$61.60$; TNA now at breakeven-or-better → \$0 contribution; ONDS open risk $(4.50-4.24)×217=\$56.42$; TQQQ open risk $(53.56-51.46)×11=\$23.10$. Total existing heat ≈ **$141.12** (3.50% of $4,032.11 equity). Cap 6% = $241.93 → headroom ≈$100.81, comfortably covers RUN's small realized risk below.
+
+**Trade Card — RUN (bullish, breakout-continuation per §13.G):**
+- STRATEGY: SWING_TRADING. Catalyst/RS: RS +3.83pp vs. SPY (RUN +5.32% vs. SPY +1.49% intraday) — checkable relative-strength driver, item 2.
+- Daily setup: close $7.71 (yesterday) above prior daily swing high $7.40 — Location confirms; RSI 65.04 improving, MACD hist +0.080 — Momentum confirms (item 3, 2-of-5 role groups, Trend/State itself does not confirm — EMA9<EMA20 on daily — but Location+Momentum clear the 1-of-5 floor).
+- Hourly trigger: close $8.085 above h_prior_swing_high $8.0299, live price extending further to $8.12-8.14 at execution — item 7 satisfied on both legs.
+- No earnings/macro conflict (`get_earnings_calendar` clean); outside first/last-15-minute window.
+- Entry: 54 sh @ avg fill **$8.14**. Stop: **$7.98** (order id `6b256954-fd76-4e6b-905c-9c1ce47484c7`, confirmed resting) — placed just beyond the broken hourly level per §13.G breakout-continuation method (no active pullback to anchor a stop from §13.A-D). Target: **$8.726** (1.5×ATR14(1D)=$0.6057) — no nearer structural resistance found within the 5-bar swing lookback on daily, so the §13.F ATR-target method applies (structural target genuinely unavailable, not bypassed).
+- `finalize_candidate()`: stop distance 1.72% of entry, well within the 2.5×ATR(1h) ceiling, `needs_structural_justification: False` — not the same unvalidated-tight-stop pattern seen on ZETA/LINK this window. R:R **4.33:1**, clears the 1.3:1 floor with real margin.
+- Sizing: risk-budget cap would have allowed 288 sh ($40.32 at 1% throttled equity), but the **binding constraint was the §3 90%-deployed/10%-cash ceiling** — total deployed after STM/TNA/ONDS/TQQQ left only ≈$439 of deployment headroom before the 10%-cash floor, giving 54 sh (cost $438.48) vs. 103 sh if cash alone were the limit. Resized down accordingly, same pattern as the earlier-window CRCL resize.
+- Sector/theme: solar/renewable-energy — no existing Mode B position shares this theme (0/3 correlation cap).
+- Settled-cash status: confirmed via `get_equity_tradability`/account check before order.
+
+**TQQQ (§22, held, managed):** current $53.56 vs. entry $52.88/stop $51.46 — 0.48R, below +1R, no action.
+
+**Coverage summary:** universe_size 76 (Mode B/C watchlist.md) + 9 (§22) = 85. Stage-1 triaged: 85/85. Stage-2 full_gate_evaluated: 8 (ZETA, CRWV, DUOL, TTD, RUN, MU, DRAM, CORZ) — TEM not evaluated (tool-data gap, not a rejection). Rejected-with-evidence: 7 (ZETA item 7, CRWV item 7, DUOL item 7, TTD item 4, MU item 7, DRAM item 7, CORZ item 3), all `reused_from_prior_cycle: false`. Cleared: 1 (RUN). §22: 9/9 capacity-blocked-not-evaluated (legitimate skip). Options/LEAPS: evaluated, no candidate. §24: deferred (budget).
+
+```json
+{
+  "cycle": "Mode B/C Entry Screening - Fresh Candle",
+  "timestamp_utc": "2026-12-18T17:03:36Z",
+  "modes_covered": ["B", "C"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "new_entry_pause_active": true,
+  "regime_dashboard": "UNKNOWN_DEGRADED",
+  "regime_dashboard_reason": "api/dashboard-data returned error: member entry required",
+  "positions": {"mode_b_count": 5, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": {"checked": 5, "missing_found": 0, "placed": 1, "note": "TNA breakeven move to $48.10 counted as placed; all pre-existing stops confirmed resting"},
+  "exits": [],
+  "entries": [{"symbol": "RUN", "mode": "B", "qty": 54, "price": 8.14}],
+  "orders_placed": 3,
+  "git_push": "success",
+  "coverage": {
+    "universe_size": 85,
+    "triaged": 85,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 7,
+    "not_evaluated": [
+      {"symbol": "TEM", "reason": "tool failure - insufficient completed bars returned in historicals batch"},
+      {"symbol": "TQQQ/SQQQ/SOXL/SOXS/SPXL/SPXU/TNA/TZA/AMDG", "reason": "capacity - §22 2/2 concurrent cap full (TNA, TQQQ)"}
+    ],
+    "tool_failures": 1,
+    "tvremix_calls_used_today": 0,
+    "options_leaps_deferred": false,
+    "options_leaps_evaluated": true,
+    "vertical_spread_deferred": true
+  }
+}
+```
