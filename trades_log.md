@@ -124379,3 +124379,68 @@ No pair confirms a bullish 1H breakout — **item 7 fails for all 8.**
   "same_day_stop_outs": 2
 }
 ```
+
+## 2026-12-18T10:37:43Z (2:37 AM PT, 12/18) — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Step 0 gate check**: CLAUDE.md §14 confirms Status: ACTIVE. No kill phrase found. **NEW-ENTRY PAUSE remains ACTIVE** (set 2026-12-16). **Same-day 2-stop-out cooldown remains ACTIVE** (triggered 2026-12-17; lifts only at the next First Scan of Day cycle, not yet fired).
+
+**Accounts**: retail (••••7533) untouched. Agentic (••••8058) active, `agentic_allowed: true`. **Crypto positions**: 0 open — nothing to manage, stop-audit n/a.
+
+**Portfolio heat cap**: no new entry sized this cycle — N/A.
+
+**Data sourcing**: `should_attempt_tradingview('2026-12-18')` → False (EXHAUSTED since 01:37:29Z). Skipped TradingView, went straight to Kraken fallback. 4h bars for all 8 pairs cache-fresh; 1h bars for all 8 pairs required a fresh fetch, all `status: "OK"`. **calls_made_this_cycle: 8.**
+
+**Structure screen, all 8 pairs:**
+
+| Pair | 4h close | 4h Trend/State | 1h close | 1h RSI14 | 1h above prior high | 1h below prior low |
+|---|---|---|---|---|---|---|
+| BTC | 44,771.50 | bullish | 44,368.40 | 29.04 | False | **True** |
+| ETH | 1,429.75 | bullish | 1,426.89 | 26.03 | False | False |
+| SOL | 55.58 | bullish | 55.02 | 23.39 | False | **True** |
+| XRP | 0.75938 | bullish | 0.75513 | 32.85 | False | **True** |
+| LINK | 7.59125 | bullish | 7.52574 | 41.08 | False | False |
+| AAVE | 92.58 | bullish | 91.67 | 34.29 | False | False |
+| HBAR | 0.04680 | bullish | 0.04645 | 38.81 | False | False |
+| AVAX | 5.913 | bullish | 5.874 | 30.87 | False | False |
+
+**Basket-wide pullback this cycle: BTC, SOL, and XRP all confirmed fresh 1H swing-low breakdowns** (`current_below_prior_swing_low: True`), joining HBAR's one-off breach two cycles ago as the most notable hourly weakness this episode. This is one cycle, not yet a multi-cycle-confirmed reversal — flagged as an observation, not treated as grounds to act. No pair confirms a bullish 1H breakout — **item 7 fails for all 8.**
+
+**Per-symbol coverage labels**: BTC, SOL, AAVE, HBAR, AVAX — rejected with evidence (BTC and SOL now additionally carrying a confirmed bearish breakdown). ETH, LINK, XRP — near-miss queue reassessment (below). All 8 triaged, 0 tool failures.
+
+**Near-miss queue reassessment** (ETH, LINK, XRP): all three **still near-miss, item 7 unchanged** — but all three widened away from their breakout levels this cycle as part of the same basket pullback (ETH 0.25%→0.61%, LINK 0.96%→1.41%, XRP 1.31%→1.44%). **XRP additionally confirmed its own fresh 1H swing-low breakdown this cycle** — flagged plainly, same treatment given to ETH's breach a few cycles back (not a second named gate item failing; item 3's confirming role-group is unaffected). Full detail in `near_miss_queue.md`. No invalidations, no new near-misses queued.
+
+**Stop-audit**: 0 open crypto positions — nothing to audit.
+
+**No trade. The basket turned decisively weaker on the hourly timeframe this cycle — 3 of 8 pairs confirmed fresh breakdowns, and all three near-miss pairs widened away from their breakout levels. Flagging this plainly as the kind of structural read the user should see, though one cycle alone doesn't establish a trend reversal. Both blocking conditions remain in force regardless.**
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-18T10:37:43Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": ["same_day_2_stop_out_cooldown"],
+  "new_entry_pause_active": true,
+  "positions": {"mode_b_count": 2, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 0,
+    "rejected_with_evidence": 8,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 3, "cleared": 0, "still_near_miss": 3, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 8,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success",
+  "same_day_stop_outs": 2
+}
+```
