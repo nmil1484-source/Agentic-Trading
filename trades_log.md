@@ -125886,3 +125886,88 @@ development the user asked to be told about.
   "git_push": "success"
 }
 ```
+
+## 2026-12-18T23:37:36Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Gate check**: §14 Status ACTIVE, no kill phrase. **NEW-ENTRY PAUSE on crypto remains in force**
+(user chat instruction since 2026-12-16) — honored this cycle, same as every prior cycle.
+
+**Account/market check**: `get_portfolio` — total_value $4,080.8983, cash $402.09, 0 crypto
+positions. Cross-mode circuit breakers: same-day 2-stop-out cooldown CLEARED (none today);
+market-shock check inapplicable — equity markets closed for the day (last cycle's basis).
+
+**Data sourcing**: TradingView confirmed `EXHAUSTED` for UTC 2026-12-18 (unchanged, 4 attempts
+recorded) — no new attempt made. 4H cache fresh for all 8 pairs; 1H cache stale for all 8 —
+refreshed via Kraken fallback (8/8 `status: OK`, 720 bars each), merged and cached. (One
+self-caught process error this cycle: an initial Kraken attempt used a miscalculated
+`now_epoch` two days in the future, which made every real bar read as 48+ hours stale and
+returned spurious `DATA_BLOCKED` for all 16 calls — caught before logging, recomputed the
+correct epoch from the cycle's actual fire time, and re-ran cleanly with real `OK` results.
+Not a genuine data-source outage; noted here for the audit trail.)
+
+**Full-allowlist Stage-2 coverage (all 8 pairs, full gate run on each):**
+
+| Pair | Item 7 (4H+1H) | Result |
+|---|---|---|
+| BTC | Neither leg confirmed | REJECTED — item 7 (no RS-vs-self/catalyst either, structurally ineligible on item 2 regardless) |
+| SOL | Neither leg confirmed | REJECTED — item 7 |
+| XRP | Neither leg confirmed | REJECTED — item 7 |
+| HBAR | Neither leg confirmed | REJECTED — item 7 |
+| AVAX | Neither leg confirmed | REJECTED — item 7 |
+| LINK | Neither leg confirmed; 1H gap widened to $0.069 from last cycle's $0.00025 near-touch | REJECTED — item 7 (near-miss, re-queued with widened gap, 31st consecutive cycle) |
+| **ETH** | 4H confirmed; **1H reverted** — gap $18.54 (was a full clear last cycle, withheld by the pause; price has since pulled back) | REJECTED — item 7, **re-queued as a fresh near-miss** (1 cycle) |
+| **AAVE** | **Both legs confirmed — full clear, second consecutive cycle** | **FULL CLEAR — WOULD-CLEAR, BLOCKED BY NEW-ENTRY PAUSE** |
+
+**AAVE full Trade-Card-depth evidence (PAPER — NOT EXECUTED, blocked by NEW-ENTRY PAUSE):**
+- Entry (fresh quote): $96.816054365 (mark). Stop: $96.50 (this cycle's just-broken 1H swing-high
+  level). ATR(4H) = 2.4007.
+- Item 2: RS vs. BTC = AAVE +5.334% vs. BTC +2.830% from today's open = **+2.504pp**, clears.
+- Item 3: Trend/State (EMA9 92.52 > EMA20 90.85), Momentum (RSI14 72.32), Location (breakout
+  confirmed both legs) all confirm.
+- §13.F target selection: the real nearby level ($97.03) is now only $0.21 above the fresh
+  entry — essentially already touched, R:R against it only 0.68:1. No further real structural
+  level identified in range — used the 1.5×ATR(4H) projection ($100.417) per §13.F's fallback
+  clause, same pattern as the last two cycles.
+- Stop distance: $0.316 (0.33% of entry) — well inside the 2.5×ATR ceiling ($6.00);
+  `needs_structural_justification: True` (real confirmed level, not arbitrary).
+- Reward-to-risk: **11.393:1** (clears the 1.5:1 floor with very wide margin).
+- Sizing (fractional, corrected for crypto's continuous-quantity capability): risk-based
+  quantity 96.84 AAVE; position-cap-based quantity (30%-of-equity, $1,224.27) 12.645 AAVE —
+  **binding constraint: position cap**, ~12.645 AAVE (~$1,224.27 notional).
+- `finalize_candidate()` verdict: **READY**.
+
+**Disposition**: AAVE is not re-added to `near_miss_queue.md` — it is a full clear, same as last
+cycle, not a near-miss. ETH is re-queued (reverted from a full clear to a near-miss after its
+1H leg pulled back). LINK remains queued with a widened gap. No order was placed for any pair.
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-18T23:37:36Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "new_entry_pause_active": true,
+  "positions": {"mode_b_count": 5, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": null,
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 7,
+    "would_clear_blocked_by_pause": ["AAVE"],
+    "not_evaluated": [],
+    "tool_failures": 0,
+    "tvremix_calls_used_today": 0
+  },
+  "near_miss_queue": {"reassessed": 3, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0, "newly_queued": ["ETH"]},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "EXHAUSTED",
+  "git_push": "success"
+}
+```
