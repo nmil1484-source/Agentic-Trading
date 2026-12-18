@@ -123802,3 +123802,66 @@ independent of today's scan results.
   "same_day_stop_outs": 2
 }
 ```
+
+## 2026-12-18T01:37:29Z (5:37 PM PT, 12/17) — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Step 0 gate check**: `grep -n "Status: ACTIVE" CLAUDE.md` confirmed §14 ACTIVE.
+
+**Account check**: `get_accounts` — retail (••••7533) untouched (`agentic_allowed: false`); Agentic (••••8058) `agentic_allowed: true`, unsettled_funds $2,047.94. `get_crypto_positions` — 0 open crypto positions.
+
+**NEW-ENTRY PAUSE still in force** (set 2026-12-16, "Let's hold off on crypto until we see a change in market structure" — no new chat message has lifted it). **Same-day 2-stop-out cooldown still in force** (TZA + AMD stop-outs, 2026-12-17) — not yet cleared by a "Mode B/C First Scan of Day" trigger entry. Both continue to block any new crypto entry this cycle regardless of scan results; exit management for existing crypto positions (none currently open) would remain unaffected by either.
+
+**TradingView budget check**: `should_attempt_tradingview()` → True, `status: AVAILABLE` (quota reset for the new UTC day 2026-12-18, confirmed working this cycle for the second time today). Stage A (`mcp-tv-get-symbol-data-batch`, all 8 pairs) succeeded cleanly, no quota error — recorded via `record_tradingview_result(success=True)`. Stage B (`mcp-tv-get-ohlcv`, 4h+1h, count=60) ran for all 8 pairs — 16 calls, all succeeded. **Total 17 TradingView calls this cycle.** One response (SOL 1h) carried an advisory `usage_notice` ("More than half of your daily tool-call quota has been used") — not a quota error, noted for awareness only.
+
+**Full-allowlist Stage 2 structure screen** (`dev_scanner/tv_structure.py::completed_bars`/`ema`/`rsi14`/`swing_points`/`volume_baseline_13h`, fresh TradingView bars, no lookahead):
+
+| Pair | 4h EMA9/EMA20 | 4h RSI14 | 4h breakout? | 1h close vs. prior 1h swing high | 1h RSI14 |
+|---|---|---|---|---|---|
+| BTC | 44781.85 / 44923.90 (bearish) | 48.7 | No | $45,275.71 vs. $46,280.96 — below | 48.3 |
+| ETH | 1406.68 / 1398.71 (bullish) | 56.8 | No | $1,453.02 vs. $1,496.64 — below | 58.6 |
+| SOL | 55.71 / 55.69 (~flat) | 53.5 | No | $56.52 vs. $58.16 — below | 47.7 |
+| XRP | 0.7518 / 0.7486 (bullish) | 57.5 | No | $0.7733 vs. $0.7923 — below | 56.1 |
+| LINK | 7.2619 / 7.0993 (bullish) | 63.8 | No | $7.572 vs. $7.667 — below | 58.3 |
+| AAVE | 89.90 / 88.06 (bullish) | 61.2 | No | $92.48 vs. $94.94 — below | 52.9 |
+| HBAR | 0.0456 / 0.0456 (~flat) | 60.1 | No | $0.0478 vs. $0.04826 — below | 67.2 |
+| AVAX | 5.82 / 5.68 (bullish) | 68.5 | No | $5.985 vs. $6.056 — below | 59.5 |
+
+**No pair confirms a 1H breakout this cycle** (`current_above_prior_swing_high: False` for all 8 on 1h) — the basket-wide pullback/consolidation from the 00:37:42Z cycle continues; several names (ETH, LINK, XRP) have drifted closer to their respective resistance levels but none has closed above. §21 item 3 (4H setup) clears via Trend/State on ETH/XRP/LINK/AAVE/AVAX; item 7 (1H execution trigger) fails for all 8 — **no candidate reaches a full gate evaluation this cycle.**
+
+**Near-miss queue reassessment** (ETH, LINK, XRP — the 3 entries carried from last cycle): all three **still near-miss, item 7 unchanged** — full detail and updated RS-vs-BTC figures logged in `near_miss_queue.md` (ETH +4.00pp, LINK +6.39pp, XRP +3.25pp, all recomputed fresh this cycle). LINK is now the closest (1.24% below its swing high); XRP and ETH are 2.40%/2.92% away respectively. No invalidations, no new near-misses queued (every other allowlist pair failed item 7 alongside at least one other gap, or showed no qualifying evidence beyond the structure table above).
+
+**Stop-audit**: 0 open crypto positions — nothing to audit this cycle (crypto-position scope only; Mode B/C stocks and ETFs are audited by the separate Mode B/C trigger, not this one).
+
+**No trade. Routine cycle — basket-wide pullback continues, both blocking conditions (NEW-ENTRY PAUSE, same-day 2-stop-out cooldown) remain in force regardless.**
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan",
+  "timestamp_utc": "2026-12-18T01:37:29Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": ["same_day_2_stop_out_cooldown"],
+  "new_entry_pause_active": true,
+  "positions": {"mode_b_count": 2, "mode_c_count": 0, "crypto_count": 0},
+  "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 0,
+    "rejected_with_evidence": 8,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 3, "cleared": 0, "still_near_miss": 3, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 17,
+  "data_source": "tradingview",
+  "tradingview_quota_status": "AVAILABLE",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success",
+  "same_day_stop_outs": 2
+}
+```
