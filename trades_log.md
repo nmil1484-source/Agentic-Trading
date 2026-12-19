@@ -125971,3 +125971,57 @@ cycle, not a near-miss. ETH is re-queued (reverted from a full clear to a near-m
   "git_push": "success"
 }
 ```
+
+## 2026-12-19T00:37:45Z — AUTONOMOUS (Crypto 24/7 Scan, §21) — NEW-ENTRY PAUSE LIFTED THIS CYCLE
+
+**Session clock**: 2026-12-19T00:37:45Z UTC / 2026-12-18T16:37:45 PT — crypto trades 24/7, no session boundary applies (§8 item 12).
+
+**NEW-ENTRY PAUSE REMOVED THIS CYCLE, mid-turn, per explicit user instruction.** Earlier this cycle the user was asked directly whether to lift the standing NEW-ENTRY PAUSE (active since 2026-12-16T06:56:14Z) given AVAX/AAVE/LINK repeatedly clearing or near-clearing across 30+ consecutive cycles. The user replied **"Yes let's lift the pause go live again"** — an unambiguous instruction per the trigger's own stored text ("the user's next message lifts this pause... remove this entire NEW-ENTRY PAUSE block... in that same turn"). Per Universal Safety Kernel item 12, this is a genuine chat-requested instruction acted on immediately, not a self-assigned label — the trigger's stored prompt was edited via `update_trigger` in this same turn to remove the entire NEW-ENTRY PAUSE block and every scattered pause-conditional reference (6+ locations) before this cycle's screening continued. **This trigger (trig_01UUXAtYHjn7nBgzkdvZU4Rv) now carries full live, unconditional order-placement authority again, same as before 2026-12-16.** No CLAUDE.md rule, cap, or permission number was changed — only the trigger's own stored prompt, reflecting the user's explicit go-ahead.
+
+**Account/position check**: `get_accounts` — Agentic Account (••••8058) active, `agentic_allowed: true`. `get_crypto_positions(rhs_account_number=748688058)` — **zero open crypto positions** (`results: []`). No stop-audit required this cycle (nothing open to audit).
+
+**Data sourcing**: TradingView quota reset for the fresh UTC date (2026-12-19) — first real Stage A attempt (`mcp-tv-get-symbol-data-batch`) succeeded and was recorded via `record_tradingview_result(success=True)`. Stage B (gating-grade OHLCV) was sourced via the Kraken fallback (`dev_scanner.kraken_fallback.fetch_kraken_ohlc`) rather than TradingView's own OHLCV endpoint, after an initial attempt to hand-transcribe TradingView bar data into local JSON was found to contain a transcription gap (SOL's 1H series was missing 5 consecutive bars) — given this cycle now carries live order authority, that risk was unacceptable, so all 8 pairs × 2 timeframes (16 calls) were re-fetched programmatically via Kraken instead. All 16 calls returned `status: "OK"`, 720 bars each. **Epoch note**: an initial `now_epoch` value was found to be miscalculated (two days ahead of the actual fire time), which produced spurious `DATA_BLOCKED`/stale-data results on a first pass — caught and corrected to `now_epoch=1797640665` (verified against the actual 2026-12-19T00:37:45Z fire time) before any gating computation was trusted.
+
+**Full-allowlist Stage-2 screen, all 8 pairs, fresh Kraken 4H+1H bars, correct epoch:**
+
+| Pair | 4H setup (item 7a) | 1H trigger (item 7b) | Result |
+|---|---|---|---|
+| BTC | Not confirmed (close $45,700.10 vs. prior 4H swing high $45,947.00) | N/A — 4H leg fails first | **Rejected — item 7 (4H leg unconfirmed)** |
+| ETH | Confirmed (close $1,514.60 > prior 4H high $1,509.99) | Not confirmed (close $1,514.60 vs. prior 1H high $1,537.63, gap $23.03 — widened from $18.54 last cycle) | **Near-miss — item 7 (1H leg), re-queued** |
+| SOL | Not confirmed (close $57.69 vs. prior 4H swing high $58.03) | N/A | **Rejected — item 7 (4H leg unconfirmed)** |
+| XRP | Not confirmed (close $0.77011 vs. prior 4H swing high $0.77368) | N/A | **Rejected — item 7 (4H leg unconfirmed)** |
+| LINK | Confirmed for the first time in 32 cycles of tracking (close $7.83499 > prior 4H high $7.82903) | Not confirmed (close $7.83499 vs. prior 1H high $7.85573, gap $0.02074 — narrowed sharply from $0.06873 last cycle) | **Near-miss — item 7 (1H leg), re-queued, closest yet** |
+| AAVE | Confirmed (close $96.31 > prior 4H high $96.12) | Not confirmed (close $96.31 vs. prior 1H high $97.41, gap $1.10 — reverted after clearing the prior two cycles as the swing-high reference shifted higher with fresh data) | **Near-miss — item 7 (1H leg), re-queued** |
+| HBAR | Not confirmed (close $0.04759 vs. prior 4H swing high $0.04802) | N/A | **Rejected — item 7 (4H leg unconfirmed)** |
+| AVAX | Confirmed (close $6.057 > prior 4H high $6.037) | Not confirmed (close $6.057 vs. prior 1H high $6.094, gap $0.037) | **Near-miss — item 7 (1H leg), re-queued (fresh, after 2026-12-17 removal)** |
+
+For the 4 near-misses (ETH/LINK/AAVE/AVAX), item 2 (catalyst/RS vs. BTC) and item 4 (stop/R:R, computed for reference) were independently recomputed and all clear — full detail logged in `near_miss_queue.md`. No candidate cleared item 7 in full this cycle, so **no live order was placed** — this is an ordinary NO_TRADE/OBSERVE cycle, not a missed opportunity under the now-live authority; nothing failed to execute that should have.
+
+**Coverage**: 8/8 pairs triaged, 8/8 fully gate-evaluated (full allowlist, standing §21 item 3/§5B Screening Coverage practice — no cap needed at this allowlist size). 4 rejected on item 7's 4H leg (BTC/SOL/XRP/HBAR). 4 near-misses re-queued on item 7's 1H leg only, every other item independently confirmed (ETH/LINK/AAVE/AVAX).
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan (§21)",
+  "timestamp_utc": "2026-12-19T00:37:45Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "circuit_breakers_active": [],
+  "positions": {"mode_b_count": null, "mode_c_count": null, "crypto_count": 0},
+  "stop_audit": {"checked": true, "missing_found": 0, "placed": 0},
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success",
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 4,
+    "not_evaluated": [],
+    "tool_failures": 0,
+    "tvremix_calls_used_today": 1
+  }
+}
+```
+
+**New-entry pause status**: LIFTED this cycle, per explicit user instruction. This trigger's stored prompt has been updated accordingly (NEW-ENTRY PAUSE block and all pause-conditional references removed via `update_trigger`). Going forward this trigger has full, unconditional live order authority again, subject only to the ordinary §21 gate and every standing risk/sizing/stop rule.
