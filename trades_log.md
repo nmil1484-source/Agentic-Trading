@@ -126849,3 +126849,60 @@ Full detail in `near_miss_queue.md`.
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-19T17:37:19Z", "coverage_state": "OBSERVE", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 1, "rejected_with_evidence": 7, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 0, "invalidated": 1, "ineligible": 0, "expired": 0, "added": 0, "note": "SOL invalidated - RS vs BTC flipped to -0.301pp, a second item now failing alongside item 7; broad altcoin underperformance vs BTC this cycle left no pair as a clean single-item gap"}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 17, "tvremix_calls_used_today": 18, "data_source": "tradingview", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+## 2026-12-19T18:37:37Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+**Session clock: 18:37:37 UTC / 10:37:37 PT (§8 item 12).**
+
+**Step 0 — gate check.** CLAUDE.md §14 Status: ACTIVE (confirmed at CLAUDE.md line ~4000). No kill phrase (`STOP AUTONOMOUS EXECUTION` / `PAUSE AUTONOMOUS TRADING`) found in trades_log.md history (the one "stop-out" string match today is this trigger's own "no stop-outs logged" narration, not a real event). NEW-ENTRY PAUSE: lifted.
+
+**Account state.** `get_accounts`: Agentic Account (••••8058) active. `get_crypto_positions`: `{"results":[]}` — **0 open crypto positions**. No stop-audit action needed.
+
+**Circuit breakers.** Same-day 2-stop-out cooldown: no stop-outs today — not active. Market-shock pause: Saturday, outside equity market hours (equities closed since 2026-12-18) — inapplicable/satisfied.
+
+**Portfolio heat cap (§3).** Unchanged from last cycle (equity markets closed, Mode B/C positions/stops cannot have moved): ≈$116.43 total current heat vs. the ≈$245.80 cap (6% of $4,096.63 equity) — ≈$129 headroom, not the binding constraint regardless since no candidate reached sizing.
+
+**Data sourcing — mixed: TradingView through 14 of 16 series, Kraken fallback for the one series that hit the daily quota mid-cycle.** `should_attempt_tradingview` returned True (2 prior attempts today, not yet exhausted); Stage A `mcp-tv-get-symbol-data-batch` succeeded for all 8 pairs. Stage B: 15 of 16 `get-ohlcv` calls succeeded (7 pairs' both timeframes + SOL's 4h); the 16th (SOL 1h) returned `TOOL_QUOTA_EXCEEDED` — recorded via `record_tradingview_result(quota_error=True)`, and per protocol no further TradingView calls were attempted this cycle. SOL's 1h series was fetched instead via `fetch_kraken_ohlc('SOL','1h')` (`status: "OK"`, 720 bars returned, last 60 used; cache-merge step skipped — `merge_bars` expects dict-shaped bars and the Kraken client returns `Bar` objects, a minor type mismatch worth a future dev pass, not acted on this cycle since the fetched data was used directly). **16 TradingView call attempts + 1 Kraken call = `calls_made_this_cycle: 16`** (TradingView-attempt count only, per the existing field definition). `data_source: "mixed"` (tradingview for 15/16 series, kraken_fallback for SOL 1h), `tradingview_quota_status: "EXHAUSTED"`.
+
+**Structural pipeline**, each series' full 60-bar completed-bar history reconstructed by merging this cycle's fresh bars onto last cycle's (17:37:19Z) already-fetched history (overlapping timestamps overridden by the newer read; `completed_bars` then drops each series' still-forming last candle, `now_epoch=1797705857`).
+
+**Item 3 (Trend/State):** EMA9 > EMA20 on the 4H chart, still bullish-aligned for **all 8 pairs** — unchanged from last cycle, not the blocker.
+
+**Item 7 (4H setup + 1H trigger) — a notable shift: every pair now shows a confirmed 1H breakdown below its prior swing low (bearish), not merely an absence of a bullish trigger:**
+
+| Pair | 4H above prior swing high | 1H above prior swing high | 1H below prior swing low | Item 7 |
+|---|---|---|---|---|
+| BTC | False | False | **True** | Fails — 1H structure actively bearish |
+| ETH | False | False | **True** | Fails — 1H structure actively bearish |
+| SOL | False | False | **True** | Fails — 1H structure actively bearish |
+| XRP | False | False | **True** | Fails — 1H structure actively bearish |
+| LINK | False | False | **True** | Fails — 1H structure actively bearish |
+| AAVE | False | False | **True** | Fails — 1H structure actively bearish; 1H EMA9/20 also flipped bearish (95.89/95.89, essentially crossed), RSI1 21.4 (oversold) |
+| HBAR | False | False | **True** | Fails — 1H structure actively bearish |
+| AVAX | False | False | **True** | Fails — 1H structure actively bearish |
+
+Every pair is still 4H-bullish-aligned (pullback-within-uptrend context) but every pair's 1H chart just confirmed a breakdown below its own prior swing low — the opposite of the bullish reclaim/breakout this long-only lane's item 7 trigger requires. No pair offers any basis for a near-miss on item 7 this cycle (not "missing a trigger," but "actively showing the wrong-direction one").
+
+**Item 2 (RS vs. BTC)** — live `get_crypto_quotes`, same-session-open basis:
+
+| Pair | % chg from open | RS vs. BTC (pp) |
+|---|---|---|
+| BTC | −0.209% | — (benchmark) |
+| ETH | −1.053% | **−0.843** |
+| SOL | −0.155% | **+0.054** (essentially flat/noise) |
+| XRP | −0.427% | **−0.218** |
+| LINK | −0.936% | **−0.727** |
+| AAVE | −1.526% | **−1.317** |
+| HBAR | −1.087% | **−0.878** |
+| AVAX | −0.738% | **−0.529** |
+
+SOL is the only pair not showing a clear RS failure, but at +0.054pp the margin is within noise and conflicts with its own 1H chart's confirmed bearish breakdown — not treated as a genuine item-2 clearance given the contradicting structural evidence. No catalyst independently verified for any pair.
+
+**Per-symbol labeling:** all 8 pairs — **rejected with evidence** (item 7 — confirmed 1H breakdown below prior swing low, wrong direction for a long entry; item 2 — RS vs. BTC negative or noise-level for every pair). `full_gate_evaluated: 0`, `rejected_with_evidence: 8`.
+
+**Near-miss queue reassessment.** Queue was empty entering this cycle (SOL invalidated last cycle). No pair qualifies as a fresh single-item near-miss this cycle — every pair fails item 7 outright (active bearish 1H breakdown, not a thin miss) in addition to item 2. Queue remains empty; `near_miss_queue.md` unchanged, not re-committed this cycle.
+
+**No candidate cleared every §21 item 3 requirement this cycle. No live order placed.**
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-19T18:37:37Z", "coverage_state": "OBSERVE", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 0, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0, "note": "queue empty entering and leaving this cycle - every pair showed an active 1H breakdown below its prior swing low (bearish), the wrong direction for a long-only item 7 trigger"}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 16, "tvremix_calls_used_today": 34, "data_source": "mixed", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
