@@ -126541,3 +126541,40 @@ Full detail (exact computations, row text) in `near_miss_queue.md`.
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-19T09:37:35Z", "coverage_state": "NO_TRADE", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 4, "rejected_with_evidence": 1, "not_evaluated": 3, "tool_failures": 0}, "near_miss_queue": {"reassessed": 3, "cleared": 0, "still_near_miss": 2, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 1, "note": "SOL unchanged item 7; XRP flipped item2->item7; HBAR flipped item2->item4 (rejected this cycle); ETH re-added fresh, item 7 only"}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+## 2026-12-19T10:37:42Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Step 0 — gate check.** CLAUDE.md §14 Status: ACTIVE (confirmed). No kill phrase found. NEW-ENTRY PAUSE: lifted (full live order authority active).
+
+**Account state.** `get_accounts`: Agentic Account (••••8058) active, `agentic_allowed: true`; retail account excluded. `get_crypto_positions`: `{"results":[]}` — **0 open crypto positions**. No stop-audit action needed.
+
+**Data sourcing.** 1h cache stale for all 8 pairs (fetched fresh via `fetch_kraken_ohlc`, all `status: "OK"`); 4h cache fresh for all 8 (no refetch). No TradingView call made this cycle.
+
+**Full-universe screen (all 8 pairs, both timeframes) — item 7 (4H setup + 1H trigger):**
+
+| Pair | 4H above prior swing high | 1H above prior swing high | Item 7 |
+|---|---|---|---|
+| BTC | False | False | Fails both legs |
+| ETH | True | False | Fails 1H leg only (gap 1.55%) |
+| SOL | True | False | Fails 1H leg only (gap 1.07%) |
+| XRP | True | False | Fails 1H leg only (gap 0.81%) |
+| LINK | False | False | Fails both legs |
+| AAVE | False | False | Fails both legs |
+| HBAR | True | False | Fails 1H leg only (gap 0.59%) — reverted from last cycle's full clear |
+| AVAX | False | False | Fails both legs |
+
+**No pair clears item 7 in full this cycle.** No candidate reaches a full item 2/3/4 evaluation gate this cycle (every pair either fails item 7 or is structurally ineligible — BTC/LINK/AAVE/AVAX fail both legs, rejected with evidence).
+
+**Near-miss queue reassessment (SOL, XRP, HBAR, ETH — all re-pulled against fresh data):**
+- **SOL** — still near-miss, item 7 (1H leg) unchanged as the sole failing item; gap widened to 1.07% (from 0.31%) as the 1h swing high itself shifted up with a new bar. Item 2 (RS +0.285pp) and item 4 (R:R 5.350:1 — stop tightened to $59.54, boosting the ratio) both recomputed fresh and still clear. `cycles_checked` → 5.
+- **XRP** — still near-miss, item 7 unchanged as the sole failing item; gap widened to 0.81% (from 0.53%). Item 2 (RS +0.417pp) and item 4 (R:R 3.617:1) both recomputed fresh and still clear. `cycles_checked` → 3.
+- **HBAR** — the failing item **flipped back to item 7**: item 4 (R:R) now clears comfortably (2.889:1, stop tightened to $0.0483), but the 1H leg reverted (gap 0.59%, after fully clearing two cycles ago and failing only on R:R last cycle). Item 2 (RS +0.743pp) still clears. Still a clean single-item gap throughout — the failing item has now cycled through 2→4→7 across three cycles. `cycles_checked` → 3.
+- **ETH** — still near-miss, item 7 unchanged as the sole failing item; gap widened to 1.55% (from 0.85%). Item 2 (RS +0.371pp) and item 4 (R:R 3.830:1 on economics) both recomputed fresh and still clear. `cycles_checked` → 2.
+
+No invalidations, no new adds, no clears, no expirations. Full detail (exact computations, row text) in `near_miss_queue.md`.
+
+**No candidate cleared every §21 item 3 requirement this cycle. No live order placed.** Portfolio heat cap: not applicable this cycle (no crypto candidate reached sizing). Circuit breakers: same-day 2-stop-out cooldown — no stop-outs logged today, not active. Market-shock pause — outside equity market hours, inapplicable per the trigger's own carve-out.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-19T10:37:42Z", "coverage_state": "OBSERVE", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 4, "rejected_with_evidence": 4, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 4, "cleared": 0, "still_near_miss": 4, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0, "note": "SOL/XRP/ETH unchanged on item 7, gaps widened; HBAR flipped item4->item7"}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
