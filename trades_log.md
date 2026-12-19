@@ -126720,3 +126720,37 @@ No other pair shows a clean single-item gap. Full detail in `near_miss_queue.md`
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-19T14:37:22Z", "coverage_state": "OBSERVE", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 1, "rejected_with_evidence": 7, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 1, "note": "SOL re-added fresh a third time this session; RS vs BTC margin oscillating across zero cycle to cycle, flagged as unstable"}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+## 2026-12-19T15:37:36Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Step 0 — gate check.** CLAUDE.md §14 Status: ACTIVE. No kill phrase found. NEW-ENTRY PAUSE: lifted.
+
+**Account state.** `get_accounts`: Agentic Account (••••8058) active. `get_crypto_positions`: `{"results":[]}` — **0 open crypto positions**. No stop-audit action needed.
+
+**Data sourcing.** 1h cache stale for all 8 pairs (fetched fresh via `fetch_kraken_ohlc`, all `status: "OK"`); 4h cache fresh for all 8. No TradingView call made.
+
+**Full-universe screen — item 7 (4H setup + 1H trigger):**
+
+| Pair | 4H above prior swing high | 1H above prior swing high | Item 7 |
+|---|---|---|---|
+| BTC | False | False | Fails both legs |
+| ETH | False | False | Fails both legs |
+| SOL | True (same 4H bar, 5th consecutive cycle) | False | Fails 1H leg only — **gap now just 0.07%** |
+| XRP | False | False | Fails both legs |
+| LINK | False | False | Fails both legs |
+| AAVE | False | False | Fails both legs |
+| HBAR | False | False (now also showing a 1H swing-low breach — bearish structure, wrong direction for this long-only lane) | Fails both legs |
+| AVAX | False | False | Fails both legs |
+
+No pair clears item 7 this cycle — but SOL's 1H gap has narrowed to **just $0.09 (0.07%)**, the tightest margin tracked for any pair all session.
+
+**Near-miss queue reassessment:**
+- **SOL** — still near-miss, item 7 unchanged as the sole failing item; gap narrowed sharply from 0.57% to **0.07%**. Item 2 (RS +0.224pp, improved) and item 4 (R:R 2.882:1) both recomputed fresh and still clear. `cycles_checked` → 2. **Flagged for close attention next cycle — this is the nearest any candidate has come to a full clear this session.**
+
+Full detail in `near_miss_queue.md`.
+
+**No candidate cleared every §21 item 3 requirement this cycle. No live order placed.** Circuit breakers: no stop-outs today, not active. Market-shock pause: outside equity market hours, inapplicable. Portfolio heat cap: not applicable (no candidate reached sizing).
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-19T15:37:36Z", "coverage_state": "OBSERVE", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 1, "rejected_with_evidence": 7, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0, "note": "SOL gap narrowed to 0.07%, tightest tracked all session; RS/R:R both recomputed clean"}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
