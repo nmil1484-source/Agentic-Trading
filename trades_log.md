@@ -126615,3 +126615,39 @@ No new adds. Full detail in `near_miss_queue.md`.
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-19T11:37:27Z", "coverage_state": "OBSERVE", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 4, "rejected_with_evidence": 4, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 4, "cleared": 0, "still_near_miss": 2, "invalidated": 2, "ineligible": 0, "expired": 0, "added": 0, "note": "SOL and HBAR both invalidated (RS vs BTC flipped negative, two simultaneous failures); XRP gap narrowed to 0.29%, tightest yet; ETH gap narrowed, RS margin thinning"}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+## 2026-12-19T12:37:37Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Step 0 — gate check.** CLAUDE.md §14 Status: ACTIVE. No kill phrase found. NEW-ENTRY PAUSE: lifted.
+
+**Account state.** `get_accounts`: Agentic Account (••••8058) active. `get_crypto_positions`: `{"results":[]}` — **0 open crypto positions**. No stop-audit action needed.
+
+**Data sourcing.** Both 1h AND 4h caches stale for all 8 pairs this cycle (a fresh 4h bar formed at the 12:00 UTC boundary) — fetched fresh via `fetch_kraken_ohlc` for all 16 pair/timeframe combinations, all `status: "OK"`. No TradingView call made.
+
+**Full-universe screen — item 7 (4H setup + 1H trigger), fresh 4H bar reshuffled the picture broadly:**
+
+| Pair | 4H above prior swing high | 1H above prior swing high | Item 7 |
+|---|---|---|---|
+| BTC | False | False | Fails both legs |
+| ETH | False | False | Fails both legs — **4H leg reverted this cycle** |
+| SOL | **True (barely, by $0.01)** | False | Fails 1H leg only |
+| XRP | False | False | Fails both legs — **4H leg reverted this cycle** |
+| LINK | False | False | Fails both legs |
+| AAVE | False | False | Fails both legs |
+| HBAR | False | False | Fails both legs |
+| AVAX | False | False | Fails both legs |
+
+Only SOL retains any item 7 leg this cycle (4H, barely). No pair clears item 7 in full.
+
+**Near-miss queue reassessment (XRP, ETH; SOL re-added fresh):**
+- **XRP** — still near-miss, item 7 unchanged as the sole failing item, though now failing on both legs (4H leg reverted this cycle too, not just 1H). Item 2 (RS +0.165pp, thinner than last cycle) and item 4 (R:R 4.185:1) both recomputed fresh and still clear. `cycles_checked` → 5.
+- **ETH — REMOVED, INVALIDATED.** Item 7 now fails on both legs (4H leg reverted) AND item 2 (RS vs. BTC) now fails too: ETH +0.382% vs. BTC +0.496% = **-0.115pp**, after its RS margin had already thinned to +0.053pp last cycle. Two items failing simultaneously. Removed, not re-queued.
+- **SOL — re-added as a fresh single-item near-miss.** Removed as invalidated last cycle (11:37:27Z, RS had briefly gone negative). This cycle: 4H leg re-confirms (barely, by $0.01 — close $60.47 vs. prior 4H high $60.46), item 2 clears (+0.394pp RS), item 3 clears (Trend/State, Momentum), item 4 clears (R:R 4.394:1). Only item 7's 1H leg fails (gap 0.63%). Fresh single-item gap, `cycles_checked` = 1.
+
+Full detail in `near_miss_queue.md`.
+
+**No candidate cleared every §21 item 3 requirement this cycle. No live order placed.** Broad pullback across the allowlist this cycle, consistent with most pairs' marks sitting below their prior cycle's level. Circuit breakers: no stop-outs today, not active. Market-shock pause: outside equity market hours, inapplicable. Portfolio heat cap: not applicable (no candidate reached sizing).
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-19T12:37:37Z", "coverage_state": "OBSERVE", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 3, "rejected_with_evidence": 5, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 2, "cleared": 0, "still_near_miss": 1, "invalidated": 1, "ineligible": 0, "expired": 0, "added": 1, "note": "XRP unchanged item 7 (now both legs fail), gap widened; ETH invalidated (RS flipped negative); SOL re-added fresh after a fresh 4H bar re-confirmed its 4H leg"}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
