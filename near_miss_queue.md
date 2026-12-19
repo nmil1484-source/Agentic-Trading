@@ -1371,6 +1371,8 @@ Prior note (historical, now stale): no crypto candidate qualified as a true sing
 while the lane was DATA_BLOCKED (tvremix connector-wide outage) for 7+ consecutive hourly cycles as
 of this file's creation (2026-11-03T21:38:26Z).
 
+| SOL | Crypto (§21) | **Item 4 (R:R) is the sole failing item — item 7 fully clears for the first time.** 4H leg (close $59.80 > prior 4H high $58.47, confirmed last cycle) and 1H leg (close $60.14 > prior 1h high $59.94) both clear. | **Added 2026-12-19T06:37:29Z (Crypto 24/7 Scan, fresh Kraken 1h bars, 4h cache-fresh): item 2 recomputed: SOL 24h chg vs. BTC = +3.08pp RS, clears. Item 3 role-groups: Trend/State (EMA9 $57.18>EMA20 $56.60, 4H bullish), Momentum (RSI14 77.24, MACD +0.326>signal -0.121) both confirm (Volume 4H ratio 1.037x, does not confirm). Item 4 (R:R) fails on the honest 1.5×ATR(4H) computation**: stop = 1h prior swing low $57.65 (4.14% of entry, within the 2.5×ATR 6.20% ceiling), target $62.37821 — **R:R 0.899:1, below the 1.5:1 floor.** Same pattern as every other item-7 clear this session — price already extended (RSI14 4H 77.24) with the stop anchored to a pre-breakout 1H low. | 2026-12-19T06:37Z fresh Kraken 1h bars (4h cache-fresh, `fetch_kraken_ohlc`, `status: "OK"`) | 2026-12-19T06:37:29Z | 1 | 2026-12-29 |
+
 ## Options/LEAPS Sourcing Queue (§18 item 11 / §19 item 8 — persistent rotation, added 2026-11-11)
 
 **Repairs a real coverage gap, not a gate or risk change.** Options/LEAPS candidate sourcing
