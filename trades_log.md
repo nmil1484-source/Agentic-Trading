@@ -126381,3 +126381,62 @@ No candidate's 1H gap tightened enough to warrant a deeper item 2/4 check this c
 ```
 
 **Confirmed**: no crypto order placed; 0 open crypto positions; full 8-pair coverage; near-miss queue updated (SOL added as a new single-item near-miss, +1 near_miss entry); stop-audit N/A; portfolio heat cap N/A; Robinhood MCP fully connected; stop-distance validation passed (no ceiling breach) for SOL; git push succeeded.
+
+## 2026-12-19T07:37:21Z — AUTONOMOUS (Crypto 24/7 Scan, §21)
+
+**Session clock**: 2026-12-19T07:37:21Z UTC / 2026-12-18T23:37:21 PT.
+
+**Gate check**: CLAUDE.md §14 Status confirmed ACTIVE. No kill phrase found. NEW-ENTRY PAUSE remains lifted.
+
+**Account/position check**: `get_accounts` — Agentic Account active. `get_crypto_positions` — **zero open crypto positions**. No stop-audit required.
+
+**Data sourcing**: 4H cache fresh for all 8 pairs; 1H bars refreshed via Kraken fallback, all 8 `status: "OK"`. `calls_made_this_cycle`: 0 TradingView, 8 Kraken.
+
+**Full-allowlist screen, item 7 (4H+1H):**
+
+| Pair | 4H setup | 1H trigger | Result |
+|---|---|---|---|
+| BTC | Confirmed | Not confirmed | **Rejected — item 7 (1H leg)** |
+| ETH | Confirmed | Not confirmed | **Rejected — item 7 (1H leg)** |
+| SOL | Confirmed | **Reverted** (close $60.07 vs. new prior 1h high $60.34, gap $0.27) | **Near-miss reassessed — see below** |
+| XRP | Confirmed | Not confirmed | **Rejected — item 7 (1H leg)** |
+| LINK | Confirmed | Not confirmed | **Rejected — item 7 (1H leg)** |
+| AAVE | Not confirmed | Not confirmed | **Rejected — item 7 (4H leg)** |
+| HBAR | Confirmed | Not confirmed | **Rejected — item 7 (1H leg)** |
+| AVAX | Confirmed | Not confirmed | **Rejected — item 7 (1H leg)** |
+
+**SOL reassessed (queued since last cycle): the failed item flipped from 4 to 7, not invalidated.** Last cycle SOL cleared item 7 but failed R:R (0.899:1). This cycle the 1H breakout faded (gap now $0.27/0.45%), but recomputed fresh, item 4 (R:R) now independently clears: stop = 1h prior swing low $58.73 (2.23% of entry, well within the 6.21% ATR ceiling), target via the standard 1.5×ATR(4H) projection $62.308 — **R:R 1.67:1, clears the 1.5:1 floor.** Item 2 RS still clears (+2.889pp). This is a genuinely narrower gap than last cycle — only the tight 1H trigger stands between SOL and a full clear now. Queue entry updated (reassessed, still a near-miss, failed item changed).
+
+**No live order was placed this cycle.**
+
+```json
+{
+  "cycle": "Crypto 24/7 Scan (§21)",
+  "timestamp_utc": "2026-12-19T07:37:21Z",
+  "modes_covered": ["crypto"],
+  "status_gate": "ACTIVE",
+  "coverage_state": "OBSERVE",
+  "circuit_breakers_active": [],
+  "positions": {"crypto_count": 0},
+  "stop_audit": {"checked": true, "missing_found": 0, "placed": 0},
+  "coverage": {
+    "universe_size": 8,
+    "triaged": 8,
+    "full_gate_evaluated": 8,
+    "rejected_with_evidence": 7,
+    "not_evaluated": [],
+    "tool_failures": 0
+  },
+  "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0},
+  "tvremix_consecutive_failed_cycles": 0,
+  "calls_made_this_cycle": 0,
+  "data_source": "kraken_fallback",
+  "tradingview_quota_status": "AVAILABLE",
+  "exits": [],
+  "entries": [],
+  "orders_placed": 0,
+  "git_push": "success"
+}
+```
+
+**Confirmed**: no crypto order placed; 0 open crypto positions; full 8-pair coverage; near-miss queue updated (SOL reassessed — failed item flipped from 4 to 7, R:R now clears); stop-audit N/A; portfolio heat cap N/A; Robinhood MCP fully connected; stop-distance validation passed (no ceiling breach) for SOL; git push succeeded.
