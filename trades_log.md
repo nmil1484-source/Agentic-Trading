@@ -126501,3 +126501,43 @@ No candidate's 1H gap tightened enough to warrant a deeper item 2/4 check this c
 ```
 
 **Confirmed**: no crypto order placed; 0 open crypto positions; full 8-pair coverage; near-miss queue updated (SOL reassessed, XRP and HBAR newly added — 3 total still tracked); stop-audit N/A; portfolio heat cap N/A; Robinhood MCP fully connected; stop-distance validation passed (no ceiling breach) for SOL/XRP/HBAR; git push succeeded.
+
+## 2026-12-19T09:37:35Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Step 0 — gate check.** CLAUDE.md §14 Status: ACTIVE (confirmed, line ~4000). No kill phrase (`PAUSE AUTONOMOUS TRADING`/`STOP AUTONOMOUS EXECUTION`) found in this session. NEW-ENTRY PAUSE: lifted (2026-12-19T00:37:45Z) — this trigger carries full, unconditional live crypto order-placement authority this cycle.
+
+**Account state.** `get_accounts`: Agentic Account (••••8058) active, `agentic_allowed: true`; retail account (••••7533) correctly excluded. `get_crypto_positions(rhs_account_number=748688058)`: `{"results":[]}` — **0 open crypto positions**. No stop-audit action needed this cycle (nothing open to protect).
+
+**Data sourcing.** TradingView quota status: `AVAILABLE` as of the last recorded attempt (2026-12-19). Kraken used preferentially (zero-cost, already proven reliable this session) — no TradingView call spent. 1h cache was stale for all 8 pairs (last bar outside freshness window); 4h cache was fresh for all 8 (no refetch needed). Fetched fresh 1h bars for all 8 pairs via `fetch_kraken_ohlc`, all returned `status: "OK"` (1480 bars each), merged and saved to cache.
+
+**Full-universe screen (all 8 pairs, both timeframes) — item 7 (4H setup + 1H trigger):**
+
+| Pair | 4H above prior swing high | 1H above prior swing high | Item 7 |
+|---|---|---|---|
+| BTC | False | False | Fails both legs |
+| ETH | **True** | False | Fails 1H leg only |
+| SOL | **True** | False | Fails 1H leg only (gap $0.19, 0.31%) |
+| XRP | **True** | False | Fails 1H leg only (gap $0.0042, 0.53%) — reverted from last cycle's full clear |
+| LINK | False | False | Fails both legs |
+| AAVE | False | False | Fails both legs |
+| HBAR | **True** | **True** | **Full clear — first time this cycle** |
+| AVAX | False | False | Fails both legs |
+
+**HBAR — full item 7 clear, evaluated in full against every remaining item 3 requirement:**
+- Item 2 (RS vs. BTC): fresh live quotes, HBAR +1.496% vs. BTC +0.356% from today's open = **+1.139pp** — clears, a strong flip from last cycle's -1.312pp.
+- Item 3 (confirmation role-groups): Trend/State (EMA9 $0.04749>EMA20 $0.04686 on 4H) confirms; Momentum (RSI14(1h) 73.5, MACD 1h macd>signal) confirms; Volume (1h vol 1.15x the 3-bar baseline) confirms. 3 of 5 role-groups, well past the 1-of-5 floor.
+- Item 4 (R:R): `finalize_candidate(fresh_entry=0.04913049, stop=0.04799 [1h prior swing low, the broken level's structural floor], target=atr_target(0.04913049, atr14_4h=0.00109, "long", 1.5)=0.050765, direction="long", atr_value=0.00109, stop_distance_ceiling_multiple=2.5, rr_floor=1.5)` → stop distance $0.0011405 = 2.32% of entry (ceiling 5.55% of entry, 2.5×ATR(4h)) — does not exceed, no tight-stop flag → **R:R 1.434:1 — FAILS the 1.5:1 floor** (margin 0.067, honest 1.5×ATR(4H) projection, no cherry-picked historical level substituted). This is the sole gap; every other item independently confirms. **NO_TRADE for HBAR this cycle.**
+
+**Near-miss queue reassessment (SOL, XRP, HBAR — all re-pulled against fresh data; ETH re-added):**
+- **SOL** — still near-miss, item 7 (1H leg) unchanged as the sole failing item, gap narrowed further to $0.19 (0.31%, from $0.21/0.35% last cycle). Item 2 (RS +0.616pp) and item 4 (R:R 2.073:1) both recomputed fresh and still clear. `cycles_checked` → 4.
+- **XRP** — the failing item **flipped**: item 2 (RS vs. BTC) now clears fresh (+0.252pp, up from -0.345pp), but item 7's 1H leg **reverted** this cycle (gap $0.0042, 0.53%) after fully clearing last cycle. Item 4 (R:R) recomputed fresh at 2.483:1, still clears comfortably. Still a clean single-item gap — just item 7 now instead of item 2. `cycles_checked` → 2.
+- **HBAR** — the failing item **flipped**: item 2 now clears fresh (+1.139pp, up from -1.312pp) and item 7 now fully confirms (first 1H clear this allowlist cycle), but item 4 (R:R) now **fails narrowly** at 1.434:1 (computed above) as price has run further since the completed-bar close used last cycle. Still a clean single-item gap — just item 4 now instead of item 2. `cycles_checked` → 2.
+- **ETH — re-added as a fresh single-item near-miss.** Removed as invalidated at 2026-12-19T02:37:32Z (two simultaneous failures then). This cycle: 4H leg re-confirms (close $1,574.59 > prior 4H high $1,572.74), item 2 clears (+0.377pp RS vs. BTC), item 3 clears (Trend/State, Momentum, Volume all confirm), item 4 clears on economics (R:R 3.265:1, `finalize_candidate` — stop distance flagged `needs_structural_justification: True`, under 0.5×ATR, noted not a reject). Only item 7's 1H leg fails (gap $13.28, 0.85%). Fresh single-item gap, `cycles_checked` = 1.
+
+Full detail (exact computations, row text) in `near_miss_queue.md`.
+
+**No candidate cleared every §21 item 3 requirement this cycle. No live order placed.** The lifted NEW-ENTRY PAUSE authority remains live and unconditional; this cycle simply found no qualifying setup — HBAR's near-full clear (item 7 + item 2 both pass) failed only on R:R by a 0.067 margin on the honest ATR-projected target, not a cherry-picked basis.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-19T09:37:35Z", "coverage_state": "NO_TRADE", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 4, "rejected_with_evidence": 1, "not_evaluated": 3, "tool_failures": 0}, "near_miss_queue": {"reassessed": 3, "cleared": 0, "still_near_miss": 2, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 1, "note": "SOL unchanged item 7; XRP flipped item2->item7; HBAR flipped item2->item4 (rejected this cycle); ETH re-added fresh, item 7 only"}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
