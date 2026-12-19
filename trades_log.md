@@ -127075,3 +127075,55 @@ No catalyst independently verified for any pair.
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-19T21:37:41Z", "coverage_state": "OBSERVE", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 0, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0, "note": "queue empty entering and leaving this cycle - no pair cleared item 7 on Kraken-sourced data; SOL's RS cleared but item 7 failed completely, not a single-item gap"}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 34, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+## 2026-12-19T22:37:38Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+**Session clock: 22:37:38 UTC / 14:37:38 PT (§8 item 12).**
+
+**Step 0 — gate check.** CLAUDE.md §14 Status: ACTIVE. No kill phrase found in recent trades_log.md history.
+
+**Account state.** `get_accounts`: Agentic Account (••••8058) active, Robinhood MCP fully connected, `unsettled_funds: $0.00` both accounts. `get_portfolio`: total_value $4,096.6287, cash $402.09, crypto_buying_power $402.09, equity_value $3,694.5387 (5 open Mode B/C positions: ONDS 217sh, STM 22sh, TNA 12sh, TQQQ 11sh, RUN 54sh). `get_crypto_positions`: `{"results":[]}` — **0 open crypto positions**. No stop-audit action needed.
+
+**§3 deployment ceiling — ZERO HEADROOM, flagged explicitly.** Cash/total = $402.09/$4,096.6287 = **9.81%**, already below the 10%-minimum-cash floor; deployed capital ($3,694.5387 equity + $0 crypto) = **90.19%**, already above the 90% ceiling. This is a shared, cross-mode constraint (§3/§14 item 2) — it binds against a new crypto entry exactly as it would against a new equity entry. No deployment headroom exists for **any** new position this cycle, regardless of which gate it clears.
+
+**Circuit breakers.** Same-day 2-stop-out cooldown: no stop-outs today — not active. Market-shock pause: Saturday, outside equity market hours — inapplicable.
+
+**Portfolio heat cap (§3).** Unchanged from prior cycles: ≈$116.43 heat vs. the ≈$245.80 cap — separately satisfied, but moot given the deployment ceiling above has zero headroom regardless.
+
+**Data sourcing — Kraken fallback for all 8 pairs.** `should_attempt_tradingview` returned **False** (recorded `exhausted: true`, status `EXHAUSTED` for 2026-12-19, attempts=4). All 16 `fetch_kraken_ohlc` calls returned `status: "OK"`, 720 bars each. `calls_made_this_cycle: 0`, `data_source: "kraken_fallback"`, `tradingview_quota_status: "EXHAUSTED"`.
+
+**Structural pipeline** (`completed_bars`, `now_epoch≈1797719858`). **A real shift this cycle — the first confirmed 1H breakouts in several hours:**
+
+| Pair | 4H setup (pullback/breakout) | 1H above prior swing high | 1H below prior swing low | Item 7 |
+|---|---|---|---|---|
+| BTC | No (no pullback, no breakout) | False | False | Fails both legs |
+| ETH | 4H pullback real (depth not computed, breakout false) | False | False | Fails both legs |
+| **SOL** | **4H pullback confirmed (depth 51.2%)** | **True** (close $60.37 > prior 1h high $60.34) | False | **Clears — full 4H+1H structure** |
+| XRP | No breakout either leg | False | False | Fails both legs |
+| LINK | No breakout either leg | False | False | Fails both legs |
+| AAVE | No breakout either leg | False | False | Fails both legs |
+| **HBAR** | **4H pullback confirmed (depth 78.2%)** | **True** (close $0.04873 > prior 1h high $0.04841) | False | **Clears — full 4H+1H structure** |
+| **AVAX** | **No 4H pullback (`pullback_depth()` returned None) and no 4H breakout** (`current_above_prior_swing_high: False`) | **True** (close $6.14 > prior 1h high $6.132) | False | **4H leg unconfirmed by either named method — 1H trigger alone insufficient per §21 item 3's own text** |
+
+**SOL — full evaluation, item by item:**
+- Item 1: allowlist member, confirmed tradable/not halted via live `get_crypto_quotes` (clean bid/ask, no halt flag) and the subsequent `preview_crypto_order` call below.
+- Item 2 (RS vs. BTC, live `get_crypto_quotes`): SOL +0.7716% vs. BTC +0.4509% from today's open = **+0.3207pp**. Thin but positive — consistent with this session's standing practice of treating a positive RS reading as clearing regardless of margin (multiple precedents this session cleared at +0.13-0.38pp).
+- Item 3 (confirmations, ≥1-of-6 floor): **Trend/State** (4H EMA9 $58.929 > EMA20 $57.803), **Location** (4H pullback-to-swing, depth 51.2%), **Momentum** (4H RSI14 65.65 > 45 and MACD histogram +0.515, both improving) — 3 independent role-groups confirm, well above the floor.
+- Item 4 (stop + R:R, `finalize_candidate()` at the fresh live mark $60.12889409): stop = 1h prior swing low $59.12 (the structural level the breakout cleared), target via standard 1.5×ATR(4H)=$1.42143 → $62.261039. Stop distance $1.0089 (1.68% of entry) — well within the 2.5×ATR(4H) ceiling (3.55% of entry), `needs_structural_justification: False`. **R:R = 2.113:1 — clears the 1.5:1 floor with real margin.**
+- Item 7: 4H setup (pullback) + 1H execution trigger (confirmed breakout) — both legs clear.
+- Timing: Saturday, no scheduled CPI/FOMC/employment print this hour.
+- **Sizing**: risk $30.72 (0.75% of equity, throttled rate — crypto's trailing 10-trade profit factor remains unverified per the 2026-11-03 Policy Reconciliation insufficient-history default) → risk-based 30.45 units; 30%-of-equity position cap ($1,228.99) → cap-based 20.44 units (the binding, smaller constraint). **`finalize_candidate()` returned `status: "READY"`, 20.4409 SOL.**
+- **`preview_crypto_order(symbol="SOL-USD", side="buy", type="market", quantity="20.4409")` → REJECTED: `"You don't have enough crypto buying power in this account to place the order."`** Cross-checked against the account state above: crypto_buying_power is only $402.09, and — independent of the raw dollar figure — the §3 90%/10% shared deployment ceiling already has **zero headroom** (cash at 9.81%, below the 10% floor). **SOL fully clears every §21 item 3 gate requirement this cycle. The trade is blocked solely by the shared §3 deployment ceiling having no remaining headroom — not by any §21-specific gate failure.** No order placed. Not added to `near_miss_queue.md` (that mechanism tracks a failed *gate* item, not a capital-constraint block — same distinction this file's history already applies to a "WOULD-CLEAR, BLOCKED BY..." case). **Logged here in full per step 10 (comparable to a heat-cap-blocked entry), not just a terse no-trade note.**
+
+**HBAR — full evaluation:** Item 2 (RS vs. BTC +0.2861pp) clears. Item 3: Trend/State (4H EMA9>EMA20) and Momentum (RSI14 68.41, MACD hist +0.000219) confirm; Volume does not (0.82x baseline on 4H, 0.82x on the 1H breakout bar) — moot, 2 role-groups already clear the ≥1-of-6 floor. Item 7 clears (4H pullback depth 78.2% + confirmed 1H breakout, close $0.04873 > prior 1h high $0.04841). **Item 4 fails**: `finalize_candidate(fresh_entry=0.0487767, stop=0.04775 [1h prior swing low], target=atr_target(...,1.5)=0.0502617)` → stop distance 2.10% of entry (within the 5.1%-of-entry 2.5×ATR ceiling, not flagged tight) but **R:R 1.446:1 — fails the 1.5:1 floor** by a thin margin. This is the sole failing item — a genuine single-item near-miss. **Added to `near_miss_queue.md`** (symbol HBAR, failed item 4, data timestamp this cycle, added this cycle).
+
+**AVAX — evaluated:** 1H trigger fired (close $6.14 > prior 1h swing high $6.132) but the 4H leg is unconfirmed by either named method (`pullback_depth()` returned `None`; `swing_points()` shows no 4H breakout either) — per §21 item 3's own text, the 1H trigger alone is insufficient without an established 4H setup. Checked economics anyway for completeness: item 2 fails (RS −0.3219pp, negative), and `finalize_candidate()` also fails R:R (1.461:1 < 1.5:1) — two independent reasons beyond the unconfirmed 4H leg. **Rejected with evidence (items 2, 4, and 7's 4H leg) — not a single-item near-miss.**
+
+**Per-symbol labeling:** SOL — evaluated, would-clear, blocked by deployment ceiling. HBAR — evaluated, rejected (item 4 only, queued as near-miss). AVAX — evaluated, rejected (items 2, 4, 7-4H-leg). BTC, ETH, XRP, LINK, AAVE — rejected with evidence (item 7, no breakout on either leg). `full_gate_evaluated: 8` (every pair received a complete Stage-B structural check this cycle), `rejected_with_evidence: 7` (AVAX counted among rejections despite the 1H trigger, since it fails on substance).
+
+**Near-miss queue reassessment.** Queue entered this cycle empty. HBAR added as a fresh single-item near-miss (item 4). SOL not queued (would-clear, blocked by capital, not a gate failure). `near_miss_queue.md` changed — committed alongside this entry.
+
+**No crypto order placed this cycle** — SOL's qualifying trade was blocked by the §3 deployment ceiling's zero headroom, confirmed independently by `preview_crypto_order`'s own rejection.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-19T22:37:38Z", "coverage_state": "OBSERVE", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 7, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 1, "note": "HBAR added as a fresh single-item near-miss (item 4, R:R 1.446:1). SOL fully cleared §21 item 3 but was blocked by the §3 90%/10% deployment ceiling having zero headroom (cash 9.81% of equity, below the 10% floor) - confirmed via preview_crypto_order rejection, not queued since it is not a gate failure."}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 34, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
