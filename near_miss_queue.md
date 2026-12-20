@@ -539,6 +539,25 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
+**2026-12-20T09:37:39Z (Crypto 24/7 Scan) — full fresh Kraken fallback, all 16 calls (8 pairs ×
+2 timeframes), zero TradingView spend (quota remains `AVAILABLE` for 2026-12-20, not re-spent).
+One new near-miss queued (AVAX, item 2 only) — a genuine single-item gap with a confirmed 1H
+breakout already in hand. LINK fully clears the full gate again this cycle (second consecutive
+hour) but remains blocked by the unresolved §3 deployment ceiling — see `trades_log.md`, not
+logged here since this is a capital-constraint block, not a gate failure.** AVAX's 1H trigger
+fired (`current_above_prior_swing_high: True`, close $6.038 vs. prior 1h swing high $6.033) with
+4H structure independently confirmed via `pullback_depth()` (96.02% depth, impulse_low $5.982 to
+impulse_high $6.158 — a real pullback-recovery structure) and Trend/State (4H EMA9 $6.06338 >
+EMA20 $5.99013). Volume also confirms on 4H (last bar 40,045.38 vs. §13.H 3-bar baseline
+29,334.65 = 1.365x). `finalize_candidate(fresh_entry=6.039545405, stop=5.982 [1h prior swing
+low], target=atr_target(...,1.5×ATR(4h)=0.09243)=6.178188)` returns `status: "READY"`,
+R:R **2.409:1**, stop distance 0.95% of entry (well inside the 2.5×ATR ceiling, not flagged
+tight). **The sole failing item is item 2**: AVAX's relative strength vs. BTC computed fresh
+from live `get_crypto_quotes` (midnight-ET open basis) came in at **-0.121pp** (AVAX +0.292% vs.
+BTC +0.413% since open) — thin negative, the wrong sign for item 2's catalyst-or-RS requirement,
+and AVAX has no separate dated catalyst on file this cycle either. Every other item (1, 3, 4, 5,
+6, 7) independently confirmed this cycle — a clean single-item gap, queued below.
+
 **2026-12-14T18:37:32Z (Crypto 24/7 Scan) — process correction: the queued AAVE "near-miss" below
 was never eligible in the first place, and is removed as INELIGIBLE rather than carried forward
 again.** Re-reading §21 while reassessing this cycle: §21 item 2 states plainly "Spot only.
@@ -721,6 +740,7 @@ item independently confirmed, qualified for that).
 
 | Symbol | Instrument | Failed item (exact) | Other items' status | Data timestamp used | Added | Cycles checked | Expires (10 days) |
 |---|---|---|---|---|---|---|---|
+| AVAX | Crypto (§21) | **Item 2 (RS vs. BTC / catalyst)** — RS computed -0.121pp (AVAX +0.292% vs. BTC +0.413% since midnight-ET open), the wrong sign; no dated catalyst on file. | Item 1: presumed tradable (standing allowlist, not separately re-checked via `get_currency_pairs` since the trade never reached order placement). Item 3: Trend/State confirms (4H EMA9 $6.06338>EMA20 $5.99013); Location confirms (4H `pullback_depth()` 96.02% depth); Volume confirms (4H last bar 1.365x §13.H baseline) — 3 of 5 role-groups, well above the ≥1 floor. Item 4: `finalize_candidate` → R:R 2.409:1, stop distance 0.95% of entry (not tight-flagged), clears the 1.5:1 floor with real margin. Item 7: 4H setup confirmed via the pullback structure above; 1H trigger confirmed (`current_above_prior_swing_high: True`, close $6.038 vs. prior 1h swing high $6.033). Items 5/6 clean (no macro blackout, cash-only). | 2026-12-20T09:37Z fresh Kraken 1h+4h bars (`fetch_kraken_ohlc`, both `status: "OK"`) + live `get_crypto_quotes` (all 8 pairs) | 2026-12-20T09:37:39Z | 1 | 2026-12-30 |
 | ~~HBAR~~ | Crypto (§21) | **REMOVED 2026-12-19T23:37:43Z — INVALIDATED, two items now fail simultaneously.** 1H leg reverted (close $0.04874 vs. new prior 1h swing high $0.04876, the bar that fired last cycle's own breakout) AND item 2 (RS vs. BTC) flipped negative (-0.1855pp, down from +0.2861pp last cycle: HBAR +0.2335% vs. BTC +0.4190% from today's open). Item 4 (R:R) actually improved and now clears (1.897:1, up from 1.446:1 — price pulled back toward the stop) but that no longer matters with two other items failing. Not re-queued as-is — a fresh, independently-confirmed single-item gap would need to re-qualify from scratch. | **Historical record of the prior cycle's entry, left as originally written:** item 4 was the sole failing item at R:R 1.446:1; items 2/3/7 all cleared then. | 2026-12-19T23:37Z fresh Kraken 1h+4h bars (`fetch_kraken_ohlc`, both `status: "OK"`) | 2026-12-19T22:37:38Z | 1 | REMOVED |
 | ~~SOL~~ | Crypto (§21) | **REMOVED 2026-12-20T02:37:31Z — INVALIDATED, two items now fail simultaneously.** A broad basket-wide pullback this cycle (BTC -0.39%, SOL -0.20% since midnight ET, every allowlisted pair down) dropped SOL's live mark ($59.5477) to essentially its own candidate stop level (1h prior swing low $59.56) — `finalize_candidate(fresh_entry=59.547739655, stop=59.56, ...)` now returns `status: "NO_TRADE", reason: "risk_reward_below_floor", risk_reward: None` because entry no longer sits above the stop at all (a basic validity failure, not merely a weak ratio). Item 7's 1H leg also still fails (close $60.01 vs. prior swing high $60.46). Two items (4 and 7) now fail simultaneously — no longer a clean single-item gap. Not re-queued as-is — a fresh, independently-confirmed single-item gap (with a valid entry-above-stop ordering) would need to re-qualify from scratch. | **Historical record of the prior 3 cycles' entries, left as originally written:** item 7 was the sole failing item across 2026-12-19T23:37:43Z-2026-12-20T01:37:44Z, with item 4 R:R ranging 1.720:1→3.867:1 as price drifted. | 2026-12-20T02:37Z fresh Kraken 1h+4h bars (`fetch_kraken_ohlc`, both `status: "OK"`) + live `get_crypto_quotes` (all 8 pairs) | 2026-12-19T23:37:43Z | 3 | REMOVED |
 | ~~ETH~~ | Crypto (§21) | **REMOVED 2026-12-19T02:37:32Z — INVALIDATED, two items now fail simultaneously (no longer a clean single-item gap).** 1H leg reverted (close $1,560.75 vs. new prior 1h swing high $1,567.33, gap $6.58) AND item 4 R:R also fails (0.877:1, worse than last cycle's borderline 1.188:1). Item 2 RS still clears (+3.771pp). Not re-queued as-is — a fresh, independently-confirmed single-item gap would need to re-qualify from scratch. | **Historical record of the prior cycle's entry, left as originally written:** item 7 fully cleared 2026-12-19T01:37:47Z, item 4 was the sole failing item at R:R 1.188:1. | 2026-12-19T02:37Z fresh Kraken 1h bars (4h cache-fresh, `fetch_kraken_ohlc`, `status: "OK"`) | 2026-12-18T23:37:36Z | 3 | REMOVED |

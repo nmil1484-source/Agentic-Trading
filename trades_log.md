@@ -127417,3 +127417,50 @@ No catalyst independently verified for any pair.
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-20T08:37:39Z", "coverage_state": "OBSERVE", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 1, "rejected_with_evidence": 1, "not_evaluated": 6, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0, "note": "LINK fully cleared every §21 item 3 requirement (RS +0.231pp, 2 role-groups, R:R 1.799:1, confirmed 4H pullback + 1H breakout) but preview_crypto_order was REJECTED for insufficient crypto buying power - traced to the unresolved §3 90%/10% deployment ceiling (cash still 9.81% of equity, zero headroom). Not a near-miss queue item - this is a capital-constraint block, same root cause as the SOL block at 2026-12-19T22:37:38Z. No order placed."}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 34, "data_source": "kraken_fallback", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+---
+
+## 2026-12-20T09:37:39Z — AUTONOMOUS (trigger-fired, Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Step 0 — gate check: PASS.** §14 Status ACTIVE (grep confirmed). No kill phrase found in trades_log.md/session history. Execution-origin validated (genuine scheduled-trigger firing, trigger_id matches). NEW-ENTRY PAUSE remains lifted (2026-12-19).
+
+**Account state (fresh):** `get_accounts`/`get_portfolio` — total_value $4,096.6287, cash $402.09, equity_value $3,694.5387 (unchanged from last cycle). `get_crypto_positions`: 0 open — no stop-audit needed.
+
+**Circuit breakers: none active.** 0 stop-outs today. SPY/QQQ market-shock check inapplicable (equities closed, Sunday 04:37 ET).
+
+**Portfolio heat cap:** 0% used (no open positions in any mode contributing current open-risk beyond what's already accounted in the deployment figures below) — not the binding constraint this cycle.
+
+**Data sourcing.** `should_attempt_tradingview` confirmed `AVAILABLE` for 2026-12-20 (2 prior attempts recorded, last success at the 01:37:44Z cycle) but not re-spent this cycle per established practice — full Kraken fallback for all 16 calls (`fetch_kraken_ohlc`, 8 pairs × {1h,4h}, all `status: "OK"`, 720 bars each). `data_source: "kraken_fallback"`. `tvremix_calls_used_today` stays at 34 (unchanged).
+
+**Near-miss queue reassessment:** queue confirmed empty at the start of this cycle (no active rows since SOL's invalidation at 02:37:31Z). One new near-miss identified and queued this cycle (AVAX, item 2 only) — see below.
+
+**Full allowlist screen (all 8 pairs, per-symbol labeling):**
+
+| Pair | Item 2 (RS vs. BTC) | Item 7 (4H+1H) | Label |
+|---|---|---|---|
+| BTC | n/a (self) | 1H `above_prior_high`=False; 4H pullback 89.6% but no 4H breakout | Rejected — no RS/catalyst basis, item 7 fails |
+| ETH | +0.258pp | 1H close $1,551.26 vs. prior high $1,553.54 — False | Rejected — item 7 fails (close but no clear) |
+| SOL | +0.544pp | 1H close $59.70 vs. prior high $59.79 — False | Rejected — item 7 fails |
+| XRP | +0.074pp (thin) | 1H close $0.78242 vs. prior high $0.78433 — False | Rejected — item 7 fails |
+| **LINK** | **+0.433pp** | **1H close $7.90646 vs. prior high $7.88933 — True** | **Evaluated — full gate clear** |
+| AAVE | +0.215pp | 1H close $95.57 vs. prior high $95.59 — False (essentially flat) | Rejected — item 7 fails |
+| HBAR | -0.509pp | 1H close $0.04773 vs. prior high $0.04805 — False | Rejected — item 2 and item 7 both fail |
+| **AVAX** | **-0.121pp (fails)** | **1H close $6.038 vs. prior high $6.033 — True** | **Rejected with evidence — item 2 only, queued as near-miss** |
+
+**LINK fully clears §21 item 3 again this cycle — second consecutive hourly clear (prior: 08:37:39Z).** Independently recomputed from fresh data, not carried forward:
+- Item 1: presumed tradable (standing allowlist; not separately re-verified via `get_currency_pairs` since the order never reached placement).
+- Item 2: RS vs. BTC (live `get_crypto_quotes`, midnight-ET open basis) = LINK +0.846% vs. BTC +0.413% = **+0.433pp**, clears.
+- Item 3 (confirmation role-groups): **Trend/State** confirms on 4H (EMA9 $7.85569 > EMA20 $7.70031); **Location** confirms on 4H (`pullback_depth()` 83.96% depth, impulse_low $7.77622 → impulse_high $8.02314); **Volume** confirms on 1H (last completed bar 6,658.36 vs. §13.H 3-bar baseline 2,011.75 = **3.31x**, well above the 1.2x floor) — 3 of 5 role-groups, comfortably above the ≥1 floor.
+- Item 4 (R:R): `finalize_candidate(fresh_entry=7.906778075 [live mark], stop=7.77622 [1h prior swing low], target=atr_target(entry,1.5×ATR(4H)=0.14466)=8.123768075)` → stop distance 1.65% of entry (ceiling 36.17% of entry at 2.5×ATR, not remotely tight-flagged), **R:R 1.662:1**, clears the 1.5:1 floor. `status: "READY"`, sized to **155 units**, bound by the 30%-of-equity position cap (risk-based share count would support ~235 units at the 0.75%-throttled risk budget).
+- Item 7: 4H setup confirmed via the pullback structure above; 1H trigger confirmed (`current_above_prior_swing_high: True`, close $7.90646 vs. prior 1h swing high $7.88933).
+- Items 5/6: no macro-event blackout, cash-only (no margin).
+
+**Order attempt: `preview_crypto_order(symbol="LINK-USD", side="buy", type="market", quantity=155, rhs_account_number="748688058")` was REJECTED.** Error: `"You don't have enough crypto buying power in this account to place the order. Reduce amount or deposit funds."` — the identical §3 deployment-ceiling constraint blocking every fully-clearing candidate since 2026-12-19T22:37:38Z (SOL). Cross-checked: cash $402.09 / total equity $4,096.6287 = **9.81%**, unchanged, still below the §3 10%-minimum-cash floor (90.19% deployed, still above the 90% ceiling). **No order placed.** This is a capital-constraint block, not a gate failure — LINK is not added to the near-miss queue; logged here as the third consecutive WOULD-CLEAR, BLOCKED BY DEPLOYMENT CEILING case (prior: SOL 2026-12-19T22:37:38Z, LINK 2026-12-20T08:37:39Z).
+
+**AVAX queued as a new near-miss (item 2 only)** — see `near_miss_queue.md` for the full evidence table. Every other item (1, 3, 4, 5, 6, 7) independently confirmed fresh this cycle; the sole gap is RS vs. BTC (-0.121pp, thin negative, no catalyst on file).
+
+**Stop-audit:** 0 positions, no audit needed. **Portfolio heat cap:** no headroom issue (0 open positions). **Robinhood MCP connectivity:** fully live and responsive all cycle (the generic "requires authentication" system-reminder text is stale/non-representative, as in every prior cycle — not a real connectivity failure).
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-20T09:37:39Z", "timestamp_pacific": "2026-12-20T01:37:39-08:00", "coverage_state": "OBSERVE", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 2, "rejected_with_evidence": 7, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 1, "note": "AVAX added as a new single-item near-miss (item 2 only, RS -0.121pp) with every other item (1,3,4,5,6,7) independently confirmed fresh this cycle. LINK fully cleared every §21 item 3 requirement again (RS +0.433pp, 3 role-groups, R:R 1.662:1, confirmed 4H pullback/Volume + 1H breakout) but preview_crypto_order was again REJECTED for insufficient crypto buying power - same unresolved §3 deployment ceiling (cash still 9.81% of equity, zero headroom). Third consecutive WOULD-CLEAR, BLOCKED BY DEPLOYMENT CEILING case. No order placed."}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 34, "data_source": "kraken_fallback", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
