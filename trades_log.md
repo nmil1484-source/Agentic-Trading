@@ -127243,3 +127243,27 @@ No catalyst independently verified for any pair.
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-20T01:37:44Z", "coverage_state": "OBSERVE", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 7, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0, "note": "SOL remains a single-item (item 7) near-miss, 3rd cycle checked, fresh R:R 3.867:1. AAVE and HBAR dropped out of near-miss-pattern status this cycle as item 2 (RS vs BTC) flipped negative for both. No order placed; deployment ceiling still has zero headroom."}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 17, "tvremix_calls_used_today": 34, "data_source": "mixed", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+---
+
+## 2026-12-20T02:37:31Z — AUTONOMOUS (trigger-fired, Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Step 0 — gate check: PASS.** §14 Status ACTIVE, no kill phrase. Execution-origin validated. NEW-ENTRY PAUSE remains lifted.
+
+**Account state (fresh):** `get_accounts`/`get_portfolio` — total_value $4,096.6287, cash $402.09, equity_value $3,694.5387 (unchanged). `get_crypto_positions`: 0 open — no stop-audit needed. **§3 deployment ceiling unchanged: cash 9.81% of equity, zero headroom persists.**
+
+**Circuit breakers: none active.** 0 stop-outs. SPY/QQQ shock check inapplicable (equities closed).
+
+**Market context this cycle: a broad basket-wide pullback.** All 8 allowlisted pairs declined since midnight ET (BTC -0.393%, ETH -0.234%, SOL -0.202%, XRP -0.997%, LINK -1.652%, AAVE -1.040%, HBAR -1.167%, AVAX -1.591%).
+
+**Data sourcing.** TradingView quota already `AVAILABLE` for 2026-12-20 from prior cycles — Stage A skipped this cycle to conserve calls (no new prioritization needed beyond what's already known); Stage B gating computation via Kraken (`fetch_kraken_ohlc`, all 16 calls `status: "OK"`). `data_source: "kraken_fallback"`.
+
+**Near-miss queue reassessment — SOL INVALIDATED.** SOL's live mark price ($59.5477) fell to essentially its own candidate stop level (1h prior swing low $59.56) amid this cycle's broad pullback — `finalize_candidate` now returns `NO_TRADE: risk_reward_below_floor` with `risk_reward: None`, since entry no longer sits above the stop at all. Item 7 also still fails (1h close $60.01 vs. prior swing high $60.46). Two items (4 and 7) now fail simultaneously — removed from `near_miss_queue.md` per the established invalidation criterion, after 3 cycles tracked (2026-12-19T23:37:43Z → 2026-12-20T01:37:44Z).
+
+**Full-allowlist screen, all 8 pairs:** item 7 (1H trigger) fails for every pair (no 1H close exceeds its prior swing high anywhere). Item 2 (RS vs. BTC): ETH +0.159pp and SOL +0.190pp are the only positive readings (both thin, both basket-relative only — BTC itself fell less than the rest), but SOL's own entry/stop validity has broken down as above, and ETH independently fails item 7 (and continues to show the same position-sizing-floors-to-zero quirk at its price level against the 30%-of-equity cap, moot regardless). XRP (-0.604pp), LINK (-1.259pp), AAVE (-0.648pp), HBAR (-0.774pp), AVAX (-1.198pp) all show negative RS this cycle — rejected with evidence. BTC rejected (no RS-vs-self, no catalyst).
+
+**No crypto order placed this cycle.** No candidate clears the gate; §3 deployment ceiling (zero headroom) remains the standing blocker regardless.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-20T02:37:31Z", "coverage_state": "OBSERVE", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 0, "invalidated": 1, "ineligible": 0, "expired": 0, "added": 0, "note": "SOL invalidated this cycle: a broad basket-wide pullback dropped its live mark to its own candidate stop level (finalize_candidate now returns risk_reward_below_floor/None), and item 7 still separately fails too. No order placed; deployment ceiling still has zero headroom."}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 34, "data_source": "kraken_fallback", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
