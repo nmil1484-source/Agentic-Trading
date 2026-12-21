@@ -127887,3 +127887,30 @@ No order placed. Robinhood MCP connectivity: fully live.
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-21T01:37:38Z", "timestamp_pacific": "2026-12-20T17:37:38-08:00", "coverage_state": "OBSERVE", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 0, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0, "note": "Queue empty, no reassessment needed. Basket remains stabilized - no fresh breakdown or bullish trigger anywhere this cycle either."}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 17, "tvremix_calls_used_today": 34, "data_source": "tradingview", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+---
+
+## 2026-12-21T02:37:40Z — AUTONOMOUS (trigger-fired, Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Step 0 gate check: PASS** (§14 ACTIVE confirmed via grep, no kill phrase found). Account unchanged in composition: total_value $4,132.87, cash $402.09 (9.73% of equity, below §3's 10% cash floor), 0 crypto positions, no stop-audit needed. Circuit breakers: none active — 0 stop-outs today; SPY/QQQ market-shock check inapplicable (Sunday evening ET, equities closed). Heat cap: 0% used, moot given the deployment-ceiling block. Near-miss queue: confirmed empty (no non-struck rows under "Current queue — Crypto (§21)"), no reassessment needed.
+
+**Data sourcing — TradingView exhausted mid-cycle, switched to Kraken fallback for full coverage.** Stage A (1 call) succeeded. Stage B began on TradingView (15 of 16 calls succeeded) but hit `TOOL_QUOTA_EXCEEDED` on AAVE 4h — recorded via `record_tradingview_result(success=False, quota_error=True)`, which flipped `tradingview_status_summary` to `EXHAUSTED` for 2026-12-21 (4 attempts recorded today). Per protocol, switched to the Kraken fallback path for **every** allowlisted pair this cycle (not just the failed one) for a consistent single-source structure read: all 16 Kraken fetches (8 pairs × 2 timeframes) returned `status: "OK"` (720 bars each), cached via `save_cached_bars`. `calls_made_this_cycle: 17` (TradingView: 1 Stage A + 16 Stage B attempts, 1 failed) — Kraken calls tracked separately, not counted against the TradingView budget. `data_source: "mixed"` (TradingView attempted, Kraken supplied the actual structure computation for all 8 pairs). `tradingview_quota_status: "EXHAUSTED"`.
+
+**Stage B structure (via `tv_structure.py` on Kraken completed bars):**
+
+| Pair | 1h close | 1h RSI | 1h aboveHigh | 1h belowLow | 4h RSI | 4h aboveHigh | 4h belowLow | Label |
+|---|---|---|---|---|---|---|---|---|
+| BTC | 46054.80 | 45.0 | False | False | 62.9 | False | False | Rejected — item 7 fails |
+| ETH | 1518.17 | 39.0 | False | False | 61.1 | False | False | Rejected — item 7 fails |
+| SOL | 59.05 | 44.2 | False | False | 70.8 | False | False | Rejected — item 7 fails |
+| XRP | 0.77039 | 40.6 | False | False | 57.5 | False | False | Rejected — item 7 fails |
+| LINK | 7.797 | 39.4 | False | False | 56.2 | False | False | Rejected — item 7 fails |
+| AAVE | 93.35 | 37.6 | False | False | 53.7 | False | False | Rejected — item 7 fails |
+| HBAR | 0.04691 | 43.6 | False | False | 53.0 | False | False | Rejected — item 7 fails |
+| AVAX | 5.928 | 40.0 | False | False | 49.2 | False | False | Rejected — item 7 fails |
+
+**No pair confirms a bullish breakout/reclaim or a fresh breakdown at either timeframe — the basket-wide consolidation continues.** 1h RSI sits in a soft 37.6-45.0 band (mild pullback persists), 4h RSI remains constructive 49.2-70.8 (no 4H structural damage). Every candidate fails item 7; items 2-6 not separately walked. No order placed. Robinhood MCP connectivity: fully live.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-21T02:37:40Z", "timestamp_pacific": "2026-12-20T18:37:40-08:00", "coverage_state": "OBSERVE", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 0, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0, "note": "Queue empty, no reassessment needed. Basket-wide consolidation continues - no bullish or bearish trigger anywhere."}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 17, "tvremix_calls_used_today": 51, "data_source": "mixed", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
