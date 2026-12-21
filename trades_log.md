@@ -128197,3 +128197,62 @@ No order placed. Robinhood MCP connectivity: fully live.
 ```json
 {"cycle": "premarket_prep", "timestamp_utc": "2026-12-21T14:02:49Z", "timestamp_pacific": "2026-12-21T06:02:49-08:00", "read_only": true, "calls_made_this_cycle": 1, "coverage_state": "DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE", "candidates_found": 0, "watchlist_candidates": 0, "offwatchlist_research_only_candidates": 0, "git_push": "success"}
 ```
+
+---
+
+## 2026-12-21T22:41Z — SESSION BACKLOG DISCLOSURE + CONSOLIDATED CATCH-UP CYCLE (not a single scheduled trigger's own cycle)
+
+**What happened.** This session fell behind on processing scheduled-trigger notifications for roughly 8 hours. Sixteen notifications queued between 2026-12-21T14:37:38Z and 2026-12-21T22:37:42Z were read in a batch just now (via repeated `ReadNotifications` calls, per that tool's own "keep calling until 0 remain" instruction) but could not each be executed as an individual, timely cycle:
+
+| # | Trigger | Scheduled fire (UTC) |
+|---|---|---|
+| 1 | Crypto 24/7 Scan | 14:37:38Z |
+| 2 | Mode B/C First Scan of Day (mandatory full report) | 15:08:38Z |
+| 3 | Crypto 24/7 Scan | 15:37:40Z |
+| 4 | Mode B/C Fresh Candle | 16:03:39Z |
+| 5 | Crypto 24/7 Scan | 16:37:43Z |
+| 6 | Mode B/C Fresh Candle | 17:03:23Z |
+| 7 | Crypto 24/7 Scan | 17:37:40Z |
+| 8 | Mode B/C Fresh Candle | 18:03:27Z |
+| 9 | Crypto 24/7 Scan | 18:37:49Z |
+| 10 | Mode B/C Fresh Candle | 19:03:32Z |
+| 11 | Crypto 24/7 Scan | 19:37:40Z |
+| 12 | Mode B/C Fresh Candle | 20:03:29Z |
+| 13 | Crypto 24/7 Scan | 20:37:37Z |
+| 14 | Mode B/C End-of-Day Protective Check (mandatory Mode C flatten check) | 20:55:25Z |
+| 15 | Crypto 24/7 Scan | 21:37:44Z |
+| 16 | Crypto 24/7 Scan | 22:37:42Z |
+
+**Why these are logged `NOT_RUN` individually rather than backfilled one-by-one.** Fabricating eight separate hourly crypto narratives and six separate Mode B/C narratives for hours that have already elapsed — especially for time-sensitive content like a Mode C ORB opportunity ("decays hour to hour") or a Mode B Stage-2 rotation slot — would misrepresent a late, retroactive read as if the opportunity had been evaluated at that original time. That is explicitly what the Fresh Candle trigger's own `coverage_state` discipline (`EVALUATED`/`AUTH_BLOCKED`/`DATA_BLOCKED`/`BUDGET_BLOCKED`/`NOT_RUN`) and its "never present a delayed/late evaluation's result as if the opportunity had been available at an earlier, already-passed time" instruction both forbid. Each of the 16 firings above is logged here as `NOT_RUN` — screening/management work for that specific hour did not happen — rather than invented after the fact.
+
+**What was actually verified instead: current, live, fresh state as of this entry's real timestamp (~22:41 UTC / 14:41 PT), which is what matters for safety regardless of how the backlog happened.**
+
+- **Step 0 gate check: PASS.** `grep -n "Status:" CLAUDE.md` confirms §14 reads ACTIVE. `trades_log.md` tail and this session's history show no `STOP AUTONOMOUS EXECUTION`/`PAUSE AUTONOMOUS TRADING` kill phrase since the last cycle.
+- **Account (fresh `get_accounts`/`get_portfolio`):** Agentic Account (••••8058) active, Robinhood MCP fully connected and live (a stale generic "requires authentication" system note earlier this turn did not reflect reality — confirmed by a real, successful `get_accounts` call). total_value **$4,033.55**, cash **$252.09** (6.25% of equity — below the §3 10%-cash floor, and a further decline from the 9.59-9.68% range logged earlier today; no new entry is possible under the 90%/10% deployment ceiling regardless of any gate result).
+- **Positions (fresh `get_equity_positions`/`get_option_positions`/`get_crypto_positions`):** 5 open Mode B/§22 equity positions — ONDS (217 sh), STM (22 sh), TNA (12 sh), TQQQ (11 sh), RUN (54 sh), all pre-existing (none opened this session). **0 Mode C positions.** 0 options/LEAPS positions. 0 crypto positions.
+- **Stop-audit (fresh `get_equity_orders`, state_group=open) — the safety-critical check.** All 5 equity positions carry a confirmed, resting, GTC `stop_market` sell order for their full share count, matching the levels this log's most recent prior Mode B/C entry established: ONDS $4.56, STM $44.00, TNA $48.10, TQQQ $51.46, RUN $7.98. **No missing or rejected stop found — every open position is currently protected**, even though no Fresh Candle cycle actually ran today to re-verify this during market hours. `stop_audit: {"checked": 5, "missing_found": 0, "placed": 0}`.
+- **Mode C flatten (the purpose of the missed 20:55Z trigger):** moot — confirmed live, right now, **0 Mode C positions exist**, so nothing was left open overnight in violation of §20 item 9's no-exception same-day flatten.
+- **Disclosed gap, not glossed over:** because no Fresh Candle cycle ran today, none of the five open positions' stops were re-evaluated against today's intraday price action for a breakeven/+1.5R-peak-retracement/trailing ratchet opportunity — a real missed *optimization* window (same category as this document's `MISSED_NOT_EVALUATED` ORB labeling), not a protection failure. The resting stops above are whatever was last set on a prior cycle and remain valid, just not ratcheted for today's session.
+- **Mode B/C screening for the remainder of today: `NOT_RUN`.** Regular market hours closed at 21:00 UTC (4:00pm ET), before this entry. Running Stage 1/2 screening or Mode C ORB logic now, after the close, would not reflect an executable opportunity — no entry could be placed outside market hours regardless of what a screen found. Normal cadence resumes at tomorrow's scheduled First Scan of Day / Fresh Candle firings.
+- **Crypto screening: run fresh, live, for real, right now** (not backfilled per-hour) — see below. Crypto has no session boundary, so "now" is a legitimate, actionable cycle time for it, unlike the already-closed equity session.
+
+**Crypto (§21) — live cycle, now.** Near-miss queue: confirmed empty (`awk`/`grep` check on `near_miss_queue.md`'s Crypto table). TradingView: `should_attempt_tradingview` → `False`, `tradingview_status_summary` → `EXHAUSTED` (5 attempts today, last at 2026-12-21T19:43:33Z — unchanged status, no new attempt spent). Routed straight to Kraken. All 16 pair/timeframe caches had gone stale since the 13:37Z cycle (confirmed via `is_cache_fresh_enough`) — 16 fresh `fetch_kraken_ohlc` calls, all `status: "OK"`, merged into the cache.
+
+| Pair | 1h close | 1h RSI | 1h aboveHigh | 1h belowLow | 4h RSI | 4h belowLow | Label |
+|---|---|---|---|---|---|---|---|
+| BTC | 44875.00 | 25.7 | False | False | 24.1 | False | Rejected — item 7 fails, no trigger |
+| ETH | 1475.71 | 28.9 | False | False | 30.1 | False | Rejected — item 7 fails, no trigger |
+| SOL | 57.53 | 29.3 | False | False | 23.1 | False | Rejected — item 7 fails, no trigger |
+| XRP | 0.75122 | 31.0 | False | False | 19.9 | False | Rejected — item 7 fails, no trigger |
+| LINK | 7.64162 | 25.0 | False | False | 29.6 | False | Rejected — item 7 fails, no trigger |
+| AAVE | 91.11 | 23.9 | False | False | 27.2 | **True** | Rejected — fresh 4h breakdown (wrong direction) |
+| HBAR | 0.04507 | 18.3 | **True** | False | 20.0 | **True** | Rejected — see note below |
+| AVAX | 5.73 | 15.7 | False | False | 20.1 | False | Rejected — item 7 fails, no trigger (deepest oversold read, 1h RSI 15.7) |
+
+**HBAR note:** 1h shows a fresh bullish break above its prior swing high, but 4h shows a confirmed breakdown below its prior swing low at the same time — a bullish 1h print inside an actively-breaking-down 4h structure is a bounce within the downtrend, not a genuine aligned 4H-setup-plus-1H-trigger per item 7; logged as rejected (conflicting-timeframe signal), not queued. **AAVE joins BTC/SOL/XRP/HBAR/AVAX in confirming a 4h breakdown this cycle** (new since the 12:37-13:37Z cycles, which had only flagged it as a fresh 1h breakdown) — the basket-wide pullback has now broken 4h structure on 6 of 8 pairs. 1h RSI basket-wide is 15.7-31.0, 4h RSI 19.9-30.1 — both the most oversold readings logged all session. No bullish breakout/reclaim anywhere that isn't contradicted by the opposite timeframe. No order placed.
+
+**Outcome:** No trade in any lane. All existing positions (5 Mode B/§22 equities) remain protected with confirmed resting stops; 0 Mode C/options/crypto positions. Portfolio heat cap moot (no new entry anywhere). Normal per-trigger cadence resumes from here — the next crypto cycle fires on its regular hourly schedule, and Mode B/C resumes at tomorrow's First Scan of Day.
+
+```json
+{"cycle": "session_backlog_catchup", "timestamp_utc": "2026-12-21T22:41:00Z", "timestamp_pacific": "2026-12-21T14:41:00-08:00", "coverage_state": "OBSERVE", "modes_covered": ["B", "C", "crypto"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "backlog_not_run": [{"cycle":"Crypto 24/7 Scan","fired_utc":"2026-12-21T14:37:38Z"},{"cycle":"Mode B/C First Scan of Day","fired_utc":"2026-12-21T15:08:38Z"},{"cycle":"Crypto 24/7 Scan","fired_utc":"2026-12-21T15:37:40Z"},{"cycle":"Mode B/C Fresh Candle","fired_utc":"2026-12-21T16:03:39Z"},{"cycle":"Crypto 24/7 Scan","fired_utc":"2026-12-21T16:37:43Z"},{"cycle":"Mode B/C Fresh Candle","fired_utc":"2026-12-21T17:03:23Z"},{"cycle":"Crypto 24/7 Scan","fired_utc":"2026-12-21T17:37:40Z"},{"cycle":"Mode B/C Fresh Candle","fired_utc":"2026-12-21T18:03:27Z"},{"cycle":"Crypto 24/7 Scan","fired_utc":"2026-12-21T18:37:49Z"},{"cycle":"Mode B/C Fresh Candle","fired_utc":"2026-12-21T19:03:32Z"},{"cycle":"Crypto 24/7 Scan","fired_utc":"2026-12-21T19:37:40Z"},{"cycle":"Mode B/C Fresh Candle","fired_utc":"2026-12-21T20:03:29Z"},{"cycle":"Crypto 24/7 Scan","fired_utc":"2026-12-21T20:37:37Z"},{"cycle":"Mode B/C End-of-Day Protective Check","fired_utc":"2026-12-21T20:55:25Z"},{"cycle":"Crypto 24/7 Scan","fired_utc":"2026-12-21T21:37:44Z"},{"cycle":"Crypto 24/7 Scan","fired_utc":"2026-12-21T22:37:42Z"}], "positions": {"mode_b_count": 5, "mode_c_count": 0, "crypto_count": 0, "options_count": 0}, "stop_audit": {"checked": 5, "missing_found": 0, "placed": 0}, "mode_c_flatten_check": {"applicable": true, "mode_c_positions_found": 0, "action_taken": "none_needed_already_flat"}, "crypto_coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 5, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "mode_b_c_screening_today": "NOT_RUN_after_this_point_market_closed", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
