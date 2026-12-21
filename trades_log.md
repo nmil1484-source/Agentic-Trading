@@ -128104,3 +128104,30 @@ No order placed. Robinhood MCP connectivity: fully live.
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-21T10:37:45Z", "timestamp_pacific": "2026-12-21T02:37:45-08:00", "coverage_state": "OBSERVE", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 0, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0, "note": "Queue empty, no reassessment needed. No fresh 1h breakdowns this cycle (deep pullback appears to be stabilizing); 1h RSI still deeply oversold basket-wide (22.9-36.8). HBAR's 4h breakdown status carried from cache."}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 51, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+---
+
+## 2026-12-21T11:37:36Z — AUTONOMOUS (trigger-fired, Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Step 0 gate check: PASS** (§14 ACTIVE confirmed via grep, no kill phrase found). Account: total_value $4,162.37, cash $402.09 (9.66% of equity, below §3's 10% cash floor), 0 crypto positions, no stop-audit needed. Circuit breakers: none active — 0 stop-outs today; SPY/QQQ market-shock check inapplicable (equities closed). Heat cap: 0% used, moot given the deployment-ceiling block. Near-miss queue: confirmed empty, no reassessment needed.
+
+**Data sourcing:** TradingView still `EXHAUSTED` for 2026-12-21 — skipped straight to Kraken. 4h bars served from cache (still fresh, last populated 08:37 cycle); 1h bars freshly fetched for all 8 pairs (8 calls, all `status: "OK"`). `calls_made_this_cycle: 0` (TradingView), `data_source: "kraken_fallback"`, `tradingview_quota_status: "EXHAUSTED"`.
+
+**Stage B structure:**
+
+| Pair | 1h close | 1h RSI | 1h aboveHigh | 1h belowLow | 4h RSI | 4h belowLow | Label |
+|---|---|---|---|---|---|---|---|
+| BTC | 45081.00 | 28.7 | False | **True** | 52.4 | False | Rejected — fresh 1h breakdown (wrong direction) |
+| ETH | 1491.02 | 32.4 | False | False | 51.7 | False | Rejected — item 7 fails |
+| SOL | 57.79 | 31.1 | False | **True** | 60.3 | False | Rejected — fresh 1h breakdown (wrong direction) |
+| XRP | 0.7576 | 26.4 | False | **True** | 49.7 | False | Rejected — fresh 1h breakdown (wrong direction) |
+| LINK | 7.7209 | 31.5 | False | **True** | 50.9 | False | Rejected — fresh 1h breakdown (wrong direction) |
+| AAVE | 93.65 | 39.7 | False | False | 37.6 | False | Rejected — item 7 fails |
+| HBAR | 0.0456 | 22.4 | False | **True** | 40.2 | **True (carried)** | Rejected — breakdown persists both timeframes (wrong direction) |
+| AVAX | 5.8050 | 30.3 | False | False | 40.4 | False | Rejected — item 7 fails |
+
+**The pullback has resumed deepening after last cycle's brief stabilization: BTC, SOL, XRP, LINK, and HBAR all confirm fresh 1h breakdowns this cycle.** 1h RSI remains deeply oversold basket-wide (22.4-39.7). No pair confirms a 4h breakdown beyond HBAR's already-carried status. No bullish breakout/reclaim anywhere — item 7 fails universally for a long entry; every breakdown is rejected (wrong direction), none queued. No order placed. Robinhood MCP connectivity: fully live.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-21T11:37:36Z", "timestamp_pacific": "2026-12-21T03:37:36-08:00", "coverage_state": "OBSERVE", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 0, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0, "note": "Queue empty, no reassessment needed. Pullback resumed deepening - BTC/SOL/XRP/LINK/HBAR all confirm fresh 1h breakdowns this cycle (wrong direction), 1h RSI 22.4-39.7."}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 51, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
