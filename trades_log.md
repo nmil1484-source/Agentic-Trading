@@ -129139,3 +129139,38 @@ stand as originally written and are not reinterpreted by this entry.
 ```json
 {"cycle": "policy_change", "timestamp_utc": "2026-12-22T22:44:00Z", "change": "same_day_2_stop_out_cooldown_rescoped_to_two_groups", "commit": "0e8ca37", "group_equity_cooldown_active": true, "group_crypto_cooldown_active": false, "triggers_updated": ["trig_01UUXAtYHjn7nBgzkdvZU4Rv", "trig_01RN6ZbtgxKpoDApzmGswWAs", "trig_01KrBsTt9mssjU4hPGtM3cBe"], "git_push": "success"}
 ```
+
+## 2026-12-22T22:37:21Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, under the newly re-scoped §6 breaker)
+
+**Timestamps: 22:37:21Z UTC / 14:37:21-08:00 Pacific. Fired by `trig_01UUXAtYHjn7nBgzkdvZU4Rv` before the §6 re-scoping edits landed (prompt and CLAUDE.md updated ~22:38-22:44Z, after this fire time) — processed now against the current, live CLAUDE.md per the standing "read the file fresh, never rely on stale prompt text" instruction, not against the stale single-counter text the notification itself carried.**
+
+STEP 0: §14 Status confirmed ACTIVE. No kill phrase found in recent history. New-entry pause remains lifted (since 2026-12-19).
+
+**Cross-mode circuit breaker check, under the re-scoped §6 rule:** Group CRYPTO — 0 qualifying crypto stop-outs today — **clear, not blocking.** Group EQUITY — RUN/TQQQ stop-outs earlier today — still active, but that's the other group's trigger's concern, not this one's.
+
+**Account/positions:** `get_accounts` — retail (••••7533) confirmed excluded; Agentic (••••8058) confirmed active. `get_crypto_positions` — **0 open crypto positions** — no position management needed this cycle. `get_equity_positions`/`get_equity_orders`(STM)/`get_equity_quotes`(STM) checked for the portfolio-heat-cap computation only: STM 22sh @ $45.77, resting stop $44.00 confirmed, current price ~$45.34-45.63 → open risk ≈ $29.48. `get_portfolio`: total $3,897.85, equity $997.48, cash $2,900.37, crypto $0. **Portfolio heat cap (6% of equity = $233.87): ~$29.48 used, ample headroom for a new crypto entry.**
+
+**Near-miss queue: empty coming into this cycle** (cleared as of 08:37:37Z). **TradingView quota: confirmed EXHAUSTED for 2026-12-22 UTC** (`should_attempt_tradingview` → False, 4 attempts, exhausted at 02:38:22Z) — routed straight to the Kraken fallback path for all 8 pairs, no TradingView calls spent.
+
+**Kraken fallback — all 8 pairs, both timeframes: `status: "OK"`, 720 completed bars each, zero gaps.** No cache existed coming in (cold); all 16 fetches were live network calls, cached for future cycles' reuse.
+
+**Full allowlist screen result — all 8 pairs show the identical structural gap, item 7 (4H-setup-plus-1H-trigger):** the last completed 4H bar (16:00-20:00 UTC) predates the current rally's acceleration, which happened inside the still-forming 20:00-24:00 UTC 4H candle. Every pair's 1H leg has genuinely fired — a real, volume-confirmed breakout above its own prior 1H swing high (volume 1.7x-4.3x the 3-bar baseline on every pair) — but the 4H leg has not: every pair's last completed 4H close sits below its own prior 4H swing high, with 4H RSI well under 45 (18.7-41.3) and a negative 4H MACD histogram. Per detail:
+
+| Pair | 4H close | 4H swing high | 4H RSI | 1H close | 1H swing high | 1H RSI | 1H vol vs. baseline |
+|---|---|---|---|---|---|---|---|
+| BTC | $45,388.60 | $45,854.50 (below) | 41.25 | $47,978.90 | $47,035.00 (above) | 78.85 | 2.54x |
+| ETH | $1,481.55 | $1,513.61 (below) | 37.08 | $1,548.41 | $1,525.34 (above) | 78.55 | 2.17x |
+| SOL | $57.89 | $58.26 (below) | 35.97 | $61.11 | $59.83 (above) | 78.86 | 1.77x |
+| XRP | $0.74554 | $0.75868 (below) | 26.85 | $0.78501 | $0.76884 (above) | 76.28 | 3.30x |
+| LINK | $7.59097 | $7.75926 (below) | 30.39 | $7.94981 | $7.81063 (above) | 73.61 | 1.79x |
+| AAVE | $89.92 | $93.29 (below) | 28.42 | $93.95 | $92.49 (above) | 65.36 | 4.34x |
+| HBAR | $0.04450 | $0.04539 (below) | 22.35 | $0.04677 | $0.04583 (above) | 72.47 | 1.69x |
+| AVAX | $5.585 | $5.768 (below) | 18.74 | $5.847 | $5.743 (above) | 66.61 | 2.19x |
+
+**Per-symbol labeling: all 8 = rejected with evidence (item 7, 4H leg) — none a tool failure, none a rotation skip.** This is a genuine no-lookahead gap, not a judgment that the move lacks merit — the 4H chart simply hasn't caught up to a fast 1H move yet. All 8 added to `near_miss_queue.md`'s Crypto (§21) table for re-check once the 20:00-24:00 UTC 4H candle closes (00:00 UTC), expected within 1-2 more hourly cycles. No candidate reached item 2 (catalyst/RS), item 4 (R:R), or stop-distance validation — moot while item 7 fails.
+
+**No order placed.** 0 crypto positions open, no averaging-down concern, no stop-audit needed (nothing resting to audit). `near_miss_queue.md` and `trades_log.md` committed and pushed together.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-22T22:37:21Z", "timestamp_pacific": "2026-12-22T14:37:21-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 8}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
