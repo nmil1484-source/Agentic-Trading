@@ -129089,3 +129089,53 @@ No new-entry screening performed this cycle, by design (protective-management-on
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-22T21:37:38Z", "timestamp_pacific": "2026-12-22T13:37:38-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": ["same_day_2_stop_out_cooldown"], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 8, "tool_failures": 0}, "not_evaluated_reason": "new_entry_blocked_by_active_cooldown_screen_deferred", "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "none_this_cycle", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+## 2026-12-22T22:44Z — POLICY CHANGE (user-authorized, not an autonomous cycle)
+
+User authorized a narrowly-scoped re-scoping of CLAUDE.md §6's same-day 2-stop-out cooldown, after
+questioning why today's equity-side stop-out cluster (RUN, TQQQ, TNA) was blocking crypto entries
+during an unrelated, independently-moving crypto rally (BTC +7.86%, SOL +7.59%, ETH +5.97% vs.
+midnight-ET open as of the last live check). Full rule text was shown to the user on request first
+(§6, CLAUDE.md:808), before any change was made.
+
+**Change**: the single combined cross-mode stop-out counter is now two independent per-group
+counters — **Group CRYPTO** (§21 only) and **Group EQUITY** (Mode B equities, §18/§19
+options/LEAPS, §20 Mode C, §22 leveraged/inverse ETFs, §24 spreads combined). Two qualifying
+stop-outs in one group blocks new entries in that group only. Explicitly unchanged, per the
+user's own scope: the qualifying-stop-out definition, the UTC calendar-day counting window, the
+next-day-First-Scan reset mechanism, §16 item 10's separate slower cross-mode breaker, and every
+account-wide safeguard (3%-equity-decline breaker, SPY/QQQ market-shock pause, §3 portfolio heat
+cap, protective-exit/stop-management, broker-error reconciliation hold).
+
+**Updated, same pass**: CLAUDE.md §6 (full rewrite of the Same-day stop-out cluster bullet),
+Universal Safety Kernel item 6's circuit-breaker summary line, Effective Policy Status/Policy-
+version-date bullets and header (EP-v2.3 → EP-v2.4), §12 change log (new dated entry). Committed
+and pushed (`0e8ca37`). Saved trigger prompts updated to check their own group's counter only:
+Crypto 24/7 Scan (`trig_01UUXAtYHjn7nBgzkdvZU4Rv`) now checks Group CRYPTO only; Mode B/C First
+Scan of Day (`trig_01RN6ZbtgxKpoDApzmGswWAs`) checks Group EQUITY for its own screening and is the
+sole clearing point for both groups' next-day reset; Mode B/C Fresh Candle
+(`trig_01KrBsTt9mssjU4hPGtM3cBe`) checks Group EQUITY only and never clears it mid-day. The
+End-of-Day Protective Check trigger was not touched — it places no new entries and never restated
+this rule's scope.
+
+**Verification performed, per the user's own explicitly bounded scope (one readback + three small
+offline counting cases — no full audit, market scan, schedule change, or test order)**:
+- Readback: re-read the committed §6/Kernel text (`sed -n '176,181p;807,835p' CLAUDE.md`) —
+  confirmed it reads as intended.
+- Offline counting cases (Python, no live data): two crypto stop-outs today → `{CRYPTO: blocked,
+  EQUITY: open}`; two equity stop-outs today → `{CRYPTO: open, EQUITY: blocked}`; one stop-out in
+  each group → `{CRYPTO: open, EQUITY: open}` (neither group reaches its own 2-stop-out
+  threshold). All three matched the rule's intended behavior.
+
+**Immediate practical effect on today's state, 2026-12-22**: Group EQUITY's cooldown **remains
+ACTIVE** for the rest of today (RUN 14:30:03Z and TQQQ 14:43:26Z, both equity-side, already
+cleared that group's 2-stop-out threshold — TNA's 14:54:15Z stop-out is a 3rd equity-side event,
+not needed to trip it). **Group CRYPTO is now unblocked** (zero crypto stop-outs today) — the next
+Crypto 24/7 Scan cycle (23:37 UTC) may resume full 8-pair allowlist screening and place a live
+entry if a candidate clears every other §21 gate item. This is a direct, intended effect of this
+change, not a side effect. Past entries in this log, written under the old combined-count framing,
+stand as originally written and are not reinterpreted by this entry.
+
+```json
+{"cycle": "policy_change", "timestamp_utc": "2026-12-22T22:44:00Z", "change": "same_day_2_stop_out_cooldown_rescoped_to_two_groups", "commit": "0e8ca37", "group_equity_cooldown_active": true, "group_crypto_cooldown_active": false, "triggers_updated": ["trig_01UUXAtYHjn7nBgzkdvZU4Rv", "trig_01RN6ZbtgxKpoDApzmGswWAs", "trig_01KrBsTt9mssjU4hPGtM3cBe"], "git_push": "success"}
+```
