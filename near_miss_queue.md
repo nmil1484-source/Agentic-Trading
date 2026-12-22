@@ -539,6 +539,20 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
+**2026-12-22T08:37:37Z (Crypto 24/7 Scan) — BTC and AAVE INVALIDATED, removed from the queue.**
+The new 4H candle (00:00-04:00 UTC window rolled off, 04:00-08:00 now the latest completed bar)
+shows the convergence that justified queuing both has reversed, not just paused. BTC: 4H EMA
+gap widened back out to -0.582% (from -0.476%), RSI4h dropped to 32.5 (from 39.8), 4H MACD
+histogram flipped to **not improving** (declining again, reversing six straight cycles of
+deceleration). AAVE: 4H EMA gap widened to -0.564% (from -0.363%), RSI4h dropped to 27.6 (from
+40.1), 4H MACD histogram also flipped to not improving. This is the structural reversal flagged
+as a possibility two cycles ago and watched through the last cycle's stabilization — it has now
+materialized on the fresh 4H candle, so both are invalidated rather than carried forward. Neither
+shows a 1H trigger this cycle either. Basket-wide, every pair's 4H MACD histogram flipped to
+declining this cycle (was improving/decelerating for the prior ~6 cycles), and ETH/XRP/LINK/HBAR/
+AVAX all printed a fresh 4H swing low (`below_prior_low_4h: True`) — a real broadening of the
+pullback, not isolated to the two previously-queued names. Queue is now empty.
+
 **2026-12-22T07:37:38Z (Crypto 24/7 Scan) — BTC and AAVE reassessed, both STILL NEAR-MISS; the
 deterioration flagged last cycle did not continue, both stabilized sideways instead.** BTC: close
 $44,803.30 (vs. $44,761.00 last cycle, essentially flat), RSI1h 43.4 (vs. 43.7, flat), MACD hist
