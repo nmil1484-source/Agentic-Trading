@@ -128868,3 +128868,25 @@ All 9 allowlist names + 4 underlyings (QQQ, SOXX, SPY, IWM) screened via the sam
 ```json
 {"cycle": "First Scan of Day", "timestamp_utc": "2026-12-22T15:08:36Z", "timestamp_pacific": "2026-12-22T07:08:36-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B","C"], "status_gate": "ACTIVE", "circuit_breakers_active": ["same_day_2_stop_out_cooldown"], "same_day_2_stop_out_cooldown_cleared_this_cycle": false, "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 4, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 76, "triaged": 76, "full_gate_evaluated": 12, "rejected_with_evidence": 8, "not_evaluated": 64, "tool_failures": 0}, "near_miss_queue": {"reassessed": 2, "cleared": 0, "still_near_miss": 2, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 2, "amd_pending_eligibility_status": "not_applicable_resolved"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 6, "not_evaluated": [], "coverage_complete": true}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 50, "data_source": "robinhood_historicals_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [{"symbol": "ONDS", "reason": "peak_retracement_rule", "realized_pl": 115.44}, {"symbol": "TQQQ", "reason": "resting_stop_fill_independent", "realized_pl": -15.585}, {"symbol": "TNA", "reason": "resting_stop_fill_independent", "realized_pl": 12.478}], "entries": [], "orders_placed": 1, "git_push": "success"}
 ```
+
+## 2026-12-22T15:37:36Z — AUTONOMOUS (trigger-fired, CRYPTO 24/7 SCAN, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STRATEGY: Crypto (§21).** Timestamp: 2026-12-22T15:37:36Z UTC / 2026-12-22T07:37:36-08:00 Pacific.
+
+**Step 0 gate check: PASS.** §14 "Mode B AUTONOMOUS_EXECUTE Authority" header reads ACTIVE as of 2026-08-14. No kill phrase found in recent trades_log.md history.
+
+**Circuit breaker check — same-day 2-stop-out cooldown: ACTIVE, not cleared.** Per the First Scan of Day entry at 2026-12-22T15:08:36Z (this same UTC date, earlier this cycle-chain), 3 stop-outs occurred today (RUN -$9.10 @ 14:30:03Z, TQQQ -$15.585 @ 14:43:26Z — the 2nd, triggering this cooldown — TNA +$12.478 @ 14:54:15Z). Per the standing reset condition (corrected 2026-11-23), this cooldown lifts ONLY at the next day's First Scan cycle — **it is still active now and this cycle may not place any new crypto entry**, regardless of what screening would otherwise find. Existing crypto position management (none currently open) is unaffected by this breaker.
+
+**Connectivity**: Robinhood MCP confirmed live via a real `get_crypto_positions` call (a stale system-level warning flagged `robinhood-trading` as needing re-auth this turn — verified false by the successful live call, same pattern as earlier today).
+
+**Positions**: `get_crypto_positions` → 0 open. Nothing to manage, no stop-audit action needed.
+
+**Near-miss queue**: `near_miss_queue.md`'s Crypto (§21) table is empty (BTC/AAVE were invalidated/removed at the 08:37:37Z cycle this morning; no entries added since) — 0 reassessed, 0 changed.
+
+**Allowlist screen: deferred this cycle, not performed.** Because the same-day 2-stop-out cooldown independently blocks any new entry regardless of outcome, the full 8-pair TradingView/Kraken structure pull (16 calls) was not spent on a screen that cannot lead to a trade this cycle — this is a disclosed scope decision, not a tool failure, and every pair is labeled accordingly below rather than "rejected." Position management (the only action this breaker permits) required no data pull since 0 positions are open. Full allowlist screening resumes the moment the cooldown clears (tomorrow's First Scan) or sooner if the breaker is found to have been miscounted.
+
+**Data budget**: TradingView confirmed still `EXHAUSTED` for 2026-12-22 (`should_attempt_tradingview` → False, 4 attempts, exhausted at the same timestamp as all day) — moot this cycle since no screening was performed.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-22T15:37:36Z", "timestamp_pacific": "2026-12-22T07:37:36-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": ["same_day_2_stop_out_cooldown"], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 8, "tool_failures": 0}, "not_evaluated_reason": "new_entry_blocked_by_active_cooldown_screen_deferred", "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "none_this_cycle", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
