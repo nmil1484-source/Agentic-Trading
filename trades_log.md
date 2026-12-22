@@ -129174,3 +129174,30 @@ STEP 0: §14 Status confirmed ACTIVE. No kill phrase found in recent history. Ne
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-22T22:37:21Z", "timestamp_pacific": "2026-12-22T14:37:21-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 8}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+## 2026-12-22T23:37:32Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired)
+
+**Timestamps: 23:37:32Z UTC / 15:37:32-08:00 Pacific.** STEP 0: §14 ACTIVE, no kill phrase. **Group CRYPTO cooldown: still clear (0 stop-outs today).** `get_crypto_positions`: 0 open — no position management/stop-audit needed. `get_accounts`: both accounts confirmed as before, retail excluded.
+
+**TradingView: still EXHAUSTED for 2026-12-22 UTC** — routed to Kraken fallback again. **4H cache fresh (unchanged, same 16:00-20:00 UTC bar — the 20:00-24:00 UTC 4H candle hasn't closed yet), no 4H network call needed. 1H cache stale — fetched fresh 1H bars for all 8 pairs, all `status: "OK"`, now covering through the 22:00-23:00 UTC bar.**
+
+**Near-miss queue reassessment — all 8 entries from last cycle reassessed on the fresh 1H bar, all STILL NEAR-MISS, same governing item (7, 4H leg unchanged):**
+
+| Pair | 1H close | New 1H swing high | 1H RSI | 1H vol vs. baseline |
+|---|---|---|---|---|
+| BTC | $48,696.10 | $48,170.40 (above) | 79.42 | 2.42x |
+| ETH | $1,563.71 | $1,554.15 (above) | 77.60 | 1.48x |
+| SOL | $61.73 | $61.37 (above) | 79.18 | 2.54x |
+| XRP | $0.78878 | $0.78634 (above) | 75.68 | 2.65x |
+| LINK | $7.99925 | $7.99068 (above) | 71.86 | 1.98x |
+| AAVE | $93.94 | $94.18 (**below** — reverted) | 60.45 | — |
+| HBAR | $0.04689 | $0.04679 (above) | 70.25 | 3.59x |
+| AVAX | $5.901 | $5.859 (above) | 66.44 | 4.35x |
+
+BTC/ETH/SOL/XRP/LINK/HBAR/AVAX (7 of 8) kept extending on real volume — the rally hasn't faded. AAVE stalled: its 1H close is essentially flat versus last cycle ($93.94 vs. $93.95), but a newer, higher local pivot printed since then, so it now reads below its own fresh prior swing high — AAVE now fails item 7 on both legs (4H still unconfirmed, 1H reverted against the newest pivot), not invalidated outright since the move hasn't broken down. All 8 remain queued; `near_miss_queue.md` rewritten and committed alongside this entry.
+
+**No order placed.** Next 4H candle (20:00-24:00 UTC) closes at 00:00 UTC, ~23 minutes after this cycle — the next 1-2 cycles should give the 4H leg its first fresh read since the rally began.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-22T23:37:32Z", "timestamp_pacific": "2026-12-22T15:37:32-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 8, "cleared": 0, "still_near_miss": 8, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
