@@ -128481,3 +128481,30 @@ No pair shows a 1H breakout this cycle — basket-wide consolidation after the r
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-22T05:37:40Z", "timestamp_pacific": "2026-12-21T21:37:40-08:00", "coverage_state": "OBSERVE", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 6, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 2, "cleared": 0, "still_near_miss": 2, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0, "note": "BTC and AAVE both still near-miss on item 3 (4H Trend/State/Momentum unchanged); both lost their 1H trigger this cycle, read as normal consolidation after two breakout cycles, not invalidated."}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 50, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+## 2026-12-22T06:37:42Z — AUTONOMOUS (trigger-fired, Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Step 0 gate check: PASS** (§14 ACTIVE confirmed via grep, no kill phrase found). **Account (fresh `get_portfolio`):** total $3,976.55, equity $3,724.46, cash $252.09 (6.77% of equity — below §3's 10% cash floor). **`get_crypto_positions`:** 0 open — no stop-audit action needed, portfolio heat cap moot. **Circuit breakers:** 0 stop-outs today; SPY/QQQ market-shock check inapplicable (equities closed this hour).
+
+**TradingView quota: still `EXHAUSTED` for today.** Skipped straight to Kraken fallback. 4H cache still fresh for all 8 pairs (no new 4H candle has completed since the 00:00 UTC bar — next completes 08:00 UTC); all 8 pairs' 1H data refetched fresh. `data_source: kraken_fallback`, `calls_made_this_cycle: 0` (TradingView).
+
+**Near-miss queue reassessment — BTC and AAVE, both STILL NEAR-MISS, but the relief rally that produced the last two cycles' breakouts has now reversed, not just paused.** BTC: close pulled back to $44,761.00 (from $45,799.90 two cycles ago), RSI1h dropped to 43.7 (from a peak of 66.0), 1H MACD histogram now declining. AAVE: close $91.23 (from $93.14), RSI1h 45.2 (from a peak of 56.8), 1H MACD histogram also declining. 4H values are literally unchanged for both (no new 4H candle has completed) — item 3 (4H Trend/State/Momentum) remains the queued failed item, so both stay queued this cycle, but **flagged explicitly**: if the next cycle shows continued 1H deterioration, this warrants reconsideration for invalidation rather than being carried indefinitely as "still near-miss."
+
+**Full-gate evaluation, remaining allowlist — basket-wide pullback, no trigger anywhere this cycle:**
+
+| Pair | Close | 4H EMA9>20 (gap%) | RSI 4H | 1H EMA9>20 | RSI 1H | 1H MACD hist improving? |
+|---|---|---|---|---|---|---|
+| ETH | 1458.79 | Bear (-0.14%) | 41.8 | Bear | 40.3 | No |
+| SOL | 56.71 | Bear (-0.16%) | 36.7 | Bear | 37.8 | No |
+| XRP | 0.74163 | Bear (-0.81%) | 28.0 | Bear | 41.8 | No |
+| LINK | 7.52991 | **Bull** (+0.08%) | 40.8 | Bear | 32.9 | No |
+| HBAR | 0.04442 | Bear (-1.38%) | 25.5 | Bear | 38.0 | No |
+| AVAX | 5.651 | Bear (-1.06%) | 23.9 | Bear | 30.6 | No |
+
+Every pair's 1H MACD histogram is now declining (vs. improving on prior cycles) — a basket-wide pullback, consistent with BTC/AAVE's reversal. No pair shows a 1H breakout. Ordinary structural rejects, same evidence pattern as before.
+
+**No trade.** Robinhood MCP connectivity: fully live. Kraken fallback performed cleanly; TradingView remains exhausted for the rest of today.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-22T06:37:42Z", "timestamp_pacific": "2026-12-21T22:37:42-08:00", "coverage_state": "OBSERVE", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 6, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 2, "cleared": 0, "still_near_miss": 2, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0, "note": "BTC and AAVE both still near-miss on item 3 (4H unchanged) but 1H momentum reversed this cycle (RSI1h down from 60s peaks to low-mid 40s, MACD hist declining) -- flagged for possible invalidation next cycle if the retreat continues."}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 50, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
