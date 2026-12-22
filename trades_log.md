@@ -128930,3 +128930,21 @@ All 9 allowlist names + 4 underlyings (QQQ, SOXX, SPY, IWM) screened via the sam
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-22T16:37:34Z", "timestamp_pacific": "2026-12-22T08:37:34-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": ["same_day_2_stop_out_cooldown"], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 8, "tool_failures": 0}, "not_evaluated_reason": "new_entry_blocked_by_active_cooldown_screen_deferred", "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "none_this_cycle", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+## 2026-12-22T17:03:16Z — AUTONOMOUS (trigger-fired, FRESH CANDLE ENTRY SCREENING, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**STRATEGY: SWING_TRADING (Mode B) + DAY_TRADING (Mode C).** Timestamp: 2026-12-22T17:03:16Z UTC / 2026-12-22T09:03:16-08:00 Pacific. Session: regular.
+
+**Step 0 gate check: PASS** (§14 ACTIVE). No kill phrase found. **Same-day 2-stop-out cooldown: STILL ACTIVE** (unchanged since 15:08:36Z — lifts only at tomorrow's First Scan). No new entry possible in either mode this cycle.
+
+**Account**: `get_equity_positions` → STM only (22sh). `get_option_positions(nonzero=true)` → 0. Mode C: 0 positions.
+
+**Step 2a stop-audit**: STM's resting stop confirmed (`6b2591c2-...`, state `confirmed`, $44.00, unbreached). No action.
+**Step 2b options/LEAPS stop-check**: 0 open, nothing to check.
+**Step 9a Mode C stop-audit**: 0 open, nothing to check.
+
+**Full screening (steps 3/3a/3b/3c/10): deferred**, same scope decision as every cycle since the cooldown activated — no new entry possible regardless of outcome.
+
+```json
+{"cycle": "Fresh Candle Entry Screening", "timestamp_utc": "2026-12-22T17:03:16Z", "timestamp_pacific": "2026-12-22T09:03:16-08:00", "coverage_state": "OBSERVE", "modes_covered": ["B","C"], "status_gate": "ACTIVE", "circuit_breakers_active": ["same_day_2_stop_out_cooldown"], "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 76, "tool_failures": 0}, "not_evaluated_reason": "new_entry_blocked_by_active_cooldown_screen_deferred", "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "not_applicable_resolved"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": [{"symbol": "ALL_9", "reason": "new_entry_blocked_by_active_cooldown_screen_deferred"}], "coverage_complete": false}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 50, "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
