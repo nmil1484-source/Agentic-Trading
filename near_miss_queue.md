@@ -539,6 +539,15 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
+**2026-12-22T07:37:38Z (Crypto 24/7 Scan) — BTC and AAVE reassessed, both STILL NEAR-MISS; the
+deterioration flagged last cycle did not continue, both stabilized sideways instead.** BTC: close
+$44,803.30 (vs. $44,761.00 last cycle, essentially flat), RSI1h 43.4 (vs. 43.7, flat), MACD hist
+1H still not improving. AAVE: close $91.31 (vs. $91.23, flat), RSI1h ticked up to 47.4 (from
+45.2). 4H values unchanged for both (still inside the same 00:00-08:00 UTC 4H candle window).
+Neither continuing to deteriorate nor showing a fresh push — holding pattern. Both remain queued
+on item 3, not invalidated; the "reconsider for invalidation" flag from last cycle is lifted for
+now since the retreat didn't continue, but will be re-raised if renewed weakness appears.
+
 **2026-12-22T06:37:42Z (Crypto 24/7 Scan) — BTC and AAVE reassessed, both STILL NEAR-MISS on
 item 3 (4H values literally unchanged — no new 4H candle has completed since the 00:00 UTC bar),
 but the 1H momentum that drove the last two cycles' breakouts has now reversed, not just paused.**

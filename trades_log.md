@@ -128508,3 +128508,30 @@ Every pair's 1H MACD histogram is now declining (vs. improving on prior cycles) 
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-22T06:37:42Z", "timestamp_pacific": "2026-12-21T22:37:42-08:00", "coverage_state": "OBSERVE", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 6, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 2, "cleared": 0, "still_near_miss": 2, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0, "note": "BTC and AAVE both still near-miss on item 3 (4H unchanged) but 1H momentum reversed this cycle (RSI1h down from 60s peaks to low-mid 40s, MACD hist declining) -- flagged for possible invalidation next cycle if the retreat continues."}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 50, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+## 2026-12-22T07:37:38Z — AUTONOMOUS (trigger-fired, Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Step 0 gate check: PASS** (§14 ACTIVE confirmed via grep, no kill phrase found). **Account (fresh `get_portfolio`):** total $3,946.53, equity $3,694.44, cash $252.09 (6.82% of equity — below §3's 10% cash floor). **`get_crypto_positions`:** 0 open — no stop-audit action needed, portfolio heat cap moot. **Circuit breakers:** 0 stop-outs today; SPY/QQQ market-shock check inapplicable (equities closed this hour).
+
+**TradingView quota: still `EXHAUSTED` for today.** Skipped straight to Kraken fallback. 4H cache still fresh for all 8 pairs (still inside the 00:00-08:00 UTC 4H window); 1H data refetched fresh for all 8. `data_source: kraken_fallback`, `calls_made_this_cycle: 0` (TradingView).
+
+**Near-miss queue reassessment — BTC and AAVE, both STILL NEAR-MISS; the deterioration flagged last cycle did not continue.** BTC: close $44,803.30 (vs. $44,761.00 last cycle, essentially flat), RSI1h 43.4 (flat), MACD hist 1H still not improving. AAVE: close $91.31 (vs. $91.23, flat), RSI1h ticked up to 47.4 (from 45.2). 4H values unchanged for both. Reading this as a stabilization/holding pattern rather than continued decay — the invalidation watch flagged last cycle is lifted for now, both stay queued on item 3.
+
+**Full-gate evaluation, remaining allowlist — same quiet, basket-wide consolidation:**
+
+| Pair | Close | 4H EMA9>20 (gap%) | RSI 4H | 1H EMA9>20 | RSI 1H |
+|---|---|---|---|---|---|
+| ETH | 1453.54 | Bear (-0.14%) | 41.8 | Bear | 37.0 |
+| SOL | 56.67 | Bear (-0.16%) | 36.7 | Bear | 38.5 |
+| XRP | 0.73805 | Bear (-0.81%) | 28.0 | Bear | 30.2 |
+| LINK | 7.50079 | **Bull** (+0.08%) | 40.8 | Bear | 33.7 |
+| HBAR | 0.04434 | Bear (-1.38%) | 25.5 | Bear | 36.8 |
+| AVAX | 5.637 | Bear (-1.06%) | 23.9 | Bear | 27.9 |
+
+No pair shows a 1H breakout or bearish breakdown this cycle. Ordinary structural rejects, no change from the pattern established over the last several cycles.
+
+**No trade.** Robinhood MCP connectivity: fully live. Kraken fallback performed cleanly; TradingView remains exhausted for the rest of today.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-22T07:37:38Z", "timestamp_pacific": "2026-12-21T23:37:38-08:00", "coverage_state": "OBSERVE", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 6, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 2, "cleared": 0, "still_near_miss": 2, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0, "note": "BTC and AAVE both still near-miss on item 3; last cycle's deterioration flagged for possible invalidation did not continue -- both stabilized sideways, invalidation watch lifted for now."}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 50, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
