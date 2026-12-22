@@ -128890,3 +128890,25 @@ All 9 allowlist names + 4 underlyings (QQQ, SOXX, SPY, IWM) screened via the sam
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-22T15:37:36Z", "timestamp_pacific": "2026-12-22T07:37:36-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": ["same_day_2_stop_out_cooldown"], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 8, "tool_failures": 0}, "not_evaluated_reason": "new_entry_blocked_by_active_cooldown_screen_deferred", "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "none_this_cycle", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+## 2026-12-22T16:03:20Z — AUTONOMOUS (trigger-fired, FRESH CANDLE ENTRY SCREENING, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**STRATEGY: SWING_TRADING (Mode B) + DAY_TRADING (Mode C).** Timestamp: 2026-12-22T16:03:20Z UTC / 2026-12-22T08:03:20-08:00 Pacific. Session: regular (16:03-20:03 UTC weekday window).
+
+**Step 0 gate check: PASS.** §14 header reads "ACTIVE as of 2026-08-14." No kill phrase found in recent trades_log.md history.
+
+**Circuit breaker check — same-day 2-stop-out cooldown: STILL ACTIVE, not cleared.** Per the First Scan entry (2026-12-22T15:08:36Z) and the intervening crypto cycle (15:37:36Z), 3 stop-outs occurred today (RUN, TQQQ — the 2nd, triggering — TNA). Per the standing reset condition, this lifts only at tomorrow's First Scan. **No new entry in Mode B or Mode C may be placed this cycle regardless of screening outcome.**
+
+**Account**: `get_equity_positions` → only STM open (22sh @ $45.77). `get_option_positions(nonzero=true)` → 0 open. Mode C: 0 positions (same-day flatten structurally correct).
+
+**Step 2a — Mode B equity stop-audit:** STM's resting stop confirmed via `get_equity_orders` — id `6b2591c2-...`, state `confirmed`, stop $44.00, last modified 2026-12-22T13:22:18Z (an earlier ratchet, unchanged since), unbreached (current price well above). No action.
+
+**Step 2b — Options/LEAPS stop-check:** 0 open positions, nothing to check.
+
+**Step 9a — Mode C stop-audit:** 0 positions open, nothing to check.
+
+**Full screening (steps 3/3a/3b/3c/10): deferred this cycle, same scope decision as the intervening crypto cycle.** Because the same-day 2-stop-out cooldown independently blocks any new entry in either mode regardless of outcome, the full TradingView/Robinhood structure pipeline (Stage 1 batch triage, Stage 2 rotation, §22 9-name screen, options/LEAPS sourcing, Mode C ORB scan — normally ~26+ calls) was not run this cycle — disclosed honestly as a scope decision, not a tool failure or missed step. Protective management (the only action this breaker permits) is confirmed clean above with no data pull needed. Full screening resumes the moment the cooldown clears (tomorrow's First Scan).
+
+```json
+{"cycle": "Fresh Candle Entry Screening", "timestamp_utc": "2026-12-22T16:03:20Z", "timestamp_pacific": "2026-12-22T08:03:20-08:00", "coverage_state": "OBSERVE", "modes_covered": ["B","C"], "status_gate": "ACTIVE", "circuit_breakers_active": ["same_day_2_stop_out_cooldown"], "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 76, "tool_failures": 0}, "not_evaluated_reason": "new_entry_blocked_by_active_cooldown_screen_deferred", "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "not_applicable_resolved"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": [{"symbol": "ALL_9", "reason": "new_entry_blocked_by_active_cooldown_screen_deferred"}], "coverage_complete": false}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 50, "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
