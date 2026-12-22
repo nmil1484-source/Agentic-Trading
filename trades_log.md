@@ -129075,3 +129075,17 @@ No new-entry screening performed this cycle, by design (protective-management-on
 ```json
 {"cycle": "Mode B/C End-of-Day Protective Check", "timestamp_utc": "2026-12-22T20:55:25Z", "timestamp_pacific": "2026-12-22T12:55:25-08:00", "modes_covered": ["B","C"], "status_gate": "ACTIVE", "circuit_breakers_active": ["same_day_2_stop_out_cooldown"], "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"note": "no new-entry screening this cycle by design - protective-management/close-of-day cycle only"}, "step_0_5_flatten": {"applicable": true, "mode_c_positions_found": 0, "action_taken": "none_already_flat"}, "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+## 2026-12-22T21:37:38Z — AUTONOMOUS (trigger-fired, CRYPTO 24/7 SCAN, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STRATEGY: Crypto (§21).** Timestamp: 2026-12-22T21:37:38Z UTC / 2026-12-22T13:37:38-08:00 Pacific.
+
+**Step 0 gate check: PASS** (§14 ACTIVE). No kill phrase found. **Same-day 2-stop-out cooldown: STILL ACTIVE** (unchanged — UTC calendar date is still 2026-12-22; lifts only at tomorrow's First Scan, which runs weekdays at 15:00 UTC). No new crypto entry possible this cycle.
+
+**Positions**: `get_crypto_positions` → 0 open. Near-miss queue: empty, unchanged.
+
+**Allowlist screen: deferred**, same scope decision as every cycle since the cooldown activated.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-22T21:37:38Z", "timestamp_pacific": "2026-12-22T13:37:38-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": ["same_day_2_stop_out_cooldown"], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 8, "tool_failures": 0}, "not_evaluated_reason": "new_entry_blocked_by_active_cooldown_screen_deferred", "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "none_this_cycle", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
