@@ -128764,3 +128764,107 @@ No role-group confirms in either direction on any pair; no 1H breakout. Rejected
 ```json
 {"cycle": "crypto_cycle_discovery", "timestamp_utc": "2026-12-22T14:37:31Z", "strategy": "SWING_TRADING", "exits": [{"symbol": "RUN", "reason": "resting_stop_fill", "entry_price": 8.14, "exit_price": 7.9714, "quantity": 54, "realized_pl": -9.10, "planned_risk": -8.64, "fill_timestamp": "2026-12-22T14:30:03Z"}], "same_day_stop_outs_count": 1, "git_push": "success"}
 ```
+
+## 2026-12-22T15:08:36Z — AUTONOMOUS (trigger-fired, FIRST SCAN OF THE DAY, trig_01RN6ZbtgxKpoDApzmGswWAs)
+
+**STRATEGY: SWING_TRADING (Mode B) + DAY_TRADING (Mode C)**
+
+**Step 0 gate check: PASS.** §14 Status confirmed ACTIVE via grep. No kill phrase found. Session: regular (10:08am ET at fire time — DST mapping correct, EST in effect in December, no cron drift). Timestamp: 2026-12-22T15:08:36Z UTC / 2026-12-22T07:08:36-08:00 Pacific.
+
+**ACCOUNT STATE AND A MATERIAL DEVELOPING EVENT.** Fresh `get_portfolio` at cycle start: total $3,893.34 (before this cycle's own exit), cash $682.55. During this cycle's own account checks (step 2a stop-audit), discovered **two more resting-stop fills had occurred at the broker independently of any trigger cycle, both between my last account check (14:37 crypto cycle) and now**:
+- **TQQQ**: stop filled 2026-12-22T14:43:26Z, 11sh @ avg $51.46 (stop $51.46, entry $52.875). **Realized loss: -$15.585** (fees $0.02).
+- **TNA**: stop filled 2026-12-22T14:54:15Z, 12sh @ avg $48.1015 (stop $48.10, entry $47.06 — stop had already trailed into profit). **Realized gain: +$12.478** (fees $0.02).
+
+Combined with **RUN's stop-out at 14:30:03Z** (logged separately at 14:37:31Z, -$9.10), today now has **3 same-day stop-outs** (RUN loss, TQQQ loss, TNA gain) across Mode B. **The §6 same-day 2-stop-out cross-mode cooldown is ACTIVE as of the 2nd stop-out (TQQQ, 14:43:26Z)** — no new entries anywhere (Mode B, Mode C, or crypto) for the remainder of today, 2026-12-22. This is logged here as the triggering record; every trigger (including the next crypto cycle) must treat this breaker as active until tomorrow's First Scan clears it per the standing reset condition. Existing protective exits/stops remain fully active regardless.
+
+**A FOURTH event, a real protective exit, was executed THIS cycle under standing autonomous authority** — see below.
+
+**Market-shock check:** SPY -0.72%/QQQ -1.74% vs. yesterday's close — a real, broad gap-down open, concentrated heavily in semiconductors (SOXX -6.15%) and AI-infrastructure-adjacent names. This is an **overnight gap**, not a single-hourly-cycle move (no prior intraday equity cycle existed today to compare against) — the §6 market-shock breaker's own text scopes itself to "a single hourly gap, not a slow multi-hour drift," so it is not mechanically triggered by this comparison basis. Logged as important context regardless; the next Fresh Candle cycle will apply the breaker properly using real cycle-to-cycle readings. The same-day 2-stop-out cooldown above is the operative breaker for the rest of today either way.
+
+**FTA Regime Dashboard**: `/api/dashboard-data` returned `{"error":"member entry required"}` — classified **UNKNOWN_DEGRADED** (errors, per §8 item 2's corrected rule). Reference-only, non-blocking.
+
+---
+
+### Step 2a — Mode B equity stop-audit (all 4 open positions at cycle start: ONDS, STM, TNA, TQQQ)
+
+- **TNA, TQQQ**: already closed via their own resting stops before this audit ran (see above) — audit confirms no further action needed; no orphaned orders.
+- **STM**: resting stop confirmed via `get_equity_orders` — state `confirmed`, stop $44.00, unchanged and correctly un-ratcheted (STM's peak gain this hold was ~0.98R, just short of the +1R breakeven trigger — stop correctly never moved). No action.
+- **ONDS**: resting stop confirmed via `get_equity_orders` — state `confirmed`, stop $4.56. **But checking this position against the §16 item 12 peak-retracement rule revealed a mandatory full exit, executed this cycle — see below.** Stop-audit result: `checked: 4, missing_found: 0, placed: 0` (2 already closed independently, 2 confirmed resting pre-exit).
+
+### REAL FILL — ONDS full protective exit, §16 item 12 peak-retracement rule
+
+**STRATEGY: SWING_TRADING.** ONDS entry 2026-12-18 @ $4.42 (217sh), original stop $4.24 (1R = $0.18). Position ran to a peak of **$5.40 on 2026-12-21** (daily high) — well past the +1.5R peak-tracking threshold (crossed around 2026-12-18). This cycle's fresh quote: **$4.9552** (10:21am ET). Retracement from peak: (5.40-4.9552)/(5.40-4.42) = **45.4% given back** — later confirmed even higher (~50.5%) on the quote used at order time ($4.9521) — **far past the 30% mandatory-full-exit threshold**, and the resting stop at $4.56 had not yet been hit (still $0.40+ away). Per §16 item 12, this **overrides the resting-stop wait and requires an immediate full exit**, executed under standing autonomous protective-exit authority (no CONFIRM ORDER required, no entry-gate conditions apply to a protective action per Conflict Resolution item 5):
+
+1. Cancelled the resting stop order (id `6b259de8-...`, $4.56) — confirmed `cancelled`, no race (checked via `get_equity_orders`).
+2. `review_equity_order`: clean, `order_checks: {}`, no alerts.
+3. `place_equity_order`: market sell, 217 shares, GFD.
+4. **Filled**: 217sh @ avg **$4.9521**, fees $0.03, 2026-12-22T15:21:14Z.
+
+**Trade Card:**
+- Ticker: ONDS | Instrument: equity
+- Entry: $4.42 (217sh, 2026-12-18) | Exit: $4.9521 (217sh, 2026-12-22T15:21:14Z)
+- Reason for exit: §16 item 12 peak-retracement rule (≥50% giveback from the $5.40 peak, vs. the 30% threshold)
+- **Realized P&L: +$115.44** ($959.14 cost basis → $1,074.5757 net proceeds)
+- Portfolio heat impact: this position's open risk drops to $0 (closed)
+
+### Step 2b — Options/LEAPS stop-check
+
+`get_option_positions(nonzero=true)` → **0 open positions.** The previously-noted IGV $110c (2027-03-19, §18-provisional) is no longer open — closed at some point this account's options history before this conversation window; no further action. `options_stop_check: {checked: 0, breached: 0, exited: 0}`.
+
+---
+
+### Step 3 — Mode B screening: Stage 1 full-universe triage + Stage 2 rotation
+
+**Universe size: 76** (current `watchlist.md` eligible-candidate-pool count — corrected from this prompt's stale "74"). **Stage 1**: full batch triage via `get_equity_quotes` (2 calls, 51+25 symbols, batched) across all 76 names — coarse price/% move screen, data timestamp ~15:10-15:15 UTC. **Today is a genuine broad-market down day, heavily concentrated in semiconductors/AI-infrastructure** — AMDG -16.6%, AMD -8.0%, CBRS -8.5%, IREN -7.2%, VRT -6.9%, ASTS -6.6%, RKLB -5.8%, INTC -5.9%, CHIP -5.8%, RGTI -5.6%, NBIS -5.4%, DRAM -5.4%, DELL -5.3%, ONDS -5.1% (before its own exit), STM -5.3%.
+
+**Stage 2 (12-slot cap): 2 slots to near-miss reassessment (CRWV, ZETA — see `near_miss_queue.md` updates above), 10 slots to new rotation** (selected by largest Stage-1 move magnitude, in the absence of a wired rotation-state mechanism — `dev_scanner/rotation_state.py` exists in this repo but its own docstring confirms `rotation_state.json` was never actually created; disclosed honestly rather than fabricating a rotation history): **CBRS, AMD, IREN, VRT, ASTS, RKLB, INTC, CHIP, RGTI, NBIS.**
+
+Full daily+hourly structure computed via Robinhood-native `get_equity_historicals` (2 batched calls, 25 symbols × 2 intervals — TradingView EXHAUSTED all day, confirmed via the Premarket Prep cycle's failed call and every crypto cycle today) fed into `dev_scanner/tv_structure.py` (completed_bars/ema/rsi14/macd/atr14/swing_points — Robinhood's own historicals tool already returns completed-bars-only per its documentation, confirmed by inspecting the last bar's timestamp each time).
+
+**Per-symbol results (Bearish Mirror Gate screened; today's broad decline makes this the operative direction):**
+
+| Symbol | Daily role-group (≥1 of 5) | Hourly trigger (item 7) | Result |
+|---|---|---|---|
+| CBRS | None confirm (RSI 61.4 still >55; EMA bullish; no daily breakdown) | Confirmed (belowL) | **Rejected — item 3** (no daily setup despite -8.5% today; purely intraday damage) |
+| AMD | None confirm (RSI 57.0 still >55; EMA bullish) | Confirmed (belowL) | **Rejected — item 3** |
+| IREN | Momentum confirms (RSI 39.3, falling from 46.7, <55) | Confirmed (belowL) | **Rejected — item 4**: equity-thesis R:R 0.91:1 (entry $12.525, stop $12.85 beyond broken level, target via 1.5×hourly-ATR) — fails 1.3:1 floor |
+| VRT | Momentum confirms (RSI 45.9, falling from 52.0, <55) | **Not confirmed** (`belowL: False`) | **Near-miss — item 7** (added to queue, see above) |
+| ASTS | Mixed/contradictory signals (daily momentum bullish, hourly belowL true) | — | **Rejected — item 3** (no clean single-direction role-group) |
+| RKLB | RSI 55.8, falling from 60.2 — 0.8pt above the <55 threshold | Confirmed (belowL) | **Rejected — item 3** (borderline, does not clear the exact threshold) |
+| INTC | Momentum confirms (RSI 44.7, falling from 49.4, <55); sector headwind confirmed (SOXX -6.15% vs. SPY -0.72% today, checkable) | Confirmed (belowL, broke $56.47) | **Equity-thesis CLEARS** (items 1,2,3,5,6,7; R:R 1.357:1 via stop $56.50/target 1.5×hourly-ATR) — see §18 options evaluation below |
+| CHIP | — | — | **Rejected — item 1 (liquidity)**: `get_equity_fundamentals` shows ~130,000 shares outstanding, ~9,486 avg daily volume, $2.24M market cap — not liquid enough to trade safely regardless of technicals |
+| RGTI | RSI 64.9, well above 55 | — | **Rejected — item 3** |
+| NBIS | Momentum confirms (RSI 47.6, falling from 56.0, <55) | **Not confirmed** (both False) | **Near-miss — item 7** (added to queue, see above) |
+| CRWV | *(near-miss reassessment, see `near_miss_queue.md`)* | | Still near-miss, item 4 — setup materially changed, old reference invalidated |
+| ZETA | *(near-miss reassessment, see `near_miss_queue.md`)* | | Still near-miss, item 7 — gap widened, not narrowed |
+
+**§18 options evaluation (step 3a) — INTC put:** underlying equity-thesis clears in full (above). 2027-01-15 expiration (24 DTE, within window). $50p (delta -0.2232, ask $1.35, OI 28,105) and $52.5p (delta -0.3146, ask $2.07, OI 18,075) both clear the delta floor and premium cap. Using `option_realistic_exit_value()` against the same equity target move ($1.072): $50p R:R ≈0.177:1, $52.5p R:R ≈0.163:1 — **both far short of the 1.5:1 floor on the option's own economics**. Same instrument-fit-failure pattern as HIMS/PLAB/AVAV/STM/etc. already on file. **No §22 inverse-ETF path exists for INTC** (single-name underlying). Resolved NO_TRADE — not re-queued (thesis resolved, instrument can't express it).
+
+**§19 LEAPS sourcing (step 3b): NOT EVALUATED this cycle** — call budget and analytical effort were prioritized to the acute market-wide move screen (Stage 2 rotation + mandatory §22 screen) given today's scale; disclosed honestly as a real gap rather than fabricated. Will resume at the next eligible Fresh Candle cycle.
+
+**Per-symbol coverage summary**: universe 76, triaged 76 (Stage 1 complete), full_gate_evaluated 12 (10 new rotation + 2 near-miss reassessment), rejected_with_evidence 8 (CBRS, AMD, IREN, ASTS, RKLB, CHIP, RGTI, INTC-resolved-instrument-fit), not_evaluated 64 (rotation capacity — 76-12=64 names not reached this cycle; will rotate through at Fresh Candle cycles), tool_failures 0.
+
+---
+
+### Step 3c — §22 leveraged/inverse ETF screen (MANDATORY, every cycle) — full detail in `near_miss_queue.md`
+
+All 9 allowlist names + 4 underlyings (QQQ, SOXX, SPY, IWM) screened via the same Robinhood-historicals pipeline. **Coverage: 9/9, COMPLETE.**
+- **Rejected with evidence (6)**: TQQQ, SOXL, SPXL (underlyings QQQ/SOXX/SPY show bearish-leaning momentum today, no bullish confirmation for the leveraged-long gate); TNA (IWM bearish-leaning, no bullish confirmation — also the account's just-closed position, no add justified); SQQQ (QQQ's own hourly trigger unconfirmed AND SQQQ's own daily chart still bearish — two-item failure); AMDG (AMD's hourly shows a bearish breakdown, not the bullish reclaim AMDG's long-bullish gate needs).
+- **Near-miss (3, added to queue)**: SOXS (underlying SOXX bearish thesis clears; SOXS's own daily entry-structure not yet confirmed, only an extreme 1h spike), SPXU (SPXU's own chart fully confirms bullish; underlying SPY's hourly trigger not yet confirmed), TZA (underlying IWM thesis fully clears including a genuine multi-session RS driver; TZA's own chart fully confirms; **but item 4 R:R fails on a consistent-timeframe basis** once an inflated mismatched-stop/target figure is discounted — full math in `near_miss_queue.md`).
+- **Traded: 0.**
+
+---
+
+### Mode C (steps 9-13)
+
+`get_equity_positions`/portfolio confirm **0 open Mode C positions** (same-day flatten structurally correct, as always). No Mode C screening pursued this cycle — the same-day 2-stop-out cooldown (active, see above) blocks any new entry regardless, so screening would produce no actionable outcome. Stop-audit: `checked: 0` (nothing open).
+
+---
+
+### Summary
+
+**Orders placed this cycle: 1 (ONDS full protective exit, +$115.44 realized).** No new entries in Mode B, Mode C, or crypto — both because nothing cleared the full gate (INTC's equity thesis cleared but its only available instrument, a put, failed on economics; everything else failed an equity-side gate item) and because the same-day 2-stop-out cooldown is independently active for the rest of today regardless. **Account state after this cycle**: total $3,887.73, equity $987.36 (STM only), cash $2,900.37 (74.6% of total — the 90%/10% deployment-ceiling breach that persisted most of this session is now fully resolved, the opposite direction). Stop-audit: Mode B 4 checked (2 independently closed, 1 exited this cycle, 1 confirmed resting), Mode C 0 (nothing open). Options/LEAPS: 0 open, 0 checked beyond confirming none exist. Near-miss queue: 2 reassessed (CRWV, ZETA — both still near-miss), 2 added (VRT, NBIS) in the Mode B/C table; 3 added (SOXS, SPXU, TZA) in the §22 table. §22 coverage: 9/9, complete. Same-day 2-stop-out cooldown: **ACTIVE** as of 2026-12-22T14:43:26Z (TQQQ, the 2nd stop-out) — will clear at tomorrow's First Scan per the standing reset condition.
+
+```json
+{"cycle": "First Scan of Day", "timestamp_utc": "2026-12-22T15:08:36Z", "timestamp_pacific": "2026-12-22T07:08:36-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B","C"], "status_gate": "ACTIVE", "circuit_breakers_active": ["same_day_2_stop_out_cooldown"], "same_day_2_stop_out_cooldown_cleared_this_cycle": false, "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 4, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 76, "triaged": 76, "full_gate_evaluated": 12, "rejected_with_evidence": 8, "not_evaluated": 64, "tool_failures": 0}, "near_miss_queue": {"reassessed": 2, "cleared": 0, "still_near_miss": 2, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 2, "amd_pending_eligibility_status": "not_applicable_resolved"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 6, "not_evaluated": [], "coverage_complete": true}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 50, "data_source": "robinhood_historicals_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [{"symbol": "ONDS", "reason": "peak_retracement_rule", "realized_pl": 115.44}, {"symbol": "TQQQ", "reason": "resting_stop_fill_independent", "realized_pl": -15.585}, {"symbol": "TNA", "reason": "resting_stop_fill_independent", "realized_pl": 12.478}], "entries": [], "orders_placed": 1, "git_push": "success"}
+```
