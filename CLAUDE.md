@@ -1,6 +1,6 @@
 # AGENTIC TRADING OPERATING RULES
 
-## EFFECTIVE POLICY — AUTHORITATIVE (EP-v2.3)
+## EFFECTIVE POLICY — AUTHORITATIVE (EP-v2.4)
 *(Header synced 2026-11-04 to match the "Policy version/date" bullet below, which already stated
 EP-v2.1 — the header itself had not been bumped along with it. See §12 change log.)*
 Added 2026-10-29, restructured 2026-11-02 at explicit user instruction to resolve a documented
@@ -129,19 +129,18 @@ parallel source of current authority, per Conflict Resolution item 3 below.
   check (§18 item 4 / §19 item 3, formulas below), nor a crypto position, which uses
   `get_crypto_orders` (§21 item 5). See the Universal Safety Kernel and §16/§18/§19/§20/§21 for
   the full mechanics; this bullet exists only to keep the three audits from being conflated.
-- **Policy version/date:** EP-v2.3, 2026-12-01 — bumped from EP-v2.2 (2026-11-11) because this
-  pass raises §21's crypto concurrent-position cap from 2 to 4, at explicit user instruction
-  ("open up to 4 position cap please"). **This is the only number changed by this pass** — every
-  other risk percentage, cap, floor, gate, account-firewall rule, and circuit breaker is
-  untouched; see §12 change log, "2026-12-01: Crypto concurrent-position cap raised to 4," for the
-  full before/after and the §21 item 4 text this syncs with. **Drive-by correction in the same
-  pass**: this header had drifted to "EP-v2.1" even after the version bullet itself moved to
-  EP-v2.2 on 2026-11-11 — the same kind of header/bullet desync already corrected once before
-  (2026-11-04, see §12 change log) — fixed here to match this bullet exactly, going forward.
-  EP-v2.2 (2026-11-11) added the §24 Vertical Debit Spread Policy; EP-v2.1 (2026-11-03) fixed Mode
+- **Policy version/date:** EP-v2.4, 2026-12-22 — bumped from EP-v2.3 (2026-12-01) because this
+  pass re-scopes the Universal Safety Kernel item 6 / §6 same-day 2-stop-out cooldown from one
+  combined cross-mode counter into two independent per-group counters (crypto on its own count;
+  every non-crypto instrument combined on a second count), at explicit user instruction. **No
+  risk percentage, cap, floor, or other circuit breaker was changed by this pass** — see §12 change
+  log, "2026-12-22: Same-day 2-stop-out cooldown re-scoped to two independent groups," for the
+  full before/after and the Universal Safety Kernel item 6/§6 text this syncs with.
+  EP-v2.3 (2026-12-01) raised §21's crypto concurrent-position cap from 2 to 4; EP-v2.2 (2026-11-11)
+  added the §24 Vertical Debit Spread Policy; EP-v2.1 (2026-11-03) fixed Mode
   C's daily-entry maximum (resolved to 8); EP-v2.0 (2026-11-02) itself restructured this block
   from a non-authoritative "snapshot" into the authoritative source — see the §12 change log for
-  all three. Bump this marker every time a future change edits a number or adds a lane here — and
+  all four. Bump this marker every time a future change edits a number or adds a lane here — and
   edit the corresponding mode section in the same pass, per the authority rule above.
 
 If any other part of this document appears to conflict with this section, **this section
@@ -175,8 +174,10 @@ to "just this mode" by a future overlay without that being a visible, explicit v
    a trade can legally be sized (§3).
 6. **Circuit breakers apply across every mode, with no overlay permitted to disable or widen
    them**: 3%+ intraday equity decline, 3 consecutive broker-API errors or a position mismatch,
-   2 same-day stop-outs across any combination of modes, and the SPY/QQQ >1.5% cycle-over-cycle
-   market-shock pause (§6).
+   2 same-day stop-outs within either of two independent groups — crypto (§21) on its own count,
+   every non-crypto instrument (Mode B/§18/§19/§20/§22/§24) combined on a second count, re-scoped
+   2026-12-22 from a single combined cross-mode count, see §6 and §12 change log — and the
+   SPY/QQQ >1.5% cycle-over-cycle market-shock pause (§6).
 7. **Broker-verification before every single order, no exceptions**: a clean tradability check
    and a clean order-review (no unresolved alerts) immediately before every submission, in every
    mode and every instrument class.
@@ -805,15 +806,42 @@ Mode B.
   SWING_TRADING** (§7).
 
 ## 6. Circuit breakers and integrity checks
-- **Same-day stop-out cluster (2026-09-08, explicit user instruction — see §12 change log),
-  additional to and faster-triggering than §16 item 10's existing 3-stop-outs-in-10-trading-days
-  rule, which stays in force unchanged.** After **two stop-outs across Mode B/C/§21 combined
-  within one calendar day**, no new entries in any mode for the remainder of that day — existing
-  protective exits/trailing stops stay fully active. This does not itself enter DEGRADED_AUTONOMOUS
-  or any correlated-theme lockout (that's still §16 item 10's mechanism, on its own slower
-  10-trading-day trigger) — it's a same-day cooldown only, and lifts automatically at the next
-  day's first-scan cycle with no manual phrase needed, same auto-recovery principle as the rest of
-  §14's state machine.
+- **Same-day stop-out cluster — two independent per-group counters (2026-09-08, explicit user
+  instruction; re-scoped 2026-12-22, explicit user instruction — see §12 change log).** Additional
+  to and faster-triggering than §16 item 10's existing 3-stop-outs-in-10-trading-days rule, which
+  stays in force unchanged and is untouched by this re-scoping. **Two separate groups, each with
+  its own independent stop-out count, each blocking only its own group's new entries:**
+  - **Group CRYPTO** — §21 positions only.
+  - **Group EQUITY** — every non-crypto instrument combined into one shared count: Mode B equities,
+    §18 options, §19 LEAPS, §20 Mode C, §22 leveraged/inverse ETFs, and §24 vertical debit spreads
+    (once that lane goes live).
+
+  After **two qualifying stop-outs within one group, within one calendar day (UTC)**, no new
+  entries in that group's own instruments for the remainder of that day — the other group is
+  entirely unaffected and continues screening/entering normally, subject to every other rule that
+  already applies to it. Existing protective exits/trailing stops stay fully active in both groups
+  regardless, same as before. **No sub-counter by ticker, direction, sector, or correlated
+  product** — exactly one running count per group, nothing finer-grained. This re-scoping changes
+  only which instruments share a count; it does not touch what counts as a qualifying stop-out (a
+  resting-stop/protective-exit fill, win or loss, exactly as already counted), the calendar-day/UTC
+  counting window, or the reset mechanism (below) — all three carry over unchanged from the
+  original single-counter design.
+
+  Neither group's cooldown itself enters DEGRADED_AUTONOMOUS or any correlated-theme lockout
+  (that's still §16 item 10's own, slower, unchanged mechanism, which remains a single cross-mode
+  count — this re-scoping does not touch §16 item 10). Each group's cooldown lifts automatically
+  and independently at the next day's first-scan cycle, with no manual phrase needed, same
+  auto-recovery principle as the rest of §14's state machine — **the existing 2026-11-23 enforcement
+  correction continues to govern exactly how that reset is checked, now applied per group rather
+  than to one combined flag**: never mid-day, never automatically at UTC midnight, and never
+  self-derived by any cycle (including the crypto trigger) re-deriving "today's" count after the
+  UTC date rolls over — only a real post-trigger First Scan entry that explicitly logs a given
+  group's cooldown as cleared actually clears it. Crypto has no first-scan cycle of its own; per
+  the reset mechanism already in place before this change, Group CRYPTO's cooldown — like Group
+  EQUITY's — clears only via the next weekday "Mode B/C First Scan of Day" cycle (trig_
+  01RN6ZbtgxKpoDApzmGswWAs), including across a weekend if one falls in between — this is the same
+  latent reset-timing gap the single-counter design already had, carried over unchanged, not a new
+  one introduced here.
 - **Major unscheduled market shock (2026-09-08, explicit user instruction).** If SPY or QQQ moves
   more than 1.5% intraday between two consecutive scheduled cycles (i.e., a single hourly gap, not
   a slow multi-hour drift), pause new entries in every mode for the next scheduled cycle only
@@ -1183,6 +1211,50 @@ was moved — it was already written as a dated log; this makes its non-operativ
 rather than merely implied.
 
 ## 12. Change log
+- **2026-12-22: Same-day 2-stop-out cooldown re-scoped to two independent groups, at explicit
+  user instruction, prompted by the user questioning why today's equity-side stop-out cluster
+  (RUN, TQQQ, TNA) was blocking crypto entries during a genuine, unrelated crypto rally the same
+  afternoon.** Before: Universal Safety Kernel item 6 / §6's "Same-day stop-out cluster" rule used
+  one combined count across Mode B/C/§21 — two stop-outs anywhere blocked new entries everywhere.
+  After: **two independent per-group counters** — Group CRYPTO (§21 only) and Group EQUITY (Mode
+  B equities, §18 options, §19 LEAPS, §20 Mode C, §22 leveraged/inverse ETFs, and §24 vertical
+  debit spreads once live, combined into one shared count). Two qualifying stop-outs within one
+  group's calendar day (UTC) blocks new entries in that group only — the other group continues
+  screening/entering normally. No sub-counter by ticker, direction, sector, or correlated product
+  — exactly one count per group, as explicitly requested. **Explicitly unchanged, per the user's
+  own scope**: the definition of a qualifying stop-out (a resting-stop/protective-exit fill, win
+  or loss, exactly as already counted — confirmed against this session's own practice of counting
+  TNA's profitable stop-out alongside RUN's and TQQQ's losses); the calendar-day/UTC counting
+  window; the reset mechanism (each group's cooldown still lifts only via the next weekday "Mode
+  B/C First Scan of Day" cycle, trig_01RN6ZbtgxKpoDApzmGswWAs, per the existing 2026-11-23
+  enforcement correction — now checked per group rather than against one combined flag; Group
+  CRYPTO inherits the same latent gap this always had on a weekend/holiday with no First Scan of
+  its own, carried over unchanged, not newly introduced); §16 item 10's separate, slower
+  3-stop-outs-in-10-trading-days rule and its own cross-mode DEGRADED_AUTONOMOUS/correlated-theme
+  mechanism (untouched — still one combined count, not split); every account-wide loss/exposure
+  safeguard (3%-equity-decline breaker, SPY/QQQ market-shock pause, §3 portfolio heat cap), every
+  protective-exit/stop-management mechanic, and the broker-error/position-mismatch reconciliation
+  hold (all remain account-wide, unaffected by this re-scoping). Updated in the same pass: §6's
+  own rule text (full rewrite, above); Universal Safety Kernel item 6's circuit-breaker summary
+  line; the Effective Policy Status/Policy-version-date bullets (EP-v2.3 → EP-v2.4) and the header
+  marker. **Saved trigger prompts updated to match** (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv;
+  Mode B/C First Scan of Day, trig_01RN6ZbtgxKpoDApzmGswWAs; Mode B/C Fresh Candle Entry Screening,
+  trig_01KrBsTt9mssjU4hPGtM3cBe) — each trigger's own restatement of this breaker's cross-mode
+  check was rewritten to check its own group's counter only, consistent with the rule above; the
+  End-of-Day Protective Check trigger was not touched, since it places no new entries and never
+  restated this rule's scope. **Verified via one readback of the rewritten §6/Kernel text plus
+  three small offline counting cases (two crypto stop-outs in one day → Group CRYPTO blocked,
+  Group EQUITY unaffected; two equity-side stop-outs → the reverse; one stop-out in each group on
+  the same day → neither group reaches its own 2-stop-out threshold, both remain open)** — no
+  full audit, no live market scan, no schedule change, and no test order were run, per the user's
+  own explicitly bounded verification scope. **As of this entry, Group EQUITY's cooldown remains
+  ACTIVE for the remainder of 2026-12-22** (RUN and TQQQ, both equity-side, already cleared that
+  group's 2-stop-out threshold earlier today) — **Group CRYPTO is unblocked under the new scoping**
+  (zero crypto stop-outs today), so the next crypto cycle may resume full allowlist screening and,
+  if a candidate clears every other gate item, place a live entry; this is a direct, immediate,
+  and intended practical effect of this change, not a side effect. Execution history (trades_log.md)
+  was not touched or re-interpreted by this entry — past entries logged under the old combined-count
+  framing stand as originally written.
 - **2026-12-08: Minimal session-awareness and credit-efficiency update, at explicit user
   instruction, scoped to logging/display and dedup only — no gate, cap, risk number, allowlist,
   trigger, or order authority changed, and no overnight equity entry authority activated.** New
