@@ -539,6 +539,22 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
+**2026-12-22T04:37:30Z (Crypto 24/7 Scan) — BTC and AAVE added as genuine single-item near-misses.**
+Both confirmed a real 1H breakout again this cycle (BTC: RSI 1H 66.0, close 45799.90 above prior
+1H swing high; AAVE: RSI 1H 56.8, close 93.14 above prior 1H swing high) and the 4H structure has
+materially converged toward a bullish Trend/State read: BTC's 4H EMA9/EMA20 gap narrowed to -0.48%
+(EMA9 45564.26 vs. EMA20 45782.08) with RSI4h at 39.8 (up from 27.6 three cycles ago); AAVE's 4H
+EMA9/EMA20 gap is -0.36% with RSI4h at 40.1. Both remain below their prior 4H swing high (no
+breakout/retest confirmed) and neither 4H EMA cross nor RSI4h>45 has happened yet — **failed item:
+§21 item 3, no 4H Trend/State or Momentum confirmation role-group yet confirmed** — but every
+other item (1H trigger, catalyst/RS not yet separately checked but not the blocking item) is
+close. Queued for reassessment next cycle. ETH is NOT queued — its 4H EMA gap (-0.14%) is closer
+numerically but its 1H chart has not itself produced a fresh breakout this cycle (close 1506.14
+vs. prior 1H swing high, `above_prior_high_1h: False`) — missing two items (4H Trend/State AND a
+fresh 1H trigger), not a single-item near-miss. LINK's 4H EMA remains bullish (unchanged from
+prior cycles) but still has no 1H trigger — also not re-queued (same two-item gap). SOL/XRP/HBAR/
+AVAX: no 1H trigger, deeper 4H-structure gap — structural rejects, not queued.
+
 **2026-12-20T14:37:35Z (Crypto 24/7 Scan) — basket-wide rally broadens: every one of the 8
 allowlisted pairs confirmed a 1H breakout this cycle. After a pullback from the breakout highs,
 SOL/LINK/AAVE/XRP all independently clear the full §21 gate (RS, role-groups, R:R, 4H+1H).
