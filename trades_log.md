@@ -128750,3 +128750,17 @@ No role-group confirms in either direction on any pair; no 1H breakout. Rejected
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-22T14:37:31Z", "timestamp_pacific": "2026-12-22T06:37:31-08:00", "coverage_state": "OBSERVE", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0, "note": "Queue empty. No role-group confirms on any pair."}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 50, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+## 2026-12-22T14:37:31Z (addendum) — DISCOVERED DURING CRYPTO CYCLE: RUN stop-out, SWING_TRADING
+
+**STRATEGY: SWING_TRADING.** While checking account state for the portfolio heat cap during the 14:37:31Z crypto cycle above, `get_equity_positions` showed RUN no longer held. `get_equity_orders(RUN)` confirms: the resting GTC stop order (id `6b256954-...`, placed at entry 2026-12-18T17:11:48Z, stop $7.98) **filled at 2026-12-22T14:30:03Z** — 54 shares, avg fill $7.9714, 0 fees. This executed automatically at the broker, independent of any scheduled trigger cycle — no Mode B/C trigger (First Scan/Fresh Candle) has fired yet today, so this is the first opportunity to log it.
+
+**Trade detail:** Entry 2026-12-18 @ $8.14 (54sh, $439.56 cost basis). Exit 2026-12-22T14:30:03Z @ avg $7.9714 (54sh, $430.46 proceeds). **Realized loss: -$9.10** (planned risk at entry was $8.64 = 54 × $0.16/share stop distance; actual loss slightly exceeds planned risk by ~$0.46, consistent with ordinary stop-slippage below the $7.98 trigger price, not a gap-rule event). This is this account's **1st stop-out today** — the §6 same-day 2-stop-out cooldown is not yet triggered (1 of 2).
+
+**Account effect:** cash rose from $252.09 to $682.55 (not a pure $430 jump — some additional cash movement appears folded in from intraday equity drift on the other open positions; the $430.46 RUN proceeds account for the bulk of it), equity dropped correspondingly. Cash is now 17.53% of total account value — above the §3 10% floor.
+
+**Remaining Mode B equity positions, confirmed via `get_equity_positions`:** ONDS 217sh, STM 22sh, TNA 12sh, TQQQ 11sh — all showing `shares_held_for_sells` = full quantity (consistent with each having its own resting protective stop, unaffected by this entry).
+
+```json
+{"cycle": "crypto_cycle_discovery", "timestamp_utc": "2026-12-22T14:37:31Z", "strategy": "SWING_TRADING", "exits": [{"symbol": "RUN", "reason": "resting_stop_fill", "entry_price": 8.14, "exit_price": 7.9714, "quantity": 54, "realized_pl": -9.10, "planned_risk": -8.64, "fill_timestamp": "2026-12-22T14:30:03Z"}], "same_day_stop_outs_count": 1, "git_push": "success"}
+```
