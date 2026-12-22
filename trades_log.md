@@ -128912,3 +128912,21 @@ All 9 allowlist names + 4 underlyings (QQQ, SOXX, SPY, IWM) screened via the sam
 ```json
 {"cycle": "Fresh Candle Entry Screening", "timestamp_utc": "2026-12-22T16:03:20Z", "timestamp_pacific": "2026-12-22T08:03:20-08:00", "coverage_state": "OBSERVE", "modes_covered": ["B","C"], "status_gate": "ACTIVE", "circuit_breakers_active": ["same_day_2_stop_out_cooldown"], "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 76, "tool_failures": 0}, "not_evaluated_reason": "new_entry_blocked_by_active_cooldown_screen_deferred", "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "not_applicable_resolved"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": [{"symbol": "ALL_9", "reason": "new_entry_blocked_by_active_cooldown_screen_deferred"}], "coverage_complete": false}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 50, "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+## 2026-12-22T16:37:34Z — AUTONOMOUS (trigger-fired, CRYPTO 24/7 SCAN, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STRATEGY: Crypto (§21).** Timestamp: 2026-12-22T16:37:34Z UTC / 2026-12-22T08:37:34-08:00 Pacific.
+
+**Step 0 gate check: PASS** (§14 ACTIVE, confirmed again this hour). No kill phrase found.
+
+**Circuit breaker: same-day 2-stop-out cooldown STILL ACTIVE** (unchanged since the 15:08:36Z First Scan entry — RUN/TQQQ/TNA stop-outs; lifts only at tomorrow's First Scan). No new crypto entry possible this cycle.
+
+**Positions**: `get_crypto_positions` → 0 open. Nothing to manage.
+
+**Near-miss queue**: empty, unchanged.
+
+**Allowlist screen: deferred**, same scope decision as the two preceding cycles this hour-block — the cooldown blocks any resulting candidate regardless, so the 16-call Kraken/TradingView pull was not spent.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-22T16:37:34Z", "timestamp_pacific": "2026-12-22T08:37:34-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": ["same_day_2_stop_out_cooldown"], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 8, "tool_failures": 0}, "not_evaluated_reason": "new_entry_blocked_by_active_cooldown_screen_deferred", "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "none_this_cycle", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
