@@ -129367,3 +129367,17 @@ All 7 now fail item 7 (4H structural leg) — BTC/SOL/XRP/LINK/HBAR/AVAX genuine
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-23T07:37:30Z", "timestamp_pacific": "2026-12-22T23:37:30-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "group_crypto_stop_out_count_today": 1, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0, "note": "0 open positions, audit moot"}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 0, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 7, "cleared": 0, "still_near_miss": 7, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+## 2026-12-23T08:37:37Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, 4H candle closed — momentum recovering, no clear yet)
+
+**Timestamps: 08:37:37Z UTC / 00:37:37-08:00 Pacific.** STEP 0: §14 ACTIVE, no kill phrase. **Group CRYPTO: still 1 stop-out today (cooldown not triggered, needs 2).** `get_crypto_positions`: 0 open. `get_accounts`: both accounts confirmed, retail excluded.
+
+**TradingView: AVAILABLE today (already recorded).** Both 1H and 4H caches were stale — the 04:00-08:00 UTC 4H candle just closed. Fetched fresh bars via Kraken for all 8 pairs on both timeframes (16 fetches, all `status: "OK"`, no retries needed).
+
+**4H leg: all 7 remaining queue pairs still fail item 7, but momentum broadly recovered this candle.** RSI rose on every pair (BTC 50.84→55.4, SOL 41.15→48.68, XRP 39.29→48.53, LINK 38.11→44.0, AAVE 32.17→39.1, HBAR 34.23→38.52, AVAX 30.33→35.48), SOL and XRP's MACD histograms flipped positive, and BTC/AAVE's pullback depths shallowed somewhat — but none of the 7 reclaimed its own 4H swing high (BTC $47,384.70 vs. $49,500.00; SOL $59.16 vs. $62.44; XRP $0.77412 vs. $0.80000; LINK $7.71071 vs. $8.11104; AAVE $90.80 vs. $95.83; HBAR $0.04557 vs. $0.04749; AVAX $5.709 vs. $5.990). Item 7 fails for all 7 again. ETH's earlier entry/stop-out remains the only fill today, unaffected by this reassessment.
+
+**No new entry this cycle.** Per-symbol labeling: all 8 rejected-with-evidence (item 7, the 4H structural leg) — 0 tool failures.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-23T08:37:37Z", "timestamp_pacific": "2026-12-23T00:37:37-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "group_crypto_stop_out_count_today": 1, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0, "note": "0 open positions, audit moot"}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 0, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 7, "cleared": 0, "still_near_miss": 7, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
