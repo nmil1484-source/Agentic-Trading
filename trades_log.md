@@ -129439,3 +129439,17 @@ All 7 now fail item 7 (4H structural leg) — BTC/SOL/XRP/LINK/HBAR/AVAX genuine
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-23T12:37:26Z", "timestamp_pacific": "2026-12-23T04:37:26-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "group_crypto_stop_out_count_today": 1, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0, "note": "0 open positions, audit moot"}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 0, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 7, "cleared": 0, "still_near_miss": 7, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+## 2026-12-23T13:37:41Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, no change)
+
+**Timestamps: 13:37:41Z UTC / 05:37:41-08:00 Pacific.** STEP 0: §14 ACTIVE, no kill phrase. **Group CRYPTO: still 1 stop-out today (cooldown not triggered, needs 2).** `get_crypto_positions`: 0 open. `get_accounts`: both accounts confirmed, retail excluded.
+
+**TradingView: AVAILABLE today (already recorded).** 4H cache still fresh (same 08:00-12:00 UTC bar, next close 16:00 UTC). Fetched fresh 1H bars via Kraken for all 8 pairs — all succeeded cleanly.
+
+**Near-miss queue reassessment: all 7 remaining entries unchanged, item 7 still governs for all.** 4H leg identical for every pair. 1H RSI dropped sharply across the board (into the 15-30 range) with negative MACD histograms — a real 1H pullback, but the governing 4H structure is unaffected. HBAR again broke its own local 1h swing low. No near-miss cleared, none invalidated, 0 expired. Cycle count bumped on all 7.
+
+**No new entry.** Per-symbol labeling: all 8 rejected-with-evidence (item 7, reused since the 4H window is unchanged) — 0 tool failures.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-23T13:37:41Z", "timestamp_pacific": "2026-12-23T05:37:41-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "group_crypto_stop_out_count_today": 1, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0, "note": "0 open positions, audit moot"}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 0, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 7, "cleared": 0, "still_near_miss": 7, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
