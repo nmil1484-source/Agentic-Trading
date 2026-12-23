@@ -129731,3 +129731,23 @@ No order placed in Mode B or Mode C this cycle.
 ```json
 {"cycle": "Mode B/C Fresh Candle Entry Screening", "timestamp_utc": "2026-12-23T19:03:24Z", "timestamp_pacific": "2026-12-23T11:03:24-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B","C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "group_equity_cooldown_active": false, "group_equity_stop_out_count_today": 1, "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"mode_b": {"checked": 1, "missing_found": 0, "placed": 0}, "mode_c": {"checked": 0, "missing_found": 0, "placed": 0}}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 5, "triaged": 5, "full_gate_evaluated": 5, "rejected_with_evidence": 0, "not_evaluated": 0, "tool_failures": 0, "note": "scope = near-miss-queue reassessment batch only; no new Stage-2 rotation drawn this cycle"}, "near_miss_queue": {"reassessed": 5, "cleared": 0, "still_near_miss": 5, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0, "amd_pending_eligibility_status": "resolved_not_pending"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 9, "not_evaluated": [], "coverage_complete": true, "note": "abbreviated quote-level pass, see near_miss_queue.md"}, "scan_budget_allocation": {"mode_b_deferred": true, "options_leaps_deferred": true}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": [], "note": "NOT_EVALUATED - budget"}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 26, "data_source": "robinhood_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-23T19:37:28Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, no change)
+
+**Timestamps: 19:37:28Z UTC / 11:37:28-08:00 Pacific.** §14 ACTIVE, no kill phrase. No open crypto positions (0/4 cap). Account: total $3,834.26, cash $2,847.23. Group CRYPTO stop-out count today: 0 (no cooldown). No portfolio-heat-cap block.
+
+**TradingView: still EXHAUSTED for 2026-12-23 UTC** — routed straight to Kraken fallback for all 8 pairs, both timeframes.
+
+**Near-miss queue reassessment (AAVE, AVAX): both still near-miss, 4H leg unchanged (same 12:00-16:00Z bar as last cycle).** AAVE 1H continued climbing ($91.91, new high $92.04); AVAX 1H also new high ($5.746/$5.765). Neither's 4H confirms (EMA9<EMA20, RSI<45 on both, unchanged).
+
+**Full-allowlist screen, 8/8 coverage via Kraken:**
+- **AAVE, AVAX** — still near-miss (item 7, 4H/1H legs disagree, unchanged from last cycle).
+- **XRP, HBAR** — new this cycle: both broke their 1H swing high with real volume confirmation (1.45x/1.53x baseline) — but checked the 4H leg explicitly rather than assuming a near-miss: both fail Trend/State (EMA9<EMA20) AND Momentum (RSI declining) on the 4H. **Rejected with evidence, not queued** — two failing items, not a single near-miss.
+- **SOL** — new 1H high but volume only 0.56x baseline (below 1.2x minimum) — rejected on Volume; 4H showed a red, volume-elevated (distribution) bar, not confirmation.
+- **BTC, ETH, LINK** — no 1H or 4H breakout, mixed/subdued readings — rejected with evidence.
+
+No candidate cleared. No order placed.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-23T19:37:28Z", "timestamp_pacific": "2026-12-23T11:37:28-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 6, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 2, "cleared": 0, "still_near_miss": 2, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 26, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
