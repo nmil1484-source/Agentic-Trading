@@ -129646,3 +129646,41 @@ Market-shock check: SPY +0.22% / QQQ +0.49% since the prior cycle — no shock.
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-23T17:37:31Z", "timestamp_pacific": "2026-12-23T09:37:31-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "group_crypto_stop_out_count_today": 1, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0, "note": "0 open positions, audit moot"}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 0, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 7, "cleared": 0, "still_near_miss": 7, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+## 2026-12-23T18:03:31Z — AUTONOMOUS (trigger-fired, FRESH CANDLE, trig_01KrBsTt9mssjU4hPGtM3cBe) — STOP-OUT EXIT (SPCX)
+
+**Timestamps: 18:03:31Z UTC / 10:03:31-08:00 Pacific. Regular session.** §14 ACTIVE, no kill phrase.
+
+**Protective exit discovered this cycle: SPCX's resting stop (placed last cycle at $156.50) was triggered and filled at 17:41:11Z** — sell 9 shares, avg $156.4701, fees $0.03, order id `6b2bff0e-46d6-4b08-bc98-338c155c429a` (state: filled). **Realized loss: (158.70 − 156.4701) × 9 + $0.03 = $20.10** (entry $158.70 → exit $156.4701, a -1.40% move). This is **Group EQUITY's 1st same-day stop-out today** (2026-12-23) — not yet at the 2-stop-out cooldown threshold (needs 2). No new circuit breaker triggered.
+
+**Trade Card (closing):**
+- STRATEGY: SWING_TRADING | SPCX | §13.G breakout-continuation (bullish)
+- Entry: 9 sh @ $158.70 (2026-12-23T16:39:21Z) | Exit: 9 sh @ $156.4701 (2026-12-23T17:41:11Z, stop-out)
+- Planned stop $156.50, actual fill $156.4701 (modest slippage, $0.03/share below stop — normal for a market-triggered stop)
+- Realized loss: $20.10 (-1.40% of position, -0.52% of account equity)
+- Exit rule: §16 item 3/14 resting protective stop, triggered as designed
+
+Account: total $3,835.91, cash $2,847.23 (+$1,408.20 unsettled from the SPCX sale, settling). Open positions: Mode B — STM only (22 sh, stop $44.00 confirmed, current $44.96, below breakeven). Options/LEAPS: 0 open. Mode C: 0 open.
+
+Market-shock check: SPY +0.38% / QQQ +0.72% since the prior cycle — no shock.
+
+**TradingView: still EXHAUSTED** — Robinhood-native fallback again this cycle.
+
+**Near-miss queue reassessment (5 entries): no clears, no invalidations, but two flagged as weakening.**
+- **ZETA** (bullish): 3rd hourly bar closed $36.69, up marginally from $36.61 — still -3.60% today. Item 7 still fails.
+- **CRWV** (bullish): 3rd hourly bar surged to $54.74 (live $54.997, +5.22% today). Recomputed item 4 properly this cycle: against the real unbroken structural target ($57.99 daily swing high), entry ~$55.02/stop $52.50/target $57.99 → R:R **1.18:1, still short of the 1.3:1 floor**. The ATR-based alternative target would clear (2.67:1) but §13.F prefers the real structural target when one exists and is unbroken.
+- **VRT** (bearish): 3rd consecutive up hour, closed $182.475, live $182.885 — now +0.65% on the day, the first positive daily reading since queued. Still well above the $174.78 swing low; flagged as a real risk of invalidation next cycle if this continues.
+- **NBIS** (bearish): 3rd hourly bar closed $94.03, live $94.03 — now +1.08% on the day, fully reversing the prior 2-day decline. Same invalidation-risk flag as VRT.
+- **VST** (bullish): 3rd hourly bar roughly flat at $148.67, still below the $150.01 swing high. Item 7 still fails.
+
+**§22 leveraged/inverse-ETF screen: abbreviated quote-level pass again, full 9/9 coverage.** All 9 ETFs tracking roughly in line with their underlyings (SPY +0.38%, QQQ +0.72%, IWM +0.00%, SOXX +0.35%) — no independent breakout confirmed. All 9 rejected with evidence.
+
+**Mode C: 0 positions open. No ORB sweep run this cycle** — budget consumed by the stop-out investigation/logging and the near-miss reassessment. `NOT_EVALUATED — budget`.
+
+**Options/LEAPS sourcing: deferred this cycle** (budget). **No new Stage-2 rotation batch drawn** — scope limited to the near-miss reassessment batch plus the stop-out handling.
+
+**Stop-audit**: Mode B 1/1 checked (STM confirmed resting) — Mode C 0/0.
+
+```json
+{"cycle": "Mode B/C Fresh Candle Entry Screening", "timestamp_utc": "2026-12-23T18:03:31Z", "timestamp_pacific": "2026-12-23T10:03:31-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B","C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "group_equity_cooldown_active": false, "group_equity_stop_out_count_today": 1, "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"mode_b": {"checked": 1, "missing_found": 0, "placed": 0}, "mode_c": {"checked": 0, "missing_found": 0, "placed": 0}}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 5, "triaged": 5, "full_gate_evaluated": 5, "rejected_with_evidence": 0, "not_evaluated": 0, "tool_failures": 0, "note": "scope = near-miss-queue reassessment batch only; no new Stage-2 rotation drawn, budget consumed by stop-out handling"}, "near_miss_queue": {"reassessed": 5, "cleared": 0, "still_near_miss": 5, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0, "amd_pending_eligibility_status": "resolved_not_pending"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 9, "not_evaluated": [], "coverage_complete": true, "note": "abbreviated quote-level pass, see near_miss_queue.md"}, "scan_budget_allocation": {"mode_b_deferred": true, "options_leaps_deferred": true}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": [], "note": "NOT_EVALUATED - budget"}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 26, "data_source": "robinhood_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [{"symbol": "SPCX", "reason": "resting_protective_stop_triggered", "realized_pl": -20.10}], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
