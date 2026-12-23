@@ -129684,3 +129684,21 @@ Market-shock check: SPY +0.38% / QQQ +0.72% since the prior cycle — no shock.
 ```json
 {"cycle": "Mode B/C Fresh Candle Entry Screening", "timestamp_utc": "2026-12-23T18:03:31Z", "timestamp_pacific": "2026-12-23T10:03:31-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B","C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "group_equity_cooldown_active": false, "group_equity_stop_out_count_today": 1, "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"mode_b": {"checked": 1, "missing_found": 0, "placed": 0}, "mode_c": {"checked": 0, "missing_found": 0, "placed": 0}}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 5, "triaged": 5, "full_gate_evaluated": 5, "rejected_with_evidence": 0, "not_evaluated": 0, "tool_failures": 0, "note": "scope = near-miss-queue reassessment batch only; no new Stage-2 rotation drawn, budget consumed by stop-out handling"}, "near_miss_queue": {"reassessed": 5, "cleared": 0, "still_near_miss": 5, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0, "amd_pending_eligibility_status": "resolved_not_pending"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 9, "not_evaluated": [], "coverage_complete": true, "note": "abbreviated quote-level pass, see near_miss_queue.md"}, "scan_budget_allocation": {"mode_b_deferred": true, "options_leaps_deferred": true}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": [], "note": "NOT_EVALUATED - budget"}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 26, "data_source": "robinhood_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [{"symbol": "SPCX", "reason": "resting_protective_stop_triggered", "realized_pl": -20.10}], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-23T18:37:38Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, no change)
+
+**Timestamps: 18:37:38Z UTC / 10:37:38-08:00 Pacific.** §14 ACTIVE, no kill phrase. No open crypto positions (0/4 cap). Account: total $3,837.56, cash $2,847.23. Group CRYPTO stop-out count today: 0 (no cooldown). Group EQUITY had 1 stop-out today (SPCX, 17:41Z) — irrelevant to this trigger. No portfolio-heat-cap block (0 crypto heat; Mode B heat ≈ STM's open risk only, well under 6%).
+
+**TradingView: still EXHAUSTED for 2026-12-23 UTC** — routed straight to Kraken fallback for all 8 pairs, both timeframes (no TradingView calls attempted this cycle). Near-miss queue (Crypto §21 table) was empty entering this cycle — no reassessment needed.
+
+**Full-allowlist screen, 8/8 coverage via Kraken (1H + 4H each):**
+- **AAVE** — near-miss (added): 1H broke its prior confirmed swing high ($91.09→$91.19, RSI1h 61.47) but 4H leg is still corrective (EMA9 $90.83 < EMA20 $91.73, RSI4h 36.7) — item 7's two legs disagree.
+- **AVAX** — near-miss (added): same pattern, 1H broke its prior swing high ($5.715→$5.73, RSI1h 59.57), 4H still bearish (EMA9 $5.69 < EMA20 $5.76, RSI4h 33.52).
+- **BTC** — rejected: 4H EMA9>EMA20 (bullish) but RSI4h 53.97 with no breakout on either leg — Location confirmation absent, no 1H trigger.
+- **ETH, SOL, XRP, LINK, HBAR** — rejected: no 1H or 4H breakout, RSI clustered 37-55, no qualifying 4H-setup-plus-1H-trigger combo.
+
+No candidate cleared. No order placed.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-23T18:37:38Z", "timestamp_pacific": "2026-12-23T10:37:38-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 6, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 2}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 26, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```

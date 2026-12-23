@@ -558,7 +558,8 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
-**2026-12-22T08:37:37Z (Crypto 24/7 Scan) — BTC and AAVE INVALIDATED, removed from the queue.**
+**2026-12-23T18:37:38Z (Crypto 24/7 Scan) — AAVE and AVAX added as near-misses; other 6 pairs rejected with evidence. Full 8/8 Kraken-sourced coverage (TradingView still EXHAUSTED).**
+AAVE: 1H broke above its prior confirmed swing high ($91.09 → current $91.19, `current_above_prior_swing_high: True`) with 1H RSI 61.47 — a real 1H trigger-shaped move. But the 4H setup leg conflicts: 4H EMA9 ($90.83) < EMA20 ($91.73, bearish), 4H RSI 36.7 (below 45, not improving) — the governing 4H structure is still corrective, not a bullish setup. Item 7 (4H-setup-plus-1H-trigger) fails because the two legs disagree, not because either alone is absent. AVAX: same pattern — 1H broke above its prior swing high ($5.715 → $5.73, `current_above_prior_swing_high: True`), 1H RSI 59.57, but 4H EMA9 ($5.69) < EMA20 ($5.76, bearish), 4H RSI 33.52. Both queued on item 7 for next-cycle reassessment of whether the 4H leg turns to confirm the 1H reclaim. BTC/ETH/SOL/XRP/LINK/HBAR: no 1H breakout and mixed/subdued 4H readings (BTC 4H: EMA9>EMA20 bullish but RSI 53.97 with no breakout on either leg — Location confirmation absent; ETH/SOL/XRP/LINK/HBAR: no 1H or 4H breakout, RSI clustered 37-55, no clear setup) — rejected with evidence (§21 item 3 — no confirmed 4H-setup-plus-1H-trigger combo).
 The new 4H candle (00:00-04:00 UTC window rolled off, 04:00-08:00 now the latest completed bar)
 shows the convergence that justified queuing both has reversed, not just paused. BTC: 4H EMA
 gap widened back out to -0.582% (from -0.476%), RSI4h dropped to 32.5 (from 39.8), 4H MACD
