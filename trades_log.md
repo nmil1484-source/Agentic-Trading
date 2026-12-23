@@ -129812,3 +129812,39 @@ No order placed, no exit triggered. No new-entry screening performed this cycle 
 ```json
 {"cycle": "Mode B/C End-of-Day Protective Check", "timestamp_utc": "2026-12-23T20:55:25Z", "timestamp_pacific": "2026-12-23T12:55:25-08:00", "modes_covered": ["B","C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"note": "no new-entry screening this cycle by design - protective-management/close-of-day cycle only"}, "step_0_5_flatten": {"applicable": true, "mode_c_positions_found": 0, "action_taken": "none - already flat"}, "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-23T21:37:34Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, BTC AND HBAR CLEARED FULL GATE, ORDER PLACEMENT BLOCKED BY HOST PERMISSION LAYER)
+
+**Timestamps: 21:37:34Z UTC / 13:37:34-08:00 Pacific.** §14 ACTIVE, no kill phrase. Account: total $3,848.01, cash $2,847.23. No open crypto positions entering this cycle (0/4 cap). Group CRYPTO stop-out count today: 0. No portfolio-heat-cap block (STM's open risk ≈$38.94, well under the $230.88 cap).
+
+**TradingView: still EXHAUSTED for 2026-12-23 UTC** — routed straight to Kraken fallback for all 8 pairs, both timeframes. Attempted `mcp-tv-get-news` and `mcp-tv-get-economic-calendar` for BTC catalyst/macro-event verification — both blocked by the same account-wide `TOOL_QUOTA_EXCEEDED` cooldown (confirms the quota is account-wide, not per-endpoint). Used `WebSearch` as the fallback catalyst source instead, per §8 item 9's general-web-search allowance.
+
+**BTC cleared the full §21 item 3 gate:**
+- Confirmation role-groups (4H): Trend/State (EMA9 $46,654.35>EMA20 $46,308.00) + Momentum (RSI4h 61.7) — 2 of 6, clears the ≥1 floor.
+- Catalyst: verified via web search (TradingView news tools blocked) — a dated, same-day rally attributed to quantum-computing-related news, cited by multiple independent sources with a specific headline ("Bitcoin Price Hits $49K After Claude Quantum Notes, $10B Expiry Next"). Also checked and cleared: today's PCE inflation release was at 8:30am ET (13:30 UTC) — 8+ hours before this cycle, well outside the §4 30-minute macro blackout window.
+- 1H trigger: broke above its prior confirmed swing high ($47,097→close $47,139.70) with volume 3.061x the §13.H baseline (3 completed bars immediately preceding) — a clean, strongly volume-confirmed breakout.
+- Stop: $46,591.60 (confirmed 1H swing low). `validate_stop_distance()`: distance $308.40 (computed at the $46,900 limit entry used below) vs. ceiling $938.64 (2.5×ATR14(1h)=$375.46) — not exceeded; vs. tight-flag threshold $187.73 — not tight-flagged, structural basis independently verified.
+- Target: real structural 4H swing high $48,079.80 (unbroken, preferred over the ATR substitute per §13.F's "use a real target when one exists" principle).
+- **Entry-price handling, flagged explicitly:** the live BTC quote showed an unusually wide ~1.9% bid-ask spread (bid $46,427.47 / ask $47,318.15 / mark $46,872.81) — using the ask (a market order's effective fill) would have cut R:R to ~1.05:1, failing the floor. Used a GTC limit order at $46,900 (just above mark, not crossing the wide spread) instead — the correct, non-overpaying way to enter given this spread, consistent with how a stale/unfavorable price is handled elsewhere in this system.
+- R:R at the $46,900 limit entry: **3.83:1** (`risk_reward()`), clears the 1.5:1 floor comfortably.
+- Sizing: 30%-of-equity per-position cap ($1,154.40 = 0.024614 BTC) binds over the risk-budget-implied size (0.75%-of-equity halved rate per the §16 item 16 insufficient-history default, since crypto's round-trip tally hasn't been reconstructed this session); actual $ at risk ≈$7.59.
+- `preview_crypto_order` came back clean (no alerts, `customer_approval_required: false`) — but `place_crypto_order` was **denied by the session's own host-level auto-mode permission classifier** ("Destructive or Unwanted Actions") — not a CLAUDE.md gate failure, broker rejection, or risk-limit breach.
+
+**HBAR also cleared the full §21 item 3 gate** (same cycle, found while completing the mandatory full-allowlist screen):
+- Confirmation: 4H Momentum (RSI4h 48.29, up from 37.8 two cycles ago, now above 45 and improving) — 1 of 6, clears the floor (Trend/State still fails, EMA9<EMA20).
+- 1H trigger: broke above its prior confirmed swing high ($0.04538→close ~$0.0453-0.0454) with volume 2.039x baseline.
+- Stop $0.04454 (confirmed 1H swing low); `validate_stop_distance()`: distance $0.00056 vs. ceiling $0.00095 (2.5×ATR14(1h)=$0.00038) — not exceeded, not tight-flagged.
+- Target: real structural 4H swing high $0.04659 (unbroken).
+- R:R at the $0.0451 limit entry: **2.66:1**, clears the floor.
+- Sizing: 30%-of-equity per-position cap ($1,154.45 ≈ 25,597.6 HBAR); actual $ at risk ≈$14.33.
+- `preview_crypto_order` clean — `place_crypto_order` **also denied by the same host permission classifier.**
+
+**Per the denial's own embedded protocol** (do other mandatory work first, then repeat the exact denied call once as this cycle's final action): all other mandatory cycle work (near-miss queue update for all 8 pairs, this log entry) was completed first. With only one retry available this cycle, **BTC was chosen as the stronger candidate** (R:R 3.83:1 vs. HBAR's 2.66:1, and a verified external catalyst vs. HBAR's confirmation-only basis) — its `place_crypto_order` call is being repeated as literally the last action of this turn. HBAR's blocked order was not re-retried this cycle; it is not re-queued as a near-miss (the setup is resolved/cleared, not a pending near-miss, regardless of placement outcome) — see near_miss_queue.md for the full record of both.
+
+**Remaining allowlist (ETH, SOL, AAVE, AVAX, XRP, LINK): none cleared.** ETH and AVAX each had a 1H breakout with volume just under the 1.2x confirmation minimum (1.146x, 1.147x) — both remain queued on that single item. SOL and AAVE pulled back off their recent highs with no fresh 1H trigger. XRP and LINK rejected with evidence (4H Trend/State fails on both, no 1H breakout).
+
+**Stop-audit**: 0 open positions this cycle entering it (both new entries still pending the retry/denial above) — N/A.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-23T21:37:34Z", "timestamp_pacific": "2026-12-23T13:37:34-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 2, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 4, "cleared": 2, "still_near_miss": 4, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 2, "tvremix_calls_used_today": 28, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending", "note": "BTC and HBAR cleared full gate; place_crypto_order denied by host permission layer for both; BTC retry pending as this turn's final action"}
+```
