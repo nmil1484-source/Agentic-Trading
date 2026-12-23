@@ -129848,3 +129848,13 @@ No order placed, no exit triggered. No new-entry screening performed this cycle 
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-23T21:37:34Z", "timestamp_pacific": "2026-12-23T13:37:34-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 2, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 4, "cleared": 2, "still_near_miss": 4, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 2, "tvremix_calls_used_today": 28, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending", "note": "BTC and HBAR cleared full gate; place_crypto_order denied by host permission layer for both; BTC retry pending as this turn's final action"}
 ```
+
+## 2026-12-23T21:52:00Z — BTC order placed (post-cycle, user-authorized permission retry)
+
+User granted an explicit one-time permission for the exact previously-denied `place_crypto_order` call (BTC-USD buy, limit $46,900, 0.024614 BTC, GTC, ref_id `btc-crypto-20261223-2137`). Re-checked the live quote before retrying (mark had moved to $47,092.53, still above the $46,900 limit — the order remains a legitimate non-marketable resting limit, not stale in a way that would have changed the decision) and placed exactly as approved, no parameter changes.
+
+**Result: SUCCESS.** Order id `6b2c4652-ee38-40c1-a806-62844f45a160` confirmed resting (state: confirmed, state_group: open), unfilled (cumulative_quantity 0) — a legitimate outcome since $46,900 is below the current market. Will fill only if/when price retraces to the limit.
+
+**HBAR's equivalent blocked order was not resubmitted** — the user's grant covered only the exact BTC call.
+
+Updated near_miss_queue.md's BTC entry is unaffected (already marked RESOLVED — see the 21:37:34Z entry); this is a follow-up confirmation of the placement outcome, not a new gate evaluation.
