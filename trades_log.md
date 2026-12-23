@@ -129595,3 +129595,36 @@ DIS's equivalent blocked order (same 16:03:26Z cycle) was not resubmitted — th
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-23T16:37:35Z", "timestamp_pacific": "2026-12-23T08:37:35-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "group_crypto_stop_out_count_today": 1, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0, "note": "0 open positions, audit moot"}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 0, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 7, "cleared": 0, "still_near_miss": 7, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+## 2026-12-23T17:03:30Z — AUTONOMOUS (trigger-fired, FRESH CANDLE, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**Timestamps: 17:03:30Z UTC / 09:03:30-08:00 Pacific. Regular session.** §14 ACTIVE, no kill phrase. Group EQUITY cooldown: cleared at the 15:18:41Z First Scan cycle, not re-triggered.
+
+**Urgent item resolved first: SPCX's limit order (placed 16:33:18Z, see that entry) filled at 16:39:21Z — avg $158.70, 9 shares — and had been sitting unprotected (no resting stop) for ~24 minutes before this cycle caught it.** Immediately placed the planned protective stop: sell 9 SPCX, `stop_market`, $156.50, GTC — `review_equity_order` clean, `place_equity_order` succeeded, order id `6b2bf0e-46d6-4b08-bc98-338c155c429a`, confirmed resting (verified via `get_equity_orders`). SPCX current $157.50 (-0.76% from entry), not yet at breakeven, no further exit action.
+
+Account: total $3,841.17, cash $1,439.03. Open positions: Mode B — STM (22 sh, stop $44.00 confirmed, current $44.745, below breakeven) and **SPCX (9 sh, avg $158.70, stop $156.50 now confirmed, current $157.50)**. Options/LEAPS: 0 open. Mode C: 0 open.
+
+Market-shock check: SPY +0.22% / QQQ +0.49% since the prior cycle — no shock.
+
+**TradingView: still EXHAUSTED for 2026-12-23 UTC** — Robinhood-native fallback again this cycle.
+
+**Near-miss queue reassessment (5 entries): all still unresolved, no clears, no invalidations.**
+- **ZETA** (bullish): 2nd hourly bar closed $36.61, down from $36.80 — decline continues. Item 7 still fails.
+- **CRWV** (bullish): 2nd hourly bar closed $52.84, up from $52.69 — modest bounce, no fresh stop-geometry test. Item 4 unresolved.
+- **VRT** (bearish): 2nd hourly bar closed $181.185, up from $180.22 — bounced back above yesterday's close, further from a breakdown. Item 7 still fails.
+- **NBIS** (bearish): 2nd hourly bar closed $92.64, up from $92.29 — modest bounce. Item 7 still fails.
+- **VST** (bullish): 2nd hourly bar closed $148.50, down from $149.80 — the failed-breakout attempt has now declined for a second consecutive hour. Still below the $150.01 swing high.
+
+**§22 leveraged/inverse-ETF screen: abbreviated quote-level pass again (TradingView still exhausted), full 9/9 coverage.** Underlyings: SPY +0.22%, QQQ +0.49%, IWM -0.12%, SOXX -0.26%. All 9 ETFs tracking roughly in line with their underlying's move — no independent breakout confirmed on any. All 9 rejected with evidence.
+
+**Mode C: 0 positions open. No ORB/VWAP-pullback/mean-reversion sweep run this cycle** — budget consumed by the urgent SPCX stop-placement and the near-miss/§22 work. Logged as `NOT_EVALUATED — budget`.
+
+**Options/LEAPS sourcing: deferred this cycle** (budget).
+
+**No new Stage-2 rotation batch drawn this cycle** — scope limited to the near-miss reassessment batch plus the urgent protective-stop action.
+
+**Stop-audit**: Mode B 2/2 checked (STM confirmed resting; SPCX was found missing a stop and one was placed and confirmed this cycle) — Mode C 0/0.
+
+```json
+{"cycle": "Mode B/C Fresh Candle Entry Screening", "timestamp_utc": "2026-12-23T17:03:30Z", "timestamp_pacific": "2026-12-23T09:03:30-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B","C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "group_equity_cooldown_active": false, "positions": {"mode_b_count": 2, "mode_c_count": 0}, "stop_audit": {"mode_b": {"checked": 2, "missing_found": 1, "placed": 1}, "mode_c": {"checked": 0, "missing_found": 0, "placed": 0}}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 5, "triaged": 5, "full_gate_evaluated": 5, "rejected_with_evidence": 0, "not_evaluated": 0, "tool_failures": 0, "note": "scope this cycle = near-miss-queue reassessment batch only (ZETA/CRWV/VRT/NBIS/VST); no new Stage-2 rotation batch drawn, budget consumed by urgent SPCX stop-placement"}, "near_miss_queue": {"reassessed": 5, "cleared": 0, "still_near_miss": 5, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0, "amd_pending_eligibility_status": "resolved_not_pending"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 9, "not_evaluated": [], "coverage_complete": true, "note": "abbreviated quote-level pass, see near_miss_queue.md"}, "scan_budget_allocation": {"mode_b_deferred": true, "options_leaps_deferred": true}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": [], "note": "NOT_EVALUATED - budget"}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 26, "data_source": "robinhood_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 1, "order_detail": "SPCX protective stop, 9 sh, stop_market $156.50, GTC, order id 6b2bff0e-46d6-4b08-bc98-338c155c429a", "git_push": "pending"}
+```
