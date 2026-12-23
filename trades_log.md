@@ -129780,3 +129780,21 @@ No order placed in Mode B or Mode C this cycle. This is the last scheduled Fresh
 ```json
 {"cycle": "Mode B/C Fresh Candle Entry Screening", "timestamp_utc": "2026-12-23T20:03:28Z", "timestamp_pacific": "2026-12-23T12:03:28-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B","C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "group_equity_cooldown_active": false, "group_equity_stop_out_count_today": 1, "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"mode_b": {"checked": 1, "missing_found": 0, "placed": 0}, "mode_c": {"checked": 0, "missing_found": 0, "placed": 0}}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 5, "triaged": 5, "full_gate_evaluated": 5, "rejected_with_evidence": 0, "not_evaluated": 0, "tool_failures": 0, "note": "scope = near-miss-queue reassessment batch only; no new Stage-2 rotation drawn this cycle"}, "near_miss_queue": {"reassessed": 5, "cleared": 0, "still_near_miss": 5, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0, "amd_pending_eligibility_status": "resolved_not_pending"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 9, "not_evaluated": [], "coverage_complete": true, "note": "abbreviated quote-level pass, see near_miss_queue.md"}, "scan_budget_allocation": {"mode_b_deferred": true, "options_leaps_deferred": true}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": [], "note": "NOT_EVALUATED - budget"}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 26, "data_source": "robinhood_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-23T20:37:21Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, no change)
+
+**Timestamps: 20:37:21Z UTC / 12:37:21-08:00 Pacific.** §14 ACTIVE, no kill phrase. No open crypto positions (0/4 cap). Account: total $3,838.66, cash $2,847.23. Group CRYPTO stop-out count today: 0 (no cooldown). No portfolio-heat-cap block.
+
+**TradingView: still EXHAUSTED for 2026-12-23 UTC** — routed straight to Kraken fallback for all 8 pairs, both timeframes.
+
+**New 4H candle rolled over (16:00-20:00Z now the latest completed bar) — a broad bullish rotation appeared across BTC/ETH/SOL's 4H leg.**
+
+**Near-miss queue reassessment: AAVE, AVAX still near-miss (now for lack of a current 1H trigger, not a 4H/1H mismatch — both pulled back off their recent 1H highs this cycle). BTC, ETH, SOL added as new near-misses** — all three cleared genuine 4H Trend/State (+Momentum/Volume) confirmations for the first time this session, but none has a confirmed 1H breakout yet: BTC is closest (0.14% below its 1H swing high), ETH and SOL each a bit further out.
+
+**Rejected with evidence (not queued):** XRP (4H EMA mixed), LINK (4H Trend/State fails), HBAR (1H broke a new high but volume only 0.71x baseline, below the 1.2x minimum, same recurring issue).
+
+No candidate cleared. No order placed.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-23T20:37:21Z", "timestamp_pacific": "2026-12-23T12:37:21-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 3, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 2, "cleared": 0, "still_near_miss": 2, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 3}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 26, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
