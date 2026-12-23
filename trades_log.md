@@ -129858,3 +129858,29 @@ User granted an explicit one-time permission for the exact previously-denied `pl
 **HBAR's equivalent blocked order was not resubmitted** — the user's grant covered only the exact BTC call.
 
 Updated near_miss_queue.md's BTC entry is unaffected (already marked RESOLVED — see the 21:37:34Z entry); this is a follow-up confirmation of the placement outcome, not a new gate evaluation.
+
+## 2026-12-23T22:37:32Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, no change)
+
+**Timestamps: 22:37:32Z UTC / 14:37:32-08:00 Pacific.** §14 ACTIVE, no kill phrase. Account equity $3,852.19, cash $2,847.23, buying power $1,692.83 (reduced from the resting $1,154.40 BTC limit order). Zero filled crypto positions (`get_crypto_positions` → `[]`) — the prior cycle's BTC GTC limit buy (0.024614 BTC @ $46,900, order id `6b2c4652-...`) remains open/unfilled; current BTC price (~$46,913) sits just above the limit, a legitimate unfilled-resting-order state, not an issue. Group CRYPTO stop-out count today: 0 (no crypto fills at all today). Group EQUITY cooldown status unaffected/not checked by this trigger. Market-shock check: outside equity regular hours (after the 4pm ET close) — treated as satisfied/inapplicable per the trigger's own instruction.
+
+**Portfolio heat cap**: STM (22 shares, stop $44.00, current $45.68) open risk ≈$36.96; crypto open risk $0 (no filled positions). Total ≈$36.96 vs. the $231.13 cap (6% of $3,852.19) — ample headroom.
+
+**TradingView: still EXHAUSTED for 2026-12-23 UTC** (confirmed via `should_attempt_tradingview` → False) — routed straight to Kraken fallback, all 8 pairs, both timeframes, all returned `status: "OK"`.
+
+**Full-allowlist screen — no pair confirmed a 1H trigger this cycle (broad pullback since the 21:37Z cycle):**
+- **BTC**: 4H Trend/State + Momentum confirm (unchanged, 2 role-groups). 1H pulled back below its prior swing high (close $46,913.20 vs. $47,313.10), no breakout, vol1_ratio 0.67. The resting GTC limit order from last cycle is unaffected and still covers this name — not re-queued as a separate near-miss while it stands.
+- **ETH**: 4H Trend/State + Momentum confirm. 1H pulled back ($1,517.61 vs. $1,524.95 high), vol1_ratio 2.90. Queued on item 7 (unchanged status).
+- **SOL**: 4H Trend/State + Momentum confirm. 1H pulled back ($58.82 vs. $59.81 high), vol1_ratio 0.78. Queued on item 7 (unchanged status).
+- **XRP**: 4H Momentum confirms only (RSI 54.74, Trend/State fails) — 1 role-group. 1H no breakout ($0.7698 vs. $0.7747), vol1_ratio 4.77. Single failing item (7) — re-added to near-miss queue.
+- **LINK**: 4H Momentum confirms only (RSI 48.11) — 1 role-group. 1H no breakout ($7.6477 vs. $7.7342), vol1_ratio 0.42. Single failing item (7) — re-added to near-miss queue.
+- **HBAR**: 4H Momentum confirms only (RSI 48.29) — 1 role-group. 1H no breakout ($0.0450 vs. $0.0454), vol1_ratio 0.84. Queued on item 7.
+- **AVAX**: 4H Momentum confirms only (RSI 47.30) — 1 role-group. 1H close ($5.784) just $0.002 below its prior swing high ($5.786), no breakout confirmed yet, vol1_ratio 1.30. Single failing item (7) — re-added to near-miss queue, very close.
+- **AAVE**: 4H fails both Trend/State and Momentum (RSI 44.68<45) — 0 role-groups. 1H also no breakout. Two failing items (3 and 7) — rejected with evidence, not queued.
+
+**Stop-audit**: no filled crypto positions to audit this cycle (0/4 cap). BTC's resting limit buy order confirmed still open via `get_crypto_orders`.
+
+**No order placed this cycle.** No circuit breaker active. Robinhood MCP fully reachable.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-23T22:37:32Z", "timestamp_pacific": "2026-12-23T14:37:32-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 1, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 2, "cleared": 0, "still_near_miss": 5, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 3}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 28, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
