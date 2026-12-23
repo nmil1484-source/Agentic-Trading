@@ -129423,3 +129423,19 @@ All 7 now fail item 7 (4H structural leg) — BTC/SOL/XRP/LINK/HBAR/AVAX genuine
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-23T11:37:29Z", "timestamp_pacific": "2026-12-23T03:37:29-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "group_crypto_stop_out_count_today": 1, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0, "note": "0 open positions, audit moot"}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 0, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 7, "cleared": 0, "still_near_miss": 7, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+## 2026-12-23T12:37:26Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, 4H candle closed — item 7 still fails for all)
+
+**Timestamps: 12:37:26Z UTC / 04:37:26-08:00 Pacific.** STEP 0: §14 ACTIVE, no kill phrase. **Group CRYPTO: still 1 stop-out today (cooldown not triggered, needs 2).** `get_crypto_positions`: 0 open. `get_accounts`: both accounts confirmed, retail excluded.
+
+**TradingView: AVAILABLE today (already recorded).** Both 1H and 4H caches were stale (the 08:00-12:00 UTC 4H candle just closed) — fetched fresh bars via Kraken for all 8 pairs on both timeframes (16 fetches, all `status: "OK"`).
+
+**4H results:** BTC close $47,186.60 (RSI 55.4→59.75, MACD hist +213.50), SOL $59.00 (RSI 48.68→50.28), XRP $0.76475 (RSI 48.53→49.75), LINK $7.66764 (RSI 44.0→45.15, crossed Momentum threshold), AAVE $90.99 (RSI 39.1→42.94, continuing to improve), HBAR $0.04502 (down from $0.04557, RSI 38.52→38.01 — weakening), AVAX $5.675 (down from $5.709, RSI 35.48→36.78) — all 7 remaining near-miss pairs still below their respective 4H swing highs. Item 7 fails for all 7 again; HBAR's 1H leg actually broke its own local 1h swing low this cycle, a genuine weakening rather than improvement.
+
+**Near-miss queue reassessment: all 7 remaining entries unchanged, item 7 still governs for all.** No near-miss cleared, none invalidated, 0 expired. Cycle count bumped on all 7 (AAVE now 2 calendar days from its 2027-01-01 expiry).
+
+**No new entry.** Per-symbol labeling: all 8 rejected-with-evidence (item 7) — 0 tool failures.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-23T12:37:26Z", "timestamp_pacific": "2026-12-23T04:37:26-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "group_crypto_stop_out_count_today": 1, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0, "note": "0 open positions, audit moot"}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 0, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 7, "cleared": 0, "still_near_miss": 7, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
