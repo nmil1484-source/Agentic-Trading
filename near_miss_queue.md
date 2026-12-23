@@ -562,6 +562,16 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
+**2026-12-23T23:37:31Z (Crypto 24/7 Scan) — no new entries. AVAX's 1H price broke above its prior swing high this cycle ($5.805 vs. $5.789) but the breakout bar's volume is far below the 1.2x confirmation minimum (0.56x) — an unconfirmed breakout, not a clean trigger (same mandatory-volume-confirmation discipline as §13.G, applied consistently to crypto breakouts all session). Everything else is essentially unchanged from the 22:37Z cycle.**
+- **BTC**: unchanged, 2 role-groups (Trend/State+Momentum) on 4H. 1H close $47,011.40 vs. prior high $47,313.10 — still no breakout. Resting GTC limit order unaffected.
+- **ETH**: unchanged, 2 role-groups. 1H close $1,517.89 vs. $1,524.95 — no breakout.
+- **SOL**: unchanged, 2 role-groups. 1H close $58.87 vs. $59.81 — no breakout.
+- **XRP**: unchanged, 1 role-group (Momentum). 1H close $0.7722 vs. $0.7747 — no breakout.
+- **LINK**: unchanged, 1 role-group (Momentum). 1H close $7.6785 vs. $7.7342 — no breakout.
+- **HBAR**: unchanged, 1 role-group (Momentum). 1H close $0.0452 vs. $0.0454 — no breakout, despite a volume spike (3.31x) on this cycle's bar.
+- **AVAX**: 1 role-group (Momentum, RSI1h 65.09). 1H price broke the prior swing high ($5.805 vs. $5.789) but volume (0.56x) is well under the 1.2x confirmation floor — unconfirmed breakout, still queued on item 7, now the closest-to-clearing name (price already through the level, only volume confirmation outstanding).
+- **AAVE**: unchanged, 0 role-groups (Trend/State and Momentum both fail) — rejected with evidence, not queued.
+
 **2026-12-23T22:37:32Z (Crypto 24/7 Scan) — broad pullback across the board since the last cycle; no pair holds a confirmed 1H breakout right now (every allowlisted pair's `current_above_prior_swing_high` on 1H reads False this cycle). BTC's resting GTC limit buy (0.024614 BTC @ $46,900, placed and confirmed resting at 17:08 ET) remains unfilled and unaffected — current BTC price (~$46,913) is just above the limit; no action needed on it. No new entries this cycle. XRP, LINK, HBAR, AVAX newly added/updated as single-item near-misses (1 of 6 confirmation role-groups present + no 1H trigger); AAVE fails on two items (0 role-groups + no 1H trigger) and is not queued.**
 - **BTC**: 4H Trend/State (EMA9 $46,654.35>EMA20 $46,308.00) + Momentum (RSI4h 61.70) still confirm — 2 role-groups, unchanged. 1H: close $46,913.20 pulled back below its prior swing high ($47,313.10), vol1_ratio 0.67 (no breakout). No new-entry action needed — the resting limit order from the prior cycle already covers this name; not re-queued as a separate near-miss while that order stands.
 - **ETH**: 4H Trend/State + Momentum still confirm (RSI4h 53.22, MACD bullish). 1H pulled back ($1,517.61 vs. prior high $1,524.95), vol1_ratio 2.90 (high volume, no breakout). Still queued on item 7.
