@@ -129702,3 +129702,32 @@ No candidate cleared. No order placed.
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-23T18:37:38Z", "timestamp_pacific": "2026-12-23T10:37:38-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 6, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 2}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 26, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-23T19:03:24Z — AUTONOMOUS (trigger-fired, FRESH CANDLE, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**Timestamps: 19:03:24Z UTC / 11:03:24-08:00 Pacific. Regular session.** §14 ACTIVE, no kill phrase.
+
+Account: total $3,837.12, cash $2,847.23. Mode B open: STM only (22 sh, avg $45.77, stop $44.00 confirmed resting, current $44.995 — still below breakeven, no §16 exit condition triggered). Options/LEAPS: 0 open. Mode C: 0 open. No Group EQUITY cooldown active (1 stop-out today, SPCX, below the 2-threshold). Market-shock check: SPY +0.57%/QQQ +0.86% since prior cycle — no shock.
+
+**TradingView: still EXHAUSTED** — Robinhood-native fallback again this cycle.
+
+**Near-miss queue reassessment (5 entries, 4th completed hourly bar 18:00-19:00Z): no clears, no invalidations.**
+- **ZETA** (bullish): 4th bar close $36.80, still -3.21% today. Item 7 fails.
+- **CRWV** (bullish): 4th bar close $55.30, live $55.4515 (+6.10%). Against the only confirmed structural stop ($52.50) and the unbroken $57.99 target, R:R has deteriorated to **0.86:1** (worse than last cycle's 1.18:1) as price approaches the fixed target. A tighter intraday low would mathematically clear R:R but has no confirmed structural basis — not advanced.
+- **VRT** (bearish): 4th consecutive up hour, close $184.235, live $184.32 — now +1.44% on the day, the largest single-hour gain yet. Daily structural items unchanged (based on yesterday's completed bar), so not yet logged as invalidated — but flagged as very likely to flip once today's daily bar closes.
+- **NBIS** (bearish): 4th bar pulled back slightly to $93.78 from $94.03, live $94.14 (+1.19% today). Same invalidation-risk flag as VRT, less acute.
+- **VST** (bullish): 4th bar close $148.77, still below the $150.01 swing high. Item 7 fails.
+
+**§22 leveraged/inverse-ETF screen: abbreviated quote-level pass again, full 9/9 coverage.** All 9 ETFs tracking in line with their underlyings (SPY +0.57%, QQQ +0.86%, IWM +0.33%, SOXX +0.65%) — no independent breakout. All 9 rejected with evidence.
+
+**Mode C: 0 positions open. No ORB sweep run this cycle** — budget allocated to the near-miss reassessment and §22 screen. `NOT_EVALUATED — budget`.
+
+**Options/LEAPS sourcing: deferred this cycle** (budget). No new Stage-2 rotation batch drawn beyond the near-miss queue.
+
+**Stop-audit**: Mode B 1/1 checked (STM confirmed resting) — Mode C 0/0.
+
+No order placed in Mode B or Mode C this cycle.
+
+```json
+{"cycle": "Mode B/C Fresh Candle Entry Screening", "timestamp_utc": "2026-12-23T19:03:24Z", "timestamp_pacific": "2026-12-23T11:03:24-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B","C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "group_equity_cooldown_active": false, "group_equity_stop_out_count_today": 1, "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"mode_b": {"checked": 1, "missing_found": 0, "placed": 0}, "mode_c": {"checked": 0, "missing_found": 0, "placed": 0}}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 5, "triaged": 5, "full_gate_evaluated": 5, "rejected_with_evidence": 0, "not_evaluated": 0, "tool_failures": 0, "note": "scope = near-miss-queue reassessment batch only; no new Stage-2 rotation drawn this cycle"}, "near_miss_queue": {"reassessed": 5, "cleared": 0, "still_near_miss": 5, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0, "amd_pending_eligibility_status": "resolved_not_pending"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 9, "not_evaluated": [], "coverage_complete": true, "note": "abbreviated quote-level pass, see near_miss_queue.md"}, "scan_budget_allocation": {"mode_b_deferred": true, "options_leaps_deferred": true}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": [], "note": "NOT_EVALUATED - budget"}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 26, "data_source": "robinhood_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
