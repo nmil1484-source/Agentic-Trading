@@ -129453,3 +129453,19 @@ All 7 now fail item 7 (4H structural leg) — BTC/SOL/XRP/LINK/HBAR/AVAX genuine
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-23T13:37:41Z", "timestamp_pacific": "2026-12-23T05:37:41-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "group_crypto_stop_out_count_today": 1, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0, "note": "0 open positions, audit moot"}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 0, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 7, "cleared": 0, "still_near_miss": 7, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+## 2026-12-23T14:12:54Z (Premarket Prep) — READ-ONLY, NO ORDER AUTHORITY — `PREMARKET_PREP`
+
+**Timestamps: 14:12:54Z UTC / 06:12:54-08:00 Pacific.** STEP 0: §14 ACTIVE, no kill phrase (read-only context, not a gate for this trigger).
+
+**SPY freshness check**: `get_ohlcv(AMEX:SPY, 5m, count=3, session=extended)` — last bar ~23 minutes old with real volume (1,186 shares) — premarket trading judged genuinely live; this cycle's premarket_* reads are trusted.
+
+**Liquidity floor used**: regular-session `volume >= 500,000`. Watchlist batch covered all 76 `watchlist.md` names (2 batch calls). Screener gainers/losers (2 calls) surfaced only sub-$3 penny/microcap names with double-digit moves at this floor — none genuinely liquid/notable, so the screener pool contributed 0 shortlist candidates this cycle.
+
+**Shortlist (5), ranked by |premarket_change|:** ONDS (+5.50%, verified catalyst: $60M NATO defense contract via DZYNE), TSM (-2.35%, unverified — broader Asia-tech/semiconductor weakness backdrop, no TSM-specific same-day catalyst), DELL (-2.07%, unverified — no same-day catalyst found), SPCX (+1.95%, verified catalyst: Nvidia/SpaceX $250B AI-chip deal reports + Starship-recovery analyst coverage), PURR (-1.93%, unverified — catalyst check skipped, call budget exhausted). AMDG showed a large premarket move (-2.71%) but excluded as illiquid (regular volume 37,793, below floor).
+
+`premarket_shortlist.md` rewritten with full fields for all 5. No order-adjacent tool was ever called this cycle.
+
+```json
+{"cycle": "premarket_prep", "timestamp_utc": "2026-12-23T14:12:54Z", "read_only": true, "calls_made_this_cycle": 10, "coverage_state": "EVALUATED", "candidates_found": 5, "watchlist_candidates": 5, "offwatchlist_research_only_candidates": 0, "git_push": "success"}
+```
