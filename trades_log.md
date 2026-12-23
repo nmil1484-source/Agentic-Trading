@@ -129522,3 +129522,19 @@ All 7 now fail item 7 (4H structural leg) — BTC/SOL/XRP/LINK/HBAR/AVAX genuine
 ```json
 {"cycle": "Mode B/C First Scan of Day", "timestamp_utc": "2026-12-23T15:18:41Z", "timestamp_pacific": "2026-12-23T07:18:41-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B","C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "group_equity_cooldown_cleared_this_cycle": true, "group_equity_cooldown_trigger_date": "2026-12-22", "group_crypto_cooldown_cleared_this_cycle": "not_applicable", "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"mode_b": {"checked": 1, "missing_found": 0, "placed": 0}, "mode_c": {"checked": 0, "missing_found": 0, "placed": 0}}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 76, "triaged": 76, "full_gate_evaluated": 12, "rejected_with_evidence": 5, "not_evaluated": 64, "tool_failures": 0}, "near_miss_queue": {"reassessed": 4, "cleared": 0, "still_near_miss": 4, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 3, "amd_pending_eligibility_status": "resolved_not_pending"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 9, "not_evaluated": [], "coverage_complete": true, "note": "abbreviated quote-level pass, see near_miss_queue.md"}, "calls_made_this_cycle": 26, "tvremix_calls_used_today": 26, "data_source": "mixed_tradingview_and_robinhood_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+## 2026-12-23T15:37:26Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, no change)
+
+**Timestamps: 15:37:26Z UTC / 07:37:26-08:00 Pacific.** STEP 0: §14 ACTIVE, no kill phrase. **Group CRYPTO: still 1 stop-out today (cooldown not triggered, needs 2).** `get_crypto_positions`: 0 open. `get_accounts`: both accounts confirmed, retail excluded. Market-shock check: SPY +0.09% / QQQ +0.31% since the prior cycle — no shock.
+
+**TradingView: confirmed EXHAUSTED for 2026-12-23 UTC** (2 attempts, exhausted at 1798039272) — routed straight to Kraken fallback for the 1H leg on all 8 pairs (succeeded cleanly, `status: "OK"`, 720 bars each). 4H cache still fresh (same 08:00-12:00 UTC bar, next close 16:00 UTC).
+
+**A partial 1H recovery off last cycle's breakdown lows** — RSI ticked up on every pair (BTC 29.91→32.59, ETH 26.65→28.12, SOL 29.6→37.29, XRP 30.1→35.82, LINK 26.19→30.74, AAVE 29.12→30.39, HBAR 15.22→16.79, AVAX 24.09→27.3) but none reclaimed its own 1H swing high, and the governing 4H structure is unchanged for all 8 (item 7 still fails). HBAR remains the weakest pair.
+
+**Near-miss queue reassessment: all 7 remaining entries unchanged, item 7 still governs for all.** No near-miss cleared, none invalidated. Cycle count bumped on all 7.
+
+**No new entry.** Per-symbol labeling: all 8 rejected-with-evidence (item 7, reused since the 4H window is unchanged) — 0 tool failures.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-23T15:37:26Z", "timestamp_pacific": "2026-12-23T07:37:26-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "group_crypto_stop_out_count_today": 1, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0, "note": "0 open positions, audit moot"}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 0, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 7, "cleared": 0, "still_near_miss": 7, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
