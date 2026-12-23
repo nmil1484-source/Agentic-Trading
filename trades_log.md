@@ -129299,3 +129299,29 @@ BTC/ETH/SOL/XRP/LINK/HBAR/AVAX (7 of 8) kept extending on real volume — the ra
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-23T03:37:31Z", "timestamp_pacific": "2026-12-22T19:37:31-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "group_crypto_stop_out_count_today": 1, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0, "note": "0 open positions, audit moot"}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 0, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 7, "cleared": 0, "still_near_miss": 7, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+## 2026-12-23T04:37:18Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, 4H candle closed — breakout round-tripped)
+
+**Timestamps: 04:37:18Z UTC / 20:37:18-08:00 Pacific.** STEP 0: §14 ACTIVE, no kill phrase. **Group CRYPTO: still 1 stop-out today (cooldown not triggered, needs 2).** `get_crypto_positions`: 0 open. `get_accounts`: both accounts confirmed, retail excluded.
+
+**TradingView: AVAILABLE today (already recorded).** Both the 1H and 4H caches were stale this cycle — the 00:00-04:00 UTC 4H candle just closed. Fetched fresh bars via Kraken for all 8 pairs on both timeframes (16 fetches, all `status: "OK"` on the first attempt, no retries needed).
+
+**Significant development: the 4H breakout that cleared item 7 for 6 of the 7 remaining queue pairs at 00:37:29Z has fully round-tripped.** The 1H pullback tracked across the last three cycles deepened enough that every pair's fresh 4H close landed back below its own breakout swing high:
+
+| Pair | 4H close | Swing high | RSI (prior → now) | Pullback depth |
+|---|---|---|---|---|
+| BTC | $46,986.80 | $49,500.00 | 59.44 → 50.84 | 60.8% |
+| SOL | $58.32 | $62.44 | 52.0 → 41.15 | 77.5% |
+| XRP | $0.76152 | $0.80000 | 49.25 → 39.29 | 64.1% |
+| LINK | $7.64357 | $8.11104 | 49.22 → 38.11 | 80.2% |
+| HBAR | $0.04530 | $0.04749 | 45.8 → 34.23 | 59.6% |
+| AVAX | $5.668 | $5.990 | 41.0 → 30.33 | 72.0% |
+| AAVE | $89.72 | $95.83 | 42.74 → 32.17 | 90.7% |
+
+All 7 now fail item 7 (4H structural leg) — BTC/SOL/XRP/LINK/HBAR/AVAX genuinely re-invalidated (item 7 was cleared, now re-fails — logged as INVALIDATED AGAIN in `near_miss_queue.md`, cycle counts reset); AAVE simply reconfirms its existing failure more decisively (STILL NEAR-MISS, cycle count continues). Item 2/3/4 not recomputed for any of the 7 — moot while item 7 fails. ETH's entry/stop-out earlier today is unaffected (already resolved, struck through in the queue).
+
+**No new entry this cycle.** Per-symbol labeling: all 8 rejected-with-evidence (item 7, the 4H structural leg, for 7 of 8; AAVE's own reconfirmed item-7 failure) — 0 tool failures.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-23T04:37:18Z", "timestamp_pacific": "2026-12-22T20:37:18-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "group_crypto_stop_out_count_today": 1, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0, "note": "0 open positions, audit moot"}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 0, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 7, "cleared": 0, "still_near_miss": 1, "invalidated": 6, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
