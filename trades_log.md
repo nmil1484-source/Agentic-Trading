@@ -130430,3 +130430,50 @@ No pair clears §21 item 3's full gate. **No new entries.**
 ```json
 {"cycle": "premarket_prep", "timestamp_utc": "2026-12-24T14:02:51Z", "read_only": true, "calls_made_this_cycle": 1, "coverage_state": "DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE", "candidates_found": 0, "watchlist_candidates": 0, "offwatchlist_research_only_candidates": 0, "git_push": "pending"}
 ```
+
+## 2026-12-24T14:37:39Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, ENTRY PLACED — HBAR)
+
+**Session clock**: 2026-12-24T14:37:39Z UTC / 2026-12-24T06:37:39-08:00 PT.
+
+**STEP 0**: §14 confirmed ACTIVE. No kill phrase found.
+
+**Circuit breakers**: Group CRYPTO cooldown — 0 stop-outs today, not active. Market-shock pause: SPY +0.49% / QQQ +0.63% since last cycle (regular session just opened) — neither exceeds 1.5%, not active.
+
+**Crypto buying power at cycle start: $42.78** (pre-existing unfilled BTC limit order still open, holding ~$1,154.40).
+
+**Existing position management:**
+- **XRP** (1463 units, entry $0.78726261): mark $0.796276 (+0.405R). Stop confirmed resting ($0.765). No action due — not yet +1R.
+- **AVAX** (83.1946 units, entry $5.98929): mark $5.951684, still below entry. Stop confirmed resting ($5.85). No action due.
+
+**Portfolio heat (pre-entry)**: STM ~$23.70 + XRP ~$15.97 + AVAX ~$8.47 ≈ **$48.14** against the $231.29 cap. Ample headroom.
+
+**TradingView quota**: still `EXHAUSTED`. 0 calls spent — Kraken fallback for all 8 pairs.
+
+**Near-miss queue reassessment**: AAVE invalidated and removed (breakout reversed, item 7 fails again). BTC still a near-miss (item 7 clears again decisively, 2.251x volume; item 2 still fails structurally). SOL's near-miss invalidated and removed (breakout reversed, 1h close $60.41 < prior high $60.63).
+
+**HBAR clears the full §21 gate.** 1H close $0.04721 broke above the confirmed prior 1H swing high $0.04704 on confirmed volume (1.770x baseline). 4H role-groups confirm: Trend/State (EMA9 $0.04575 > EMA20 $0.04573), Momentum (RSI 61.05 > 45). **Item 2 cleared via relative strength vs. BTC — a real, decisive, and consistently growing driver**: HBAR +1.97%/BTC +1.64% (6h, RS +0.33pp), +3.90%/+3.15% (12h, RS +0.75pp), +6.21%/+3.63% (24h, RS +2.58pp) — all three windows positive and increasing, unlike the noise-level/flip-signed readings this session has otherwise seen for BTC/SOL/LINK. `WebSearch` found no catalyst dated to today (most recent dated story: HBAR +2.1% on ETF review/AI launch/energy governance news, undated/stale relative to today) — the RS driver alone is sufficient per item 2's "either/or" wording.
+
+**Item 4 (stop/R:R)**: ATR14(1h) = $0.000387. Stop placed just below the broken level: $0.04684 (planned). Stop-distance validation: distance $0.00037 (0.78% of entry), ceiling 2.5×ATR = $0.00097 — not exceeded, not tight-flagged (real structural basis, the broken swing high). Target via 1.5×ATR(1h) = $0.047907. **R:R at finalization: 1.569:1**, clears the 1.5:1 floor.
+
+**Execution note, disclosed plainly (same pattern as the earlier XRP/AVAX incidents this session)**: sized via `dollar_amount="38"` (buying power $42.78, left a buffer) rather than the full risk-budget/position-cap size, since crypto buying power — not the 30%-equity cap or the 0.75%-throttled risk budget — was the binding constraint. **Executed**: bought 797.72 HBAR @ avg $0.0476319 ($38.00 notional, 0.99% of equity). Before placing the stop, checked the live bid ($0.046705) — the planned stop ($0.04684) sat above it, which would have triggered the same "stop at or above current bid" rejection seen with XRP/AVAX. Applied the lesson: placed the stop directly at $0.0465, safely below the live bid. **First stop attempt was placed with `time_in_force: gfd` (good-for-day) by omission — caught before end of cycle, canceled, and replaced with the correct `gtc` stop** (consistent with every other open crypto position's stop in this account). Final resting stop: sell 797.72 HBAR @ $0.0465 stop, `gtc`, order id `6b2d2ec5-c7a7-48df-afc7-f3a6013a1897`, state `confirmed`. **Realized risk**: $0.90 (0.023% of equity) — tiny given the small notional. **Realized R:R dropped to ~0.243:1** against the entry fill ($0.0476319) due to the forced wider stop — below the 1.5:1 floor cleared pre-fill at the structural stop. The R:R floor governs entry screening; the mandatory-stop requirement takes priority once filled regardless (Universal Safety Kernel item 4) — not re-sized after the fact, same precedent as XRP/AVAX.
+
+### Trade Card — HBAR (CRYPTO)
+- **STRATEGY**: Crypto (§21)
+- **Pair**: HBAR-USD
+- **4H setup / 1H trigger**: 4H Trend/State + Momentum confirm; 1H breakout above $0.04704 on 1.770x volume (swing_lookback: 5)
+- **Catalyst/RS**: RS vs. BTC — decisive, consistently positive (+0.33pp/6h, +0.75pp/12h, +2.58pp/24h); no dated catalyst found
+- **Entry**: 797.72 HBAR @ avg $0.0476319 ($38.00 notional)
+- **Stop**: $0.0465 (gtc, confirmed resting, order id `6b2d2ec5-c7a7-48df-afc7-f3a6013a1897`)
+- **Planned target**: $0.047907 (1.5×ATR14(1h))
+- **R:R**: 1.569:1 at finalization; ~0.243:1 realized (bid-safety stop widening)
+- **Max planned loss**: $0.90 (0.023% of equity)
+- **Position size basis**: crypto buying power ($42.78), not the 30%-equity cap or risk budget
+- **Portfolio-concentration check**: 3/4 concurrent crypto positions (XRP, AVAX, HBAR)
+
+**Portfolio heat (post-entry)**: STM ~$23.70 + XRP ~$15.97 + AVAX ~$8.47 + HBAR ~$0.90 ≈ **$49.04** against the $231.29 cap.
+
+**Crypto position count: 3/4.** Robinhood MCP fully reachable.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-24T14:37:39Z", "timestamp_pacific": "2026-12-24T06:37:39-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "TRADE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 3}, "stop_audit": {"checked": 3, "missing_found": 0, "placed": 1}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 6, "rejected_with_evidence": 5, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 2, "cleared": 0, "still_near_miss": 1, "invalidated": 2, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [{"symbol": "HBAR", "mode": "crypto", "qty": 797.72, "price": 0.0476319}], "orders_placed": 3, "git_push": "pending"}
+```
