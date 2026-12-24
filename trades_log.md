@@ -130414,3 +130414,19 @@ No pair clears §21 item 3's full gate. **No new entries.**
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-24T13:37:42Z", "timestamp_pacific": "2026-12-24T05:37:42-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 2}, "stop_audit": {"checked": 2, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 6, "rejected_with_evidence": 6, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 0, "invalidated": 1, "ineligible": 0, "expired": 0, "added": 2}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-24T14:02:51Z (Premarket Preparation Scan) — PREMARKET_PREP (read-only, no order authority)
+
+**Session clock**: 2026-12-24T14:02:51Z UTC / 2026-12-24T06:02:51-08:00 PT.
+
+**STEP 0**: §14 reads ACTIVE as of 2026-08-14. No kill phrase found (informational only — this trigger has no order authority to gate).
+
+**STEP 1 — SPY freshness check (call 1 of 10)**: `get_ohlcv(AMEX:SPY, 5m, extended session)` failed with `TOOL_QUOTA_EXCEEDED` — the TradingView connector's daily quota, already recorded exhausted earlier today (first recorded ~03:37 UTC across the equity/crypto triggers' shared `data_budget` state), has not reset. This trigger has no Kraken-style fallback (that fallback is scoped to crypto's OHLCV lane only, in `dev_scanner/kraken_fallback.py`) and no Robinhood-native equity fallback is specified in this trigger's own prompt — TradingView is the sole data source this trigger is written to use.
+
+**Per this trigger's own protocol**: a stale/unreachable SPY freshness check is treated the same as a degraded connector — classified `DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE`. No candidate is reported this cycle (a stale/unavailable premarket read is worse than no read). `premarket_shortlist.md` is not written/overwritten this cycle — no new data to persist.
+
+**Calls made this cycle: 1 of 10.** Ending the cycle well under the call cap, per protocol.
+
+```json
+{"cycle": "premarket_prep", "timestamp_utc": "2026-12-24T14:02:51Z", "read_only": true, "calls_made_this_cycle": 1, "coverage_state": "DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE", "candidates_found": 0, "watchlist_candidates": 0, "offwatchlist_research_only_candidates": 0, "git_push": "pending"}
+```
