@@ -130713,3 +130713,24 @@ None cleared, none invalidated. `near_miss_queue.md` updated (all 5 rows refresh
 ```json
 {"cycle": "Mode B/C Fresh Candle Entry Screening", "timestamp_utc": "2026-12-24T19:03:29Z", "timestamp_pacific": "2026-12-24T11:03:29-08:00", "coverage_state": "OBSERVE", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "group_equity_cooldown_active": false, "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 74, "triaged": 0, "full_gate_evaluated": 5, "rejected_with_evidence": 5, "not_evaluated": 69, "tool_failures": 0}, "near_miss_queue": {"reassessed": 5, "cleared": 0, "still_near_miss": 5, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "not_checked_this_cycle_capacity"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 9, "not_evaluated": [], "coverage_complete": true}, "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": true}, "options_leaps_coverage": {"selected": [], "deferred": [], "evaluated": 0, "rejected": 0, "data_blocked": 0}, "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 0, "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-24T19:37:35Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, Group CRYPTO cooldown now active)
+
+**STEP 0**: §14 ACTIVE confirmed. No kill phrase. Session: 2026-12-24T19:37:35Z UTC / 2026-12-24T11:37:35-08:00 Pacific.
+
+**Account**: cash $2,835.27, equity $973.94, crypto $0 (all positions now closed), total $3,809.21. Buying power $1,680.87.
+
+**All three remaining crypto positions closed since the last cycle — confirmed via `get_crypto_positions` (empty) and `get_crypto_orders(state=filled)`:**
+- **AVAX**: bought $498.28, sold $486.47 (stop-out, filled 2026-12-24T18:46:59Z) — realized **-$11.81**.
+- **HBAR**: bought $38.00, sold $37.09 (stop-out, filled 2026-12-24T19:08:06Z) — realized **-$0.91**.
+- **XRP**: bought $1,151.77, sold $1,152.65 (breakeven stop filled 2026-12-24T19:30:06Z, slightly above the literal breakeven price) — realized **+$0.88**.
+
+Combined with BTC's earlier exit (-$0.12, filled 15:47:45Z), **today's Group CRYPTO stop-out/protective-exit count is now 4** (BTC, AVAX, HBAR, XRP) — all four are resting-stop fills per the circuit-breaker's own counting rule (win or loss, counted the same). This is well past the 2-stop-out threshold.
+
+**Group CRYPTO same-day cooldown: ACTIVE, applied this cycle for the first time.** No new crypto entries for the remainder of 2026-12-24 (UTC) — clears only at tomorrow's "Mode B/C First Scan of Day" cycle, per the existing reset mechanism. Crypto position count is now 0/4, so there is nothing to manage/stop-audit this cycle regardless (0 checked, 0 missing). The full allowlist screen was not run this cycle — moot both because the cooldown blocks any resulting entry and because there are currently no held positions needing management. All 8 allowlisted pairs labeled `not_evaluated — Group CRYPTO cooldown active`, not a rejection.
+
+**No new entry (blocked by the circuit breaker, not by a failed gate). Robinhood MCP fully reachable throughout** (the system-level "requires authentication" notice this cycle was again stale/inaccurate — verified via real tool calls, same pattern as every prior cycle today).
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-24T19:37:35Z", "timestamp_pacific": "2026-12-24T11:37:35-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": ["group_crypto_same_day_2_stop_out_cooldown"], "group_crypto_cooldown_active": true, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 8, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "n/a", "tradingview_quota_status": "EXHAUSTED", "exits": [{"symbol": "AVAX", "realized_pl": -11.81}, {"symbol": "HBAR", "realized_pl": -0.91}, {"symbol": "XRP", "realized_pl": 0.88}], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
