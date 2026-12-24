@@ -130734,3 +130734,23 @@ Combined with BTC's earlier exit (-$0.12, filled 15:47:45Z), **today's Group CRY
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-24T19:37:35Z", "timestamp_pacific": "2026-12-24T11:37:35-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": ["group_crypto_same_day_2_stop_out_cooldown"], "group_crypto_cooldown_active": true, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 8, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "n/a", "tradingview_quota_status": "EXHAUSTED", "exits": [{"symbol": "AVAX", "realized_pl": -11.81}, {"symbol": "HBAR", "realized_pl": -0.91}, {"symbol": "XRP", "realized_pl": 0.88}], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-24T20:03:24Z (Mode B/C Fresh Candle Entry Screening) — AUTONOMOUS (trigger-fired, no new entry)
+
+**STEP 0**: §14 ACTIVE confirmed. No kill phrase. Session: 2026-12-24T20:03:24Z UTC / 2026-12-24T12:03:24-08:00 Pacific (regular session, final Fresh Candle cycle of the day — End-of-Day Protective Check follows at 20:55 UTC).
+
+**Account**: cash $2,835.27, equity $973.94, crypto $0, total $3,809.21. Buying power $1,680.87 (unchanged from the last crypto cycle — the crypto-side exits freed this).
+
+**Mode B position (STM, 22sh @ $45.77)**: mark ~$44.85, stop $44.00 resting/confirmed. No exit condition. Stop-audit: 1/1 checked, 0 missing. No Mode C positions. §18/§19 stop-check: 0 open option positions.
+
+**Circuit breakers**: Group EQUITY — 0 stop-outs today, cooldown not active (Group CRYPTO's own cooldown, active since the 19:37:35Z crypto cycle, does not affect this trigger). Market-shock: SPY +0.76%/QQQ +0.52% since prior close — no shock.
+
+**§22 ETF screen + near-miss queue re-run with Robinhood-native hourly historicals (TradingView still exhausted)** — note: the returned bars' most-recent close was identical to the prior cycle's read for every one of the 14 symbols checked (37.24/57.11/185.635/etc.), suggesting the historicals feed hadn't rolled to a newer completed hourly bar since the last cycle — flagged honestly rather than treated as a fresh confirmation. Qualitative result unchanged regardless: all 9 §22 ETFs/4 underlyings and all 5 near-miss names remain mid-range, below their prior swing-high references, no breakout/breakdown structure. Rejected on the same basis as last cycle. `near_miss_queue.md` not rewritten (no status changes).
+
+**Broader 74-name watchlist rotation, Mode C ORB, and §18/§19/§24 sourcing deferred** — TradingView-exhaustion/call-volume capacity reason, same as every cycle today.
+
+**No new entry.**
+
+```json
+{"cycle": "Mode B/C Fresh Candle Entry Screening", "timestamp_utc": "2026-12-24T20:03:24Z", "timestamp_pacific": "2026-12-24T12:03:24-08:00", "coverage_state": "OBSERVE", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "group_equity_cooldown_active": false, "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 74, "triaged": 0, "full_gate_evaluated": 5, "rejected_with_evidence": 5, "not_evaluated": 69, "tool_failures": 0}, "near_miss_queue": {"reassessed": 5, "cleared": 0, "still_near_miss": 5, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "not_checked_this_cycle_capacity"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 9, "not_evaluated": [], "coverage_complete": true}, "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": true}, "options_leaps_coverage": {"selected": [], "deferred": [], "evaluated": 0, "rejected": 0, "data_blocked": 0}, "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 0, "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
