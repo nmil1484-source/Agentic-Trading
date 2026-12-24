@@ -562,6 +562,16 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
+**2026-12-24T01:37:38Z (Crypto 24/7 Scan) — broad pullback since the last cycle; no pair shows a confirmed 1H trigger. Methodology correction worth noting: AAVE's raw price printed a marginal new local high ($92.54) and was initially read as a possible breakout, but the real `swing_points()` fractal computation shows its actual confirmed prior swing high is $92.68 (not the cruder $92.42 estimate) — $92.54 does not clear it, so this is NOT a confirmed breakout despite looking like one from the last few bars alone.**
+- **BTC**: 1H pulled back, last completed close $47,024.43 vs. prior high $47,199.51 — no breakout. Resting GTC limit order unaffected, not re-queued.
+- **ETH**: 1H pulled back, $1,525.57 vs. prior high $1,526.26 — no breakout. Role-groups not independently recomputed this cycle (carried forward from last cycle: 2, Trend/State+Momentum) — the decisive failure is item 7 regardless.
+- **SOL**: 1H pulled back, $58.95 vs. prior high $59.40 — no breakout. Role-groups carried forward (2).
+- **XRP**: 1H pulled back, $0.7732 vs. prior high $0.7752 — no breakout. Role-groups carried forward (1, Momentum).
+- **LINK**: 1H flat ($7.716 vs. prior high $7.716, a tie, not exceeding) — no breakout. Role-groups carried forward (1, Momentum).
+- **HBAR**: 1H pulled back, $0.04535 vs. prior high $0.04563 — no breakout. Role-groups carried forward (1, Momentum).
+- **AVAX**: 1H pulled back, $5.828 vs. prior high $5.852 — no breakout. Role-groups carried forward (1, Momentum).
+- **AAVE** (re-added): precisely recomputed this cycle via `tv_structure.py` on real completed bars — 4H EMA9 ($91.36) < EMA20 ($92.30, Trend/State fails), RSI4h 51.50>45 (Momentum confirms) — 1 role-group, up from 0 last cycle. 1H: `current_above_prior_swing_high` is False (real confirmed swing high $92.68, current close $92.54) — no genuine breakout despite the marginal local-high appearance. Single failing item (7) — queued.
+
 **2026-12-24T00:37:31Z (Crypto 24/7 Scan) — first cycle of the new UTC day; TradingView available again (new-day UNTESTED check succeeded), full Stage A+B pull on real completed data. Broad low-volume overnight consolidation: six of eight pairs show a 1H price breakout above their own prior swing high, but every one fails the mandatory §13.H ≥1.2x volume-confirmation floor (ratios 0.35x–0.85x). No pair clears item 7; no new entries.**
 - **BTC**: 1H range-bound, close $47,067.71 inside prior swing range ($46,833.90–$47,368.00) — no breakout. Resting GTC limit order unaffected, not re-queued.
 - **SOL**: 1H range-bound, close $59.24 below prior swing high $59.55 — no breakout. Not queued (no single isolable near-miss item this cycle — no breakout at all).
