@@ -130611,3 +130611,23 @@ None cleared, none invalidated. `near_miss_queue.md` updated (all 5 rows refresh
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-24T16:37:37Z", "timestamp_pacific": "2026-12-24T08:37:37-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 3}, "stop_audit": {"checked": 3, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 3, "rejected_with_evidence": 3, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 2, "cleared": 0, "still_near_miss": 2, "invalidated": 0, "ineligible": 0, "expired": 0, "re_added": 1}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [{"symbol": "BTC", "reason": "stop_loss_hit", "realized_pl": -0.1067}], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-24T17:03:31Z (Mode B/C Fresh Candle Entry Screening) — AUTONOMOUS (trigger-fired, no new entry — buying power still $4.66)
+
+**STEP 0**: §14 ACTIVE confirmed. No kill phrase. Session: 2026-12-24T17:03:31Z UTC / 2026-12-24T09:03:31-08:00 Pacific — regular session.
+
+**Account**: cash $1,159.06, equity $993.52, total $3,889.69. **Buying power/crypto buying power: $4.66, unchanged** — still the same stuck BTC limit order. No sizeable new Mode B/C entry possible.
+
+**Mode B stop-audit: PASS** (STM, $44.00, confirmed resting). **Options/LEAPS stop-check: N/A, 0 positions.** Mode C: 0 positions, N/A. Group EQUITY cooldown: 0 stop-outs today, **not active**. Market-shock: SPY $740.24 vs. $739.66 last cycle (+0.08%), QQQ $682.67 vs. $682.31 (+0.05%) — no shock.
+
+**§22 ETF screen**: fresh quotes pulled, structurally unchanged — SPXL remains the only name intraday-above its swing-high reference (now +2.3% intraday); not pursued, same buying-power reason as every cycle today. `leveraged_etf_coverage`: 9/9 accounted for, coverage_complete: true.
+
+**Near-miss queue (5/5)** — all reassessed on the second completed hourly bar (16:00-17:00Z) of the day: ZETA, VRT, NBIS no change; CRWV's R:R gap narrowed further (high $57.83, within $0.16 of the $57.99 target); VST's gap held narrow (high $149.69). None cleared, none invalidated.
+
+**Stage 1/2 watchlist screen and options/LEAPS sourcing: deferred again this cycle**, same capacity-reason basis as the prior two cycles — buying power still makes any resulting position un-sizeable.
+
+**No order placed. Robinhood MCP fully reachable.**
+
+```json
+{"cycle": "Mode B/C Fresh Candle Entry Screening", "timestamp_utc": "2026-12-24T17:03:31Z", "timestamp_pacific": "2026-12-24T09:03:31-08:00", "coverage_state": "CAPACITY_CONSTRAINED_BUYING_POWER", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "group_equity_cooldown_active": false, "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 76, "tool_failures": 0}, "near_miss_queue": {"reassessed": 5, "cleared": 0, "still_near_miss": 5, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "not_applicable_resolved_2026-11-19"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 1, "rejected_with_evidence": 0, "not_evaluated": [{"symbol":"TQQQ","reason":"capacity"},{"symbol":"SQQQ","reason":"capacity"},{"symbol":"SOXL","reason":"capacity"},{"symbol":"SOXS","reason":"capacity"},{"symbol":"SPXU","reason":"capacity"},{"symbol":"TNA","reason":"capacity"},{"symbol":"TZA","reason":"capacity"},{"symbol":"AMDG","reason":"capacity"}], "coverage_complete": true}, "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": true}, "options_leaps_coverage": {"selected": [], "deferred": [], "evaluated": 0, "rejected": 0, "data_blocked": 0}, "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 0, "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
