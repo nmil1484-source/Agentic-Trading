@@ -130580,3 +130580,34 @@ None cleared, none invalidated. `near_miss_queue.md` updated (all 5 rows refresh
 ```json
 {"cycle": "Mode B/C Fresh Candle Entry Screening", "timestamp_utc": "2026-12-24T16:03:23Z", "timestamp_pacific": "2026-12-24T08:03:23-08:00", "coverage_state": "CAPACITY_CONSTRAINED_BUYING_POWER", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "group_equity_cooldown_active": false, "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 76, "tool_failures": 0}, "near_miss_queue": {"reassessed": 5, "cleared": 0, "still_near_miss": 5, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "not_applicable_resolved_2026-11-19"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 1, "rejected_with_evidence": 0, "not_evaluated": [{"symbol":"TQQQ","reason":"capacity"},{"symbol":"SQQQ","reason":"capacity"},{"symbol":"SOXL","reason":"capacity"},{"symbol":"SOXS","reason":"capacity"},{"symbol":"SPXU","reason":"capacity"},{"symbol":"TNA","reason":"capacity"},{"symbol":"TZA","reason":"capacity"},{"symbol":"AMDG","reason":"capacity"}], "coverage_complete": true}, "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": true}, "options_leaps_coverage": {"selected": [], "deferred": [], "evaluated": 0, "rejected": 0, "data_blocked": 0}, "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 0, "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-24T16:37:37Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, EXIT — BTC stopped out)
+
+**STEP 0**: §14 confirmed ACTIVE. No kill phrase. Session time: 2026-12-24T16:37:37Z UTC / 2026-12-24T08:37:37-08:00 Pacific.
+
+**Account**: total value $3,883.42, cash $1,159.06, equity $991.32, crypto $1,733.04. Buying power/crypto buying power: $4.66 (the pre-existing unfilled BTC limit order, `6b2c4652-...`, remains resting unchanged).
+
+**EXIT FOUND, not caught live — the BTC position from the 15:37:45Z cycle was stopped out between cycles.** `get_crypto_positions` no longer shows BTC; `get_crypto_orders(order_id=6b2d3d4f-...)` confirms: **state `filled`**, 0.00009499 BTC sold @ avg $48,701.96443758, filled at 2026-12-24T10:47:45-05:00 (15:47:45Z) — roughly 5 minutes after the stop was placed, and well before this cycle fired. The stop worked exactly as designed (confirmed resting, triggered on real price action). **Realized loss: ~$0.1067** ($49,825.32794903 entry → $48,701.96443758 exit, × 0.00009499 units) — negligible in dollar terms given the trivial position size forced by the buying-power constraint, but a real, qualifying stop-out for **Group CRYPTO's same-day count: now 1 of 2** (not yet at the cooldown threshold). This is the first crypto stop-out of the day. The pre-existing unfilled BTC limit buy (`6b2c4652-...`) is a separate, unrelated order and remains resting unchanged.
+
+**Existing position management (HBAR, AVAX, XRP — the 3 remaining open positions)**:
+- **HBAR**: mark $0.0483206 → +0.608R (entry $0.0476319, stop $0.0465). No action due.
+- **AVAX**: mark $6.054684 → +0.470R (entry $5.98929, stop $5.85). No action due.
+- **XRP**: mark $0.814735 → +1.234R against the original risk basis (entry $0.78726261, stop already moved to breakeven $0.7873 last cycle). Not yet at the +1.5R peak-retracement threshold (~$0.8207 needed). No further action due.
+- **Stop-audit**: all 3 confirmed resting via `get_crypto_orders`. 0 missing. Crypto position count: **3/4** (room reopened after the BTC stop-out).
+
+**Circuit breakers**: Group CRYPTO same-day stop-out cooldown — **1 of 2 today (this cycle's own BTC stop-out)**, cooldown **not yet active** (threshold is 2). Market-shock: SPY $739.72 vs. $739.66 (+0.01%), QQQ $682.31 vs. $682.62 (-0.05%) — no shock. Portfolio heat: STM ~$23.70 + AVAX ~$8.47 + HBAR ~$0.61 + XRP $0 (breakeven) ≈ $32.78 against the ~$233 cap — ample headroom.
+
+**TradingView**: confirmed still `EXHAUSTED` — full Kraken-fallback refresh run for all 8 pairs, both timeframes (16 fetches, cache was stale from ~55 min ago so all refreshed from network).
+
+**Near-miss queue / allowlist screen** (capacity reopened to 3/4 after the stop-out):
+- **SOL**: still near-miss, item 2 — RS vs. BTC decisively negative again this cycle (-0.81/-0.86/-0.92pp across 6h/12h/24h). Not cleared.
+- **AAVE**: reassessed — item 7 continues clearing (1H/4H both broke above confirmed prior swing highs on strong volume), item 2 remains mixed/inconclusive RS (-0.89/-0.37/+1.40pp) with no fresh catalyst found. Not cleared.
+- **LINK**: re-added as a fresh near-miss — item 7 cleared (both legs, strong volume 6-7x baseline), item 2 fails (RS vs. BTC negative across all three windows, -0.53/-0.87/-0.37pp). Not cleared.
+- **ETH**: checked — 4H clears but 1H does not (`current_above_prior_swing_high: False`), no confirmed hourly trigger. Not queued, consistent with item 7 failing.
+- **HBAR, AVAX**: already-held positions, not re-evaluated as new entries.
+
+**No new entry this cycle** — every candidate reaching full-gate evaluation (SOL, AAVE, LINK) is blocked on item 2 (catalyst/RS), none on capacity or sizing. `near_miss_queue.md` updated (SOL/AAVE refreshed, LINK re-added) and committed alongside this entry. Robinhood MCP fully reachable throughout.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-24T16:37:37Z", "timestamp_pacific": "2026-12-24T08:37:37-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 3}, "stop_audit": {"checked": 3, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 3, "rejected_with_evidence": 3, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 2, "cleared": 0, "still_near_miss": 2, "invalidated": 0, "ineligible": 0, "expired": 0, "re_added": 1}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [{"symbol": "BTC", "reason": "stop_loss_hit", "realized_pl": -0.1067}], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
