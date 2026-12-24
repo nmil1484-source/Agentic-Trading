@@ -562,6 +562,13 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
+**2026-12-24T03:37:33Z (Crypto 24/7 Scan) — TradingView quota exhausted mid-cycle (10-min MCP cooldown after Stage B's 5th call); LINK/AAVE/HBAR/AVAX routed to Kraken fallback, BTC/ETH/SOL/XRP stayed on TradingView.**
+- **LINK**: still a near-miss — Kraken-sourced data confirms the breakout again ($7.7731 vs. prior high $7.77147) but volume ratio only 0.213x on Kraken's feed (not directly comparable to TradingView's own ratio, but same conclusion). Queued on item 7.
+- **AAVE, HBAR**: no breakout this cycle on Kraken data, but both show a real volume spike (2.076x, 1.699x respectively) — worth watching next cycle if price follows through. Not queued (no breakout to isolate).
+- **AVAX**: no breakout, no notable volume. Not queued.
+- **BTC, ETH, SOL**: no breakout on TradingView data. Not queued.
+- **XRP**: no breakout but a real volume spike (2.379x) right at the level — closest of the TradingView-sourced group to a genuine trigger next cycle. Not queued (no breakout yet).
+
 **2026-12-24T02:37:34Z (Crypto 24/7 Scan) — methodology fix mid-cycle: an initial quick check used `now_epoch = last_fetched_bar_t + 3600` instead of the real wall-clock epoch, which inflated "now" and could misclassify a still-forming bar as completed (it did, producing a false-positive volume-confirmed read for LINK). Recomputed with the correct epoch for this cycle's actual fire time across all 8 pairs — the genuine last-completed 1H bar for every pair is one hour earlier than the quick check assumed.**
 - **LINK**: with the corrected bar, a **real confirmed 1H breakout** — close $7.769 vs. actual prior confirmed swing high $7.747. Volume ratio **1.058x** baseline — still under the 1.2x floor, so still unconfirmed, but this is now a genuine (not marginal-appearance) breakout. 4H: 1 role-group (Momentum, RSI4h 50.39>45; Trend/State fails, EMA9<EMA20). Single failing item (7, volume specifically) — queued, strongest near-miss this cycle.
 - **AAVE**: no breakout this cycle (close $92.41 vs. prior high $92.84) — the marginal appearance from the prior cycle has fully reversed. Volume did spike (4.027x) but there's no breakout for it to confirm. Still queued on item 7 (same failing item, no breakout).

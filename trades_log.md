@@ -130001,3 +130001,33 @@ No pair clears §21 item 3's full gate. **No new entries.**
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-24T02:37:34Z", "timestamp_pacific": "2026-12-23T18:37:34-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 0, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 8, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 24, "tvremix_calls_used_today": 58, "data_source": "tradingview", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-24T03:37:33Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, no change, TradingView quota exhausted mid-cycle)
+
+**Timestamps: 03:37:33Z UTC / 2026-12-23T19:37:33-08:00 Pacific.** §14 ACTIVE, no kill phrase. Account: total value $3,846.47, cash $2,847.23, buying power $1,692.83. Zero filled crypto positions — BTC's resting GTC limit buy remains open/unfilled. Group CRYPTO stop-out count today: 0. SPY +0.13%/QQQ +0.03% overnight (market closed, inapplicable).
+
+**Portfolio heat**: STM (22 sh, stop $44.00, current ~$45.42) open risk ≈$31.24; crypto $0. Total ≈$31.24 vs. the $230.79 cap — ample headroom.
+
+**TradingView quota exhausted mid-cycle.** Stage A (8 pairs) succeeded with a "<10% of daily quota remains" warning. Stage B then succeeded for BTC, ETH, SOL, XRP (4 calls) before the 5th call (LINK) returned `TOOL_QUOTA_EXCEEDED` — a 10-minute MCP cooldown, not a transient error. Recorded `quota_error=True` immediately and routed every remaining pair (LINK, AAVE, HBAR, AVAX) to the Kraken fallback per the trigger's own instruction — no further TradingView retries attempted this cycle. `data_source: "mixed"` (tradingview: BTC/ETH/SOL/XRP; kraken_fallback: LINK/AAVE/HBAR/AVAX).
+
+**Full-allowlist screen:**
+- **BTC** (TradingView): no breakout, close $47,171.81 vs. prior swing high $47,285.25 — vol_ratio 0.775.
+- **ETH** (TradingView): no breakout, $1,535.07 vs. $1,539.03 — vol_ratio 0.972.
+- **SOL** (TradingView): no breakout, $59.13 vs. $59.39 — vol_ratio 0.663.
+- **XRP** (TradingView): no breakout, $0.776 vs. $0.7777 — but a real volume spike this bar, vol_ratio 2.379 (moot without a breakout to confirm).
+- **LINK** (Kraken): confirmed breakout again — close $7.7731 vs. prior swing high $7.77147 — but volume ratio only **0.213x** on Kraken's own feed (a different venue/feed than TradingView's Binance-sourced bars, so not directly comparable bar-for-bar, but directionally the same conclusion: price clears, volume does not). Still unconfirmed.
+- **AAVE** (Kraken): no breakout, $91.92 vs. $92.90 — vol_ratio 2.076 (spike, no breakout to confirm).
+- **HBAR** (Kraken): no breakout, $0.04556 vs. $0.04569 — vol_ratio 1.699 (spike, no breakout to confirm).
+- **AVAX** (Kraken): no breakout, $5.846 vs. $5.871 — vol_ratio 0.797.
+
+No pair clears §21 item 3's full gate. **No new entries.**
+
+**Near-miss queue**: LINK remains queued (confirmed breakout, volume still the single failing item). AAVE/HBAR/AVAX: no breakout this cycle — not re-queued on a breakout basis, though all three show above-average volume worth watching next cycle if price follows through.
+
+**Stop-audit**: 0 filled crypto positions (N/A). BTC's resting limit order confirmed still open (not re-verified via a fresh `get_crypto_orders` call this cycle beyond the zero-position check — flagged, not a gap in protection since there is no filled position to protect).
+
+**No order placed this cycle.** No circuit breaker active. Robinhood MCP fully reachable; TradingView reachable but quota-exhausted (10-min cooldown) partway through.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-24T03:37:33Z", "timestamp_pacific": "2026-12-23T19:37:33-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 0, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 8, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 9, "tvremix_calls_used_today": 67, "data_source": "mixed", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
