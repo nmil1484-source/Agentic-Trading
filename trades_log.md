@@ -130786,3 +130786,17 @@ Combined with BTC's earlier exit (-$0.12, filled 15:47:45Z), **today's Group CRY
 ```json
 {"cycle": "Mode B/C End-of-Day Protective Check", "timestamp_utc": "2026-12-24T20:55:22Z", "timestamp_pacific": "2026-12-24T12:55:22-08:00", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"note": "no new-entry screening this cycle by design - protective-management/close-of-day cycle only"}, "step_0_5_flatten": {"applicable": true, "mode_c_positions_found": 0, "action_taken": "none - already flat"}, "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-24T21:37:36Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, Group CRYPTO cooldown still active)
+
+**STEP 0**: §14 ACTIVE confirmed. No kill phrase. Session: 2026-12-24T21:37:36Z UTC / 2026-12-24T13:37:36-08:00 Pacific.
+
+**Account**: cash $2,835.27, equity $979.00, crypto $0, total $3,814.27. Buying power $1,680.87. 0 crypto positions. Stuck BTC limit order still open and unresolved.
+
+**Group CRYPTO cooldown: still ACTIVE** (4 stop-outs today). No new crypto entries; clears at tomorrow's First Scan cycle. Nothing to manage/stop-audit. No `near_miss_queue.md` changes.
+
+**No new entry (cooldown). Robinhood MCP fully reachable.**
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-24T21:37:36Z", "timestamp_pacific": "2026-12-24T13:37:36-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": ["group_crypto_same_day_2_stop_out_cooldown"], "group_crypto_cooldown_active": true, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 8, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "n/a", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
