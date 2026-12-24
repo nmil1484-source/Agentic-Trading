@@ -129908,3 +129908,34 @@ Updated near_miss_queue.md's BTC entry is unaffected (already marked RESOLVED �
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-23T23:37:31Z", "timestamp_pacific": "2026-12-23T15:37:31-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 1, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 6, "cleared": 0, "still_near_miss": 6, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 28, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-24T00:37:31Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, no change, first cycle of new UTC day)
+
+**Timestamps: 00:37:31Z UTC / 16:37:31-08:00 Pacific.** §14 ACTIVE (line 3840), no kill phrase found in recent log. Account: total value $3,839.52, cash $2,847.23, buying power $1,692.83. Zero filled crypto positions (`get_crypto_positions` → `[]`) — BTC's resting GTC limit buy (0.024614 BTC @ $46,900, order id `6b2c4652-...`) remains open/unfilled; current BTC price ($47,131.55) sits well above the limit, a legitimate unfilled-resting-order state, not re-queued as a separate near-miss while it stands.
+
+**New UTC day — Group CRYPTO stop-out count resets to 0** (no crypto fills at all in the new day). No equity-side breaker check applicable to this trigger.
+
+**TradingView quota: new UTC date, correctly started UNTESTED** (`should_attempt_tradingview('2026-12-24')` → True, 0 prior attempts — not assumed carried over from yesterday's EXHAUSTED state). Made the real Stage A attempt (`mcp-tv-get-symbol-data-batch`, all 8 pairs) — **succeeded cleanly** (0 missing). Recorded success via `record_tradingview_result`/`save_state`. Followed with a full Stage B pull (`mcp-tv-get-ohlcv`, 4H+1H, all 8 pairs, 16 calls) — all succeeded, `interval` field confirmed matching the request on every call. **`data_source: "tradingview"` this cycle** (TradingView available again today; Kraken fallback not needed).
+
+**Full-allowlist screen — every pair's 1H leg checked directly against its own prior swing high/low on genuinely completed bars (last bar of each series excluded as still-forming, consistent with the notice "the last bar is still forming and may change"); Stage A's live RSI/MARating snapshot used only for directional context, never as role-group evidence on its own, per its prioritization-only status.**
+
+- **BTC**: 1H range-bound — last completed close $47,067.71 sits inside its own prior 5-bar swing range ($46,833.90–$47,368.00), no breakout either direction. Resting limit order unaffected.
+- **SOL**: 1H also range-bound — last completed close $59.24 below its prior swing high ($59.55), no breakout.
+- **ETH**: 1H price broke its prior swing high ($1,526.26 vs. $1,522.91) but the breakout bar's volume (7,693.09) is **0.74x** the §13.H 3-bar baseline (10,343.5) — well under the 1.2x floor. Unconfirmed breakout.
+- **XRP**: 1H broke its prior swing high ($0.7752 vs. $0.7732) on volume **0.49x** baseline (1,858,549.9 vs. 3,768,359.2). Unconfirmed.
+- **LINK**: 1H marginal breakout ($7.716 vs. prior high $7.715, essentially flat/noise) on volume **0.60x** baseline. Unconfirmed, and the "breakout" itself is negligible.
+- **AAVE**: 1H marginal breakout ($92.42 vs. prior high $92.36) on volume **0.41x** baseline. Unconfirmed.
+- **HBAR**: 1H broke its prior swing high ($0.04563 vs. $0.04547) on volume **0.85x** baseline. Unconfirmed.
+- **AVAX**: 1H clear breakout ($5.852 vs. prior high $5.794) on volume **0.35x** baseline (21,100.79 vs. 60,941.7) — the weakest volume ratio of the eight, and weaker than AVAX's own 0.56x unconfirmed breakout logged last cycle.
+
+**Reading, stated plainly**: a broad, low-volume overnight consolidation across the entire allowlist — six of eight pairs show a price breakout above their own recent 1H swing high, but every single one fails the mandatory §13.H volume-confirmation floor (ratios ranging 0.35x–0.85x, all well under 1.2x). This is the same mandatory-volume-confirmation discipline already applied consistently to AVAX's unconfirmed breakouts in prior cycles — a price move through a level is never treated as a clean 1H trigger without volume behind it. §21 item 3's full gate (4H setup + volume-confirmed 1H trigger) is therefore not cleared by any pair this cycle, regardless of 4H role-group status. **No new entries.**
+
+**Portfolio heat**: $0 (no filled positions, resting unfilled limit order carries no open risk). Well inside the 6%-of-equity cap.
+
+**Stop-audit**: 0 filled crypto positions to audit (0/4 cap). BTC's resting limit order confirmed still open via `get_crypto_orders`.
+
+**No order placed this cycle.** No circuit breaker active. Robinhood MCP and TradingView both fully reachable.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-24T00:37:31Z", "timestamp_pacific": "2026-12-23T16:37:31-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 0, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 7, "cleared": 0, "still_near_miss": 6, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 1}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 17, "tvremix_calls_used_today": 17, "data_source": "tradingview", "tradingview_quota_status": "UNTESTED_TODAY_THEN_OK", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```

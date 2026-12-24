@@ -562,6 +562,16 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
+**2026-12-24T00:37:31Z (Crypto 24/7 Scan) — first cycle of the new UTC day; TradingView available again (new-day UNTESTED check succeeded), full Stage A+B pull on real completed data. Broad low-volume overnight consolidation: six of eight pairs show a 1H price breakout above their own prior swing high, but every one fails the mandatory §13.H ≥1.2x volume-confirmation floor (ratios 0.35x–0.85x). No pair clears item 7; no new entries.**
+- **BTC**: 1H range-bound, close $47,067.71 inside prior swing range ($46,833.90–$47,368.00) — no breakout. Resting GTC limit order unaffected, not re-queued.
+- **SOL**: 1H range-bound, close $59.24 below prior swing high $59.55 — no breakout. Not queued (no single isolable near-miss item this cycle — no breakout at all).
+- **ETH** (re-added): 1H broke prior swing high ($1,526.26 vs. $1,522.91) but volume ratio 0.74x (well under 1.2x). Single failing item (7) — queued.
+- **XRP** (re-added): 1H broke prior swing high ($0.7752 vs. $0.7732), volume ratio 0.49x. Queued on item 7.
+- **LINK** (re-added): 1H marginal breakout ($7.716 vs. $7.715, essentially flat), volume ratio 0.60x. Queued on item 7 — breakout itself is negligible, worth watching for a cleaner move.
+- **AAVE** (re-added): 1H marginal breakout ($92.42 vs. $92.36), volume ratio 0.41x. Queued on item 7.
+- **HBAR** (re-added): 1H broke prior swing high ($0.04563 vs. $0.04547), volume ratio 0.85x — closest of the group to clearing on volume. Queued on item 7.
+- **AVAX** (re-added): 1H clear breakout ($5.852 vs. $5.794), volume ratio 0.35x — the weakest volume ratio of the eight this cycle despite the cleanest price move. Queued on item 7.
+
 **2026-12-23T23:37:31Z (Crypto 24/7 Scan) — no new entries. AVAX's 1H price broke above its prior swing high this cycle ($5.805 vs. $5.789) but the breakout bar's volume is far below the 1.2x confirmation minimum (0.56x) — an unconfirmed breakout, not a clean trigger (same mandatory-volume-confirmation discipline as §13.G, applied consistently to crypto breakouts all session). Everything else is essentially unchanged from the 22:37Z cycle.**
 - **BTC**: unchanged, 2 role-groups (Trend/State+Momentum) on 4H. 1H close $47,011.40 vs. prior high $47,313.10 — still no breakout. Resting GTC limit order unaffected.
 - **ETH**: unchanged, 2 role-groups. 1H close $1,517.89 vs. $1,524.95 — no breakout.
