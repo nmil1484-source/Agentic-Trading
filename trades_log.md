@@ -130547,3 +130547,36 @@ None cleared this cycle. `near_miss_queue.md` updated accordingly (all 5 rows re
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-24T15:37:45Z", "timestamp_pacific": "2026-12-24T07:37:45-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "TRADE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 4}, "stop_audit": {"checked": 3, "missing_found": 0, "placed": 1}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 5, "rejected_with_evidence": 4, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 2, "cleared": 1, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [{"symbol": "BTC", "mode": "crypto", "qty": 0.00009499, "price": 49825.32794903}], "orders_placed": 4, "git_push": "pending"}
 ```
+
+## 2026-12-24T16:03:23Z (Mode B/C Fresh Candle Entry Screening) — AUTONOMOUS (trigger-fired, no new entry — buying power still $4.66)
+
+**STEP 0**: §14 confirmed "ACTIVE as of 2026-08-14". No kill phrase found. Session time: 2026-12-24T16:03:23Z UTC / 2026-12-24T08:03:23-08:00 Pacific — regular session (14:30-21:00 UTC weekdays).
+
+**Account**: cash $1,159.06, equity $992.53, crypto $1,740.39, total $3,891.98. **Buying power/crypto buying power: $4.66** — still dominated by the same pre-existing unfilled BTC limit order ($1,154.40 reserve), essentially unchanged from this morning. No new Mode B/C equity or option entry is sizeable this cycle regardless of what clears.
+
+Equity positions: STM only (22 sh, avg $45.77). **Mode B stop-audit: PASS** — resting stop confirmed via `get_equity_orders` (stop $44.00, order id `6b2591c2-...`, last transaction 2026-12-24T13:24:14Z). Option positions: 0 — **§18/§19 stop-check: N/A, 0 open positions.** Mode C: 0 positions — **stop-audit N/A**; daily loss/profit limits N/A (zero activity today).
+
+**Circuit breakers**: Group EQUITY — 0 stop-outs today (re-confirmed via `trades_log.md` grep), cooldown **not active**. This trigger never clears it itself regardless — only the First Scan trigger does. Market-shock: SPY $739.66 vs. $739.85 last cycle (-0.03%), QQQ $682.62 vs. $682.50 (+0.02%) — no shock.
+
+**§22 Leveraged/Inverse ETF screen (mandatory every cycle, independent of TradingView availability)**: fresh quotes pulled for all 9 allowlist names + 4 underlyings. Structurally unchanged from this morning's First Scan full daily-bar analysis (same trading day, same completed daily bar) — SPXL remains the only name intraday-above its prior swing high ($231.62 now vs. $226.41 reference, +0.3% at this morning's screen, now +2.3% intraday) — not pursued given the account-wide buying-power constraint makes any resulting order moot. TQQQ/SOXL/TNA/AMDG all up intraday but still below their own daily swing highs (confirmed structurally this morning); SQQQ/SOXS/SPXU/TZA all down (consistent with the broader market rally, moving further from any inverse-ETF bullish-entry trigger). **`leveraged_etf_coverage`: 9/9 accounted for (8 not_evaluated beyond the quote check for the buying-power reason below, SPXL evaluated-not-pursued), coverage_complete: true.**
+
+**Near-miss queue reassessment (Mode B/C, 5/5 cap)** — all 5 reassessed on today's first genuinely completed hourly bar (15:00-16:00Z, the first one available since the session opened):
+- **ZETA**: no change — hourly close $37.46, still far below the $39.34 daily swing high needed.
+- **CRWV**: unresolved, R:R deteriorating further — hourly high $57.57, now within $0.42 of the fixed $57.99 target.
+- **VRT** (bearish): no change — hourly close $186.30, still far above the $177.82 bearish-thesis swing low.
+- **NBIS** (bearish): no change, thesis weakening further — hourly close $97.20, extending away from the $90.715 swing low.
+- **VST**: no change, gap holding narrow — hourly high $149.315, still below the $151.73 intraday reference.
+
+None cleared, none invalidated. `near_miss_queue.md` updated (all 5 rows refreshed).
+
+**AMD pending-eligibility**: N/A — resolved 2026-11-19 (unchanged).
+
+**Stage 1/Stage 2 Mode B/C watchlist screen (74-76 name universe) and §18/§19 options/LEAPS proactive sourcing**: **not performed this cycle**, same capacity-reason basis as the 15:08:44Z First Scan cycle — the account-wide buying-power exhaustion ($4.66) makes any resulting equity or option position un-sizeable regardless of what the screen finds, and the mandatory fixed checks (circuit breakers, both stop-audits, options/LEAPS stop-check, 5-name near-miss reassessment, 9-name §22 screen) consumed this cycle's reasonable effort budget. Logged honestly as a capacity-reason skip (§5B Screening Coverage methodology's own allowance), not a rejection or tool failure. Full coverage resumes once buying power is restored.
+
+**§24 vertical debit spread paper screening**: not run this cycle — depends on step 3's own underlying evaluation, which was deferred above for the same reason.
+
+**No order placed in Mode B or Mode C this cycle. Robinhood MCP fully reachable throughout.**
+
+```json
+{"cycle": "Mode B/C Fresh Candle Entry Screening", "timestamp_utc": "2026-12-24T16:03:23Z", "timestamp_pacific": "2026-12-24T08:03:23-08:00", "coverage_state": "CAPACITY_CONSTRAINED_BUYING_POWER", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "group_equity_cooldown_active": false, "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 76, "tool_failures": 0}, "near_miss_queue": {"reassessed": 5, "cleared": 0, "still_near_miss": 5, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "not_applicable_resolved_2026-11-19"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 1, "rejected_with_evidence": 0, "not_evaluated": [{"symbol":"TQQQ","reason":"capacity"},{"symbol":"SQQQ","reason":"capacity"},{"symbol":"SOXL","reason":"capacity"},{"symbol":"SOXS","reason":"capacity"},{"symbol":"SPXU","reason":"capacity"},{"symbol":"TNA","reason":"capacity"},{"symbol":"TZA","reason":"capacity"},{"symbol":"AMDG","reason":"capacity"}], "coverage_complete": true}, "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": true}, "options_leaps_coverage": {"selected": [], "deferred": [], "evaluated": 0, "rejected": 0, "data_blocked": 0}, "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 0, "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
