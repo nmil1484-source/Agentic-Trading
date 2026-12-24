@@ -129969,3 +129969,35 @@ No pair clears §21 item 3's full gate this cycle (every pair fails item 7 — n
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-24T01:37:38Z", "timestamp_pacific": "2026-12-23T17:37:38-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 0, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 8, "cleared": 0, "still_near_miss": 7, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 1}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 17, "tvremix_calls_used_today": 34, "data_source": "tradingview", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-24T02:37:34Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, no change)
+
+**Timestamps: 02:37:34Z UTC / 2026-12-23T18:37:34-08:00 Pacific.** §14 ACTIVE, no kill phrase. Account: total value $3,843.39, cash $2,847.23, buying power $1,692.83. Zero filled crypto positions — BTC's resting GTC limit buy (0.024614 BTC @ $46,900) remains open/unfilled. Group CRYPTO stop-out count today: 0. SPY +0.07%/QQQ -0.14% overnight (market closed, inapplicable).
+
+**Portfolio heat**: STM (22 sh, stop $44.00, current ~$45.28) open risk ≈$28.16; crypto $0. Total ≈$28.16 vs. the $230.60 cap (6% of $3,843.39) — ample headroom.
+
+**TradingView: AVAILABLE.** Stage A (8 pairs) + Stage B (16 calls) all succeeded, `interval` fields confirmed.
+
+**Methodology note, caught and corrected mid-cycle:** an initial quick check used `now_epoch` derived as `last_fetched_bar_t + 3600` rather than the actual current wall-clock epoch — this inflated "now" by up to an hour and could misclassify a still-forming bar as completed (it did, for a first-pass LINK read that showed an apparently-confirmed 1.384x volume ratio). Recomputed using the real epoch for this cycle's fire time (2026-12-24T02:37:34Z → 1798079854) across all 8 pairs — the correct last-completed 1H bar for every pair is the one ending at 02:00 UTC (t=1798074000), one hour earlier than the quick check assumed. This is the figure used below; the inflated-epoch read is discarded.
+
+**Full-allowlist screen (real completed-bar data, correct epoch):**
+- **BTC**: no breakout, close $47,113.61 vs. prior swing high $47,368 — vol_ratio 0.744.
+- **ETH**: no breakout, $1,531.26 vs. $1,539.03 — vol_ratio 0.680.
+- **SOL**: no breakout, $59.10 vs. $59.65 — vol_ratio 0.607.
+- **XRP**: no breakout, $0.7744 vs. $0.7777 — vol_ratio 0.504.
+- **LINK**: **confirmed 1H breakout** — close $7.769 vs. real prior confirmed swing high $7.747 (`current_above_prior_swing_high: True`). Volume ratio **1.058x** baseline — under the 1.2x floor, unconfirmed trigger. 4H: EMA9 ($7.688) < EMA20 ($7.697, Trend/State fails); RSI4h 50.39>45 (Momentum confirms) — 1 role-group. Single failing item (7, on volume specifically) — queued, closest-to-clearing name this cycle alongside HBAR's history.
+- **AAVE**: no breakout (close $92.41 vs. prior high $92.84), but a genuine volume spike this bar — vol_ratio 4.027x (would have cleared the floor had there been a breakout to confirm).
+- **HBAR**: no breakout, $0.0455 vs. $0.04575 — vol_ratio 0.774.
+- **AVAX**: no breakout, $5.847 vs. $5.877 — vol_ratio 0.772.
+
+No pair clears §21 item 3's full gate. **No new entries.**
+
+**Near-miss queue**: LINK re-added/updated — genuine confirmed price breakout this time (not just a marginal appearance), still failing only on volume (1.058x). Everything else shows no breakout this cycle.
+
+**Stop-audit**: 0 filled crypto positions (N/A). BTC's resting limit order confirmed still open.
+
+**No order placed this cycle.** No circuit breaker active. Robinhood MCP and TradingView both fully reachable.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-24T02:37:34Z", "timestamp_pacific": "2026-12-23T18:37:34-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 0, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 8, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 24, "tvremix_calls_used_today": 58, "data_source": "tradingview", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
