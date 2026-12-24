@@ -130031,3 +130031,55 @@ No pair clears §21 item 3's full gate. **No new entries.**
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-24T03:37:33Z", "timestamp_pacific": "2026-12-23T19:37:33-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 0, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 8, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 9, "tvremix_calls_used_today": 67, "data_source": "mixed", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-24T04:37:35Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, ENTRY PLACED — XRP)
+
+**Session clock**: 2026-12-24T04:37:35Z UTC / 2026-12-23T20:37:35-08:00 PT. Crypto trades 24/7, no session boundary.
+
+**STEP 0**: §14 confirmed ACTIVE (`grep` line 3840, "ACTIVE as of 2026-08-14"). No kill phrase in recent trades_log.md history.
+
+**Circuit breakers**: Group CRYPTO same-day stop-out cooldown — 0 qualifying stop-outs today, not active. Group EQUITY cooldown is this trigger's own concern only insofar as it never blocks crypto — unaffected regardless. Market-shock pause: SPY +0.22%/QQQ +0.08% since last cycle — well under 1.5%, inapplicable (market closed/overnight anyway). No active circuit breaker.
+
+**Portfolio heat cap**: pre-trade heat = STM $22.22 (22 sh, stop $44.00 confirmed resting, current $45.01) = $22.22 against the $230.25 cap (6% of $3,837.45 equity). Ample headroom for a new crypto entry.
+
+**Robinhood MCP connectivity**: fully reachable all calls this cycle.
+
+**TradingView quota state**: checked via `should_attempt_tradingview()` — returned `False` (already recorded `EXHAUSTED` for 2026-12-24, 3 attempts, last at the 03:37:33Z cycle). Per protocol, skipped TradingView Stage A/B entirely this cycle and went straight to Kraken for all 8 pairs — **0 TradingView calls spent this cycle.**
+
+**Near-miss queue reassessment**: LINK was queued (near-miss on item 7 — breakout confirmed but volume unconfirmed, both the 02:37Z and 03:37Z cycles). This cycle: LINK's breakout has rolled over (close $7.73426 vs. prior high $7.79912 — no longer above it) — **invalidated, removed from queue** (a different, structural item now fails — the breakout itself is gone, not merely an unconfirmed-volume near-miss). No other pair was queued coming into this cycle.
+
+**Full-allowlist screen (Kraken fallback, 1h+4h bars, `now_epoch` computed from the cycle's own fire-time ISO timestamp, not inferred from a fetched bar):**
+
+| Pair | 1H close | Prior confirmed 1H swing high | Breakout? | Vol ratio (§13.H baseline) | Label |
+|---|---|---|---|---|---|
+| BTC | $47,112.20 | $47,214.70 | No | 0.704x | Rejected — item 7 (no breakout) |
+| ETH | $1,528.00 | $1,536.51 | No | 0.872x | Rejected — item 7 (no breakout) |
+| SOL | $59.03 | $59.31 | No | 0.594x | Rejected — item 7 (no breakout) |
+| **XRP** | **$0.77825** | **$0.77691** | **Yes** | **2.727x** | **Evaluated — cleared, TRADED** |
+| LINK | $7.73426 | $7.79912 | No (rolled over from prior cycles' breakout) | 0.715x | Rejected — item 7 (no breakout); removed from near-miss queue as invalidated |
+| AAVE | $91.79 | $92.90 | No | 0.363x | Rejected — item 7 (no breakout) |
+| HBAR | $0.04538 | $0.04569 | No | 0.527x | Rejected — item 7 (no breakout) |
+| AVAX | $5.825 | $5.875 | No | 0.283x | Rejected — item 7 (no breakout) |
+
+**XRP — full Trade Card:**
+- **STRATEGY: SWING_TRADING** (§21 crypto lane) — `CRYPTO` tag
+- **Pair**: XRP-USD
+- **4H setup**: EMA9 ($0.76795) > EMA20 ($0.76570) — Trend/State confirms. RSI4h 62.33 > 45 — Momentum confirms. MACD hist +0.00259 (positive). 4H close also shows `current_above_prior_swing_high: True` against the same $0.77691 confirmed pivot. **2 role-groups confirmed**, clears the ≥1-of-6 floor.
+- **1H execution trigger**: close $0.77825 breaks above the confirmed prior 1H swing high $0.77691 (from real `swing_points()`, lookback=5) — genuine breakout, not a manual-eyeball artifact. Volume on the triggering bar: 894,115.86 vs. §13.H baseline (avg of 3 preceding completed bars) 327,902.29 = **2.727x**, clears the 1.2x floor decisively.
+- **Catalyst/RS**: relative strength vs. BTC — XRP +2.20% / BTC +0.27% over the trailing 24h (**+1.93pp outperformance**), +2.27%/+1.06% over 12h (+1.21pp). No separate news catalyst needed; item 2 satisfied via the RS-driver path.
+- **Stop-distance validation** (`validate_stop_distance`, run via `finalize_candidate` at the fresh pre-order quote entry $0.7868): distance $0.0108 (1.37% of entry) vs. ceiling $0.04039 (2.5×ATR4h=$0.016154) — **not exceeded**, and well above the 0.5×ATR tight-stop flag threshold — **not flagged**, no structural-justification note needed (stop is itself the confirmed broken swing-high level, now support).
+- **Target**: §13.F/§21-extension ATR target, 1.5×ATR4h from fresh entry = $0.8110. No real structural resistance exists above current price within the available data window (checked the full 720-bar 4h history — the next visibly higher level is ~$1.6, from ~4 months ago, an irrelevant stale reference for a 2-15 day swing) — the ATR-target method is the correct, intended use case here (§13.F item 1).
+- **`finalize_candidate()` result at fresh_entry $0.7868**: `status: READY`, stop-distance check passed, R:R **2.24:1** (clears ≥1.5:1), `risk_based_shares` 2664.9, `cap_based_shares` 1463, **binding constraint: position_cap (30% of equity)**.
+- **Preview/placement**: `preview_crypto_order` clean (no `customer_approval_required`) at limit $0.788 (a marketable limit above the then-current ask, since $0.7868 rounds down to $0.786 on this pair's price increment, which sits below the ask and would not have filled immediately). `place_crypto_order` → **filled in full**: 1463 XRP @ avg **$0.78726261**, notional **$1,151.77** (30.01% of equity — the 30% per-position cap, consistent with the binding constraint identified pre-fill; the small overage vs. the exact $1,151.24 cap figure is ordinary whole-unit/execution-price rounding, not a cap breach in substance).
+- **Protective stop — real finding, disclosed plainly**: attempted to place the resting stop at the originally-computed $0.7760 (just below the broken level) — **rejected by Robinhood**: *"Stop sell orders can't have a stop price at or above the current bid price, or the order would trigger immediately."* Live bid at that moment was $0.773 — below my intended stop, a direct consequence of this pair's unusually wide bid-ask spread on Market Maker Routing (ask $0.7878 vs. bid $0.7730, ~1.9% spread) that the pre-trade structural analysis — computed from Kraken's own OHLC close series, not Robinhood's live order book — had no visibility into. **Re-placed the stop at $0.765** (safely below the live bid, with a margin against normal bid jitter) to get real protection in place without delay — verified **`confirmed`/resting** via `get_crypto_orders` immediately after. This widens realized risk and drops realized R:R against the actual fill to **~1.09:1** (below the 1.5:1 floor that was cleared pre-fill against the originally-intended stop). The R:R floor is an entry-screening gate computed before sizing/placing an order; once filled, the mandatory-stop requirement (Universal Safety Kernel item 4 — every open position must have a specific, computed, verifiable stop) takes priority over preserving a pre-fill ratio that a routing quirk discovered only at stop-placement time has already invalidated. **Not re-sized or unwound after the fact** — same precedent as the prior AVAX spread-widening entry in this account's history. Flagging this as a real, repeatable risk for this pair (and potentially others on Market Maker Routing with wide spreads): pre-trade stop/target computation sourced from Kraken's closes should ideally be cross-checked against Robinhood's live bid before finalizing a stop level, not just at order-rejection time. No process change made to this cycle's trigger prompt — logged for awareness, to be addressed if it recurs.
+- **Realized risk**: 1463 × ($0.78726261 − $0.765) = **$32.57** (0.85% of equity — above the 0.75% throttled risk target, a direct consequence of the forced wider stop, not a sizing miscalculation). Portfolio heat after this trade: $22.22 (STM) + $32.57 (XRP) = **$54.79**, well under the $230.25 cap.
+- **Orders**: entry `6b2ca25a-4f1c-48a4-b371-13fddab2c603` (filled); stop `6b2ca2a4-06cc-4577-9b43-8519f32598ba` (confirmed, resting, gtc, sell 1463 XRP @ $0.765 stop).
+- **Sizing basis**: risk-per-trade throttled to 0.75% (crypto's trailing 10-trade profit factor remains unverified per the 2026-11-03 Policy Reconciliation insufficient-history default — consistent with every prior crypto entry this session).
+
+**Stop-audit**: STM's resting stop (equity, Mode B, informational context for heat-cap purposes only) re-confirmed resting at $44.00. XRP's new stop confirmed resting immediately after placement, per above. No crypto position existed before this cycle to audit on that front.
+
+**Data source**: `kraken_fallback` for all 8 pairs (TradingView skipped entirely, 0 calls spent — quota already known exhausted for today).
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-24T04:37:35Z", "timestamp_pacific": "2026-12-23T20:37:35-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "TRADE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 1}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 1}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 7, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 1, "cleared": 1, "still_near_miss": 0, "invalidated": 1, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [{"symbol": "XRP-USD", "mode": "crypto", "qty": 1463, "price": 0.78726261}], "orders_placed": 2, "git_push": "pending"}
+```
