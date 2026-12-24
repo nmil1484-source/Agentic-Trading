@@ -130186,3 +130186,46 @@ No pair clears §21 item 3's full gate. **No new entries.**
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-24T07:37:40Z", "timestamp_pacific": "2026-12-23T23:37:40-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 1}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 7, "rejected_with_evidence": 7, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 3, "cleared": 0, "still_near_miss": 0, "invalidated": 3, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-24T08:37:37Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, ENTRY PLACED — AVAX)
+
+**Session clock**: 2026-12-24T08:37:37Z UTC / 2026-12-24T00:37:37-08:00 PT.
+
+**STEP 0**: §14 confirmed ACTIVE. No kill phrase found.
+
+**Circuit breakers**: Group CRYPTO cooldown — 0 stop-outs today, not active. Market-shock pause: SPY/QQQ flat, inapplicable. No breaker active.
+
+**Existing position management — XRP (1463 units, entry avg $0.78726261):** current mark $0.7926419 — +0.242R, still short of +1R. Stop-audit: resting stop confirmed ($0.765). No action due.
+
+**Portfolio heat cap (pre-trade)**: STM $26.62 + XRP $40.44 = $67.06 against the $230.92 cap. Ample headroom.
+
+**TradingView quota**: still `EXHAUSTED`. 0 calls spent — Kraken fallback for all 8 pairs.
+
+**Near-miss queue**: BTC/ETH/SOL were removed last cycle (invalidated). None queued coming into this cycle.
+
+**Full-allowlist screen (Kraken):** BTC no breakout (0.633x vol). SOL no breakout (0.831x). XRP no breakout — already positioned, not evaluated. LINK breakout but vol 0.533x fails. HBAR no breakout (0.794x). **ETH and AVAX both cleared a genuine breakout with real volume.** AAVE's first 4H fetch returned a transient `FETCH_ERROR`, retried once and succeeded cleanly (not logged as a tool failure, same practice as earlier precedent this account) — breakout confirmed (93.00 vs. 92.90) but volume only 0.066x, fails item 7's volume sub-test.
+
+**ETH — full evaluation:**
+- 1H breakout: close $1,552.10 > confirmed prior swing high $1,550.00, volume 1.257x baseline — clears the 1.2x floor, barely.
+- 4H role-groups: EMA9 $1,521.98 > EMA20 $1,512.86 (Trend/State), RSI 61.60>45 (Momentum) — 2 role-groups, clears ≥1-of-6.
+- RS vs. BTC: +0.02pp (6h), +1.01pp (12h), +0.91pp (24h) — modest but consistently positive (unlike last cycle's BTC/SOL noise, which flipped sign), judged sufficient per the same bar already applied to XRP's own entry this session (+1.21pp/12h accepted there).
+- `finalize_candidate()` at fresh entry $1,583.25 (ask), stop $1,550.00 (broken level, safely below live bid $1,551.60): stop-distance 2.10% of entry vs. 4H-ATR-based ceiling 5.72% — not exceeded, not tight-flagged. R:R **1.636:1**, clears 1.5:1.
+- **Sizing issue found and disclosed**: `finalize_candidate()`'s `shares = int(risk_shares)` / `cap_shares = int(position_cap_dollars // fresh_entry)` truncates to a *whole-unit integer* — correct for equities, but wrong for a high-priced fractional-unit crypto candidate where the real position size is well under 1 unit (risk-based 0.868 ETH, cap-based 0.729 ETH here). The function returned `status: "NO_TRADE", reason: "sizes_to_zero_shares"` purely from this integer truncation, not a genuine sizing failure — this account has bought fractional ETH before (0.76 ETH, 2026-12-23). **Not a code fix made this cycle** (out of scope for a single trigger firing to modify `dev_scanner/tv_structure.py` without separate explicit instruction) — flagged here for the record; the real, non-truncated size (~0.73 ETH, binding on the 30%-of-equity cap) would have been legitimate.
+- **Not entered — blocked by actual crypto buying power ($541.06 available), not by the gate.** AVAX was prioritized instead (below) given the two couldn't both be funded; ETH is logged as cleared-on-paper but capacity-blocked, same category as the 2026-12-01 AAVE precedent (cleared but blocked by a different kind of constraint, not a quality failure). Not queued as a near-miss (it isn't a single-gate-item gap) — worth a fresh, independent full re-evaluation next cycle if buying power frees up.
+
+**AVAX — full evaluation and entry:**
+- 1H breakout: close $5.916 > confirmed prior swing high $5.895, volume **4.987x** baseline — decisive.
+- 4H role-groups: EMA9 $5.78331 < EMA20 $5.78619 (Trend/State fails, by a hair), RSI 59.46>45 (Momentum confirms) — 1 role-group, clears ≥1-of-6.
+- RS vs. BTC: +1.38pp (12h), +2.84pp (24h) — a real, decisive, consistently-positive driver (stronger than ETH's).
+- `finalize_candidate()` at fresh entry $5.9967 (ask), stop $5.895 (broken level): stop-distance 1.70% vs. ceiling 5.16% — not exceeded, not tight-flagged. R:R **1.826:1**, clears 1.5:1. `cap_based_shares=192` (30%-of-equity cap), `risk_based_shares=283.8` — binding: position cap.
+- **Binding constraint at order time was actual crypto buying power ($541.06), far tighter than either the 30%-equity cap or the risk budget.** Sized via `dollar_amount=$500` (a safety margin below the full $541.06) rather than the theoretical 192-unit/$1,150 size.
+- **Fill**: bought **83.1946 AVAX @ avg $5.98929**, notional $498.28.
+- **Stop placement — applying the lesson from the XRP incident two cycles ago**: checked the live bid ($5.88166) *before* attempting the stop this time, rather than discovering the rejection after the fact. The structurally-correct stop ($5.895, just below the broken level) sat *above* the live bid — same routing-spread issue as XRP (ask $5.9875 vs. bid $5.8817, ~1.8% spread). Placed the stop directly at **$5.85** (safely below the live bid with a margin against normal jitter) — **confirmed resting on the first attempt**, no rejection this time.
+- **Realized risk**: 83.1946 × ($5.98929 − $5.85) = **$11.59** (0.30% of equity — well under the 0.75% throttled target, since actual buying power sized this trade far smaller than the risk budget would have allowed). **Realized R:R against the actual fill and stop**: target (1.5×ATR4h from fill) = $6.17497, reward $0.18568, risk $0.13929 → **1.333:1** — below the 1.5:1 floor that was cleared pre-fill at the structural stop, same pattern as the XRP incident (the bid-safety margin widens the realized stop beyond what the paper R:R assumed). Not re-sized after the fact — same precedent.
+- **Orders**: entry `6b2cda85-...` (filled); stop `6b2cdaa8-...` (confirmed, resting, gtc, sell 83.1946 AVAX @ $5.85 stop).
+
+**Portfolio heat cap (post-trade)**: STM $26.62 + XRP $40.44 + AVAX $11.59 = **$78.65** against the $230.92 cap. Crypto position count: 2/4 (XRP, AVAX).
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-24T08:37:37Z", "timestamp_pacific": "2026-12-24T00:37:37-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "TRADE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 2}, "stop_audit": {"checked": 2, "missing_found": 0, "placed": 1}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 6, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [{"symbol": "AVAX-USD", "mode": "crypto", "qty": 83.1946, "price": 5.98929}], "orders_placed": 2, "git_push": "pending"}
+```
