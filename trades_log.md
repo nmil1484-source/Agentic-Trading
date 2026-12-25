@@ -131144,3 +131144,31 @@ A system-level notice this cycle claimed the Robinhood MCP connector required re
 ```json
 {"cycle": "Mode B/C Fresh Candle Entry Screening", "timestamp_utc": "2026-12-25T17:03:20Z", "timestamp_pacific": "2026-12-25T09:03:20-08:00", "coverage_state": "NOT_RUN", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "group_equity_cooldown_active": false, "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 74, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 74, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "not_checked_holiday"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": [{"symbol": "TQQQ", "reason": "market holiday"}, {"symbol": "SQQQ", "reason": "market holiday"}, {"symbol": "SOXL", "reason": "market holiday"}, {"symbol": "SOXS", "reason": "market holiday"}, {"symbol": "SPXL", "reason": "market holiday"}, {"symbol": "SPXU", "reason": "market holiday"}, {"symbol": "TNA", "reason": "market holiday"}, {"symbol": "TZA", "reason": "market holiday"}, {"symbol": "AMDG", "reason": "market holiday"}], "coverage_complete": false}, "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": true}, "options_leaps_coverage": {"selected": [], "deferred": [], "evaluated": 0, "rejected": 0, "data_blocked": 0}, "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 26, "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-25T17:37:39Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, full screen, no trade)
+
+**STEP 0**: §14 ACTIVE confirmed. No kill phrase. Session: 2026-12-25T17:37:39Z UTC / 2026-12-25T09:37:39-08:00 Pacific.
+
+**Account/cash-discrepancy note**: cash dropped exactly $200 since the last check (equity $984.72 and crypto value $0 both unchanged; no new order activity — `get_crypto_orders`/`get_equity_orders` show no new fills). Per §6's cash-only discrepancy rule, positions/orders otherwise reconcile cleanly, so this does not pause new-entry authority — logged here and mentioned in chat, presumed the user's own account activity since this system can never move money itself. New totals: cash $2,635.27, total $3,619.99, buying power $1,480.87.
+
+**Robinhood MCP connectivity**: a stale "requires authentication" system notice appeared again this cycle; disproved by this cycle's own successful `get_portfolio`/`get_crypto_positions`/`get_crypto_orders`/`get_accounts` calls (all above, all real data). Same recurring false-positive documented on prior cycles this window.
+
+**Positions**: 0 crypto positions. Stop-audit: N/A (no positions to audit). **Group CRYPTO cooldown**: not active (cleared by the 15:08:40Z First Scan cycle; zero crypto stop-outs since). Portfolio heat cap: not a constraint (0 open positions across all modes requiring heat beyond STM's $44 stop — well under 6% of equity).
+
+**Near-miss queue**: 0 reassessed (queue already empty from the 15:37:40Z cycle). No change — `near_miss_queue.md` not touched this cycle.
+
+**Full allowlist screen (8/8 pairs), 1H re-check** (4H bullish structure unchanged from the two prior cycles this window — EMA9>EMA20, RSI improving — re-verified via Stage A; 1H bars re-pulled fresh to check for a breakout): last completed 1H bar for every pair (t=1798214400, 16:00-17:00 UTC) sits below that pair's own recent swing high set during the ~12:00-13:00 UTC peak — confirmed via direct bar comparison:
+- **BTC**: close $49,538.29 vs. prior swing high $50,704.68 — no breakout.
+- **ETH**: close $1,578.23 vs. $1,625.73 — no breakout.
+- **SOL**: close $61.05 vs. $62.69 — no breakout.
+- **XRP**: close $0.8135 vs. $0.8329 — no breakout.
+- **LINK**: close $7.862 vs. $8.086 — no breakout.
+- **AAVE**: close $94.69 vs. $99.66 — no breakout.
+- **HBAR**: close $0.0472 vs. $0.0486 — no breakout.
+- **AVAX**: close $5.922 vs. $6.081 — no breakout.
+
+All 8 **rejected with evidence — item 7** (no confirmed 1H execution trigger; still mid-retracement from the shared earlier peak, consistent with the 15:37:40Z and 16:37:45Z cycles). No pair queued as a near-miss — the missing breakout itself, not a marginal single-item gap, is the failure for every pair (matches established near-miss-queue precedent for this exact situation). No order placed.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-25T17:37:39Z", "timestamp_pacific": "2026-12-25T09:37:39-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 9, "tvremix_calls_used_today": 35, "data_source": "tradingview", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
