@@ -131182,3 +131182,27 @@ All 8 **rejected with evidence — item 7** (no confirmed 1H execution trigger; 
 ```json
 {"cycle": "Mode B/C Fresh Candle Entry Screening", "timestamp_utc": "2026-12-25T18:03:25Z", "timestamp_pacific": "2026-12-25T10:03:25-08:00", "coverage_state": "NOT_RUN", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "group_equity_cooldown_active": false, "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 74, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 74, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "not_checked_holiday"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": [{"symbol": "TQQQ", "reason": "market holiday"}, {"symbol": "SQQQ", "reason": "market holiday"}, {"symbol": "SOXL", "reason": "market holiday"}, {"symbol": "SOXS", "reason": "market holiday"}, {"symbol": "SPXL", "reason": "market holiday"}, {"symbol": "SPXU", "reason": "market holiday"}, {"symbol": "TNA", "reason": "market holiday"}, {"symbol": "TZA", "reason": "market holiday"}, {"symbol": "AMDG", "reason": "market holiday"}], "coverage_complete": false}, "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": true}, "options_leaps_coverage": {"selected": [], "deferred": [], "evaluated": 0, "rejected": 0, "data_blocked": 0}, "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 35, "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-25T18:37:41Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, full screen, no trade)
+
+**STEP 0**: §14 ACTIVE confirmed. No kill phrase. Session: 2026-12-25T18:37:41Z UTC / 2026-12-25T10:37:41-08:00 Pacific.
+
+**Account**: stable since last cycle (cash $2,635.27, total $3,619.99, no new discrepancy). 0 crypto positions. Stop-audit: N/A. **Group CRYPTO cooldown**: not active. Portfolio heat cap: not a constraint.
+
+**Near-miss queue**: 0 reassessed (empty). No change.
+
+**Full allowlist screen (8/8), 1H re-check** (4H bullish structure unchanged, re-verified via Stage A; 1H bars re-pulled). Last completed 1H bar (t=1798218000, 17:00-18:00 UTC) for every pair remains below its own recent swing high from the ~12:00-13:00 UTC peak:
+- **BTC**: $49,400 vs. $50,704.68 — no breakout.
+- **ETH**: $1,571.01 vs. $1,625.73 — no breakout.
+- **SOL**: $60.87 vs. $62.69 — no breakout.
+- **XRP**: $0.81 vs. $0.8329 — no breakout.
+- **LINK**: $7.807 vs. $8.086 — no breakout.
+- **AAVE**: $94.38 vs. $99.66 — no breakout.
+- **HBAR**: $0.04705 vs. $0.0486 — no breakout.
+- **AVAX**: $5.903 vs. $6.081 — no breakout.
+
+All 8 **rejected with evidence — item 7** (no confirmed 1H trigger), fourth consecutive cycle with this result. No pair queued (missing breakout itself is the failure, not a marginal single-item gap). No order placed.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-25T18:37:41Z", "timestamp_pacific": "2026-12-25T10:37:41-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 9, "tvremix_calls_used_today": 44, "data_source": "tradingview", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
