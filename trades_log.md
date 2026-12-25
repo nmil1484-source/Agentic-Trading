@@ -131028,3 +131028,15 @@ A system-level notice this cycle claimed the Robinhood MCP connector required re
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-25T13:37:52Z", "timestamp_pacific": "2026-12-25T05:37:52-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": ["group_crypto_same_day_2_stop_out_cooldown"], "group_crypto_cooldown_active": true, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 8, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "n/a", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-25T14:02:53Z (Premarket Preparation Scan) — AUTONOMOUS (trigger-fired, DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE)
+
+**STEP 0**: §14 ACTIVE, no kill phrase (read-only context only, no gate). Session: 2026-12-25T14:02:53Z UTC / 2026-12-25T06:02:53-08:00 Pacific. Pre-market window per clock, but market is almost certainly closed today for the Christmas Day holiday (Friday).
+
+**STEP 1 (call 1 of 10)**: `get_ohlcv(AMEX:SPY, 5m, count=3)` — most recent bar `t=1798134900` = 2026-12-24T17:55:00Z, ~20 hours stale vs. now, with the bar showing regular-session trading from yesterday, not live premarket activity today. This confirms today is a market holiday despite being a weekday (cron can't filter holidays) — consistent with Christmas Day 2026 falling on a Friday.
+
+**Result: `DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE`. No candidate scan run (a stale premarket read is worse than no read). `premarket_shortlist.md` not touched. 1 of 10 calls used.**
+
+```json
+{"cycle": "premarket_prep", "timestamp_utc": "2026-12-25T14:02:53Z", "read_only": true, "calls_made_this_cycle": 1, "coverage_state": "DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE", "candidates_found": 0, "watchlist_candidates": 0, "offwatchlist_research_only_candidates": 0, "git_push": "pending"}
+```
