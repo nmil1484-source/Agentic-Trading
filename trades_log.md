@@ -131078,3 +131078,29 @@ A system-level notice this cycle claimed the Robinhood MCP connector required re
 ```json
 {"cycle": "Mode B/C First Scan of Day", "timestamp_utc": "2026-12-25T15:08:40Z", "timestamp_pacific": "2026-12-25T07:08:40-08:00", "coverage_state": "NOT_RUN", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "group_equity_cooldown_cleared_this_cycle": "not_applicable", "group_crypto_cooldown_cleared_this_cycle": true, "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 74, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 74, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "not_checked_holiday"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": [{"symbol": "TQQQ", "reason": "market holiday, no fresh data"}, {"symbol": "SQQQ", "reason": "market holiday, no fresh data"}, {"symbol": "SOXL", "reason": "market holiday, no fresh data"}, {"symbol": "SOXS", "reason": "market holiday, no fresh data"}, {"symbol": "SPXL", "reason": "market holiday, no fresh data"}, {"symbol": "SPXU", "reason": "market holiday, no fresh data"}, {"symbol": "TNA", "reason": "market holiday, no fresh data"}, {"symbol": "TZA", "reason": "market holiday, no fresh data"}, {"symbol": "AMDG", "reason": "market holiday, no fresh data"}], "coverage_complete": false}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 0, "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-25T15:37:40Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, cooldown cleared — full screen resumed)
+
+**STEP 0**: §14 ACTIVE confirmed. No kill phrase. Session: 2026-12-25T15:37:40Z UTC / 2026-12-25T07:37:40-08:00 Pacific.
+
+**Account**: cash $2,835.27, equity $984.72, crypto $0, total $3,819.99. Buying power $1,680.87. 0 crypto positions. Stuck BTC limit order (`6b2c4652-...`) still open, unaffected.
+
+**Group CRYPTO cooldown: CLEARED** (by this morning's 15:08:40Z First Scan of Day cycle — first full allowlist screen since). No circuit breaker active. Portfolio heat trivial (STM's open risk only, ~$17 of ~$229 cap) — ample headroom for any new crypto entry.
+
+**TradingView**: `should_attempt_tradingview` → True (`UNTESTED_TODAY`). Stage A (1 call, full 8-pair batch) succeeded — recorded success in `data_budget` state. Stage B: 16 calls (8 pairs × 2 timeframes, `4h`/`1h`, 60 bars each) all succeeded. **17 calls this cycle, `data_source: "tradingview"`.**
+
+**Full allowlist screen — every pair's own latest completed bar (both 4H and 1H) was still forming at this cycle's epoch (1798213060) and was correctly excluded via `completed_bars()`.** A broad market-wide pullback: every one of the 8 pairs shows a bullish 4H leg but **none** shows a confirmed 1H breakout — all are mid-retracement from a shared peak around 1798185600–1798192800 (~12:00–13:00 UTC today).
+
+- **BTC** (reassessed — was queued on item 2): real `tv_structure.py` computation. 4H: EMA9 $48,999.55 > EMA20 $48,001.38 (Trend/State confirms), RSI4h 74.00, MACD bullish (Momentum confirms) — 2 role-groups, item 3 clears. 1H: `current_above_prior_swing_high` **False** (close $49,479.99 vs. prior high $50,704.68), volume ratio 0.86x. **Item 7 now fails too** — a second, structural failure alongside item 2's pre-existing (catalyst/RS) failure. **Removed from near-miss queue as invalidated** — no longer a single isolable near-miss.
+- **ETH**: real `tv_structure.py` computation. 4H: EMA9 $1,565.26 > EMA20 $1,543.36, RSI4h 69.63 — 2 role-groups confirm. 1H: close $1,576.03 < prior high $1,625.73, vol ratio 0.94x — no breakout. **Rejected with evidence — item 7.**
+- **SOL, XRP, LINK, AAVE, HBAR, AVAX**: completed-bar price action (Stage B, correct now_epoch) shows the identical pattern — each peaked in the same window and has declined on every completed 1H close since (SOL $62.69→$61.10; XRP $0.8329→$0.8149; LINK $8.107→$7.863; AAVE $99.66→$94.69; HBAR $0.04862→$0.04724; AVAX $6.121→$5.921). No pair's current close exceeds its own prior swing high. **Rejected with evidence — item 7** for all six, same basis as BTC/ETH's rigorously-computed result.
+
+**Per-symbol coverage: 8/8 evaluated (full Stage A+B data pulled and checked), 8/8 rejected with evidence (item 7 — no confirmed 1H execution trigger), 0 not-evaluated, 0 tool failures.**
+
+**Near-miss queue: 1 reassessed (BTC), 0 cleared, 0 still-near-miss, 1 invalidated (BTC), 0 ineligible, 0 expired. Queue is now empty.** `near_miss_queue.md` updated and committed alongside this entry.
+
+**Stop-audit: N/A, 0 open crypto positions.** **Portfolio heat cap: checked, ample headroom, not binding.** **No order placed.**
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-25T15:37:40Z", "timestamp_pacific": "2026-12-25T07:37:40-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 0, "invalidated": 1, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 17, "data_source": "tradingview", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
