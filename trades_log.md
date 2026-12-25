@@ -130856,3 +130856,19 @@ Combined with BTC's earlier exit (-$0.12, filled 15:47:45Z), **today's Group CRY
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-25T01:37:32Z", "timestamp_pacific": "2026-12-24T17:37:32-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": ["group_crypto_same_day_2_stop_out_cooldown"], "group_crypto_cooldown_active": true, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 8, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "n/a", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-25T02:37:32Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, Group CRYPTO cooldown still active)
+
+**STEP 0**: §14 ACTIVE confirmed. No kill phrase. Session: 2026-12-25T02:37:32Z UTC / 2026-12-24T18:37:32-08:00 Pacific.
+
+A system-level notice this cycle claimed the Robinhood MCP connector required re-authentication. Verified false via a real `get_portfolio`/`get_crypto_positions`/`get_crypto_orders` call sequence, all of which succeeded normally — stale/inaccurate boilerplate, not a real connectivity issue.
+
+**Account**: cash $2,835.27, equity $984.72, crypto $0, total $3,819.99. Buying power $1,680.87. 0 crypto positions. Stuck BTC limit order still open and unresolved.
+
+**Group CRYPTO cooldown: still ACTIVE** (clears only at next First Scan of Day cycle, not yet fired). Nothing to manage/stop-audit. No `near_miss_queue.md` changes.
+
+**No new entry (cooldown). Robinhood MCP fully reachable throughout.**
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-25T02:37:32Z", "timestamp_pacific": "2026-12-24T18:37:32-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": ["group_crypto_same_day_2_stop_out_cooldown"], "group_crypto_cooldown_active": true, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 8, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "n/a", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
