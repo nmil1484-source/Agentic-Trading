@@ -131254,3 +131254,13 @@ All 8 **rejected with evidence — item 7** (no confirmed 1H trigger), fourth co
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-25T20:37:36Z", "timestamp_pacific": "2026-12-25T12:37:36-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 8, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 1, "tvremix_calls_used_today": 48, "data_source": "tradingview", "tradingview_quota_status": "AVAILABLE_LOW", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-25T20:55:32Z (Mode B/C End-of-Day Protective Check) — AUTONOMOUS (trigger-fired)
+
+**STEP 0**: §14 ACTIVE confirmed. No kill phrase. Session: 2026-12-25T20:55:32Z UTC / 2026-12-25T12:55:32-08:00 Pacific.
+
+**Mode B stop-audit**: PASS — STM (22sh) stop $44.00 confirmed resting (order `6b2591c2-...`), no exit condition triggered (market closed all day, no new price action). **Options/LEAPS stop-check**: 0 open positions, nothing to check. **Mode C**: 0 open positions — **STEP 0.5 flatten confirms already flat**, nothing to close. No order placed.
+
+```json
+{"cycle": "Mode B/C End-of-Day Protective Check", "timestamp_utc": "2026-12-25T20:55:32Z", "timestamp_pacific": "2026-12-25T12:55:32-08:00", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"note": "no new-entry screening this cycle by design — protective-management/close-of-day cycle only"}, "step_0_5_flatten": {"applicable": true, "mode_c_positions_found": 0, "action_taken": "none — already flat"}, "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
