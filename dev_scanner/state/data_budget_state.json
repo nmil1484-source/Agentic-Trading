@@ -217,10 +217,10 @@
       "last_success_at": 1798083453
     },
     "2026-12-25": {
-      "attempts": 1,
+      "attempts": 2,
       "exhausted": false,
-      "last_attempt_at": 1798213112,
-      "last_success_at": 1798213112
+      "last_attempt_at": 1798216690,
+      "last_success_at": 1798216690
     }
   }
 }
