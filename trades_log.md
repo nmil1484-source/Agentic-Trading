@@ -131386,3 +131386,15 @@ Full 8-pair Stage A + Stage B (1h) screen, TradingView available/no warning. Dec
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-26T07:37:44Z", "timestamp_pacific": "2026-12-25T23:37:44-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 10, "tvremix_calls_used_today": 50, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-26T08:37:44Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, TradingView still exhausted — Kraken fallback used)
+
+**STEP 0**: §14 ACTIVE confirmed. No kill phrase. Session: 2026-12-26T08:37:44Z UTC / 2026-12-26T00:37:44-08:00 Pacific.
+
+**Account**: stable (cash $2,635.27, total $3,619.99). 0 crypto positions. Stop-audit: N/A. **Group CRYPTO cooldown**: not active. Portfolio heat cap: not a constraint. **Near-miss queue**: 0 reassessed (empty).
+
+**TradingView**: `should_attempt_tradingview()` still False (exhausted earlier today). Routed straight to Kraken, no TradingView call. **Kraken fallback**: all 8 pairs fetched fresh, `status: OK`. Last completed 1h bar (t=1798268400, 07:00-08:00 UTC): BTC $49,193.90 vs. 24h high $51,340.00; ETH $1,566.53 vs. $1,625.42; SOL $59.87 vs. $62.65; XRP $0.80441 vs. $0.8323; LINK $7.81174 vs. $8.08061; AAVE $93.49 vs. $99.58; HBAR $0.04685 vs. $0.04856; AVAX $5.768 vs. $6.078 — a slight uptick from the prior cycle but still well below each pair's recent high. All 8 **rejected with evidence — item 7** (no confirmed 1H breakout). No order placed.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-26T08:37:44Z", "timestamp_pacific": "2026-12-26T00:37:44-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 50, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
