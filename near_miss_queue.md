@@ -562,6 +562,8 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
+**2026-12-27T15:37:32Z (Crypto 24/7 Scan) — range-bound, slight recovery from last cycle's dip; all 4 queued near-misses (AAVE, ETH, SOL, LINK) reassessed — still near-miss, item 7.** 0 of 8 pairs broke out. AAVE back to $95.07 (from $94.77), ETH back to $1,593.19 (from $1,584.91) — margin above stops widened slightly, no invalidation concern this cycle.
+
 **2026-12-27T14:37:36Z (Crypto 24/7 Scan) — broader pullback continues; all 4 queued near-misses (AAVE, ETH, SOL, LINK) reassessed — still near-miss, item 7.** 0 of 8 pairs broke out. All 4 remain above their structural stops, though the margin is narrowing (AAVE $94.77 vs. stop $94.19, ~0.6% above; ETH/SOL/LINK similarly ~0.6-0.7% above their own stops) — worth watching next cycle, not yet invalidated.
 
 **2026-12-27T13:37:41Z (Crypto 24/7 Scan) — continued consolidation (BTC pulled back from last cycle's breakout); all 4 queued near-misses (AAVE, ETH, SOL, LINK) reassessed — still near-miss, item 7.** 0 of 8 pairs broke out. All 4 remain above their identified structural stops — no invalidation.
