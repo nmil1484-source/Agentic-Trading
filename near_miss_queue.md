@@ -562,6 +562,16 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
+**2026-12-27T18:37:44Z (Crypto 24/7 Scan) — ETH, SOL, AAVE all broke out this cycle; all three re-evaluated and rejected at the real price (item 4, same persistent spread), reconfirming their queued near-miss status. LINK and HBAR reassessed — still near-miss, item 7 (no breakout for either this cycle).**
+
+**ETH** — fresh breakout ($1,608.75 1h close > prior high $1,601.53). Full gate: Trend/State ✓, Location ✓ (1h swing_points confirms breakout), Momentum ✓ (RSI 1h 69.17/4h 56.97, both >45), Volume ✓ (1.61x baseline) — 4 of 6 confirm. RS vs. BTC +0.29pp(6h)/+0.58pp(24h), consistently positive. **Item 4 at the real ask ($1,620.78):** structural stop = tightest recent pre-breakout low ($1,593.09) → distance $27.69 (1.71%), exceeds the 2.0x ATR(1h) ceiling ($24.27) but clears 2.5x ($30.34); R:R at the 1.5x-ATR(4h) target = **1.3747:1 — below the 1.5:1 floor.** **Rejected — item 4.**
+
+**SOL** — fresh breakout ($60.98 > prior high $60.93). Trend/State ✓, Location ✓, Momentum confirms on 1h only (RSI 71.96; 4h 39.19 does not), Volume does not confirm (0.98x, below 1.2x). RS vs. BTC mixed (+0.14pp 6h, -0.09pp 24h) — weak. **Item 4 at the real ask ($61.53):** stop $60.34 → distance $1.19 (1.93%), exceeds even the 2.5x ceiling ($1.075); R:R = **1.09:1**. **Rejected — item 4** (fails the ceiling outright, not just R:R).
+
+**AAVE** — fresh breakout ($96.07 > prior high $95.89, the third distinct breakout attempt at/near this level this session). Trend/State ✓, Location ✓, Momentum confirms both TF (RSI 1h 62.54/4h 47.58), Volume does not confirm (1.05x). RS vs. BTC mixed (-0.39pp 6h, +0.36pp 24h) — weak. **Item 4 at the real ask ($97.09):** stop $94.93 → distance $2.16 (2.23%), exceeds even the 2.5x ceiling ($1.96); R:R = **1.30:1**. **Rejected — item 4** (fails the ceiling outright).
+
+All three remain queued (already tracked) — the persistent ~2% Market Maker Routing spread continues to be the binding constraint across every structurally-sound candidate this session, now confirmed on 7 separate rejection events across 5 distinct pairs (AAVE ×3, ETH ×2, SOL, HBAR).
+
 **2026-12-27T17:37:20Z (Crypto 24/7 Scan) — quiet cycle, no breakout; all 5 queued near-misses (AAVE, ETH, SOL, LINK, HBAR) reassessed — still near-miss.** HBAR pulled back to $0.04719 (from $0.04746) — no longer breaking out (item 7 fails again this cycle), but still above its structural stop ($0.04699), margin narrowing to ~0.4%; AAVE/ETH/SOL/LINK also pulled back slightly but remain above their own stops. No invalidation for any of the 5.
 
 **2026-12-27T16:37:35Z (Crypto 24/7 Scan) — HBAR fresh breakout evaluated, a genuine near-miss on item 4 (R:R 1.40:1, just under the 1.5:1 floor at the real price); all 4 previously-queued near-misses (AAVE, ETH, SOL, LINK) reassessed — still near-miss, item 7.**

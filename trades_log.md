@@ -131924,3 +131924,25 @@ Full gate run on all 6 breakout candidates:
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-27T17:37:20Z", "timestamp_pacific": "2026-12-27T09:37:20-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 5, "cleared": 0, "still_near_miss": 5, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 52, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-27T18:37:44Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, ETH/SOL/AAVE all broke out, all rejected at the real price — persistent spread now confirmed 7x across 5 pairs, no trade)
+
+**STEP 0**: §14 ACTIVE confirmed (line 3840). No kill phrase. Session: 2026-12-27T18:37:44Z UTC / 2026-12-27T10:37:44-08:00 Pacific.
+
+**Account**: stable (cash $2,635.27, total $3,619.99, buying power $1,480.87). Robinhood MCP connectivity confirmed live. 0 crypto positions (0 of 4 cap). Stop-audit: N/A. **Group CRYPTO cooldown**: not active. Portfolio heat cap: 6% of equity ($217.20), full headroom. **Near-miss queue**: 5 reassessed (ETH, SOL, AAVE reconfirmed item-4 near-misses; LINK, HBAR still near-miss, item 7); 0 added (all three breakout candidates were already queued).
+
+**TradingView**: still EXHAUSTED. Kraken fallback, 8 calls (1h bars, all pairs).
+
+**Lightweight 24h-high check**: BTC $50,151.90 < $50,162.30 (no breakout); **ETH $1,608.75 > $1,602.47 (breakout)**; **SOL $60.98 > $60.93 (breakout)**; XRP $0.80631 < $0.80956 (no breakout); LINK $7.89773 < $7.92076 (no breakout); **AAVE $96.07 > $95.89 (breakout)**; HBAR $0.04743 < $0.04764 (no breakout); AVAX $5.81 < $5.815 (no breakout). BTC/XRP/LINK/HBAR/AVAX **rejected with evidence — item 7**.
+
+**ETH — full gate, strongest of the three.** Trend/State ✓ (1h/4h EMA9>EMA20), Location ✓ (1h breakout above prior swing high $1,601.53), Momentum ✓ (RSI 1h 69.17/4h 56.97, both >45), Volume ✓ (1.61x §13.H baseline). RS vs. BTC +0.29pp(6h)/+0.58pp(24h), consistently positive. **Item 4 at the real ask ($1,620.78, bid $1,590.18, ~1.9% spread):** structural stop = tightest recent pre-breakout low ($1,593.09) → distance $27.69 (1.71% of entry), exceeds the 2.0x ATR(1h) ceiling ($24.27) but clears 2.5x ($30.34); R:R at the 1.5x-ATR(4h) target ($1,658.84) = **1.3747:1 — below the 1.5:1 floor. Rejected — item 4.**
+
+**SOL — full gate.** Trend/State ✓, Location ✓, Momentum confirms 1h only (RSI 71.96; 4h 39.19 fails), Volume does not confirm (0.98x). RS vs. BTC mixed (+0.14pp/-0.09pp). **Item 4 at the real ask ($61.53):** stop $60.34 (tightest recent low) → distance $1.19 (1.93%), **exceeds even the loosest 2.5x ATR ceiling** ($1.075); R:R = **1.09:1**. **Rejected — item 4** (fails the ceiling outright, not just R:R).
+
+**AAVE — full gate.** Trend/State ✓, Location ✓ (third distinct breakout attempt at/near this level this session), Momentum confirms both TF, Volume does not confirm (1.05x). RS vs. BTC mixed (-0.39pp/+0.36pp). **Item 4 at the real ask ($97.09):** stop $94.93 → distance $2.16 (2.23%), **exceeds even the loosest 2.5x ceiling** ($1.96); R:R = **1.30:1**. **Rejected — item 4** (ceiling failure).
+
+**Session-wide pattern note:** this is the 7th rejection event across 5 distinct pairs (AAVE ×3, ETH ×2, SOL ×1, HBAR ×1) all failing specifically because of the persistent ~1.9-2.2% Market Maker Routing spread on real execution prices — every one of these candidates cleared structure/momentum/location on completed-bar data. The risk controls continue working exactly as designed; no rule change. All three remain queued (already tracked).
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-27T18:37:44Z", "timestamp_pacific": "2026-12-27T10:37:44-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 5, "cleared": 0, "still_near_miss": 5, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 52, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
