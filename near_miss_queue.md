@@ -562,6 +562,8 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
+**2026-12-27T20:37:25Z (Crypto 24/7 Scan) — quiet cycle, no breakout anywhere; all 4 queued near-misses (ETH, SOL, AAVE, HBAR) reassessed — still near-miss, all remain above their structural stops.**
+
 **2026-12-27T19:37:37Z (Crypto 24/7 Scan) — LINK fresh breakout evaluated and rejected (item 2 — no same-day catalyst, RS vs. BTC flat/negative) despite a very strong technical picture; ETH/SOL/AAVE/HBAR reassessed — still near-miss (no breakout for any this cycle, all remain above their structural stops).**
 
 **LINK** — fresh breakout this cycle ($7.92128 > prior 24h high $7.92076). Trend/State ✓ (1h/4h EMA9>EMA20), Location ✓ (1h swing_points confirms breakout above prior swing high $7.92076), Momentum ✓ (RSI 1h 68.34/4h 45.30, both ≥45), **Volume strongly confirms — 11.17x the §13.H baseline**, the strongest volume signal seen this session. **4 of 6 role-groups confirm, comfortably.** Item 2 checked via `WebSearch`: no same-day (2026-12-27) catalyst found for LINK — most recent coverage dated months earlier (Aug/Sep/June 2026: Schwab listing, Standard Chartered forecast, Chainlink Reserve growth). RS vs. BTC computed directly: +0.05pp (6h), -0.06pp (12h), -0.40pp (24h) — essentially flat, trending negative, not a qualifying "specific, checkable" outperformance. **Rejected with evidence — item 2** (no verified catalyst or RS driver), despite the strongest confirmation/volume picture of any candidate checked this session. Not queued — a catalyst/RS gap is not the kind of numeric near-miss that resolves with price/spread changes (same treatment as BTC's earlier item-2 rejection this session).
