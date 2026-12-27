@@ -562,7 +562,15 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
-**2026-12-27T20:37:25Z (Crypto 24/7 Scan) — quiet cycle, no breakout anywhere; all 4 queued near-misses (ETH, SOL, AAVE, HBAR) reassessed — still near-miss, all remain above their structural stops.**
+**2026-12-27T21:37:32Z (Crypto 24/7 Scan) — market-wide pullback; ETH, AAVE, and HBAR each closed below the structural stop level their near-miss setup was tracked against — invalidated, removed from queue. SOL barely holds ($60.40 vs. stop $60.34, ~0.1% margin) — still near-miss.**
+
+**ETH** — invalidated. Last close $1,589.18 closed below the tracked structural stop ($1,593.09, the tightest pre-breakout consolidation low this setup's R:R was computed against) — the structure that supported the near-miss no longer holds. Removed from queue.
+
+**AAVE** — invalidated. Last close $94.89 closed below the tracked structural stop ($94.93) — same mechanism. Removed from queue (third tracked attempt at this general level this session, now invalidated).
+
+**HBAR** — invalidated. Last close $0.04698 closed below the tracked structural stop ($0.04699) — same mechanism. Removed from queue.
+
+**SOL** — still near-miss. Last close $60.40, barely above its tracked stop ($60.34, ~0.1% margin) — not yet invalidated, but the margin is now the thinnest of any queued pair this session.
 
 **2026-12-27T19:37:37Z (Crypto 24/7 Scan) — LINK fresh breakout evaluated and rejected (item 2 — no same-day catalyst, RS vs. BTC flat/negative) despite a very strong technical picture; ETH/SOL/AAVE/HBAR reassessed — still near-miss (no breakout for any this cycle, all remain above their structural stops).**
 
