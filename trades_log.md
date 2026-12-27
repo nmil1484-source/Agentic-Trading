@@ -132004,3 +132004,19 @@ No order placed. Queue now holds 1 pair (SOL) vs. 4 at the start of this cycle.
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-27T21:37:32Z", "timestamp_pacific": "2026-12-27T13:37:32-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 0, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 4, "cleared": 0, "still_near_miss": 1, "invalidated": 3, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 52, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-27T22:37:37Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, continued pullback, SOL's near-miss invalidated, queue now empty, no trade)
+
+**STEP 0**: §14 ACTIVE confirmed (line 3840). No kill phrase. Session: 2026-12-27T22:37:37Z UTC / 2026-12-27T14:37:37-08:00 Pacific.
+
+**Account**: stable (cash $2,635.27, total $3,619.99, buying power $1,480.87). Robinhood MCP connectivity confirmed live. 0 crypto positions (0 of 4 cap). Stop-audit: N/A (no open positions). **Group CRYPTO cooldown**: not active. Portfolio heat cap: 6% of equity ($217.20), full headroom. **Near-miss queue**: 1 reassessed — SOL invalidated (removed). Queue now empty. 0 added.
+
+**TradingView**: still EXHAUSTED. Kraken fallback, 8 calls (1h bars, all pairs).
+
+**Lightweight 24h-high check**: BTC $49,624.00 < $50,355.50; ETH $1,584.55 < $1,616.59; SOL $60.21 < $61.29; XRP $0.79797 < $0.80956; LINK $7.77971 < $7.955; AAVE $94.90 < $96.64; HBAR $0.04685 < $0.04781; AVAX $5.751 < $5.838. **No breakouts anywhere — continued market-wide pullback.** All 8 **rejected with evidence — item 7**.
+
+**Near-miss queue reassessment**: SOL last close $60.21 fell below its tracked structural stop $60.34 — **invalidated, removed from queue.** The near-miss queue is now empty (all 5 pairs that were queued earlier this session — AAVE, ETH, SOL, LINK, HBAR — have been invalidated by this ongoing pullback). No order placed.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-27T22:37:37Z", "timestamp_pacific": "2026-12-27T14:37:37-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 0, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 0, "invalidated": 1, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 52, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```

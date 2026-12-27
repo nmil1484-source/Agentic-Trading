@@ -562,6 +562,10 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
+**2026-12-27T22:37:37Z (Crypto 24/7 Scan) — continued pullback; SOL closed below its tracked stop ($60.21 vs. $60.34) — invalidated, removed. Queue is now empty — no breakouts anywhere this cycle.**
+
+**SOL** — invalidated. Last close $60.21 fell below the tracked structural stop ($60.34). Removed from queue.
+
 **2026-12-27T21:37:32Z (Crypto 24/7 Scan) — market-wide pullback; ETH, AAVE, and HBAR each closed below the structural stop level their near-miss setup was tracked against — invalidated, removed from queue. SOL barely holds ($60.40 vs. stop $60.34, ~0.1% margin) — still near-miss.**
 
 **ETH** — invalidated. Last close $1,589.18 closed below the tracked structural stop ($1,593.09, the tightest pre-breakout consolidation low this setup's R:R was computed against) — the structure that supported the near-miss no longer holds. Removed from queue.
