@@ -131646,3 +131646,29 @@ All 8 **rejected with evidence — item 7** (no confirmed 1H breakout). No order
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-27T02:37:34Z", "timestamp_pacific": "2026-12-26T18:37:34-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 9, "tvremix_calls_used_today": 43, "data_source": "tradingview", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-27T03:37:35Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, TradingView quota exhausted mid-cycle — Kraken fallback for 2 pairs)
+
+**STEP 0**: §14 ACTIVE confirmed. No kill phrase. Session: 2026-12-27T03:37:35Z UTC / 2026-12-26T19:37:35-08:00 Pacific.
+
+**Account**: stable (cash $2,635.27, total $3,619.99). Robinhood MCP connectivity confirmed live. 0 crypto positions. Stop-audit: N/A. **Group CRYPTO cooldown**: not active. Portfolio heat cap: not a constraint. **Near-miss queue**: 0 reassessed (empty).
+
+**TradingView**: `should_attempt_tradingview()` True (AVAILABLE, 3 prior attempts). Stage A (1 call) succeeded; Stage B 1h succeeded for BTC/ETH/SOL/XRP/LINK/AAVE (6 calls) then **`TOOL_QUOTA_EXCEEDED` hit on HBAR and AVAX** (a 10-minute MCP cooldown kicked in). Recorded `quota_error=True`; per protocol, no further TradingView retries this cycle — routed the 2 remaining pairs to Kraken.
+
+**Kraken fallback (HBAR, AVAX)**: both fetched fresh, `status: OK`.
+
+**Last completed 1h close vs. prior window high (excluding forming bar)**:
+- BTC (TV): $49,218.40 vs. $49,733.96 — no breakout.
+- ETH (TV): $1,576.68 vs. $1,592.00 — no breakout.
+- SOL (TV): $59.57 vs. $60.48 — no breakout.
+- XRP (TV): $0.7990 vs. $0.8098 — no breakout.
+- LINK (TV): $7.767 vs. $7.873 — no breakout.
+- AAVE (TV): $94.08 vs. $95.32 — no breakout.
+- HBAR (Kraken): $0.04617 vs. $0.04705 — no breakout.
+- AVAX (Kraken): $5.708 vs. $5.789 — no breakout.
+
+All 8 **rejected with evidence — item 7** (no confirmed 1H breakout). No order placed.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-27T03:37:35Z", "timestamp_pacific": "2026-12-26T19:37:35-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 9, "tvremix_calls_used_today": 52, "data_source": "mixed (tradingview: BTC/ETH/SOL/XRP/LINK/AAVE; kraken_fallback: HBAR/AVAX)", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
