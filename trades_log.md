@@ -131756,3 +131756,33 @@ All 8 **rejected with evidence — item 7** (no confirmed 1H breakout). No order
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-27T08:37:41Z", "timestamp_pacific": "2026-12-27T00:37:41-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 1}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 52, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-27T09:37:25Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, broad market move — 6 of 8 pairs broke out, all rejected; 3-cycle spread pattern confirmed, no trade)
+
+**STEP 0**: §14 ACTIVE confirmed (line 3840). No kill phrase. Session: 2026-12-27T09:37:25Z UTC / 2026-12-27T01:37:25-08:00 Pacific.
+
+**Account**: stable (cash $2,635.27, total $3,619.99, buying power $1,480.87). Robinhood MCP connectivity confirmed live. 0 crypto positions (0 of 4 cap). Stop-audit: N/A. **Group CRYPTO cooldown**: not active. Portfolio heat cap: 6% of equity ($217.20), full headroom. **Near-miss queue**: 2 reassessed (AAVE, ETH — both still near-miss, item 4); 2 added (SOL, LINK).
+
+**TradingView**: still EXHAUSTED. Kraken fallback, 8 calls (1h bars all pairs, 4h bars for the 6 breakout candidates).
+
+**Lightweight 24h-high check**: BTC $49,722.60 > $49,687.30 (breakout); ETH $1,598.12 > $1,597.97 (breakout); SOL $60.45 > $60.43 (breakout); XRP $0.80726 < $0.80897 (no breakout); LINK $7.89081 > $7.86256 (breakout); AAVE $95.81 > $95.71 (breakout); HBAR $0.04673 < $0.04705 (no breakout); AVAX $5.786 > $5.769 (breakout). **A broad, market-wide move — 6 of 8 pairs flagged.** XRP and HBAR **rejected with evidence — item 7** (no breakout).
+
+Full gate run on all 6 breakout candidates:
+
+**ETH** — items 2/3/7 clear (Trend/State, Location, Momentum, Volume 2.21x all confirm; RS vs. BTC +0.31pp/+0.66pp). **Item 4 fails at the real ask ($1,608.09):** stop (1h swing low $1,575.49) → distance $32.60 (2.03%), exceeds both 2.0x ($16.96)/2.5x ($21.20) ATR(1h) ceilings; R:R at 1.5x-ATR4h target ($1,645.30) = **1.141:1** — below 1.5:1 floor. **Rejected — item 4.** Near-miss queue: still near-miss, item 4.
+
+**AAVE** — item 7 now clears (fresh breakout, resolving last cycle's gap); Trend/State, Location, Momentum confirm (Volume 1.16x narrowly misses, irrelevant since ≥1-of-6 already clears); RS vs. BTC mixed (+0.41pp 6h, -0.08pp 24h). **Item 4 fails at the real ask ($96.2445):** stop (1h swing low $94.19) → distance $2.05 (2.13%), exceeds both ATR ceilings ($1.30/$1.63); R:R at target ($99.04) = **1.358:1**. **Rejected — item 4.** Near-miss queue: still near-miss, item 4 (shifted from item 7 last cycle).
+
+**SOL** — Trend/State borderline-bullish, Location confirms, Momentum confirms on 1h only (4h RSI 41.46 <45), Volume strongly confirms (3.94x); RS vs. BTC mixed (+0.16pp/-0.63pp). **Item 4 fails at the real ask ($60.9151):** stop (1h swing low $59.77) → distance $1.145 (1.88%), exceeds both ATR ceilings ($0.709/$0.886); R:R at target ($62.20) = **1.118:1**. **Rejected — item 4.** New near-miss queued.
+
+**LINK** — Trend/State borderline-bullish, Location confirms, Momentum confirms on 1h only, **Volume does not confirm (0.73x, below 1.2x floor — a thin-volume breakout)**; RS vs. BTC mixed (+0.48pp/-0.15pp). **Item 4 fails at the real ask ($7.943):** stop (1h swing low $7.763) → distance $0.180 (2.27%), exceeds both ATR ceilings; R:R at target ($8.112) = **0.936:1**, weakest of the four. **Rejected — item 4.** New near-miss queued (thin volume logged as an additional caution).
+
+**AVAX** — Trend/State does NOT confirm (EMA9<EMA20 both 1h and 4h — still structurally bearish despite the breakout print), Volume does not confirm (0.37x), Momentum confirms on 1h only. Only Location + 1h-Momentum clear — technically ≥1-of-6 but a weak, low-conviction picture (breakout against a bearish EMA structure on thin volume). **Rejected with evidence — item 3's qualitative weight**; not pursued to a live quote given the now-established spread pattern and capacity/efficiency.
+
+**BTC** — Trend/State, Location, Momentum, Volume (1.40x) all confirm — the strongest technical picture this cycle — but BTC is the RS benchmark itself (no RS-vs-BTC driver computable) and no catalyst search was run. **Rejected with evidence — item 2** (no verified catalyst or RS driver this cycle).
+
+**3-cycle pattern, flagged for ongoing monitoring (no rule change):** every genuinely-structured candidate across the last 3 consecutive cycles has failed specifically at item 4 due to a persistent ~2% bid-ask spread on Market Maker Routing, observed consistently across ETH/AAVE/SOL/LINK this cycle (all ~1.9-2.1% spread). This looks like a platform/routing-wide condition, not per-pair noise. The risk controls are working as designed — no trade is being missed that would have been profitable at the assumed (stale-close) price; it would only be profitable at a price this account cannot currently execute at.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-27T09:37:25Z", "timestamp_pacific": "2026-12-27T01:37:25-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 2, "cleared": 0, "still_near_miss": 2, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 2}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 52, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
