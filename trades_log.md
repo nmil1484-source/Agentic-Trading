@@ -132442,3 +132442,27 @@ post-open cycle of the day, per §5B Reporting).
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-28T17:37:53Z", "timestamp_pacific": "2026-12-28T09:37:53-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-28T18:03:39Z (Mode B/C Fresh Candle Entry Screening) — AUTONOMOUS (trigger-fired, third fresh hourly bar, daily leg still frozen, no trade)
+
+**STEP 0**: §14 ACTIVE confirmed (line 3840). No kill phrase. Session: 2026-12-28T18:03:39Z UTC / 2026-12-28T13:03:39-05:00 EST / 2026-12-28T10:03:39-08:00 Pacific. Regular session, ~3.5 hours in.
+
+**Account**: total value $3,619.33, equity_value $984.06, cash $2,635.27, buying power $1,480.87. No §6 circuit breaker. **Group EQUITY cooldown**: not active.
+
+**Mode B equity stop-audit**: STM (22 sh) — position unchanged, no fill since last cycle. **Options/LEAPS stop-check**: 0 open positions, unchanged. **Mode C**: 0 open positions.
+
+**TradingView**: still EXHAUSTED for 2026-12-28. Robinhood-native fallback used throughout.
+
+**Mode C ORB** (12-name sample, 3 completed hourly bars now, `orb_breakout(bars, 0, 2)`): **all 12 still `no_breakout_yet: True`** — RKLB, AMD, TSLA, IREN, RGTI, HIMS, PLTR, HOOD, SOFI, CRCL, DELL, UBER.
+
+**Near-miss queue (5 names) — reassessed on the third completed hourly bar** (see `near_miss_queue.md`'s 2026-12-28T18:03:25Z entry): ZETA $36.29, CRWV $56.5816, VRT $184.975, NBIS $91.725, VST $147.08 — **all 5 remain queued, unchanged, none cleared.**
+
+**§22 leveraged/inverse-ETF mandatory screen (9/9 + 4 underlyings)**: rechecked on the fresh bar — same conclusion as prior cycles, all still below (leveraged-long) or structurally moot (inverse, underlying daily leg frozen) their Thursday reference levels. **All 9 evaluated — rejected with evidence (item 7, daily leg frozen). Coverage: 9/9.**
+
+**Broader Mode B/C watchlist and options/LEAPS sourcing**: deferred, same reason as prior cycles today (no completed daily bar since 2026-12-24).
+
+**No order placed in Mode B or Mode C this cycle.**
+
+```json
+{"cycle": "mode_b_c_fresh_candle_entry_screening", "timestamp_utc": "2026-12-28T18:03:39Z", "timestamp_eastern": "2026-12-28T13:03:39-05:00", "timestamp_pacific": "2026-12-28T10:03:39-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "group_equity_cooldown_active": false, "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 76, "triaged": 5, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 71, "tool_failures": 0, "not_evaluated_reason": "no_completed_daily_bar_since_2026-12-24"}, "near_miss_queue": {"reassessed": 5, "cleared": 0, "still_near_miss": 5, "invalidated": 0, "ineligible": 0, "expired": 0}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 9, "not_evaluated": [], "coverage_complete": true}, "scan_budget_allocation": {"etf_calls": 1, "mode_c_calls": 1, "options_leaps_calls": 0, "mode_b_calls": 1, "mode_b_deferred": true, "options_leaps_deferred": true}, "options_leaps_coverage": {"selected": [], "deferred": "all", "evaluated": 0, "rejected": 0, "data_blocked": 0}, "mode_c_orb": {"symbols_checked": 12, "no_breakout_yet": ["RKLB","AMD","TSLA","IREN","RGTI","HIMS","PLTR","HOOD","SOFI","CRCL","DELL","UBER"], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 0, "data_source": "robinhood_native_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```

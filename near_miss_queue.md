@@ -256,6 +256,11 @@ NBIS $91.80 (up from $91.08, receding further from the $90.715 bearish trigger);
 still <$151.73). All 5 remain queued, unchanged. Cycles checked: ZETA 22, CRWV 14, VRT 12, NBIS 12,
 VST 11.
 
+**2026-12-28T18:03:25Z (Fresh Candle) — third completed hourly bar (17:00-18:00Z); all 5 still
+near-miss, no change.** ZETA $36.29 (<$39.34); CRWV $56.5816 (<$57.99); VRT $184.975 (>$177.82);
+NBIS $91.725 (>$90.715); VST $147.08 (<$151.73). Cycles checked: ZETA 23, CRWV 15, VRT 13, NBIS 13,
+VST 12.
+
 ## Current queue — §22 leveraged/inverse ETFs (tracked for history only — already re-screened every cycle via the existing mandatory §22 step; no separate reserved slot needed)
 
 **2026-12-23T20:03:28Z (Fresh Candle) — abbreviated quote-level pass again, same disclosed scope; full 9/9 coverage. Last Fresh Candle cycle of the day.** TradingView still EXHAUSTED. Underlyings: SPY +0.56%, QQQ +0.89%, IWM +0.26%, SOXX +0.86%. Per-ETF check against expected multiple: TQQQ +2.61% vs. QQQ×3≈+2.67% (in line); SQQQ -4.33% (QQQ up, not qualifying); SOXL +2.29%/SOXS -2.17% vs. SOXX×±3≈+2.58% (in line); SPXL +1.65%/SPXU -1.67% vs. SPY×±3≈+1.68% (in line); TNA +0.73%/TZA -0.64% vs. IWM×±3≈+0.78% (in line); AMDG +1.67%. **Rejected with evidence, all 9** — every ETF tracking in line, no independent breakout. §22 coverage: 9/9, 0 traded.
