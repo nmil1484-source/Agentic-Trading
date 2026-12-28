@@ -217,6 +217,19 @@ the mandatory §22 screen, so NOW's completed-bar structure was not refreshed. L
 (vs. $90.04 prior close, -4.33%) remains below the 11/20 swing low ($87.61) on a live basis. Priority
 re-check at the next cycle.
 
+**2026-12-28T15:08:43Z (First Scan of Day) — ZETA/CRWV/VRT/NBIS/VST reassessment attempted; no new
+completed bar exists for any of the 5 (or any other equity) since 2026-12-24T17:00Z.** 2026-12-25
+was a NYSE holiday (Christmas); 12/26-27 was the weekend; today's session opened 9:30am ET and this
+cycle fires only ~39 minutes in, before the first hourly bar of the new week completes (~10:30am
+ET/15:30Z). Per the no-forming-candle/no-lookahead rule, re-running the full gate against the same
+already-logged completed bar would not change any item's status — this is not a fresh reassessment,
+it is the identical 2026-12-24T17:03:31Z evaluation. Live quotes checked for directional context
+only (not a completed-bar confirmation): ZETA $36.73 (still far below the $39.34 breakout level);
+CRWV $56.925 (still below the $57.99 target, gap essentially unchanged); VRT $185.575 (still well
+above the $177.82 bearish swing low); NBIS $92.4637 (closing in on the $90.715 bearish trigger —
+live-only, not confirmed); VST $146.845 (gap to the $151.73 bullish breakout widening on a live
+basis). All 5 remain queued, unchanged, pending the next cycle with a genuinely fresh completed bar.
+
 ## Current queue — §22 leveraged/inverse ETFs (tracked for history only — already re-screened every cycle via the existing mandatory §22 step; no separate reserved slot needed)
 
 **2026-12-23T20:03:28Z (Fresh Candle) — abbreviated quote-level pass again, same disclosed scope; full 9/9 coverage. Last Fresh Candle cycle of the day.** TradingView still EXHAUSTED. Underlyings: SPY +0.56%, QQQ +0.89%, IWM +0.26%, SOXX +0.86%. Per-ETF check against expected multiple: TQQQ +2.61% vs. QQQ×3≈+2.67% (in line); SQQQ -4.33% (QQQ up, not qualifying); SOXL +2.29%/SOXS -2.17% vs. SOXX×±3≈+2.58% (in line); SPXL +1.65%/SPXU -1.67% vs. SPY×±3≈+1.68% (in line); TNA +0.73%/TZA -0.64% vs. IWM×±3≈+0.78% (in line); AMDG +1.67%. **Rejected with evidence, all 9** — every ETF tracking in line, no independent breakout. §22 coverage: 9/9, 0 traded.

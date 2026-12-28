@@ -132264,3 +132264,84 @@ No order placed. Queue now holds 1 pair (SOL) vs. 4 at the start of this cycle.
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-28T14:37:38Z", "timestamp_pacific": "2026-12-28T06:37:38-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-28T15:08:43Z (Mode B/C First Scan of Day) — AUTONOMOUS (trigger-fired, holiday-gap no-fresh-data cycle, no trade)
+
+**STEP 0**: §14 ACTIVE confirmed (line 3840, "ACTIVE as of 2026-08-14"). No kill phrase found in
+recent log history. Session: 2026-12-28T15:08:43Z UTC / 2026-12-28T10:08:43-05:00 EST / 2026-12-28T07:08:43-08:00
+Pacific. Regular session (market open 9:30am ET, ~39 minutes in at this cycle's firing).
+
+**Account**: total value $3,622.52, equity_value $987.25, cash $2,635.27, buying power $1,480.87.
+Robinhood MCP connectivity confirmed live via direct call. No §6 circuit breaker active (no 3%+
+intraday decline; no 3 consecutive broker errors; no position mismatch). **Group EQUITY cooldown**:
+not active (no stop-outs recorded anywhere in this session's tracked history). **Group CRYPTO
+cooldown**: not active (0 crypto stop-outs). Both groups formally confirmed clear at this First
+Scan — the designated clearing point for both per §6/§12. Portfolio heat cap: 6% of equity, full
+headroom (0 crypto positions, 1 Mode B equity position at or near breakeven-equivalent stop).
+
+**FTA Regime Dashboard**: `/api/dashboard-data` now returns `{"error":"member entry required"}` —
+a new access-gated error distinct from the prior JS-shell-loading issue. Classified
+**UNKNOWN_DEGRADED** per §6/§8 item 2 (endpoint errors). Logged, not treated as bearish; Mode B
+keeps its standard ≥1.3:1 R:R floor with the halved UNKNOWN_DEGRADED sizing sub-cap if any entry
+were otherwise eligible this cycle (none was).
+
+**TradingView**: re-checked fresh via `should_attempt_tradingview('2026-12-28')` → still **False**
+(EXHAUSTED, 3 attempts, last success at the single successful 04:37:29Z crypto cycle). Consistent
+with the Premarket Prep cycle's 14:02:49Z finding. Per this trigger's own exhaustion-handling note,
+the equity fallback path is Robinhood-native (`get_equity_historicals`/`get_equity_quotes`), used
+throughout this cycle.
+
+**Mode B equity stop-audit (§16 item 15)**: 1 open Mode B position — **STM**, 22 shares, avg cost
+$45.7678. Resting protective stop confirmed via `get_equity_orders`: order id `6b2591c2-2553-4a32-
+858c-08080c26324a`, `stop_market`, side=sell, qty 22, stop $44.00, state **confirmed**, last
+touched 2026-12-28T13:25:48Z. **Protected — checked: 1, missing: 0, placed: 0.**
+
+**Options/LEAPS stop-check (§18 item 4/§19 item 3)**: `get_option_positions` returned 17 legacy
+entries (IGV, NOW, GOOG, CBRS, PLTR, TSLL, DLLL, IBIT ×2, BMNR) — every one shows `quantity:
+"0.0000"`, i.e. fully closed/expired historical records, not open positions. **0 open options/LEAPS
+positions. Nothing to check this cycle.**
+
+**Mode C**: 0 open Mode C positions (equity holdings are STM only, a Mode B swing position per its
+own entry history). No Mode C setups screened this cycle — see the holiday-gap finding below;
+VWAP-pullback/ORB/mean-reversion all require fresh intraday bars that don't exist yet this cycle.
+
+**Near-miss queue reassessment (§5B Screening Coverage)**: attempted for all 5 currently queued
+names (ZETA, CRWV, VRT, NBIS, VST) — see `near_miss_queue.md`'s new 2026-12-28T15:08:43Z entry.
+No new completed bar exists for any of them; all 5 remain queued, unchanged.
+
+**Governing finding this cycle — holiday-gap data staleness, confirmed across the full equity
+universe.** `get_equity_historicals` (hourly, for the 5 near-miss names; daily, for the mandatory
+§22 leveraged/inverse-ETF set) both bottom out at **2026-12-24T17:00Z / 2026-12-24 (daily)** — the
+last bar before 2026-12-25 (NYSE Christmas holiday) and the 12/26-27 weekend. Today's session
+opened 9:30am ET; this cycle fires at 10:08am ET, ~39 minutes in — before the first hourly bar of
+the new week completes (~10:30am ET). **No symbol in the Mode B/C watchlist universe (76 names),
+the §22 leveraged/inverse-ETF allowlist (9 names), or its 4 underlyings has any completed bar newer
+than 2026-12-24's close.** Per the no-forming-candle/no-lookahead rule applied throughout this
+document (§13.H, §5B item 7, §21 item 3, etc.), a Stage-1/Stage-2 full-gate re-evaluation run right
+now would read the identical already-logged completed-bar structure from before the holiday
+weekend — not a fresh reassessment, and not worth the call budget it would spend to reproduce a
+result already on record. **Live quotes were checked for context only (never a completed-bar
+confirmation, per the same rule):**
+- **§22 underlyings vs. Thursday's close**: SPY $736.55 (-0.50%), QQQ $675.90 (-0.73%), SOXX
+  $140.71 (-0.74%), IWM $267.70 (-0.14%) — broad, mild risk-off tone, no completed-bar structure
+  change on any of the four.
+- **§22 leveraged/inverse ETFs**: TQQQ $53.315 (-2.16%), SQQQ $38.925 (+2.19%), SOXL $37.97
+  (-2.06%), SOXS $37.8316 (+2.33%), SPXL $228.80 (-1.49%), SPXU $36.36 (+1.56%), TNA $49.14
+  (-0.51%), TZA $50.85 (+0.57%), AMDG $59.89 (-4.35%, widest move of the nine, consistent with
+  live-only/thin-liquidity divergence rather than a confirmed structural break). All nine
+  **NOT_EVALUATED this cycle — reason: no completed bar since 2026-12-24 close (holiday-weekend
+  data gap)**, not a rejection.
+- **Mode B/C watchlist (76 names)**: same reason applies universe-wide. **NOT_EVALUATED, all 76 —
+  reason: no completed bar since 2026-12-24 close (holiday-weekend data gap).** Not a Stage-1
+  triage skip, not a tool failure, not a rotation-capacity deferral — an honest fourth category:
+  the data this cycle would need to evaluate against does not yet exist.
+- **Options/LEAPS sourcing (§18 item 11/§19 item 8)**: deferred for the same reason — no fresh
+  completed-bar structure to source against, and no underlying has newly cleared (or newly failed)
+  §5B/the Bearish Mirror Gate since the last real evaluation.
+
+**No order placed, no entry proposed, no exit triggered. Mandatory full chat report follows** (first
+post-open cycle of the day, per §5B Reporting).
+
+```json
+{"cycle": "mode_b_c_first_scan_of_day", "timestamp_utc": "2026-12-28T15:08:43Z", "timestamp_eastern": "2026-12-28T10:08:43-05:00", "timestamp_pacific": "2026-12-28T07:08:43-08:00", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "coverage_state": "DATA_STALE_HOLIDAY_WEEKEND_GAP", "regime_dashboard": "UNKNOWN_DEGRADED", "circuit_breakers_active": [], "group_equity_cooldown_active": false, "group_crypto_cooldown_active": false, "positions": {"mode_b_count": 1, "mode_c_count": 0, "options_leaps_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 76, "tool_failures": 0, "not_evaluated_reason": "no_completed_bar_since_2026-12-24_holiday_weekend_gap"}, "leveraged_etf_coverage": {"universe_size": 13, "evaluated": 0, "not_evaluated": 13, "not_evaluated_reason": "no_completed_bar_since_2026-12-24_holiday_weekend_gap"}, "near_miss_queue": {"reassessed": 5, "cleared": 0, "still_near_miss": 5, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 1, "calls_made_this_cycle": 0, "data_source": "robinhood_native_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
