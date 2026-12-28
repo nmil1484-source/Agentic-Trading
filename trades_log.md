@@ -132114,3 +132114,17 @@ No order placed. Queue now holds 1 pair (SOL) vs. 4 at the start of this cycle.
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-28T04:37:29Z", "timestamp_pacific": "2026-12-27T20:37:29-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 9, "tvremix_calls_used_today": 45, "data_source": "tradingview", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-28T05:37:30Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, mixed data source, continued decline, no breakout, no trade)
+
+**STEP 0**: §14 ACTIVE confirmed (line 3840). No kill phrase. Session: 2026-12-28T05:37:30Z UTC / 2026-12-27T21:37:30-08:00 Pacific.
+
+**Account**: total value $3,602.61 (stable, equity_value $967.34). Cash $2,635.27, buying power $1,480.87. Robinhood MCP connectivity confirmed live. 0 crypto positions (0 of 4 cap). Stop-audit: N/A. **Group CRYPTO cooldown**: not active. Portfolio heat cap: 6% of equity, full headroom. **Near-miss queue**: empty; 0 added.
+
+**TradingView quota exhausted mid-cycle**: Stage A (1 call) succeeded; Stage B 1h OHLCV succeeded for BTC/ETH/SOL/XRP (4 calls) then hit `TOOL_QUOTA_EXCEEDED` (10-minute MCP cooldown enforced) on LINK/AAVE/HBAR/AVAX. Recorded `quota_error=True` via `record_tradingview_result`. **Fell back to Kraken** for the remaining 4 pairs — all returned `status: OK`, fresh completed 1h bars.
+
+**Breakout check (last completed 1h bar close vs. ~30h period high):** BTC $48,317.49 < $50,419.29 (TV); ETH $1,555.49 < $1,617.99 (TV); SOL $59.13 < $61.34 (TV); XRP $0.7798 < $0.8106 (TV); LINK $7.602 < $7.955 (Kraken); AAVE $94.15 < $96.64 (Kraken); HBAR $0.04578 < $0.04781 (Kraken); AVAX $5.613 < $5.838 (Kraken). **No breakouts anywhere — decline continuing.** All 8 **rejected with evidence — item 7**. No order placed. Not a DATA_BLOCKED cycle — Kraken fully covered every TradingView-failed pair, per the updated both-sources-failed definition.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-28T05:37:30Z", "timestamp_pacific": "2026-12-27T21:37:30-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 9, "data_source": "mixed (tradingview: BTC/ETH/SOL/XRP; kraken_fallback: LINK/AAVE/HBAR/AVAX)", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
