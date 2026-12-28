@@ -132250,3 +132250,17 @@ No order placed. Queue now holds 1 pair (SOL) vs. 4 at the start of this cycle.
 ```json
 {"cycle": "premarket_prep", "timestamp_utc": "2026-12-28T14:02:49Z", "timestamp_pacific": "2026-12-28T06:02:49-08:00", "read_only": true, "calls_made_this_cycle": 1, "coverage_state": "DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE", "candidates_found": 0, "watchlist_candidates": 0, "offwatchlist_research_only_candidates": 0, "git_push": "pending"}
 ```
+
+## 2026-12-28T14:37:38Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, Kraken fallback (TV exhausted), no breakout, no trade)
+
+**STEP 0**: §14 ACTIVE confirmed (line 3840). No kill phrase. Session: 2026-12-28T14:37:38Z UTC / 2026-12-28T06:37:38-08:00 Pacific.
+
+**Account**: total value $3,619.11 (stable, equity_value $983.84). Cash $2,635.27, buying power $1,480.87. Robinhood MCP connectivity confirmed live. 0 crypto positions (0 of 4 cap). Stop-audit: N/A. **Group CRYPTO cooldown**: not active. Portfolio heat cap: 6% of equity, full headroom. **Near-miss queue**: empty; 0 added.
+
+**TradingView**: still EXHAUSTED for 2026-12-28. Skipped straight to Kraken fallback, 0 TradingView calls this cycle.
+
+**Kraken fallback — full-allowlist breakout check (last completed 1h bar close vs. 30h period high):** BTC $48,587.20 < $50,355.50; ETH $1,541.62 < $1,616.59; SOL $59.04 < $61.29; XRP $0.76584 < $0.80956; LINK $7.480 < $7.955; AAVE $92.43 < $96.64; HBAR $0.04522 < $0.04781; AVAX $5.579 < $5.838. **No breakouts anywhere — mild uptick off lows, still well below period highs.** All 8 **rejected with evidence — item 7**. No order placed. Not DATA_BLOCKED — Kraken fully covered every pair.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-28T14:37:38Z", "timestamp_pacific": "2026-12-28T06:37:38-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
