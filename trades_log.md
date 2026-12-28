@@ -132574,3 +132574,25 @@ post-open cycle of the day, per §5B Reporting).
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-28T20:37:46Z", "timestamp_pacific": "2026-12-28T12:37:46-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending", "note": "buying_power_reduced_to_47.47_by_resting_AMD_order"}
 ```
+
+## 2026-12-28T20:55:44Z (Mode B/C End-of-Day Protective Check) — AUTONOMOUS (trigger-fired, protective management only, no exit triggered, STEP 0.5 flatten confirmed N/A)
+
+**STEP 0**: §14 ACTIVE confirmed (line 3840). No kill phrase. Session: 2026-12-28T20:55:44Z UTC / 2026-12-28T15:55:44-05:00 EST / 2026-12-28T12:55:44-08:00 Pacific. ~5 minutes before the 21:00Z/4:00pm ET close — inside the final-30-minute tightening window (§16 item 13).
+
+**Account**: total value $3,636.27, equity_value $1,001.00, buying power still $47.47 (AMD limit order still resting, unfilled).
+
+**AMD order status (from the earlier Fresh Candle cycle, id `6b32c25b-c972-4942-b0d0-2771742c30af`): still `confirmed`, `cumulative_quantity: 0`, zero executions — never filled.** No AMD position exists (`get_equity_positions` confirms `type: "empty"`, qty 0). **No Mode C position to flatten under STEP 0.5** — the setup was never actually entered; this is a resting GFD order, not an open position, so STEP 0.5's mandatory flatten is not applicable. The GFD order will auto-expire at the close per its own time-in-force; this trigger's scope (protective management of open positions) does not call for proactively cancelling a never-filled entry order, and no action was taken on it.
+
+**Mode B equity stop-audit (§16 item 15)**: STM (22 sh) — resting stop confirmed via `get_equity_orders` (id `6b2591c2-...`, state `confirmed`, stop $44.00). **Stop-audit: PASS, 1 checked, 0 missing, 0 placed.**
+
+**§16 exit-condition check (STM)**: current quote $45.50 (bid $45.47/ask $45.48). Entry $45.7678, stop $44.00 (risk $1.7678/share). Current price is still below entry (unrealized loss), well short of +1R ($47.5356) — no breakeven move, no peak-retracement, no momentum-failure condition, no time-stop triggered. **Stop remains unchanged at $44.00.**
+
+**Options/LEAPS stop-check (§18/§19)**: `get_option_positions` — 0 open positions (all legacy entries show qty 0.0000). **Checked: 0, breached: 0, exited: 0.**
+
+**Mode C**: 0 open positions (AMD never filled, as above). Running daily Mode C P&L: $0 (no fills today). **Mode C stop-audit: N/A, 0 positions.**
+
+**No new-entry screening performed this cycle, by design** — protective-management/close-of-day cycle only.
+
+```json
+{"cycle": "Mode B/C End-of-Day Protective Check", "timestamp_utc": "2026-12-28T20:55:44Z", "timestamp_eastern": "2026-12-28T15:55:44-05:00", "timestamp_pacific": "2026-12-28T12:55:44-08:00", "status_gate": "ACTIVE", "modes_covered": ["B", "C"], "circuit_breakers_active": [], "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"note": "no new-entry screening this cycle by design - protective-management/close-of-day cycle only"}, "step_0_5_flatten": {"applicable": false, "mode_c_positions_found": 0, "action_taken": "none - AMD entry order never filled, no position exists to flatten", "resting_unfilled_order_note": "AMD GFD limit buy order 6b32c25b still resting unfilled at $477.80; will auto-expire at close per its own time_in_force"}, "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
