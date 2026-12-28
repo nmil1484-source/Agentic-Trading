@@ -132240,3 +132240,13 @@ No order placed. Queue now holds 1 pair (SOL) vs. 4 at the start of this cycle.
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-28T13:37:36Z", "timestamp_pacific": "2026-12-28T05:37:36-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-28T14:02:49Z (Premarket Preparation Scan) — READ-ONLY, NO ORDER AUTHORITY — PREMARKET_PREP
+
+**STEP 0**: §14 ACTIVE confirmed (line 3840). No kill phrase. Session: 2026-12-28T14:02:49Z UTC / 2026-12-28T06:02:49-08:00 Pacific (premarket window).
+
+**STEP 1 — SPY freshness check (call 1 of 10): FAILED.** `get_ohlcv(AMEX:SPY, 5m, 3)` returned `TOOL_QUOTA_EXCEEDED` — TradingView's daily call quota remains exhausted (consistent with the Crypto 24/7 trigger's own tracking of this same shared quota all day). This trigger has no Kraken-style fallback for equities. Per the trigger's own degraded-connector branch: **`coverage_state: DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE`** — connector degraded, not a holiday. No candidate reported this cycle (a stale/unavailable premarket read is worse than no read). `premarket_shortlist.md` not written/changed this cycle — nothing to persist.
+
+```json
+{"cycle": "premarket_prep", "timestamp_utc": "2026-12-28T14:02:49Z", "timestamp_pacific": "2026-12-28T06:02:49-08:00", "read_only": true, "calls_made_this_cycle": 1, "coverage_state": "DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE", "candidates_found": 0, "watchlist_candidates": 0, "offwatchlist_research_only_candidates": 0, "git_push": "pending"}
+```
