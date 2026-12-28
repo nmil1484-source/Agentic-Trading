@@ -132596,3 +132596,17 @@ post-open cycle of the day, per §5B Reporting).
 ```json
 {"cycle": "Mode B/C End-of-Day Protective Check", "timestamp_utc": "2026-12-28T20:55:44Z", "timestamp_eastern": "2026-12-28T15:55:44-05:00", "timestamp_pacific": "2026-12-28T12:55:44-08:00", "status_gate": "ACTIVE", "modes_covered": ["B", "C"], "circuit_breakers_active": [], "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"note": "no new-entry screening this cycle by design - protective-management/close-of-day cycle only"}, "step_0_5_flatten": {"applicable": false, "mode_c_positions_found": 0, "action_taken": "none - AMD entry order never filled, no position exists to flatten", "resting_unfilled_order_note": "AMD GFD limit buy order 6b32c25b still resting unfilled at $477.80; will auto-expire at close per its own time_in_force"}, "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-28T21:37:57Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, Kraken fallback (TV exhausted), no breakout, no trade)
+
+**STEP 0**: §14 ACTIVE confirmed (line 3840). No kill phrase. Session: 2026-12-28T21:37:57Z UTC / 2026-12-28T13:37:57-08:00 Pacific.
+
+**Account**: total value $3,641.55, equity_value $1,006.28. **Buying power recovered to $1,480.87** — the AMD GFD limit order expired at the regular-session close (21:00Z) as expected, freeing its reserved notional. 0 crypto positions (0 of 4 cap). Stop-audit: N/A. **Group CRYPTO cooldown**: not active. Portfolio heat cap: full headroom. **Near-miss queue**: empty; 0 added.
+
+**TradingView**: still EXHAUSTED for 2026-12-28. Skipped straight to Kraken fallback, 0 TradingView calls this cycle.
+
+**Kraken fallback — full-allowlist breakout check (last completed 1h bar close vs. 30h period high):** BTC $48,623.20 < $50,355.50; ETH $1,553.66 < $1,616.59; SOL $59.20 < $61.29; XRP $0.76311 < $0.80899; LINK $7.44904 < $7.955; AAVE $92.51 < $96.64; HBAR $0.04476 < $0.04781; AVAX $5.561 < $5.838. **No breakouts — crypto still range-bound, modest continued recovery.** All 8 **rejected with evidence — item 7**. No order placed. Not DATA_BLOCKED.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-28T21:37:57Z", "timestamp_pacific": "2026-12-28T13:37:57-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
