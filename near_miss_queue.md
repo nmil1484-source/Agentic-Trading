@@ -230,6 +230,25 @@ above the $177.82 bearish swing low); NBIS $92.4637 (closing in on the $90.715 b
 live-only, not confirmed); VST $146.845 (gap to the $151.73 bullish breakout widening on a live
 basis). All 5 remain queued, unchanged, pending the next cycle with a genuinely fresh completed bar.
 
+**2026-12-28T16:03:17Z (Fresh Candle) — genuine reassessment on the first fresh completed hourly
+bar of the week (15:00-16:00Z/10:00-11:00am ET); all 5 remain near-miss, none cleared.** Today's
+first completed bar exists now, but the DAILY-chart-setup leg of §5B item 7 is still frozen at
+2026-12-24's close (today's daily bar doesn't complete until ~4pm ET) — so even a qualifying hourly
+read could not complete both legs of the gate this cycle; this reassessment is nonetheless genuine
+for the hourly-trigger leg itself.
+- **ZETA** (failed item 7, bullish): hourly close $36.55, still well below the $39.34 breakout
+  level — no change. Cycles checked: 21.
+- **CRWV** (failed item 4, R:R): hourly close $55.5995, down from Thursday's $57.11 — the gap to
+  the $57.99 R:R target basis widened, not narrowed. Still fails. Cycles checked: 13.
+- **VRT** (failed item 7, bearish): hourly close $184.89, still well above the $177.82 bearish
+  breakdown level — no change. Cycles checked: 11.
+- **NBIS** (failed item 7, bearish): hourly close $91.0827 — closest approach yet (the bar's
+  intrabar low, $90.61, actually dipped below the $90.715 trigger, but the close reclaimed above
+  it, so per the no-forming-candle/close-confirms rule this is NOT a breakdown confirmation). Still
+  fails, narrowest margin on record. Cycles checked: 11.
+- **VST** (failed item 7, bullish): hourly close $146.61, down from $148.84 Thursday — gap to the
+  $151.73 breakout widened. Still fails. Cycles checked: 10.
+
 ## Current queue — §22 leveraged/inverse ETFs (tracked for history only — already re-screened every cycle via the existing mandatory §22 step; no separate reserved slot needed)
 
 **2026-12-23T20:03:28Z (Fresh Candle) — abbreviated quote-level pass again, same disclosed scope; full 9/9 coverage. Last Fresh Candle cycle of the day.** TradingView still EXHAUSTED. Underlyings: SPY +0.56%, QQQ +0.89%, IWM +0.26%, SOXX +0.86%. Per-ETF check against expected multiple: TQQQ +2.61% vs. QQQ×3≈+2.67% (in line); SQQQ -4.33% (QQQ up, not qualifying); SOXL +2.29%/SOXS -2.17% vs. SOXX×±3≈+2.58% (in line); SPXL +1.65%/SPXU -1.67% vs. SPY×±3≈+1.68% (in line); TNA +0.73%/TZA -0.64% vs. IWM×±3≈+0.78% (in line); AMDG +1.67%. **Rejected with evidence, all 9** — every ETF tracking in line, no independent breakout. §22 coverage: 9/9, 0 traded.
