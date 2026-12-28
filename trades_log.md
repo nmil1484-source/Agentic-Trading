@@ -132610,3 +132610,17 @@ post-open cycle of the day, per §5B Reporting).
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-28T21:37:57Z", "timestamp_pacific": "2026-12-28T13:37:57-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-28T22:37:53Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, Kraken fallback (TV exhausted), no breakout, no trade)
+
+**STEP 0**: §14 ACTIVE confirmed (line 3840). No kill phrase. Session: 2026-12-28T22:37:53Z UTC / 2026-12-28T14:37:53-08:00 Pacific.
+
+**Account**: total value $3,639.4534, equity_value $1,004.1834, buying power $1,480.87 (unchanged since the AMD order's expiry). 0 crypto positions (0 of 4 cap). Stop-audit: N/A. **Group CRYPTO cooldown**: not active. Portfolio heat cap: full headroom. **Near-miss queue**: empty; 0 added.
+
+**TradingView**: still EXHAUSTED for 2026-12-28. Skipped straight to Kraken fallback, 0 TradingView calls this cycle.
+
+**Kraken fallback — full-allowlist breakout check (last completed 1h bar close vs. 30h period high):** BTC $48,596.80 < $50,355.50; ETH $1,553.79 < $1,616.59; SOL $59.17 < $61.29; XRP $0.76454 < $0.80899; LINK $7.44213 < $7.955; AAVE $92.52 < $96.64; HBAR $0.04498 < $0.04781; AVAX $5.564 < $5.838. **No breakouts — crypto holding a tight range near today's intermediate highs.** All 8 **rejected with evidence — item 7**. No order placed. Not DATA_BLOCKED.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-28T22:37:53Z", "timestamp_pacific": "2026-12-28T14:37:53-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
