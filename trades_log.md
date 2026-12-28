@@ -132560,3 +132560,17 @@ post-open cycle of the day, per §5B Reporting).
 ```json
 {"cycle": "mode_b_c_fresh_candle_entry_screening_addendum", "timestamp_utc": "2026-12-28T20:11:08Z", "order_id": "6b32c25b-c972-4942-b0d0-2771742c30af", "symbol": "AMD", "side": "buy", "quantity": 3, "limit_price": 477.80, "state": "confirmed_resting_unfilled", "fill_quantity": 0, "stop_order_placed": false, "authorization": "explicit_one_time_user_permission_for_exact_call", "git_push": "pending"}
 ```
+
+## 2026-12-28T20:37:46Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, Kraken fallback (TV exhausted), no breakout, no trade)
+
+**STEP 0**: §14 ACTIVE confirmed (line 3840). No kill phrase. Session: 2026-12-28T20:37:46Z UTC / 2026-12-28T12:37:46-08:00 Pacific.
+
+**Account**: total value $3,631.32 (equity_value $996.05). **Buying power dropped sharply to $47.47** (from $1,480.87 at the prior cycle) — this is the resting, unfilled AMD limit buy order (3 sh @ $477.80 = $1,433.40) placed this hour on the Mode B/C trigger, which reserves its full notional against buying power while it rests. No crypto positions. 0 of 4 cap. **Group CRYPTO cooldown**: not active. Portfolio heat cap: full headroom (no open positions in any mode to consume it) — the buying-power constraint is separate from, and currently tighter than, the heat cap; any crypto candidate this cycle would in practice be capped at ~$47 by settled cash regardless of the risk-based sizing formula. **Near-miss queue**: empty; 0 added.
+
+**TradingView**: still EXHAUSTED for 2026-12-28. Skipped straight to Kraken fallback, 0 TradingView calls this cycle.
+
+**Kraken fallback — full-allowlist breakout check (last completed 1h bar close vs. 30h period high):** BTC $48,537.80 < $50,355.50; ETH $1,548.28 < $1,616.59; SOL $59.17 < $61.29; XRP $0.76207 < $0.80899; LINK $7.4184 < $7.955; AAVE $92.09 < $96.64; HBAR $0.04453 < $0.04781; AVAX $5.55 < $5.838. **No breakouts — crypto still range-bound.** All 8 **rejected with evidence — item 7**. No order placed. Not DATA_BLOCKED.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-28T20:37:46Z", "timestamp_pacific": "2026-12-28T12:37:46-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending", "note": "buying_power_reduced_to_47.47_by_resting_AMD_order"}
+```
