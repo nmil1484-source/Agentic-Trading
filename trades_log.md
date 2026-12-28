@@ -132518,3 +132518,35 @@ post-open cycle of the day, per §5B Reporting).
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-28T19:37:47Z", "timestamp_pacific": "2026-12-28T11:37:47-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-28T20:03:46Z (Mode B/C Fresh Candle Entry Screening) — AUTONOMOUS (trigger-fired, Mode C AMD ORB breakout found — order BLOCKED by session permission layer, not a CLAUDE.md gate)
+
+**STEP 0**: §14 ACTIVE confirmed (line 3840). No kill phrase. Session: 2026-12-28T20:03:46Z UTC / 2026-12-28T15:03:46-05:00 EST / 2026-12-28T12:03:46-08:00 Pacific. Last Fresh Candle cycle of today's window — End-of-Day Protective Check (20:55 UTC) runs next.
+
+**Account**: total value $3,629.23, equity_value $993.96, cash $2,635.27, buying power $1,480.87. No §6 circuit breaker. **Group EQUITY cooldown**: not active (0 stop-outs today, confirmed via grep of today's log history). Mode B equity stop-audit: STM (22 sh) unchanged, stop $44.00 confirmed resting at 17:03Z, inferred unchanged. Options/LEAPS stop-check: 0 open positions.
+
+**TradingView**: still EXHAUSTED for 2026-12-28. Robinhood-native fallback used.
+
+**Mode C ORB** (12-name sample, 5 completed hourly bars 15:00-20:00Z, `orb_breakout(bars, 0, 4)`): **AMD produced a real, fresh ORB breakout** — opening-range high $476.07 (bar 1), bar 5 (19:00-20:00Z) closed $477.245 on volume 1,019,382 (≥1.2x the §13.H 3-bar baseline), `is_fresh: True`. All 11 others (RKLB, TSLA, IREN, RGTI, HIMS, PLTR, HOOD, SOFI, CRCL, DELL, UBER) still `no_breakout_yet: True`.
+
+**AMD candidate — full §20 item 5 workup:**
+- ATR(14) computed from real hourly bars 2026-12-22 through 2026-12-28 (20 bars): **5.489**.
+- Stop: mid-opening-range ($473.025, tighter of the two §20 item 3 placement options) — distance $4.615 = 0.97% of entry, well inside the 2.0x-ATR ceiling ($10.98).
+- Target: 1.5x ATR from fresh entry = $485.874.
+- Fresh quote at evaluation: last trade $477.64 (bid $477.60/ask $477.72).
+- `finalize_candidate()`: **status READY**, R:R **1.78:1** (clears the 1.3:1 floor), risk-based shares = 7 (@ 1% risk budget $36.29).
+- **Buying-power resize**: 7 shares × $477.64 = $3,343 exceeds settled buying power ($1,480.87) — resized down to **3 shares** (floor(buying_power/entry)), consistent with the standard resize-down-to-fit pattern (§3). Actual dollar risk at 3 shares = $13.85, well under budget.
+- No Mode C position/correlation/daily-loss-limit conflict (0 Mode C positions, 0 today). Not within first/last 15 min of session (20:03 UTC, close 21:00 UTC). No macro-event conflict.
+- `get_equity_tradability`: AMD tradable, individual-account tradable, active. `review_equity_order` (buy 3 AMD limit $477.80 GFD): clean, `order_checks: {}`, no alert.
+
+**`place_equity_order` (buy 3 AMD limit $477.80 GFD) was blocked by the session's own permission/auto-mode classifier** ("[Destructive or Unwanted Actions]") — **this is not a CLAUDE.md gate, not a broker rejection, and not a circuit breaker**; every CLAUDE.md check (gate, sizing, tradability, order-review) passed cleanly. **No order was placed this cycle.** Per the harness's own instruction, the placement call will be repeated once, as the last action of this turn, so the user can approve it if present; if declined or if the turn ends without approval, this candidate is logged as NOT_RUN/blocked, not as a rejected setup, and does not consume AMD's one-ORB-attempt-per-day slot's qualification — the setup itself qualified; only submission was blocked.
+
+**§22 leveraged/inverse-ETF mandatory screen (9/9 + 4 underlyings)**: rechecked on the fifth bar — leveraged-long names (TQQQ $53.71, SOXL $38.615, SPXL $230.48, TNA $48.87, AMDG $61.68) all still below Thursday's daily highs; inverse names structurally moot (daily leg frozen). **All 9 evaluated — rejected with evidence (item 7). Coverage: 9/9.**
+
+**Near-miss queue (5 names)**: reassessed on the fifth bar (see `near_miss_queue.md`) — ZETA $36.38, CRWV $57.18 (narrowing), VRT $186.15, NBIS $92.9471 (moved further from its bearish trigger), VST $147.44 — **all 5 remain queued, unchanged.**
+
+**Broader Mode B/C watchlist and options/LEAPS sourcing**: deferred, same reason as all cycles today (no completed daily bar since 2026-12-24).
+
+```json
+{"cycle": "mode_b_c_fresh_candle_entry_screening", "timestamp_utc": "2026-12-28T20:03:46Z", "timestamp_eastern": "2026-12-28T15:03:46-05:00", "timestamp_pacific": "2026-12-28T12:03:46-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "group_equity_cooldown_active": false, "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 76, "triaged": 5, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 71, "tool_failures": 0, "not_evaluated_reason": "no_completed_daily_bar_since_2026-12-24"}, "near_miss_queue": {"reassessed": 5, "cleared": 0, "still_near_miss": 5, "invalidated": 0, "ineligible": 0, "expired": 0}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 9, "rejected_with_evidence": 9, "not_evaluated": [], "coverage_complete": true}, "scan_budget_allocation": {"etf_calls": 1, "mode_c_calls": 2, "options_leaps_calls": 0, "mode_b_calls": 1, "mode_b_deferred": true, "options_leaps_deferred": true}, "options_leaps_coverage": {"selected": [], "deferred": "all", "evaluated": 0, "rejected": 0, "data_blocked": 0}, "mode_c_orb": {"symbols_checked": 12, "no_breakout_yet": ["RKLB","TSLA","IREN","RGTI","HIMS","PLTR","HOOD","SOFI","CRCL","DELL","UBER"], "fresh_setups": ["AMD"], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 0, "data_source": "robinhood_native_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "order_blocked_by_permission_layer": {"symbol": "AMD", "side": "buy", "quantity": 3, "limit_price": 477.80, "reason": "session auto-mode permission classifier denied [Destructive or Unwanted Actions]"}, "git_push": "pending"}
+```
