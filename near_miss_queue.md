@@ -249,6 +249,13 @@ for the hourly-trigger leg itself.
 - **VST** (failed item 7, bullish): hourly close $146.61, down from $148.84 Thursday — gap to the
   $151.73 breakout widened. Still fails. Cycles checked: 10.
 
+**2026-12-28T17:03:26Z (Fresh Candle) — second completed hourly bar (16:00-17:00Z); all 5 bounced
+modestly off the prior hour's level but none cleared.** ZETA $36.69 (still <$39.34); CRWV $56.37
+(up from $55.60, still <$57.99 R:R target basis); VRT $185.89 (up, still >$177.82 bearish trigger);
+NBIS $91.80 (up from $91.08, receding further from the $90.715 bearish trigger); VST $146.995 (up,
+still <$151.73). All 5 remain queued, unchanged. Cycles checked: ZETA 22, CRWV 14, VRT 12, NBIS 12,
+VST 11.
+
 ## Current queue — §22 leveraged/inverse ETFs (tracked for history only — already re-screened every cycle via the existing mandatory §22 step; no separate reserved slot needed)
 
 **2026-12-23T20:03:28Z (Fresh Candle) — abbreviated quote-level pass again, same disclosed scope; full 9/9 coverage. Last Fresh Candle cycle of the day.** TradingView still EXHAUSTED. Underlyings: SPY +0.56%, QQQ +0.89%, IWM +0.26%, SOXX +0.86%. Per-ETF check against expected multiple: TQQQ +2.61% vs. QQQ×3≈+2.67% (in line); SQQQ -4.33% (QQQ up, not qualifying); SOXL +2.29%/SOXS -2.17% vs. SOXX×±3≈+2.58% (in line); SPXL +1.65%/SPXU -1.67% vs. SPY×±3≈+1.68% (in line); TNA +0.73%/TZA -0.64% vs. IWM×±3≈+0.78% (in line); AMDG +1.67%. **Rejected with evidence, all 9** — every ETF tracking in line, no independent breakout. §22 coverage: 9/9, 0 traded.
