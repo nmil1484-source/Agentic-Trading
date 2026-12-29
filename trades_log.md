@@ -133111,3 +133111,27 @@ No order placed. Not DATA_BLOCKED.
 ```json
 {"cycle": "Mode B/C Fresh Candle Entry Screening", "timestamp_utc": "2026-12-29T17:03:24Z", "timestamp_pacific": "2026-12-29T09:03:24-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B","C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "group_equity_cooldown_active": false, "group_equity_stop_outs_today": 1, "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 76, "tool_failures": 0, "not_evaluated_reason": "capacity prioritized to RGTI stop-out diagnosis/logging; TradingView still exhausted"}, "near_miss_queue": {"reassessed": 4, "cleared": 0, "still_near_miss": 4, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 9, "coverage_complete": false}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tradingview_quota_status": "EXHAUSTED", "exits": [{"symbol": "RGTI", "mode": "B", "qty": 133, "exit_price": 10.60, "realized_pl": -31.82, "reason": "stop_hit"}], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+---
+
+## 2026-12-29T17:37:36Z — AUTONOMOUS (trigger-fired, Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Timing**: fired 17:37:36Z UTC / 2026-12-29 09:37 PT.
+
+**STEP 0**: §14 ACTIVE. No kill phrase. Robinhood healthy. **0 open crypto positions.** Near-miss queue empty, no reassessment needed.
+
+**TradingView still EXHAUSTED** (unchanged state) — Kraken fallback used again. **4h bars reused from cache** (still fresh, no new 4h candle since last cycle); **1h bars re-fetched fresh via Kraken** for all 8 pairs (8 real network calls, merged into cache).
+
+**Full-allowlist screen, genuine completed-bar data:**
+- **BTC/ETH/SOL/HBAR/AVAX**: unchanged bearish/neutral picture — EMA9<EMA20 (or flat) on both TFs, RSI 27-44 range, MACD hist negative. **Rejected**, no change from last cycle.
+- **XRP**: 1h bounced back above its prior swing low this cycle (`blw_lo` flipped False, was True), but 4h still shows a confirmed breakdown (unchanged, cached) and 1h RSI 28.8 remains weak. **Rejected** — still net bearish, no long case; minor bounce only.
+- **LINK**: 1h volume spiked to 4.91x baseline but with no breakout and RSI only 43.6 (neutral) — **rejected**, no qualifying trigger.
+- **AAVE**: continues to weaken on the 1h read — RSI now 34.70 (down from 37.66 last cycle), MACD hist -0.231 (still negative/deteriorating), EMA9/EMA20 alignment now only barely bullish (95.086 vs 95.031). No breakout trigger. **Rejected** — same recurring pattern, now trending toward fully bearish rather than resolving bullish.
+
+**No qualifying long entry.** No near-miss additions (nothing failed exactly one item). SPY -0.38%, QQQ -0.39% vs. yesterday's close — no shock. Stop-audit N/A (0 positions). Portfolio heat unchanged (~0.59%, STM only). Group CRYPTO cooldown: 0 stop-outs today, not active.
+
+**Outcome: OBSERVE, no trade. Full genuine coverage of all 8 pairs (4h cached + fresh 1h via Kraken).**
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-29T17:37:36Z", "timestamp_pacific": "2026-12-29T09:37:36-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
