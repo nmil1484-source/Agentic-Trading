@@ -133003,3 +133003,47 @@ No order placed. Not DATA_BLOCKED.
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-29T15:37:37Z", "timestamp_pacific": "2026-12-29T07:37:37-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 8, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 1, "data_source": "tradingview", "tradingview_quota_status": "AVAILABLE", "robinhood_connectivity": "healthy", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+---
+
+## 2026-12-29T16:03:28Z — AUTONOMOUS (trigger-fired, Mode B SWING_TRADING + Mode C DAY_TRADING — "Fresh Candle Entry Screening", trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**Timing**: fired 16:03:28Z UTC / 2026-12-29 11:03 EST / 2026-12-29 08:03 PT — regular session, ~93 minutes after open.
+
+**STEP 0**: §14 confirmed **ACTIVE** (line 3840). No kill phrase found. Robinhood connectivity confirmed healthy (portfolio/orders/positions all returned live data).
+
+**Account**: total_value $3,625.16 (pre-trade). One open Mode B position (STM, resting stop confirmed @ $44.00 — stop-audit passed, 1/1). No open options/LEAPS positions (0 checked, 0 breached — N/A). No Mode C positions.
+
+**TradingView — hard quota exhaustion hit this cycle.** `mcp-tv-get-ohlcv(RGTI, 1D)` succeeded (with a persistent "<10% remaining" notice); the immediately following `mcp-tv-get-ohlcv(RGTI, 1h)` call failed outright with `TOOL_QUOTA_EXCEEDED` (10-minute MCP cooldown). Recorded via `record_tradingview_result(quota_error=True)` — shared state now reads **EXHAUSTED** for the rest of 2026-12-29 UTC. **Exhaustion handling invoked per CLAUDE.md's own fallback clause: Robinhood-native `get_equity_historicals`/`get_equity_quotes` used for all structure/screening work for the remainder of this cycle.**
+
+**Near-miss queue reassessment (5 entries, see near_miss_queue.md for full detail):**
+- **RGTI — CLEARED, TRADED.** First completed hourly bar of the day (15:00-16:00Z): close $10.905, volume 4,232,928 = **4.18x** the 3-prior-bar baseline — Volume role-group confirms decisively. This bar's close sits above the entirety of the prior session's range (2026-12-28 high $10.63) — a real completed-bar breakout above the immediately preceding day's high, on confirmed volume (item 7 clears). Catalyst independently confirmed (Rigetti 108-qubit India acceptance + FY2026 revenue reaffirmation); RS ≈+6.4pp vs. SPY at the fresh entry. No earnings conflict. **Trade Card:**
+  - **STRATEGY: SWING_TRADING** | Ticker: **RGTI** (equity) | Catalyst: Rigetti 108-qubit India system acceptance + FY2026 revenue outlook reaffirmed (Reuters/GlobeNewswire/TradingView, ~2026-12-29 13:40-14:02Z)
+  - Entry: fresh quote $10.85 (ask) → filled **133 sh @ avg $10.839**, order id `6b33da5b-93f9-4b32-9221-eb0fd1617a19`, state `filled`
+  - Stop: **$10.60** (just below the broken prior-day high — independently structurally justified, flagged tight vs. 0.5×ATR but not arbitrary) — protective stop placed and **confirmed resting**, order id `6b33da79-5ee8-4910-a345-5a32c6704984`
+  - Target: $12.35 (1.5×ATR14(1D)≈$1.00) | R:R ≈**6.0:1** (clears 1.3:1) | Stop-distance 2.3% of entry (well under 6% ceiling)
+  - Sizing: 40%-of-equity per-position cap bound at 133 sh (tighter than the 1%-throttled-risk-budget-implied 145 sh) | Max planned loss: 133×$0.239 ≈ **$31.79** (0.88% of equity)
+  - Daily-chart setup: catalyst + RS driver, confirmed via completed-bar volume on the breakout bar | Hourly execution trigger: first completed hourly bar's close above the prior day's entire range, on 4.18x volume
+  - Sector/theme: quantum computing — no other open theme-overlap position
+  - Settled cash used, no margin | Not a same-day flip — standard overnight-hold-by-design Mode B swing entry
+  - Portfolio heat after this trade: STM (~0.59%) + RGTI (~0.88%) ≈ **1.47% of equity**, well under the 6% cap
+  - Final status: **PROPOSE → EXECUTED** (autonomous, verified scheduled-trigger origin)
+- **ZETA** (bullish, item 7): no change, live quote $36.37 (-0.49%), gap to $39.34 essentially unchanged.
+- **VRT** (bearish/put, item 7): no change, live quote $184.48 (-1.65%), gap to $177.82 narrowing further.
+- **NBIS** (bearish/put, item 7): live quote $92.22 (-1.75%) — gap to $90.715 now only $1.505, the closest this entry has been. Flagged as priority for a real completed-bar check once TradingView recovers.
+- **VST** (bullish, item 7): live quote $147.355 (-0.43%), gap to $151.73 widened further.
+- AMD pending-eligibility (options/LEAPS) not re-checked this cycle — budget prioritized on the RGTI trade and its protective stop.
+
+**§22 leveraged/inverse-ETF coverage (Stage-1 only this cycle, disclosed reduced depth).** All 9 names + 4 underlyings pulled via Robinhood-native quotes: SOXL -3.86%/SOXS +3.46% (semis weakness persists, same multi-cycle pattern, no completed-bar breakout check performed this cycle), TQQQ -0.66%/SQQQ +0.64%, SPXL -1.19%/SPXU +1.03%, TNA -0.88%/TZA +0.69%, AMDG -1.86%. **No full Stage-2 gate evaluation performed on any of the 9 this cycle** — call budget and effort this cycle were prioritized on the RGTI trade (entry + protective stop) and the near-miss queue. All 9 labeled **not evaluated — Stage-1-level skip, capacity prioritized to RGTI trade**, not rejections. **COVERAGE_INCOMPLETE for full-gate purposes, Stage-1 triage complete (9/9 + underlyings).**
+
+**Mode C.** 0 open positions, $0 daily P&L. **ORB screening not performed with full rigor this cycle** — ditto, capacity prioritized to the RGTI trade/protective-stop sequence and the near-miss queue. Labeled not evaluated this cycle for the broader watchlist; flagged for the next eligible cycle.
+
+**Mode B broader rotation (beyond the near-miss queue + RGTI).** Not drawn this cycle given the above capacity allocation — the 74/76-name universe's remaining names are **not evaluated this cycle, rotation/capacity reason**, to be picked up on the next Fresh Candle or First Scan cycle.
+
+**Circuit breakers**: Group EQUITY same-day 2-stop-out cooldown — 0 equity-side stop-outs today, **not active**. SPY $736.32 (-0.31%), QQQ $677.33 (-0.20%) — no shock-level move.
+
+**Outcome: TRADE — RGTI entered and protected. Reduced Mode C/§22/broader-rotation coverage this cycle, fully disclosed, due to TradingView's hard quota exhaustion plus effort prioritized on the real trade this cycle produced.**
+
+```json
+{"cycle": "Mode B/C Fresh Candle Entry Screening", "timestamp_utc": "2026-12-29T16:03:28Z", "timestamp_pacific": "2026-12-29T08:03:28-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B","C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "group_equity_cooldown_active": false, "positions": {"mode_b_count": 2, "mode_c_count": 0}, "stop_audit": {"checked": 2, "missing_found": 0, "placed": 1}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 1, "rejected_with_evidence": 0, "not_evaluated": 75, "tool_failures": 0, "not_evaluated_reason": "TradingView hard-exhausted mid-cycle; capacity prioritized to RGTI trade + near-miss queue"}, "near_miss_queue": {"reassessed": 5, "cleared": 1, "still_near_miss": 4, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 9, "coverage_complete": false, "note": "Stage-1 triage complete (quotes only), no Stage-2 gate evaluation this cycle"}, "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 2, "mode_b_deferred": true, "options_leaps_deferred": true}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 2, "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [{"symbol": "RGTI", "mode": "B", "qty": 133, "price": 10.839}], "orders_placed": 2, "git_push": "pending"}
+```
