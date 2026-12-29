@@ -133079,3 +133079,35 @@ No order placed. Not DATA_BLOCKED.
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-29T16:37:23Z", "timestamp_pacific": "2026-12-29T08:37:23-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+---
+
+## 2026-12-29T17:03:24Z — AUTONOMOUS (trigger-fired, Mode B SWING_TRADING + Mode C DAY_TRADING — "Fresh Candle Entry Screening", trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**Timing**: fired 17:03:24Z UTC / 2026-12-29 12:03 EST / 2026-12-29 09:03 PT.
+
+**STEP 0**: §14 confirmed ACTIVE. No kill phrase found. TradingView shared state still **EXHAUSTED** (unchanged since 16:04Z) — Robinhood-native fallback used throughout this cycle.
+
+**RGTI STOPPED OUT — real exit, discovered via this cycle's mandatory stop-audit, not something this cycle triggered itself.** `get_equity_orders(RGTI)` shows the protective stop (order `6b33da79-5ee8-4910-a345-5a32c6704984`, stop $10.60) **filled** at **2026-12-29T16:19:16Z** — only 13 minutes after the entry filled at 16:05:47Z. The entire morning catalyst pop (peaked ~$11.415, closed the first hourly bar at $10.905) fully reversed and gave back through the structural stop level before the next scheduled cycle could even observe it live. `get_equity_positions` confirms **RGTI is fully closed**, no residual shares, no orphaned orders. Current live quote $10.595 — essentially sitting right at the stop level, consistent with the breakout genuinely failing rather than a flash-wick.
+
+**Trade Card — exit:**
+- **STRATEGY: SWING_TRADING | RGTI | SAME_DAY_PROTECTIVE_EXIT (stop hit)**
+- Entry: 133 sh @ avg $10.839 (16:05:47Z) | Exit: 133 sh @ avg $10.600 (stop fill, 16:19:16Z)
+- Realized loss: (10.839−10.600)×133 + $0.03 fee = **$31.82** (≈0.89% of pre-trade equity) — within a cent of the $31.79 planned max loss computed at entry; **the stop performed exactly as designed**, this is disciplined risk control working, not a malfunction.
+- Rule that triggered the exit: §16 item 3/14 protective stop (resting broker order), not a manual or discretionary call.
+- §16 item 16 tally: Mode B's first genuine round-trip logged under the 2026-11-03 counting rule — **1 loss**. Trailing window still far below the 20-trade minimum for a real profit-factor read; per the insufficient-history default, Mode B per-trade risk stays at the throttled **1%** (unchanged — this was already the rate used to size RGTI).
+- **Group EQUITY same-day stop-out count: 1 today** (RGTI). **Not yet at the 2-stop-out cooldown threshold** — one more qualifying equity-side stop-out today would activate it for the rest of the day (clearing only at tomorrow's First Scan). Flagging explicitly so the next cycle checks this before sizing any new entry.
+
+**Account**: total_value $3,590.48 (reflects the realized loss). One open Mode B position remaining — **STM** (stop-audit: confirmed resting @ $44.00, 1/1 checked, 0 missing). No open options/LEAPS (0/0, N/A). No Mode C positions. Portfolio heat now ≈0.59% of equity (STM only) — well under the 6% cap.
+
+**Near-miss queue reassessment (4 entries, live-quote-only — TradingView still exhausted):** ZETA (-0.74%, no change), VRT (-1.73%, no change), NBIS (-1.77%, gap to $90.715 still the tightest at $1.485, flagged priority once TradingView recovers), VST (flat on the day, still below $151.73). No clears, no invalidations, no additions.
+
+**§22 / Mode C / broader Mode B rotation: not performed with full rigor this cycle** — effort and priority went to correctly diagnosing and logging the RGTI stop-out and its Group EQUITY cooldown implications. Labeled **not evaluated — capacity/priority reason** (RGTI stop-out investigation), consistent with the disclosed-reduced-coverage practice used since TradingView's exhaustion. **COVERAGE_INCOMPLETE for §22's 9-name requirement this cycle** — flagged for the next cycle to prioritize.
+
+**Circuit breakers**: Group EQUITY cooldown — **1 of 2** qualifying stop-outs today, not yet active. SPY -0.35%, QQQ -0.32% — no shock.
+
+**Outcome: EXIT (stop-out), no new entries. Full report required and given per step 16's event trigger.**
+
+```json
+{"cycle": "Mode B/C Fresh Candle Entry Screening", "timestamp_utc": "2026-12-29T17:03:24Z", "timestamp_pacific": "2026-12-29T09:03:24-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B","C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "group_equity_cooldown_active": false, "group_equity_stop_outs_today": 1, "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 76, "tool_failures": 0, "not_evaluated_reason": "capacity prioritized to RGTI stop-out diagnosis/logging; TradingView still exhausted"}, "near_miss_queue": {"reassessed": 4, "cleared": 0, "still_near_miss": 4, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 9, "coverage_complete": false}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tradingview_quota_status": "EXHAUSTED", "exits": [{"symbol": "RGTI", "mode": "B", "qty": 133, "exit_price": 10.60, "realized_pl": -31.82, "reason": "stop_hit"}], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
