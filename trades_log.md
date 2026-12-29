@@ -132921,3 +132921,19 @@ internal cap. `premarket_shortlist.md` created/overwritten.
 ```json
 {"cycle": "premarket_prep", "timestamp_utc": "2026-12-29T14:02:57Z", "read_only": true, "calls_made_this_cycle": 5, "coverage_state": "EVALUATED", "candidates_found": 5, "watchlist_candidates": 5, "offwatchlist_research_only_candidates": 0, "git_push": "pending"}
 ```
+
+## 2026-12-29T14:37:40Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, no breakout, no trade — quota-conservation cycle)
+
+**STEP 0**: §14 ACTIVE confirmed (line 3840). No kill phrase. Session: 2026-12-29T14:37:40Z UTC / 2026-12-29T06:37:40-08:00 Pacific.
+
+**Account**: total value $3,628.35, equity_value $993.08, buying power $1,480.87. 0 crypto positions (0 of 4 cap). Stop-audit: N/A. **Group CRYPTO cooldown**: not active. Portfolio heat cap: full headroom. **Near-miss queue**: empty.
+
+**TradingView**: `should_attempt_tradingview` returned True (status recorded AVAILABLE from this UTC date's attempts so far), but the Stage A call itself returned a live `usage_notice: "Less than 10% of your daily tool-call quota remains"` — same warning the 14:02:57Z Premarket Prep cycle saw. **Stage B (16 calls) skipped this cycle to conserve the now-critical shared quota** — no existing positions need protection, and Stage A shows no dramatic change (SOL ticked back to StrongBuy/Buy; BTC/ETH/AVAX/XRP/LINK/HBAR still bearish-leaning; AAVE still the lone clear outlier, -1.76%). **1 TradingView call this cycle**, `data_source: "tradingview"`.
+
+**Stage A only**: no pair shows a magnitude/structure shift large enough to justify spending the scarce remaining quota on a full Stage-B deep dive this cycle. **All 8 pairs Stage-1-level skip.**
+
+No order placed. Not DATA_BLOCKED.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-29T14:37:40Z", "timestamp_pacific": "2026-12-29T06:37:40-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 8, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 1, "data_source": "tradingview", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
