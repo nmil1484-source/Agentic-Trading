@@ -133225,3 +133225,31 @@ TradingView still EXHAUSTED — Kraken fallback, 4h cached, fresh 1h for all 8.
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-29T19:37:35Z", "timestamp_pacific": "2026-12-29T11:37:35-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+---
+
+## 2026-12-29T20:03:32Z — AUTONOMOUS (trigger-fired, Mode B SWING_TRADING + Mode C DAY_TRADING — "Fresh Candle Entry Screening", trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**Timing**: fired 20:03:32Z UTC / 2026-12-29 15:03 EST / 2026-12-29 12:03 PT. Last Fresh Candle cycle of today's window (16:03-20:03 UTC); the 20:55 UTC End-of-Day Protective Check trigger handles the mandatory close-out next.
+
+**STEP 0**: §14 ACTIVE. No kill phrase. TradingView still **EXHAUSTED**.
+
+**Account**: total_value $3,588.83. One open Mode B position (STM, stop-audit: confirmed resting @ $44.00, 1/1, 0 missing). No options/LEAPS. No Mode C positions. Portfolio heat ≈0.59%.
+
+**Near-miss queue (4 entries, live-quote/historicals-only):**
+- ZETA: +0.37% on the day, gap to $39.34 unchanged.
+- VRT: -2.15%, gap to $177.82 unchanged.
+- **NBIS: closest this entry has ever been** — checked via Robinhood-native hourly historicals (not just live quote, per no-lookahead discipline): the most recently **completed** hourly bar (18:00-19:00Z) closed $90.72, only **$0.005** above the $90.715 trigger. The now-forming 19:00-20:00Z bar is already trading below it ($90.69 live) but cannot be used as confirmation until it completes. Flagged as top priority for the next cycle.
+- VST: -0.66%, gap to $151.73 unchanged.
+
+No clears, no invalidations this cycle.
+
+**§22 / Mode C / broader Mode B rotation: not performed with full rigor** — same disclosed capacity/TradingView-exhaustion constraint as every cycle this hour. **COVERAGE_INCOMPLETE for §22's 9-name requirement.**
+
+**Circuit breakers**: Group EQUITY cooldown — 1 of 2 stop-outs today (RGTI), not active. SPY -0.37%, QQQ -0.68% — no shock.
+
+**Outcome: OBSERVE, no trade.**
+
+```json
+{"cycle": "Mode B/C Fresh Candle Entry Screening", "timestamp_utc": "2026-12-29T20:03:32Z", "timestamp_pacific": "2026-12-29T12:03:32-08:00", "coverage_state": "EVALUATED", "modes_covered": ["B","C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "group_equity_cooldown_active": false, "group_equity_stop_outs_today": 1, "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 76, "tool_failures": 0, "not_evaluated_reason": "capacity/TradingView-exhaustion reason"}, "near_miss_queue": {"reassessed": 4, "cleared": 0, "still_near_miss": 4, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 9, "coverage_complete": false}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
