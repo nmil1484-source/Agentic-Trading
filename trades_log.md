@@ -132724,3 +132724,23 @@ No order placed. Not DATA_BLOCKED.
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-29T03:37:39Z", "timestamp_pacific": "2026-12-28T19:37:39-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 1, "rejected_with_evidence": 4, "not_evaluated": 4, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 2, "data_source": "tradingview", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-29T04:37:52Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, HBAR evaluated and rejected on stop-distance ceiling, no trade)
+
+**STEP 0**: §14 ACTIVE confirmed (line 3840). No kill phrase. Session: 2026-12-29T04:37:52Z UTC / 2026-12-28T20:37:52-08:00 Pacific.
+
+**Account**: total value $3,636.49, equity_value $1,001.22, buying power $1,480.87. 0 crypto positions (0 of 4 cap). Stop-audit: N/A. **Group CRYPTO cooldown**: not active. Portfolio heat cap: full headroom. **Near-miss queue**: empty.
+
+**TradingView**: AVAILABLE. Stage A batch (1 call) + HBAR Stage B (2 OHLCV calls, 1h ×2 + 4h summary ×1) = **4 TradingView calls this cycle**, `data_source: "tradingview"`.
+
+**AAVE**: pulled back to $97.09 (-0.13%) from the failed chase last cycle, RSI(1h) cooled from 75→64 — consistent with the rejection being correct. **Rejected — item 4, reused reasoning** (still no room to a target).
+
+**HBAR — real fresh full-gate evaluation, flipped decisively bullish this cycle (MARating StrongBuy/StrongBuy, +2.79%).** `swing_points()` on real completed 1h bars confirms the last completed bar ($0.04639, 03:00-04:00Z) broke above the prior confirmed 1h swing high ($0.04602) — a genuine Location confirmation, on above-average volume (5,734,828 vs. the §13.H 3-bar baseline 4,829,235 ≈ 1.19x — just short of the 1.2x Volume confirmation, essentially a wash). Live quote (`get_crypto_quotes`): ask $0.04713255 (real buy price) — 4h 5-day period high ($0.04862) is a visible target with real room (+3.2% from entry), unlike AAVE's exhausted setup. **ATR14(1h) = $0.0004721, giving a 2.5x-ATR stop-distance ceiling of just $0.00118 (≈2.5% of entry).** The tightest structurally defensible stop (the breakout bar's own low, $0.04581) gives a distance of $0.001323 — **exceeds even this loosest ceiling by ~12%**; the next-tightest confirmed swing low ($0.04496) is worse (distance $0.002173, nearly double the ceiling). **`validate_stop_distance()`: `exceeds_ceiling: True` — rejected on its own terms, before R:R is even the deciding factor** (R:R to the 4h target at the breakout-bar-low stop would be ~1.12:1, also short of 1.5:1, but moot given the ceiling failure). **Rejected with evidence — item 4** (stop-distance ceiling exceeded; the real technical stop needs more room than HBAR's current ATR allows). Not queued (ceiling failures aren't the kind of near-miss that resolves with a small price move).
+
+**LINK**: also improved (StrongBuy/Buy, +2.08%) but not evaluated in depth this cycle given call-budget prudence — **Stage-1-level skip**, flagged for next cycle. **BTC, ETH, SOL, AVAX, XRP**: no material change — reused reasoning, rejected/skipped as before.
+
+No order placed. Not DATA_BLOCKED.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-29T04:37:52Z", "timestamp_pacific": "2026-12-28T20:37:52-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 1, "rejected_with_evidence": 5, "not_evaluated": 3, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 4, "data_source": "tradingview", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
