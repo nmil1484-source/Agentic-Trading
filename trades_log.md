@@ -132888,3 +132888,36 @@ No order placed. Not DATA_BLOCKED.
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-29T13:37:54Z", "timestamp_pacific": "2026-12-29T05:37:54-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 8, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 1, "data_source": "tradingview", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-29T14:02:57Z (Premarket Prep Scan) — AUTONOMOUS (trigger-fired, read-only, no order authority) — PREMARKET_PREP
+
+**STEP 0**: §14 ACTIVE confirmed (line 3840). No kill phrase. Session: 2026-12-29T14:02:57Z UTC /
+2026-12-29T06:02:57-08:00 Pacific. Read-only cycle — no order-placement tool was ever called.
+
+**SPY freshness check**: default `session="regular"` call returned a stale bar (~17h old, prior
+session's close) — retried with `session="extended"`, most recent bar ~3.8 minutes old with real
+volume (1,065). Confirmed premarket trading is genuinely live this cycle; `coverage_state:
+"EVALUATED"`.
+
+**Watchlist batch** (76 names, 2 calls): a live TradingView `usage_notice` on the second batch
+reported **<10% of the daily tool-call quota remaining** — Step 3 (screener gainers/losers, 2
+more calls) was skipped to conserve the remaining quota for the day's other scheduled triggers
+(First Scan, Fresh Candle, Crypto 24/7), consistent with this account's established practice of
+shifting to lighter-weight calls once a quota warning fires. Off-watchlist liquid movers were
+therefore not surveyed this cycle — a real, disclosed coverage gap, not a silent omission.
+
+**Shortlist (4 names, informally filtered to real premarket volume from the watchlist batch
+alone)**: RGTI (+4.01%, 763K premarket vol — verified real catalyst via `get_news`: Reuters/
+GlobeNewswire/TradingView, 2026-12-29, Rigetti's 108-qubit India system acceptance + FY2026
+revenue reaffirmation), TPST (-2.20%, 20.6K vol — unverified, catalyst check skipped), ONDS
+(+1.82%, 1.25M vol — unverified, catalyst check skipped), ANT (+1.27%, 1.46M vol — unverified,
+catalyst check skipped), CRWV (+0.98%, 633K vol — unverified, catalyst check skipped). RGTI was
+the only name that got a `get_news` call this cycle, given the quota constraint.
+
+`calls_made_this_cycle`: **5** (2 SPY freshness + 2 watchlist batch + 1 news check), well under
+the internal 10-call cap — stopped early specifically due to the live quota warning, not the
+internal cap. `premarket_shortlist.md` created/overwritten.
+
+```json
+{"cycle": "premarket_prep", "timestamp_utc": "2026-12-29T14:02:57Z", "read_only": true, "calls_made_this_cycle": 5, "coverage_state": "EVALUATED", "candidates_found": 5, "watchlist_candidates": 5, "offwatchlist_research_only_candidates": 0, "git_push": "pending"}
+```
