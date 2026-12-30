@@ -133878,3 +133878,24 @@ No pair cleared, invalidated, or expired.
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-30T17:37:37Z", "timestamp_pacific": "2026-12-30T09:37:37-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 4, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 4, "cleared": 0, "still_near_miss": 4, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-30T18:03:16Z (18:03:28Z processed) UTC / 2026-12-30T10:03:16-08:00 Pacific — AUTONOMOUS (Mode B/C Fresh Candle Entry Screening, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**STEP 0:** §14 ACTIVE (line 3840). No kill phrase. Session: regular.
+
+**Account:** equity $3,579.37. STM (22 sh) stop confirmed resting $44.00; current $44.36 — no exit trigger. 0 open options/LEAPS. Group EQUITY cooldown: NOT ACTIVE. SPY -0.80%, QQQ -0.78% vs. prior close (market continuing to soften gradually through the session) — no single-cycle >1.5% gap, no market-shock pause.
+
+**TradingView: still EXHAUSTED for 2026-12-30.** Robinhood-native fallback again. **Mode B Stage-2 rotation, options/LEAPS sourcing, Mode C ORB all deferred again** (`BUDGET_BLOCKED`).
+
+**Near-miss queue reassessment (3 of 3, quote-only):**
+- **ZETA (bullish):** $36.60 (-0.44%). Little change, still near-miss.
+- **VRT (bearish/put):** $179.74 (-2.02%). Gap to the $177.82 trigger now $1.92 (narrower than $1.99 last cycle), continuing a slow grind down — still no completed-bar confirmation. Still near-miss, remains the closest-tracked watch.
+- **VST (bullish):** $142.55 (-2.90%). Continuing to move away from the $151.73 trigger. Still near-miss.
+
+**§22 screen (9/9, quote-only):** REJECTED: TQQQ (-2.32%), SOXL (-4.75%), SPXL (-2.39%), TNA (-4.57%) — all decisively down. NOT_EVALUATED: SQQQ (+2.33%), SOXS (+4.89%), SPXU (+2.46%), TZA (+4.60%), AMDG (-0.05%, flat).
+
+**Outcome: OBSERVE, no trade.** No near-miss cleared/invalidated/expired.
+
+```json
+{"cycle": "Mode B/C Fresh Candle Entry Screening", "timestamp_utc": "2026-12-30T18:03:16Z", "timestamp_pacific": "2026-12-30T10:03:16-08:00", "coverage_state": "BUDGET_BLOCKED", "modes_covered": ["B","C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "group_equity_cooldown_active": false, "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 76, "tool_failures": 0}, "near_miss_queue": {"reassessed": 3, "cleared": 0, "still_near_miss": 3, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "N/A - already resolved 2026-11-19"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 4, "not_evaluated": [{"symbol":"SQQQ","reason":"right-signed, no structural confirmation (TradingView exhausted)"},{"symbol":"SOXS","reason":"right-signed, no structural confirmation (TradingView exhausted)"},{"symbol":"SPXU","reason":"right-signed, no structural confirmation (TradingView exhausted)"},{"symbol":"TZA","reason":"right-signed, no structural confirmation (TradingView exhausted)"},{"symbol":"AMDG","reason":"flat/ambiguous, no structural confirmation (TradingView exhausted)"}], "coverage_complete": false}, "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": true}, "options_leaps_coverage": {"selected": [], "deferred": [], "evaluated": [], "rejected": [], "data_blocked": []}, "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": "see prior cycles' entries", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
