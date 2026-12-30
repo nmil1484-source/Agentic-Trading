@@ -618,7 +618,13 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
-**2026-12-30T13:37:47Z (Crypto 24/7 Scan) — AVAX reassessed, still near-miss (4H leg confirmed, unchanged; 1H leg still pending, gap widened slightly as the 1h swing high recomputed higher).**
+**2026-12-30T14:37:49Z (Crypto 24/7 Scan) — AVAX reassessed, still near-miss (4H leg confirmed, 1H gap narrowed to $0.027). AAVE added as a NEW near-miss — 1H leg confirms, mirror image of AVAX.**
+
+**AAVE** — 1H leg confirms: close $94.60 > prior 1h swing high $93.47 (margin $1.13), RSI14(1h) 71.55, MACD hist +0.455. 4H leg does not confirm: close $92.78 vs. prior 4h swing high $95.77 (cached 4h data, candle not yet rolled over).
+
+**AVAX** — close $5.627 vs. prior 1h swing high $5.654 (gap $0.027, narrower than $0.039 last cycle). 4H setup remains confirmed, unchanged ($5.61 > $5.606).
+
+Queue now holds 2 entries (AAVE, AVAX) — both mirror-image near-misses (one leg confirmed, the other pending). BTC/SOL/XRP/LINK/HBAR remain rejected on both legs; SOL's 4h gap is notably tight ($60.32 vs. $60.34, $0.02).
 
 **AVAX** — close $5.615 vs. prior 1h swing high $5.654 (gap $0.039, from $0.015 last cycle). 4H setup remains confirmed, unchanged ($5.61 > $5.606). RSI14(1h) 73.11 — overbought. AAVE came close on its own 1h leg this cycle ($93.36 vs. prior swing high $93.38, a $0.02 gap) but did not confirm — not queued, watch next cycle.
 
