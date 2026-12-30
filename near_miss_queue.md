@@ -618,6 +618,14 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
+**2026-12-30T08:37:38Z (Crypto 24/7 Scan) — 2 new single-item near-misses added, mirror-image gaps on the 4H-setup-plus-1H-trigger requirement. The 4H candle finally rolled over (closed ~08:00Z) with the first fresh completed 4H bar since the rally began.**
+
+**ETH** — 4H setup CONFIRMS: `swing_points()` 4h close $1,573.18 > prior confirmed 4h swing high $1,564.20 (`current_above_prior_swing_high: True`). **1H trigger does NOT independently confirm**: 1h close $1,573.18 is below its own prior 1h swing high $1,579.52 (`current_above_prior_swing_high: False`) — 1h RSI14 78.36 (strongly overbought), MACD hist +4.81 (still positive). Queued — item 3/7 near-miss (1H leg).
+
+**AAVE** — **1H trigger CONFIRMS**: 1h close $91.83 > prior confirmed 1h swing high $91.71 (`current_above_prior_swing_high: True`), volume 2.93x baseline, MACD hist +0.061 (just flipped positive). **4H setup does NOT confirm**: 4h close $91.83 is well below the 4h prior swing high $96.45, RSI14(4h) 43.82 (below 45, not yet qualifying Momentum). Queued — item 3/7 near-miss (4H leg).
+
+Other 6 pairs (BTC, SOL, XRP, LINK, HBAR, AVAX) — no leg confirms this cycle (BTC 4h close $48,571.30 just under its own fresh prior swing high $48,800.90, similar pause/consolidation pattern as the invalidated group below; the rest show no breakout on either timeframe). Rejected with evidence, not queued.
+
 **2026-12-30T07:37:38Z (Crypto 24/7 Scan) — all 6 queued pairs REMOVED, INVALIDATED. The 1H breakout confirmation each was queued on no longer holds: each pair's `swing_points()` has recomputed a fresh, higher local high formed during the rally itself (an intrabar peak in the last few 1H bars), and the latest completed 1H close now sits just below that new reference level — same mechanism as the BTC 2026-12-24T07:37:40Z precedent (pause/consolidation near the highs, not a reversal — no pair closed below a prior confirmed swing low). 4H bars remain unchanged/stale (last completed bar still 00:00Z) — item 3's 4H setup is therefore moot since item 7-equivalent (1H trigger) no longer confirms either. Queue is now empty.**
 
 **BTC** — invalidated. Close $48,607.70 vs. fresh prior swing high $48,750.00 (was last confirmed broken at $48,623.20 one cycle ago). Pullback within the same leg — still well above the original pre-rally resistance (~$47,233-48,229 range).
