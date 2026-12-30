@@ -133344,3 +133344,21 @@ TradingView still EXHAUSTED — Kraken fallback, 4h cached, fresh 1h for all 8.
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-29T23:37:31Z", "timestamp_pacific": "2026-12-29T15:37:31-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+---
+
+## 2026-12-30T00:37:44Z — AUTONOMOUS (trigger-fired, Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**Timing**: fired 00:37:44Z UTC / 2026-12-29 16:37 PT.
+
+**STEP 0**: §14 ACTIVE. No kill phrase. **0 open crypto positions.** Near-miss queue empty.
+
+**TradingView quota recovered with the new UTC date.** `should_attempt_tradingview('2026-12-30')` returned True (untested-today); made the real Stage-A test call (`mcp-tv-get-symbol-data-batch`, all 8 pairs) — **succeeded**, confirming the connector is live again. Recorded `success=True` in the shared data-budget state via `record_tradingview_result`. Verified further with a full Stage-B OHLCV pull (4h+1h) for all 8 pairs — also succeeded. **For this cycle's actual gate computation, used the already-established Kraken fallback pipeline** (full 720-bar completed-bar history already cached and verified) rather than a partial TradingView-bar reconstruction, for computational consistency; TradingView is now recorded AVAILABLE and will be the primary source starting next cycle.
+
+**No qualifying long entry — structure still below pre-decline levels broadly, momentum mixed:** BTC RSI 31.66(4h)/31.86(1h), ETH 34.39/29.85, SOL 39.33/40.70 (best-recovering), XRP 19.73/32.21, LINK 30.55/24.79, HBAR 32.27/32.57, AVAX 26.61/27.11 — none have reclaimed above their prior confirmed swing high on either timeframe. **AAVE remains the clear outlier**: 4h still confirms below its prior swing low (structural breakdown persists), 1h RSI crashed further to 15.19 — the weakest read yet for this pair. All 8 **rejected**.
+
+**Outcome: OBSERVE, no trade.** Full 8-pair coverage.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-30T00:37:44Z", "timestamp_pacific": "2026-12-29T16:37:44-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 17, "data_source": "mixed (tradingview verified recovered; kraken_fallback used for this cycle's gate computation)", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
