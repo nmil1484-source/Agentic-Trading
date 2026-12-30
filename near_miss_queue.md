@@ -618,6 +618,12 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
+**2026-12-30T13:37:47Z (Crypto 24/7 Scan) — AVAX reassessed, still near-miss (4H leg confirmed, unchanged; 1H leg still pending, gap widened slightly as the 1h swing high recomputed higher).**
+
+**AVAX** — close $5.615 vs. prior 1h swing high $5.654 (gap $0.039, from $0.015 last cycle). 4H setup remains confirmed, unchanged ($5.61 > $5.606). RSI14(1h) 73.11 — overbought. AAVE came close on its own 1h leg this cycle ($93.36 vs. prior swing high $93.38, a $0.02 gap) but did not confirm — not queued, watch next cycle.
+
+Queue holds 1 entry (AVAX). BTC/SOL/XRP/AAVE/HBAR/LINK remain rejected on both legs, not queued.
+
 **2026-12-30T12:37:34Z (Crypto 24/7 Scan) — the 4H candle finally rolled over (first fresh completed 4H bar since 08:00Z). ETH and LINK both REMOVED as INVALIDATED (both legs now fail for each). AVAX added as a fresh near-miss — its 4H setup confirms for the first time this session.**
 
 **ETH** — invalidated. The 4H setup this near-miss was queued on has reverted: the swing high recomputed higher to $1,579.52 and the fresh 4h close ($1,578.07) now sits just below it (`current_above_prior_swing_high: False`) — MACD hist did flip positive (+0.358), but the Location confirmation no longer holds. The 1H leg still doesn't confirm either ($1,578.07 vs. prior 1h swing high $1,583.02). Both legs fail — removed.
