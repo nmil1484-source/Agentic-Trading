@@ -133647,3 +133647,30 @@ BTC, SOL, XRP, HBAR remain rejected on both legs with no notable change.
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-30T13:37:47Z", "timestamp_pacific": "2026-12-30T05:37:47-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+---
+
+## 2026-12-30T14:02:54Z — AUTONOMOUS (trigger-fired, Premarket Preparation Scan, trig_01FRC5Yt8UVcGH8GxcAURYXX)
+
+**Read-only, no order authority of any kind. Timing**: fired 14:02:54Z UTC / 2026-12-30 06:02:54 PT.
+
+**STEP 0**: §14 status line read (context only, not a gate for this read-only trigger): ACTIVE as of 2026-08-14.
+
+**SPY freshness check**: default `get_ohlcv` (no session param) returned only regular-session bars — last bar from the prior session's close (~17.5 hours stale), which does NOT by itself indicate a holiday/outage here, since it's simply the regular-session default omitting premarket. Re-ran with `session=extended`: last bar at 13:45Z, ~18 minutes old, real volume (882) — premarket trading confirmed live this cycle. **Flagging this default-session gotcha for future cycles of this trigger.**
+
+**calls_made_this_cycle: 10** (2 SPY checks + 2 watchlist batch calls (76 names) + 2 screener calls (liquid gainers/losers, volume≥500k & close≥$5 floor) + 3 news/catalyst calls at the budget cap, reaching exactly 10 — no further calls made).
+
+**Shortlist (5)**, full detail in `premarket_shortlist.md`:
+1. **SGLY** (off-watchlist, RESEARCH-ONLY) +34.46% — verified catalyst (Nasdaq bid-compliance regain + overnight jump story).
+2. **BCI** (off-watchlist, RESEARCH-ONLY) -22.65% — catalyst unverified; flagged as a likely stale/bad premarket print given the magnitude is inconsistent with any real commodity-ETF-wide event.
+3. **IREN** (on-watchlist) +3.12% — verified catalyst (Nvidia B300 managed AI cloud deployment launch, AI-cloud-takeover speculation).
+4. **BMNR** (on-watchlist) +3.06% — catalyst check skipped, call budget exhausted.
+5. **ETHA** (on-watchlist) +3.03% — catalyst check skipped, call budget exhausted.
+
+Runners-up (on-watchlist, didn't make top 5): TSM +2.25%, ANT +2.17%, PURR +2.14%.
+
+`premarket_shortlist.md` created/overwritten and committed.
+
+```json
+{"cycle": "premarket_prep", "timestamp_utc": "2026-12-30T14:02:54Z", "timestamp_pacific": "2026-12-30T06:02:54-08:00", "read_only": true, "calls_made_this_cycle": 10, "coverage_state": "EVALUATED", "candidates_found": 5, "watchlist_candidates": 3, "offwatchlist_research_only_candidates": 2, "git_push": "pending"}
+```
