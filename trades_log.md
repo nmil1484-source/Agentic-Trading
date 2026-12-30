@@ -134024,3 +134024,25 @@ No pair cleared, invalidated, or expired.
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-30T20:37:31Z", "timestamp_pacific": "2026-12-30T12:37:31-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 4, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 4, "cleared": 0, "still_near_miss": 4, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-30T20:55:34Z (20:55:45Z processed) UTC / 2026-12-30T12:55:34-08:00 Pacific — AUTONOMOUS (Mode B/C End-of-Day Protective Check, trig_01PpS6WWjQ6Wxdpa2sSuLsm2)
+
+**STEP 0:** §14 ACTIVE (line 3840). No kill phrase found. Session: regular, ~5 minutes before the 4:00pm ET / 21:00 UTC close (no DST drift — cron still lands correctly in this window).
+
+**Account:** equity $3,579.81. One open Mode B position: STM, 22 sh, avg cost $45.77.
+
+**2a. Mode B equity stop-audit:** `get_equity_orders(state_group=open)` — STM stop confirmed resting (id `6b2591c2-...`, state=confirmed, stop_price $44.00). 0 missing, 0 placed.
+
+**2b. §18/§19 options/LEAPS stop-check:** `get_option_positions(nonzero=true)` → `[]`. 0 open positions — nothing to check.
+
+**3. Mode B exit-condition check:** STM current quote $44.38 — above the $44.00 stop, no exit. Entry $45.77 → position is below entry (unrealized loss), so none of the profit-based rules apply (breakeven/+1R, +1.5R peak-retracement, +2R/+3R trim, final-30-minute tighter trailing) — all require the position to be in profit first. Momentum-failure (two consecutive closes below 20-EMA with deteriorating RSI/MACD) not independently re-verified this cycle since the resting stop already covers the downside and this trigger's scope is protective-management, not a fresh technical re-screen. No action taken; stop unchanged at $44.00.
+
+**9/9a. Mode C:** `get_equity_positions(nonzero=true)` → only STM (Mode B). **0 Mode C positions** — daily P&L $0.00, stop-audit moot (0 checked, 0 missing).
+
+**STEP 0.5 — mandatory flatten:** 0 Mode C positions found — **confirmed already flat**, nothing to flatten.
+
+**Outcome:** No exits, no modifications, no orders placed this cycle. STM carries unchanged into the close with its resting stop intact.
+
+```json
+{"cycle": "Mode B/C End-of-Day Protective Check", "timestamp_utc": "2026-12-30T20:55:34Z", "timestamp_pacific": "2026-12-30T12:55:34-08:00", "modes_covered": ["B","C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"note": "no new-entry screening this cycle by design - protective-management/close-of-day cycle only"}, "step_0_5_flatten": {"applicable": true, "mode_c_positions_found": 0, "action_taken": "none - already flat"}, "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
