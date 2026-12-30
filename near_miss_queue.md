@@ -618,6 +618,18 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
+**2026-12-30T23:37:38Z (Crypto 24/7 Scan) — NOTABLE: a broad, simultaneous 1H breakout fired across all 8 allowlisted pairs on this fresh bar, the strongest development this lane has seen all session. BTC/AAVE/AVAX's near-miss reason changes from "item 7 pending" to "item 7 now clears — item 2 (catalyst/RS) unresolved, no news/catalyst source reachable this cycle." ETH added new, same reason. HBAR's near-miss continues on item 7 (no 4H setup confirmed this cycle).**
+
+**BTC** — reason changed to item 2. 1h close $49,594.40, decisively above the prior 1h swing high $49,024.00, on 4.33x baseline volume, RSI 62.31, MACD hist +54.67 — item 7's 1H leg clears. A genuine 4H pullback structure is in place (impulse high $49,183.10 → pullback low $48,140.10, 67% retracement) — item 7's 4H leg also clears. **Item 2 (catalyst/RS) is the sole remaining blocker**: no catalyst/news source reachable this cycle (TradingView gated, no Robinhood crypto news tool), and RS-vs-BTC is not meaningful for BTC itself. Closest this pair has come to clearing all session.
+
+**AAVE** — reason changed to item 2. 1h close $94.75, above prior swing high, but volume only 1.05x baseline (borderline, not clearly elevated). 4H pullback structure confirmed (impulse high $96.39 → pullback low $91.54, 69%). Item 7 clears on balance; item 2 unresolved, same data gap as BTC.
+
+**AVAX** — reason changed to item 2. 1h close $5.586, above prior swing high, 2.15x volume. 4H pullback structure confirmed (impulse high $5.672 → pullback low $5.472, 95%). Item 7 clears; item 2 unresolved.
+
+**ETH** — ADDED (new near-miss, same reason as BTC/AAVE/AVAX). 1h close $1,578.21, above prior swing high, 2.21x volume. 4H pullback structure confirmed (impulse high $1,597.23 → pullback low $1,547.21, 77%). Item 7 clears; item 2 (catalyst/RS) unresolved — same data gap.
+
+**HBAR** — still near-miss on item 7. 1h close $0.04476, above prior swing high, but volume only 0.86x (below baseline) and no 4H pullback/breakout pattern detected this cycle (`pullback_depth(4h)` returned None, 4H structure flat/neutral). Item 7's 4H leg still unconfirmed.
+
 **2026-12-30T20:37:31Z (Crypto 24/7 Scan) — Kraken fallback again (TradingView gated off via `gate_tradingview_attempt()`, exhausted today, no same-day recovery probe). The bearish lean of the prior three cycles has eased back toward neutral across all four queued names.**
 
 **BTC** — still near-miss, both legs pending. 1h close $48,362.70 — neutral (neither above prior swing high nor below prior swing low; was `below_prior_low: True` last cycle). 4h close $48,362.70, no.
