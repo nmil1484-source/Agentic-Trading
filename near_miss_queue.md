@@ -618,7 +618,15 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
-**2026-12-30T11:37:36Z (Crypto 24/7 Scan) — ETH still near-miss, AVAX REMOVED as INVALIDATED (same both-legs-fail pattern), LINK re-added as a fresh near-miss (new 1h breakout after its earlier invalidation this session).**
+**2026-12-30T12:37:34Z (Crypto 24/7 Scan) — the 4H candle finally rolled over (first fresh completed 4H bar since 08:00Z). ETH and LINK both REMOVED as INVALIDATED (both legs now fail for each). AVAX added as a fresh near-miss — its 4H setup confirms for the first time this session.**
+
+**ETH** — invalidated. The 4H setup this near-miss was queued on has reverted: the swing high recomputed higher to $1,579.52 and the fresh 4h close ($1,578.07) now sits just below it (`current_above_prior_swing_high: False`) — MACD hist did flip positive (+0.358), but the Location confirmation no longer holds. The 1H leg still doesn't confirm either ($1,578.07 vs. prior 1h swing high $1,583.02). Both legs fail — removed.
+
+**LINK** — invalidated. The 1H breakout this near-miss was queued on has reverted: close $7.55303 is now below its own recomputed prior swing high $7.55702 (was confirmed at $7.55665 > $7.551 last cycle — a very thin margin that didn't hold a second time). 4H leg still unconfirmed ($7.55303 vs. $7.59157). Both legs fail — removed.
+
+**AVAX** — NEW near-miss (1H leg). **4H setup confirms for the first time this session**: close $5.610 > prior 4h swing high $5.606 (margin $0.004), volume 1.58x baseline, RSI14(4h) 46.39 (just above 45, improving), MACD hist +0.0041 (just turned positive). 1H leg does not independently confirm: close $5.610 vs. prior 1h swing high $5.625.
+
+Queue now holds 1 entry (AVAX). BTC/SOL/XRP/AAVE/HBAR remain rejected on both legs, not queued.
 
 **AVAX** — invalidated. 1h close $5.622 now just below its own recomputed prior swing high $5.625 (margin -$0.003) — the confirmed breakout from the last 2 cycles has reverted. 4H leg still unconfirmed ($5.573 vs. $5.618). Both legs fail — removed.
 
