@@ -618,7 +618,19 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
-**2026-12-30T09:37:37Z (Crypto 24/7 Scan) — 2 reassessed (still near-miss), 3 new single-item near-misses added. 4H bar unchanged this cycle (still forming, closes ~12:00Z) — only the 1H leg moved.**
+**2026-12-30T10:37:32Z (Crypto 24/7 Scan) — 2 still near-miss, 3 REMOVED as INVALIDATED. The 1H breakout each of AAVE/SOL/LINK was queued on has reverted — price pulled back below its own freshly-recomputed 1h swing high, so now BOTH legs fail (not just the original 4H gap) — same criterion as the earlier 6-pair invalidation at 07:37:38Z.**
+
+**AAVE** — invalidated. 1h close $92.89 now below its own recomputed prior swing high $93.17 (last cycle's confirmed breakout level). 4H leg still unconfirmed too ($91.83 vs. $96.45). Both legs fail — removed.
+
+**SOL** — invalidated. 1h close $60.18 now below its own recomputed prior swing high $60.68. 4H leg still unconfirmed ($59.99 vs. $60.00). Both legs fail — removed.
+
+**LINK** — invalidated. 1h close $7.52328 now below its own recomputed prior swing high $7.53584 (was confirmed at $7.52831 vs. $7.52483 last cycle — a very thin margin that didn't hold). 4H leg still unconfirmed. Both legs fail — removed.
+
+**ETH** — REASSESSED, still near-miss (1H leg, unchanged basis). Close $1,572.35 vs. prior 1h swing high $1,579.52 — gap widened slightly to $7.17 (from $1.95 two cycles ago); this leg has never actually confirmed, so no invalidation criterion applies. 4H setup remains confirmed, unchanged. RSI14(1h) 77.00 — still overbought.
+
+**AVAX** — REASSESSED, still near-miss (4H leg, unchanged basis). 1H leg re-confirmed on another fresh marginal high: close $5.613 > prior 1h swing high $5.611. 4H setup remains unconfirmed ($5.573 vs. $5.618).
+
+Queue now holds 2 entries (ETH, AVAX). BTC/XRP/HBAR remain rejected on both legs, not queued.
 
 **ETH** — REASSESSED, still near-miss (1H leg). Close $1,577.57 vs. prior 1h swing high $1,579.52 — gap narrowed to $1.95 (from $6.34 last cycle). 4H setup still confirms unchanged. RSI14(1h) 79.77 — remains strongly overbought.
 
