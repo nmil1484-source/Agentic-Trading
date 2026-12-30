@@ -163,11 +163,28 @@ check("is_cache_fresh_enough: a newer completed bar should exist beyond the cach
 # ---------------------------------------------------------------------------
 
 with tempfile.TemporaryDirectory() as tmp:
+    from dev_scanner.tv_structure import Bar
+
+    # load_cached_bars always returns Bar instances (2026-12-30 fix) so a
+    # caller can feed the cache directly into ema/rsi14/atr14/etc. with no
+    # extra conversion — this is "the expected Bar format" the fix targets.
     bars_to_cache = [{"t": 1, "o": 1, "h": 1, "l": 1, "c": 1, "v": 1},
                       {"t": 2, "o": 2, "h": 2, "l": 2, "c": 2, "v": 2}]
     save_cached_bars("AAVE", "1h", bars_to_cache, cache_dir=tmp)
     reloaded_bars = load_cached_bars("AAVE", "1h", cache_dir=tmp)
-    check("save_cached_bars -> load_cached_bars round-trips exactly", reloaded_bars == bars_to_cache)
+    expected = [Bar(**b) for b in bars_to_cache]
+    check("save_cached_bars (dict input) -> load_cached_bars round-trips exactly as Bar instances",
+          reloaded_bars == expected and all(isinstance(b, Bar) for b in reloaded_bars))
+
+    # The actual 2026-12-30 bug: real callers pass Bar objects (what
+    # fetch_kraken_ohlc()/completed_bars() return), not dicts. Must not
+    # raise, and must round-trip with full field fidelity.
+    bar_objs_to_cache = [Bar(t=10, o=10, h=11, l=9, c=10.5, v=1000),
+                         Bar(t=20, o=10.5, h=12, l=10, c=11.5, v=2000)]
+    save_cached_bars("AAVE", "4h", bar_objs_to_cache, cache_dir=tmp)
+    reloaded_bar_objs = load_cached_bars("AAVE", "4h", cache_dir=tmp)
+    check("save_cached_bars (Bar-object input, the actual prior crash) -> load_cached_bars round-trips exactly",
+          reloaded_bar_objs == bar_objs_to_cache and all(isinstance(b, Bar) for b in reloaded_bar_objs))
 
     check("cache_key is symbol/interval-specific (AAVE/1h != AAVE/4h)",
           cache_key("AAVE", "1h") != cache_key("AAVE", "4h"))

@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import json
 import os
+from dataclasses import asdict, is_dataclass
 from typing import Dict, List, Optional, Sequence
 
 STATE_DIR = os.path.join(os.path.dirname(__file__), "state")
@@ -141,7 +142,23 @@ def cache_key(symbol: str, interval: str) -> str:
     return f"{symbol.upper()}_{interval.lower()}"
 
 
-def merge_bars(existing: Sequence[dict], fresh: Sequence[dict]) -> List[dict]:
+def _bar_to_dict(bar) -> dict:
+    """
+    Normalize one bar to a plain JSON-serializable dict, whether it arrives
+    as a dict (the on-disk/legacy shape) or as a tv_structure.Bar dataclass
+    instance (the shape every real caller actually passes — completed_bars()
+    and fetch_kraken_ohlc() both hand back List[Bar], never List[dict]).
+    This is the fix for the 2026-12-30 bug where save_cached_bars() raised
+    "Object of type Bar is not JSON serializable": callers were (correctly,
+    per their own real data) passing Bar objects into functions that assumed
+    plain dicts.
+    """
+    if is_dataclass(bar) and not isinstance(bar, type):
+        return asdict(bar)
+    return dict(bar)
+
+
+def merge_bars(existing: Sequence, fresh: Sequence) -> List[dict]:
     """
     Union of existing and fresh bars, deduplicated by timestamp `t` (fresh
     wins on a timestamp collision — a re-fetched bar is assumed more
@@ -149,15 +166,20 @@ def merge_bars(existing: Sequence[dict], fresh: Sequence[dict]) -> List[dict]:
     revise a very recent bar's volume shortly after it closes), sorted
     ascending. Never drops a previously-cached bar that isn't superseded —
     the cache only grows (modulo the trim the caller applies) across cycles.
+
+    Accepts either dicts or tv_structure.Bar instances in either sequence
+    (normalized via _bar_to_dict) — the return type is always List[dict],
+    unchanged, since that is what save_cached_bars persists and what
+    is_cache_fresh_enough already expects.
     """
-    by_t: Dict[int, dict] = {b["t"]: b for b in existing}
-    for b in fresh:
+    by_t: Dict[int, dict] = {b["t"]: b for b in (_bar_to_dict(x) for x in existing)}
+    for b in (_bar_to_dict(x) for x in fresh):
         by_t[b["t"]] = b
     return [by_t[t] for t in sorted(by_t.keys())]
 
 
 def is_cache_fresh_enough(
-    cached_bars: Sequence[dict],
+    cached_bars: Sequence,
     interval_seconds: int,
     now_epoch: float,
     min_completed_bars: int = 20,
@@ -170,11 +192,14 @@ def is_cache_fresh_enough(
     completed bar than what's cached). This is a real freshness check
     against now_epoch, never a blind "cache exists so use it."
 
+    Accepts either dicts or tv_structure.Bar instances (load_cached_bars now
+    returns Bar instances — see its docstring). Threshold/logic unchanged.
+
     Returns {"fresh_enough": bool, "reason": str}.
     """
     if len(cached_bars) < min_completed_bars:
         return {"fresh_enough": False, "reason": f"only {len(cached_bars)} cached bars, need {min_completed_bars}"}
-    most_recent_t = max(b["t"] for b in cached_bars)
+    most_recent_t = max(_bar_to_dict(b)["t"] for b in cached_bars)
     # The latest bar that should already exist as a COMPLETED bar is the one
     # whose start time is <= now_epoch - interval_seconds (it has fully
     # closed). If the cache's most recent bar already covers that boundary
@@ -185,18 +210,38 @@ def is_cache_fresh_enough(
     return {"fresh_enough": False, "reason": "a newer completed bar should exist beyond what's cached"}
 
 
-def load_cached_bars(symbol: str, interval: str, cache_dir: str = CACHE_DIR) -> List[dict]:
+def load_cached_bars(symbol: str, interval: str, cache_dir: str = CACHE_DIR) -> "List[Bar]":
+    """
+    Returns the cached bars in the expected Bar format (tv_structure.Bar
+    instances) — the same type completed_bars()/fetch_kraken_ohlc() hand
+    back — so a caller can feed the result directly into ema/rsi14/atr14/
+    swing_points/volume_baseline_13h/etc. with no extra conversion step.
+    Timestamps and OHLCV fields are preserved exactly as stored; an empty/
+    missing cache file returns [] (unchanged from before this fix).
+    """
+    from dev_scanner.tv_structure import Bar  # local import: no import-time coupling
+
     path = os.path.join(cache_dir, cache_key(symbol, interval) + ".json")
     if not os.path.exists(path):
         return []
     with open(path, "r") as f:
-        return json.load(f)
+        raw = json.load(f)
+    return [Bar(t=b["t"], o=b["o"], h=b["h"], l=b["l"], c=b["c"], v=b.get("v", 0.0)) for b in raw]
 
 
-def save_cached_bars(symbol: str, interval: str, bars: Sequence[dict], cache_dir: str = CACHE_DIR) -> None:
+def save_cached_bars(symbol: str, interval: str, bars: Sequence, cache_dir: str = CACHE_DIR) -> None:
+    """
+    Persists bars for this symbol/interval (source/timeframe identity is the
+    cache_key(symbol, interval) filename, unchanged). Accepts either dicts or
+    tv_structure.Bar instances — each is normalized via _bar_to_dict() before
+    JSON serialization, which is the actual fix for the 2026-12-30 crash
+    ("Object of type Bar is not JSON serializable"): real callers pass Bar
+    objects (that is what fetch_kraken_ohlc()/completed_bars() return), and
+    this function previously assumed plain dicts with no conversion.
+    """
     os.makedirs(cache_dir, exist_ok=True)
     path = os.path.join(cache_dir, cache_key(symbol, interval) + ".json")
     tmp_path = path + ".tmp"
     with open(tmp_path, "w") as f:
-        json.dump(list(bars), f)
+        json.dump([_bar_to_dict(b) for b in bars], f)
     os.replace(tmp_path, path)
