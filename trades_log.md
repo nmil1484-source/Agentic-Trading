@@ -133944,3 +133944,27 @@ No pair cleared, invalidated, or expired — but all four are now materially wea
 ```json
 {"cycle": "Mode B/C Fresh Candle Entry Screening", "timestamp_utc": "2026-12-30T19:03:26Z", "timestamp_pacific": "2026-12-30T11:03:26-08:00", "coverage_state": "BUDGET_BLOCKED", "modes_covered": ["B","C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "group_equity_cooldown_active": false, "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 76, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 76, "tool_failures": 0}, "near_miss_queue": {"reassessed": 3, "cleared": 0, "still_near_miss": 3, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "N/A - already resolved 2026-11-19"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 5, "not_evaluated": [{"symbol":"SQQQ","reason":"right-signed, no structural confirmation (TradingView exhausted)"},{"symbol":"SOXS","reason":"right-signed, no structural confirmation (TradingView exhausted)"},{"symbol":"SPXU","reason":"right-signed, no structural confirmation (TradingView exhausted)"},{"symbol":"TZA","reason":"right-signed, no structural confirmation (TradingView exhausted)"}], "coverage_complete": false}, "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": true}, "options_leaps_coverage": {"selected": [], "deferred": [], "evaluated": [], "rejected": [], "data_blocked": []}, "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": "see prior cycles' entries", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-30T19:37:41Z (19:37:53Z processed) UTC / 2026-12-30T11:37:41-08:00 Pacific — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0:** §14 ACTIVE (line 3840). No kill phrase. Robinhood reachable.
+
+**Account:** equity $3,572.77. **0 open crypto positions.** Group CRYPTO cooldown: NOT ACTIVE. Market-shock: SPY -1.23%, QQQ -1.31% vs. prior close (continuing the day's slide, now the largest cumulative decline yet, but still under 1.5% between consecutive cycles) — not active.
+
+**TradingView: still EXHAUSTED.** Kraken fallback, all 8 pairs/both timeframes, all `status: OK`. `calls_made_this_cycle: 0`.
+
+**Near-miss queue reassessment (4 of 4) — the broad bearish-leaning move continues, deepening from last cycle:**
+- **BTC:** 1h close $48,277.60, `below_prior_low: True` ($48,277.60 < $48,312.10). 4h unchanged, still no. Still near-miss, continuing to weaken.
+- **HBAR:** 1h close $0.04409, `below_prior_low: True` ($0.04409 < $0.04425). 4h unchanged, no. Still near-miss, weakening.
+- **AAVE:** 1h close $92.15, `below_prior_low: True` ($92.15 < $92.29) — now on notably elevated volume (2.11x baseline) confirming the move rather than drifting quietly. 4h unchanged, no. Still near-miss, weakening materially.
+- **AVAX:** 1h close $5.49, `below_prior_low: True` ($5.49 < $5.503), also on elevated volume (2.19x). 4h close $5.594 vs. prior 4h swing high $5.654 — no. Still near-miss.
+
+No pair cleared, invalidated, or expired.
+
+**Full-allowlist coverage (8/8 via Kraken):** SOL `below_prior_low: True` ($58.65<$58.76), LINK `below_prior_low: True` ($7.34439<$7.37315) — both rejected with evidence, same broad decline. ETH and XRP show neither leg confirming this cycle (close inside the recent range) — rejected with evidence (no confirming role-group either direction). 0 tool failures.
+
+**Outcome: OBSERVE, no trade.** The broad bearish-leaning move flagged last cycle has deepened and is now showing confirming volume on two of the four queued near-misses (AAVE, AVAX), coinciding with the equity market's largest cumulative decline of the session (SPY -1.23%, QQQ -1.31%). Still not tradeable under the spot-long-only policy regardless of direction. Nothing cleared.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-30T19:37:41Z", "timestamp_pacific": "2026-12-30T11:37:41-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 4, "cleared": 0, "still_near_miss": 4, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```

@@ -618,6 +618,16 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
+**2026-12-30T19:37:41Z (Crypto 24/7 Scan) — Kraken fallback again (TradingView still EXHAUSTED). The broad bearish-leaning move deepens, now with confirming elevated volume on AAVE/AVAX — coincides with the equity market's largest cumulative decline of the session (SPY -1.23%, QQQ -1.31%).**
+
+**BTC** — still near-miss, continuing to weaken. 1h close $48,277.60, `below_prior_low: True` ($48,277.60 < $48,312.10). 4h unchanged, no.
+
+**HBAR** — still near-miss, weakening. 1h close $0.04409, `below_prior_low: True` ($0.04409 < $0.04425). 4h unchanged, no.
+
+**AAVE** — still near-miss, weakening materially, now on confirming elevated volume (2.11x baseline). 1h close $92.15, `below_prior_low: True` ($92.15 < $92.29). 4h unchanged, no.
+
+**AVAX** — still near-miss, also on elevated volume (2.19x). 1h close $5.49, `below_prior_low: True` ($5.49 < $5.503). 4h close $5.594 vs. prior 4h swing high $5.654 — no.
+
 **2026-12-30T18:37:40Z (Crypto 24/7 Scan) — Kraken fallback again (TradingView still EXHAUSTED). Broad move: ALL 8 allowlisted pairs now read `below_prior_low: True` on the fresh 1h bar, not just the 4 queued names — coincides with continued equity softness (SPY/QQQ both ~-0.85% today).**
 
 **BTC** — still near-miss, weakening materially. 1h close $48,365.00, `below_prior_low: True` ($48,365.00 < $48,500.00) — first bearish-leaning 1h read this entry has shown. 4h unchanged (same bar as last cycle), still no.
