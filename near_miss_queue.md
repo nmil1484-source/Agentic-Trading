@@ -618,6 +618,16 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
+**2026-12-30T11:37:36Z (Crypto 24/7 Scan) — ETH still near-miss, AVAX REMOVED as INVALIDATED (same both-legs-fail pattern), LINK re-added as a fresh near-miss (new 1h breakout after its earlier invalidation this session).**
+
+**AVAX** — invalidated. 1h close $5.622 now just below its own recomputed prior swing high $5.625 (margin -$0.003) — the confirmed breakout from the last 2 cycles has reverted. 4H leg still unconfirmed ($5.573 vs. $5.618). Both legs fail — removed.
+
+**LINK** — re-added as a new single-item near-miss (4H leg). Fresh 1h breakout this cycle: close $7.55665 > prior 1h swing high $7.551 (margin $0.00565), RSI14(1h) 71.42, MACD hist +0.0224. 4H setup still unconfirmed ($7.48852 vs. $7.66024).
+
+**ETH** — REASSESSED, still near-miss (1H leg). Close $1,578.88 vs. prior 1h swing high $1,583.02 — gap narrowed to $4.14 (from $7.17). 4H setup remains confirmed. RSI14(1h) 77.93 — still overbought.
+
+Queue now holds 2 entries (ETH, LINK). BTC/SOL/XRP/AAVE/HBAR remain rejected on both legs, not queued.
+
 **2026-12-30T10:37:32Z (Crypto 24/7 Scan) — 2 still near-miss, 3 REMOVED as INVALIDATED. The 1H breakout each of AAVE/SOL/LINK was queued on has reverted — price pulled back below its own freshly-recomputed 1h swing high, so now BOTH legs fail (not just the original 4H gap) — same criterion as the earlier 6-pair invalidation at 07:37:38Z.**
 
 **AAVE** — invalidated. 1h close $92.89 now below its own recomputed prior swing high $93.17 (last cycle's confirmed breakout level). 4H leg still unconfirmed too ($91.83 vs. $96.45). Both legs fail — removed.
