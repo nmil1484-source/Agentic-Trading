@@ -88,6 +88,50 @@ def should_attempt_tradingview(state: dict, utc_date: str) -> bool:
     return not entry.get("exhausted", False)
 
 
+def gate_tradingview_attempt(state: dict, utc_date: str) -> dict:
+    """
+    Single, canonical coordination point. EVERY trigger that may call
+    TradingView (Crypto 24/7, Mode B/C First Scan, Mode B/C Fresh Candle)
+    must call this — passing the SAME freshly-loaded `state` (load_state())
+    and the same utc_date — before issuing ANY TradingView request this
+    cycle, instead of each trigger deciding independently (the "multiple
+    triggers probing independently" failure this closes: two triggers each
+    privately concluding "looks untested, I'll try" wastes calls exactly
+    when the quota is most worth conserving — the first test of a new day).
+
+    Returns:
+      {"attempt": True,  "reason": ...} — no exhaustion recorded for
+          utc_date yet. Make exactly ONE real TradingView call, then record
+          the outcome via record_tradingview_result() and persist it with
+          save_state() BEFORE doing anything else with the result, so the
+          next trigger to check (even moments later) sees it.
+      {"attempt": False, "reason": ...} — utc_date is already recorded
+          exhausted. Skip TradingView entirely this cycle; route straight
+          to the Kraken/Robinhood fallback. Do NOT retry merely because the
+          10-minute MCP cooldown attached to TOOL_QUOTA_EXCEEDED has
+          elapsed — that cooldown is a per-call minimum retry spacing
+          enforced by the connector, not evidence the daily quota itself
+          has reset; this module has never observed or been given a
+          verified provider reset time and invents none.
+
+    Reports, rather than hides, a real gap: no same-day recovery probe
+    exists anywhere in this module. Once exhausted=True is recorded for a
+    utc_date, nothing here ever attempts TradingView again for that same
+    date — recovery is detected only via the next UTC date's first
+    (untested) cycle. If TradingView's quota in fact recovers mid-day, this
+    module has no mechanism to discover that until the date rolls over.
+    """
+    if should_attempt_tradingview(state, utc_date):
+        return {"attempt": True, "reason": "untested_or_available_today"}
+    return {
+        "attempt": False,
+        "reason": (
+            f"exhausted already recorded for {utc_date}; no same-day recovery "
+            "probe exists — next check is the first cycle of the following UTC date"
+        ),
+    }
+
+
 def record_tradingview_result(
     state: dict,
     utc_date: str,
