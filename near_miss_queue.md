@@ -618,6 +618,16 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
+**2026-12-30T20:37:31Z (Crypto 24/7 Scan) — Kraken fallback again (TradingView gated off via `gate_tradingview_attempt()`, exhausted today, no same-day recovery probe). The bearish lean of the prior three cycles has eased back toward neutral across all four queued names.**
+
+**BTC** — still near-miss, both legs pending. 1h close $48,362.70 — neutral (neither above prior swing high nor below prior swing low; was `below_prior_low: True` last cycle). 4h close $48,362.70, no.
+
+**HBAR** — still near-miss. 1h close $0.04443 — neutral (was `below_prior_low: True` last cycle). 4h close $0.04443, no.
+
+**AAVE** — still near-miss. 1h close $92.19 — neutral (was `below_prior_low: True`, elevated volume, last cycle). 4h close $92.19, no.
+
+**AVAX** — still near-miss. 1h close $5.507 — neutral (was `below_prior_low: True` last cycle). 4h close $5.507, no.
+
 **2026-12-30T19:37:41Z (Crypto 24/7 Scan) — Kraken fallback again (TradingView still EXHAUSTED). The broad bearish-leaning move deepens, now with confirming elevated volume on AAVE/AVAX — coincides with the equity market's largest cumulative decline of the session (SPY -1.23%, QQQ -1.31%).**
 
 **BTC** — still near-miss, continuing to weaken. 1h close $48,277.60, `below_prior_low: True` ($48,277.60 < $48,312.10). 4h unchanged, no.

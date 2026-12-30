@@ -134000,3 +134000,27 @@ No pair cleared, invalidated, or expired.
 ```json
 {"cycle": "Mode B/C Fresh Candle Entry Screening", "timestamp_utc": "2026-12-30T20:03:20Z", "timestamp_pacific": "2026-12-30T12:03:20-08:00", "coverage_state": "BUDGET_BLOCKED", "modes_covered": ["B","C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "group_equity_cooldown_active": false, "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 74, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 74, "tool_failures": 0}, "near_miss_queue": {"reassessed": 3, "cleared": 0, "still_near_miss": 3, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "N/A - already resolved 2026-11-19"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 5, "not_evaluated": [{"symbol":"SQQQ","reason":"right-signed, no structural confirmation (TradingView exhausted)"},{"symbol":"SOXS","reason":"right-signed, no structural confirmation (TradingView exhausted)"},{"symbol":"SPXU","reason":"right-signed, no structural confirmation (TradingView exhausted)"},{"symbol":"TZA","reason":"right-signed, no structural confirmation (TradingView exhausted)"}], "coverage_complete": true}, "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": true}, "options_leaps_coverage": {"selected": [], "deferred": [], "evaluated": [], "rejected": [], "data_blocked": []}, "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": "see prior cycles' entries", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-30T20:37:31Z (20:37:38Z processed) UTC / 2026-12-30T12:37:31-08:00 Pacific — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0:** §14 ACTIVE (line 3840). No kill phrase. Robinhood reachable.
+
+**Account:** equity $3,577.06. **0 open crypto positions.** Group CRYPTO cooldown: NOT ACTIVE. Market-shock: SPY -0.88%, QQQ -0.79% vs. prior close (a bounce from the 20:03Z cycle's -1.14%/-1.10% reading) — not active.
+
+**TradingView: gated via `gate_tradingview_attempt()` (new as of this window's fix) — returned `attempt: False`, "exhausted already recorded for 2026-12-30; no same-day recovery probe exists." No TradingView call made.** Routed straight to Kraken fallback, all 8 pairs/both timeframes, all `status: OK`. `calls_made_this_cycle: 0`.
+
+**Near-miss queue reassessment (4 of 4) — the bearish lean of the last several cycles has eased back toward neutral:**
+- **BTC:** 1h close $48,362.70 — neither above prior swing high nor below prior swing low (neutral; was `below_prior_low: True` last cycle). 4h close $48,362.70, no. Still near-miss, both legs pending.
+- **HBAR:** 1h close $0.04443 — neutral (was `below_prior_low: True` last cycle). 4h unchanged in substance, no. Still near-miss.
+- **AAVE:** 1h close $92.19 — neutral (was `below_prior_low: True`, elevated volume, last cycle). 4h close $92.19, no. Still near-miss.
+- **AVAX:** 1h close $5.507 — neutral (was `below_prior_low: True` last cycle). 4h close $5.507, no. Still near-miss.
+
+No pair cleared, invalidated, or expired.
+
+**Full-allowlist coverage (8/8 via Kraken):** SOL and XRP show `below_prior_low: True` on the 4h bar (bearish Location) but neither shows a bullish 1h/4h confirmation — rejected with evidence (crypto is spot-long-only; a bearish read is not actionable here). ETH and LINK show no confirming role-group either direction — rejected with evidence. 0 tool failures.
+
+**Outcome: OBSERVE, no trade.** The broad bearish-leaning move flagged over the last three cycles has eased back to neutral across the four queued names, with no pair showing a bullish setup on either timeframe. Nothing cleared.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-30T20:37:31Z", "timestamp_pacific": "2026-12-30T12:37:31-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 4, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 4, "cleared": 0, "still_near_miss": 4, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
