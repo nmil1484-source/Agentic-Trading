@@ -133968,3 +133968,35 @@ No pair cleared, invalidated, or expired.
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-30T19:37:41Z", "timestamp_pacific": "2026-12-30T11:37:41-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 4, "cleared": 0, "still_near_miss": 4, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
 ```
+
+## 2026-12-30T20:03:20Z (20:05:36Z processed) UTC / 2026-12-30T12:03:20-08:00 Pacific — AUTONOMOUS (Mode B/C Fresh Candle Entry Screening, trig_01KrBsTt9mssjU4hPGtM3cBe)
+
+**STEP 0:** §14 Mode B AUTONOMOUS_EXECUTE Authority confirmed ACTIVE (CLAUDE.md line 3840). No kill phrase found. Session: regular (20:03 UTC, final cycle of today's 16:03-20:03 UTC firing window; market closes 21:00 UTC).
+
+**Account/positions:** Agentic Account equity $3,573.65, cash $2,603.45, buying power $1,449.05. One open Mode B position: STM, 22 sh, resting stop confirmed (`get_equity_orders`, state=confirmed, stop_price $44.00). Current STM quote $44.10 — above stop, no §16 exit condition triggered. Zero open §18/§19 options/LEAPS positions (`get_option_positions(nonzero=true)` → `[]`) — step 2b stop-check: 0 positions, nothing to check.
+
+**Circuit breakers:** Group EQUITY same-day 2-stop-out cooldown — NOT ACTIVE (zero stop-outs today, unchanged). SPY -1.14%, QQQ -1.10% vs. prior close (vs. last cycle's -0.99%/-0.99% — a modest further slide, still well under the 1.5% single-cycle market-shock threshold) — no pause.
+
+**Portfolio heat cap (§3):** STM ~$15 open risk (~0.4% of equity) — ample headroom ($214.42 of the $214.42 6% cap remaining, effectively full headroom).
+
+**TradingView (TRADING_VIEW_2): recorded EXHAUSTED for 2026-12-30** (`should_attempt_tradingview` → False). No TradingView calls attempted this cycle. Fell back to Robinhood-native `get_equity_quotes` for the near-miss reassessment and the mandatory §22 screen; **Mode B Stage-2 broad rotation, §18/§19 options/LEAPS sourcing, and Mode C ORB screening all deferred again** (`coverage_state: BUDGET_BLOCKED` for those three steps) — quote-only data remains insufficient for a full structural Stage-2/ORB evaluation.
+
+**Near-miss queue reassessment (3 of 3, quote-only):**
+- **ZETA (bullish):** $36.19 (-1.55% vs. prior close $36.76). Gap to $39.34 widened to $3.15. Still near-miss.
+- **VRT (bearish/put):** $178.475 (-2.71% vs. prior close $183.45). **Gap to the $177.82 breakdown trigger has narrowed to just $0.655 — the closest approach yet, and the live quote is now within a plausible single further leg of the trigger** — but this is intrabar live-quote data, not a completed-bar close, so item 7's hourly trigger is not yet confirmable. Still near-miss.
+- **VST (bullish):** $141.98 (-3.29% vs. prior close $146.81). Gap to $151.73 widened to ~$9.75. Still near-miss.
+
+No pair cleared, invalidated, or expired.
+
+**§22 Leveraged/Inverse ETF screen (9/9 accounted for, Robinhood-native live quotes only — TradingView exhausted, no completed-bar structural confirmation possible):**
+- **REJECTED with evidence** (decisive wrong-signed move): TQQQ -3.47%, SOXL -6.13%, SPXL -3.41%, TNA -5.62%, AMDG -2.15%.
+- **NOT_EVALUATED** (right-signed on live quote, no structural confirmation available): SQQQ +3.46% (QQQ -1.10% bearish thesis direction correct), SOXS +6.28%, SPXU +3.49%, TZA +5.61%.
+- 5 + 4 = 9/9. COVERAGE_COMPLETE.
+
+**Mode C:** 0 open positions. No new ORB screen run this cycle — deferred with the broad Mode B rotation (TradingView exhausted).
+
+**Outcome: OBSERVE, no trade.** No new order in Mode B or Mode C this cycle. VRT is now the closest-watched name in the queue, with its gap to trigger narrowed to under $1 on live quotes — but still unconfirmed on a completed bar. This is the final Fresh Candle cycle of today's window; the next scheduled equity checks are the 20:55 UTC End-of-Day Protective Check and tomorrow's First Scan of Day.
+
+```json
+{"cycle": "Mode B/C Fresh Candle Entry Screening", "timestamp_utc": "2026-12-30T20:03:20Z", "timestamp_pacific": "2026-12-30T12:03:20-08:00", "coverage_state": "BUDGET_BLOCKED", "modes_covered": ["B","C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "group_equity_cooldown_active": false, "positions": {"mode_b_count": 1, "mode_c_count": 0}, "stop_audit": {"checked": 1, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 74, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 74, "tool_failures": 0}, "near_miss_queue": {"reassessed": 3, "cleared": 0, "still_near_miss": 3, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "N/A - already resolved 2026-11-19"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 5, "not_evaluated": [{"symbol":"SQQQ","reason":"right-signed, no structural confirmation (TradingView exhausted)"},{"symbol":"SOXS","reason":"right-signed, no structural confirmation (TradingView exhausted)"},{"symbol":"SPXU","reason":"right-signed, no structural confirmation (TradingView exhausted)"},{"symbol":"TZA","reason":"right-signed, no structural confirmation (TradingView exhausted)"}], "coverage_complete": true}, "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": true}, "options_leaps_coverage": {"selected": [], "deferred": [], "evaluated": [], "rejected": [], "data_blocked": []}, "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []}, "mode_c_orb": {"symbols_checked": 0, "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": "see prior cycles' entries", "exits": [], "entries": [], "orders_placed": 0, "git_push": "pending"}
+```
