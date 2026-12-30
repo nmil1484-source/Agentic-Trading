@@ -618,6 +618,16 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
+**2026-12-30T17:37:37Z (Crypto 24/7 Scan) — TradingView still EXHAUSTED; Kraken fallback again. 1h rolled to a fresh bar; 4h unchanged (same bar as last cycle, next close ~20:00Z).**
+
+**BTC** — still near-miss, both legs pending. 1h close $48,630.80 vs. prior 1h swing high $49,183.10 — no. 4h close $48,835.10 vs. prior 4h swing high $48,949.30 — no (unchanged bar).
+
+**HBAR** — still near-miss, weakening. 1h now `below_prior_low: True` ($0.0446 < $0.04476) — a bearish-leaning read, moving away from the bullish 1h trigger needed. 4h close $0.04504 vs. prior 4h swing high $0.04532 — no.
+
+**AAVE** — still near-miss, weakening. 1h close $93.30 vs. prior 1h swing high $96.39 — gap widened from $94.85 last cycle. 4h unchanged, still no (MACD hist still negative).
+
+**AVAX** — still near-miss, both legs now pending/contrary. 1h `below_prior_low: True` ($5.567 < $5.573), continuing the bearish-leaning reversal flagged last cycle. 4h close $5.594 vs. prior 4h swing high $5.654 — no.
+
 **2026-12-30T16:37:37Z (Crypto 24/7 Scan) — TradingView recorded EXHAUSTED for today; routed to Kraken fallback for all 8 pairs. Cross-venue discontinuity flagged: Kraken's own price series does not reproduce the TradingView-based "confirmed" legs tracked below — re-verified fresh per this trigger's own no-carry-forward rule, not reconciled against the prior reads.**
 
 **BTC** — still near-miss, but under Kraken data BOTH legs now read unconfirmed (was 1H-confirmed last cycle on TradingView data). 1h close $48,835.10 vs. prior 1h swing high $49,183.10 — no. 4h close $48,835.10 vs. prior 4h swing high $48,949.30 — no.
