@@ -618,6 +618,16 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
+**2026-12-30T16:37:37Z (Crypto 24/7 Scan) — TradingView recorded EXHAUSTED for today; routed to Kraken fallback for all 8 pairs. Cross-venue discontinuity flagged: Kraken's own price series does not reproduce the TradingView-based "confirmed" legs tracked below — re-verified fresh per this trigger's own no-carry-forward rule, not reconciled against the prior reads.**
+
+**BTC** — still near-miss, but under Kraken data BOTH legs now read unconfirmed (was 1H-confirmed last cycle on TradingView data). 1h close $48,835.10 vs. prior 1h swing high $49,183.10 — no. 4h close $48,835.10 vs. prior 4h swing high $48,949.30 — no.
+
+**HBAR** — still near-miss, both legs unconfirmed under Kraken data (was 1H-confirmed last cycle). 1h close $0.04504 vs. prior 1h swing high $0.04567 — no. 4h close $0.04504 vs. prior 4h swing high $0.04532 — no.
+
+**AAVE** — still near-miss, both legs unconfirmed under Kraken data (was 1H-confirmed, strengthening, last cycle). 1h close $94.85 vs. prior 1h swing high $96.39 — no (RSI14(1h) 73.17). 4h close $94.85 vs. prior 4h swing high $95.30 — no (MACD hist -0.119, flipped negative).
+
+**AVAX** — still near-miss, but the previously-confirmed 4H leg now reads unconfirmed under Kraken data, and the 1H leg reads a bearish signal (`current_below_prior_swing_low: True`, $5.594 vs. prior 1h swing low $5.597) — the opposite of the bullish 1h trigger this thesis needs. 4h close $5.594 vs. prior 4h swing high $5.654 — no. Flagged for extra scrutiny next cycle: genuine reversal vs. cross-venue pricing artifact is not yet resolved; re-check with TradingView once its quota resets.
+
 **2026-12-30T15:37:51Z (Crypto 24/7 Scan) — broad 1H breakout across the allowlist on heavy volume. BTC and HBAR added as NEW near-misses (1H confirms, 4H pending). AAVE reassessed still near-miss, strengthening. AVAX reassessed still near-miss, 4H leg confirmed, 1H gap narrowed. Today's 4H candle is still forming (closes ~16:00Z, ~20 minutes from this cycle) — none of the four has its 4H leg confirmed yet.**
 
 **BTC** — NEW near-miss (1H leg). 1H close $49,068.10 > prior 1h swing high $48,949.30, volume **4.77x** baseline, RSI14(1h) 69.53, MACD hist +86.44 — strong Momentum/Volume confirmation. 4H leg unconfirmed (cached, candle not yet closed): close $48,625 vs. prior 4h swing high $48,826.9.
