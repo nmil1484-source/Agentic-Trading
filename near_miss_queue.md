@@ -618,6 +618,20 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
+**2026-12-30T06:37:43Z (Crypto 24/7 Scan) — sharp, simultaneous 1H breakout across 6 of 8 allowlisted pairs (BTC/ETH/SOL/XRP/LINK/AVAX), but the completed 4H bars for every pair still predate the move entirely — the rally is happening inside the still-forming 4H candle (started ~04:00Z, closes ~08:00Z). Item 3's required 4H setup is therefore unconfirmed for all six despite a decisive 1H trigger (swing-high breaks, volume 1.6x-8.2x baseline, RSI climbing into the 50s-70s). Queued as single-item near-misses (item 3 — 4H setup) pending the 4H candle's close. AAVE/HBAR excluded — both remain structurally weak (AAVE still below its confirmed 4H swing low, RSI 32.69; HBAR RSI 47.92 but no 1H breakout either).**
+
+**BTC** — 1h close $48,623.20 > prior confirmed 1h swing high; volume 2.88x baseline; RSI14 1h 58.93 (up from 35.11 last cycle); MACD hist 1h +48.40 (strongly positive). 4H: last completed bar close $47,848.10, still RSI 26.98/MACD hist -173.66 — no 4H setup confirmed. Item 3 near-miss.
+
+**ETH** — 1h close $1,573.75 > prior swing high; volume 3.86x; RSI14 1h 70.07 (approaching overbought); MACD hist +3.11. 4H unchanged, still bearish-posture (RSI 32.07). Item 3 near-miss.
+
+**SOL** — 1h close $60.09 > prior swing high; volume 1.59x; RSI14 1h 58.26; MACD hist +0.041 (just turned positive). 4H unchanged (RSI 34.40). Item 3 near-miss.
+
+**XRP** — 1h close $0.75581 > prior swing high; volume 8.23x baseline (largest of the six); RSI14 1h 62.56; MACD hist +0.0012. 4H unchanged (RSI 17.05, the weakest 4H reading of the allowlist). Item 3 near-miss.
+
+**LINK** — 1h close $7.49039 > prior swing high; volume 4.32x; RSI14 1h 49.16; MACD hist +0.0037 (just turned positive). 4H unchanged (RSI 26.66). Item 3 near-miss.
+
+**AVAX** — 1h close $5.57100 > prior swing high; volume 2.69x; RSI14 1h 53.91; MACD hist +0.0047. 4H unchanged (RSI 22.03). Item 3 near-miss.
+
 **2026-12-27T22:37:37Z (Crypto 24/7 Scan) — continued pullback; SOL closed below its tracked stop ($60.21 vs. $60.34) — invalidated, removed. Queue is now empty — no breakouts anywhere this cycle.**
 
 **SOL** — invalidated. Last close $60.21 fell below the tracked structural stop ($60.34). Removed from queue.
