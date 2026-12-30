@@ -618,6 +618,20 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
+**2026-12-30T09:37:37Z (Crypto 24/7 Scan) — 2 reassessed (still near-miss), 3 new single-item near-misses added. 4H bar unchanged this cycle (still forming, closes ~12:00Z) — only the 1H leg moved.**
+
+**ETH** — REASSESSED, still near-miss (1H leg). Close $1,577.57 vs. prior 1h swing high $1,579.52 — gap narrowed to $1.95 (from $6.34 last cycle). 4H setup still confirms unchanged. RSI14(1h) 79.77 — remains strongly overbought.
+
+**AAVE** — REASSESSED, still near-miss (4H leg). 1H leg re-confirmed on a fresh higher high: close $93.17 > prior 1h swing high $92.19 (`current_above_prior_swing_high: True`), RSI14(1h) 60.45, MACD hist +0.217. 4H setup unchanged, still well below ($91.83 vs. prior 4h swing high $96.45, RSI14(4h) 43.82).
+
+**SOL** — NEW near-miss (4H leg). 1H trigger confirms: close $60.67 > prior 1h swing high $60.34, RSI14(1h) 72.92, MACD hist +0.138. 4H setup does not confirm: close $59.99 (cached, unchanged this cycle) vs. prior 4h swing high $60.00 — essentially flat/just below.
+
+**LINK** — NEW near-miss (4H leg). 1H trigger confirms, narrowly: close $7.52831 > prior 1h swing high $7.52483 (margin $0.00348), RSI14(1h) 64.91, MACD hist +0.0173. 4H setup does not confirm: close $7.48852 vs. prior 4h swing high $7.66024 — well below.
+
+**AVAX** — NEW near-miss (4H leg). 1H trigger confirms: close $5.611 > prior 1h swing high $5.594, RSI14(1h) 68.42, MACD hist +0.013. 4H setup does not confirm: close $5.573 vs. prior 4h swing high $5.618.
+
+BTC, XRP, HBAR — no leg confirms this cycle (BTC 1h close $48,779.90 vs. prior swing high $48,826.90, gap narrowing but not yet confirmed, RSI14(1h) 70.72; XRP/HBAR both below their own 1h swing highs). Rejected with evidence, not queued.
+
 **2026-12-30T08:37:38Z (Crypto 24/7 Scan) — 2 new single-item near-misses added, mirror-image gaps on the 4H-setup-plus-1H-trigger requirement. The 4H candle finally rolled over (closed ~08:00Z) with the first fresh completed 4H bar since the rally began.**
 
 **ETH** — 4H setup CONFIRMS: `swing_points()` 4h close $1,573.18 > prior confirmed 4h swing high $1,564.20 (`current_above_prior_swing_high: True`). **1H trigger does NOT independently confirm**: 1h close $1,573.18 is below its own prior 1h swing high $1,579.52 (`current_above_prior_swing_high: False`) — 1h RSI14 78.36 (strongly overbought), MACD hist +4.81 (still positive). Queued — item 3/7 near-miss (1H leg).
