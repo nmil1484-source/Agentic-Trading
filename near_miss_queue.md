@@ -618,6 +618,20 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
+**2026-12-30T07:37:38Z (Crypto 24/7 Scan) — all 6 queued pairs REMOVED, INVALIDATED. The 1H breakout confirmation each was queued on no longer holds: each pair's `swing_points()` has recomputed a fresh, higher local high formed during the rally itself (an intrabar peak in the last few 1H bars), and the latest completed 1H close now sits just below that new reference level — same mechanism as the BTC 2026-12-24T07:37:40Z precedent (pause/consolidation near the highs, not a reversal — no pair closed below a prior confirmed swing low). 4H bars remain unchanged/stale (last completed bar still 00:00Z) — item 3's 4H setup is therefore moot since item 7-equivalent (1H trigger) no longer confirms either. Queue is now empty.**
+
+**BTC** — invalidated. Close $48,607.70 vs. fresh prior swing high $48,750.00 (was last confirmed broken at $48,623.20 one cycle ago). Pullback within the same leg — still well above the original pre-rally resistance (~$47,233-48,229 range).
+
+**ETH** — invalidated. Close $1,570.19 vs. fresh prior swing high $1,577.06.
+
+**SOL** — invalidated. Close $59.99 vs. fresh prior swing high $60.25.
+
+**XRP** — invalidated. Close $0.75404 vs. fresh prior swing high $0.76013.
+
+**LINK** — invalidated. Close $7.45462 vs. fresh prior swing high $7.52353.
+
+**AVAX** — invalidated. Close $5.55300 vs. fresh prior swing high $5.59400.
+
 **2026-12-30T06:37:43Z (Crypto 24/7 Scan) — sharp, simultaneous 1H breakout across 6 of 8 allowlisted pairs (BTC/ETH/SOL/XRP/LINK/AVAX), but the completed 4H bars for every pair still predate the move entirely — the rally is happening inside the still-forming 4H candle (started ~04:00Z, closes ~08:00Z). Item 3's required 4H setup is therefore unconfirmed for all six despite a decisive 1H trigger (swing-high breaks, volume 1.6x-8.2x baseline, RSI climbing into the 50s-70s). Queued as single-item near-misses (item 3 — 4H setup) pending the 4H candle's close. AAVE/HBAR excluded — both remain structurally weak (AAVE still below its confirmed 4H swing low, RSI 32.69; HBAR RSI 47.92 but no 1H breakout either).**
 
 **BTC** — 1h close $48,623.20 > prior confirmed 1h swing high; volume 2.88x baseline; RSI14 1h 58.93 (up from 35.11 last cycle); MACD hist 1h +48.40 (strongly positive). 4H: last completed bar close $47,848.10, still RSI 26.98/MACD hist -173.66 — no 4H setup confirmed. Item 3 near-miss.
