@@ -618,7 +618,17 @@ SOXL/SOXS not queued, same tool-failure block applies to them too — both retri
 
 ## Current queue — Crypto (§21)
 
-**2026-12-30T14:37:49Z (Crypto 24/7 Scan) — AVAX reassessed, still near-miss (4H leg confirmed, 1H gap narrowed to $0.027). AAVE added as a NEW near-miss — 1H leg confirms, mirror image of AVAX.**
+**2026-12-30T15:37:51Z (Crypto 24/7 Scan) — broad 1H breakout across the allowlist on heavy volume. BTC and HBAR added as NEW near-misses (1H confirms, 4H pending). AAVE reassessed still near-miss, strengthening. AVAX reassessed still near-miss, 4H leg confirmed, 1H gap narrowed. Today's 4H candle is still forming (closes ~16:00Z, ~20 minutes from this cycle) — none of the four has its 4H leg confirmed yet.**
+
+**BTC** — NEW near-miss (1H leg). 1H close $49,068.10 > prior 1h swing high $48,949.30, volume **4.77x** baseline, RSI14(1h) 69.53, MACD hist +86.44 — strong Momentum/Volume confirmation. 4H leg unconfirmed (cached, candle not yet closed): close $48,625 vs. prior 4h swing high $48,826.9.
+
+**HBAR** — NEW near-miss (1H leg). 1H close $0.04550 > prior 1h swing high $0.04523, volume 1.71x baseline, RSI14(1h) 60.14. 4H leg unconfirmed: close $0.04492 vs. prior 4h swing high $0.04548.
+
+**AAVE** — still near-miss (1H leg), strengthening. 1H close $95.02 > prior 1h swing high $94.62 (margin widened from $1.13 to $0.40... correction: new margin $0.40), volume **8.43x** baseline, RSI14(1h) 69.79, MACD hist +0.512. 4H leg still unconfirmed: close $92.78 vs. prior 4h swing high $95.77 (cached).
+
+**AVAX** — still near-miss (1H leg). 4H setup remains confirmed, unchanged ($5.61 > $5.606). 1H close $5.63 vs. prior 1h swing high $5.654 — gap narrowed to $0.024 (from $0.027 last cycle).
+
+Queue now holds 4 entries (BTC, HBAR, AAVE, AVAX) — three mirror-image near-misses (1H confirmed/4H pending: BTC, HBAR, AAVE) plus one (4H confirmed/1H pending: AVAX). **The next cycle's freshly-completed 4H bar (closes ~16:00Z) is the key test for BTC/HBAR/AAVE.** SOL, ETH, XRP, LINK remain rejected on both legs, not queued.
 
 **AAVE** — 1H leg confirms: close $94.60 > prior 1h swing high $93.47 (margin $1.13), RSI14(1h) 71.55, MACD hist +0.455. 4H leg does not confirm: close $92.78 vs. prior 4h swing high $95.77 (cached 4h data, candle not yet rolled over).
 
