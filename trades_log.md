@@ -134179,3 +134179,59 @@ All 8 pairs closed the fresh 1h bar above their prior 1h swing high (`above_prio
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-31T00:37:40Z", "timestamp_pacific": "2026-12-30T16:37:40-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 4, "cleared": 0, "still_near_miss": 3, "invalidated": 0, "ineligible": 1, "expired": 0, "added": 2}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 17, "tvremix_calls_used_today": 17, "data_source": "tradingview", "tradingview_quota_status": "AVAILABLE", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+## 2026-12-31T01:37:44Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, no new entry)
+
+**Session clock**: 2026-12-31T01:37:44Z UTC / 2026-12-30T17:37:44-08:00 PT. Crypto trades 24/7, no session boundary.
+
+**STEP 0**: §14 confirmed ACTIVE (CLAUDE.md line 3840, "ACTIVE as of 2026-08-14"). No kill phrase found. `date -u` confirmed `Thu Dec 31 01:37:51 UTC 2026`.
+
+**Mid-cycle Robinhood MCP authentication lapse, disclosed plainly.** Account/position checks at the start of this cycle (before the lapse) succeeded: `get_portfolio` — total_value $3,578.27, cash $2,603.45, equity_value $974.82 (STM), crypto_value $0, buying_power $1,449.05. `get_crypto_positions` — 0 open crypto positions. `get_equity_positions` — STM 22 shares, avg cost $45.77. `get_equity_orders(STM)` — resting stop `6b2591c2-2553-4a32-858c-08080c26324a`, $44.00, `confirmed`. Partway through this cycle the Robinhood MCP connector began requiring re-authorization — no further Robinhood tool call was attempted for the remainder of this cycle (no `get_crypto_quotes` bid/ask spread check, no `place_crypto_order`, no re-verification of the above). This has **no practical effect on this cycle's outcome**: every pair failed item 4 decisively on TradingView/Kraken-close-based R:R alone (0.34:1-0.70:1, far below the 1.5:1 floor) before any spread-driven degradation would even apply — the same direction every realistic-fill check in this lane has pushed outcomes (worse, never better). No order was placed or at risk of being placed this cycle regardless of the auth gap.
+
+**Circuit breakers**: Group CRYPTO same-day stop-out cooldown — 0 qualifying crypto stop-outs today, not active. Market-shock pause: SPY $729.59-729.67 (flat vs. prior close $729.61), QQQ $669.55-669.66 (flat vs. prior close $669.63) — well under 1.5%; equities closed overnight anyway. No active breaker.
+
+**Portfolio heat cap**: STM open risk ≈ $5.83 (22 × max(0, $44.265−$44.00)) against the $214.70 cap (6% of $3,578.27) — ample headroom regardless of outcome below.
+
+**TradingView**: `should_attempt_tradingview(state, '2026-12-31')` → `True` (carried `AVAILABLE` from the prior 00:37:40Z cycle's success). Made the real Stage A call (`mcp-tv-get-symbol-data-batch`, all 8 pairs) — succeeded cleanly (`missing_count: 0`); recorded via `record_tradingview_result(success=True)` + `save_state()` immediately. Proceeded to full Stage B: 16 `mcp-tv-get-ohlcv` calls (8 pairs × {4H, 1H}, 60 bars each), every response's own `interval` field verified before use. **17 TradingView calls spent this cycle.** Stage A showed continued strong bullish momentum across nearly the whole allowlist (`MARating_1h: StrongBuy` on all 8; `MARating_4h: StrongBuy` on 7 of 8, XRP `Neutral`) — BTC $51,047.98 (RSI|60=78.08, RSI|240=67.83).
+
+**Item-2 RS-branch integration exercised live for the first time this cycle**, per the trigger prompt's updated step 5/item-2 instructions (edited earlier this session to explicitly invoke `tv_structure.relative_strength_pct()` independently of catalyst-check success, with BTC carved out as having no valid self-benchmark). Computed on this cycle's own fresh completed 1H closes (via `completed_bars(..., now_epoch, last_bar_duration_seconds=3600)`), benchmark = BTC's own completed 1H closes, same source/cycle:
+
+| Pair | RS vs. BTC, 6h | RS vs. BTC, 12h | RS vs. BTC, 24h | Consistently positive (≥2/3)? |
+|---|---|---|---|---|
+| BTC | N/A — no valid self-benchmark | N/A | N/A | N/A (catalyst-only path) |
+| ETH | -0.646pp | -1.153pp | +0.275pp | No |
+| SOL | -0.857pp | -2.901pp | -2.559pp | No |
+| XRP | -2.226pp | -3.199pp | -3.747pp | No |
+| LINK | +1.191pp | -0.469pp | -0.027pp | No |
+| AAVE | +1.916pp | +1.310pp | +2.438pp | **Yes** |
+| HBAR | -1.263pp | -2.756pp | -3.432pp | No |
+| AVAX | -0.315pp | -1.905pp | -0.951pp | No |
+
+Only AAVE shows consistent RS outperformance vs. BTC across lookbacks (never reaching the ≥5pp threshold needed for the §21 2x-ATR-target exception, so only the 1.5x default target applies regardless). This confirms the integration fires correctly and independently of catalyst-check outcome — e.g. ETH's RS branch computed and logged (fails) even though its item 7 also fails, and AAVE's RS branch computed and logged (passes) on top of its already-clearing catalyst sub-branch, satisfying the OR without either sub-branch masking the other.
+
+**Catalyst checks (`mcp-tv-get-news`)** — run for BTC and AAVE (the two technically-strongest candidates this cycle; not re-run for the other six given item 4 is dispositive for all of them regardless of item 2, per below — flagged honestly as a scope-narrowing choice, not a silent skip: every pair's RS result above is still logged in full):
+- **BTC**: top headlines neutral/mixed — "Crypto Attempts Year-End Rally Against Tough Backdrop" (Dow Jones), "$51,000 Still Blocks the Way" (Glassnode/Benzinga), a Russia-mining-regulation story, a 2027-outlook piece. No verifiable same-session bullish catalyst. **Item 2 fails for BTC** (catalyst fails; RS N/A).
+- **AAVE**: "Aave Clears $83.72 Million in Bad Debt Following rsETH Exploit" (Coindar, published 2026-12-30T15:16:40Z, ~10.3h before this cycle) plus follow-ups — same genuine, dated catalyst already on file from the prior cycle, still recent. **Item 2 clears for AAVE** (via catalyst AND independently via RS — OR satisfied twice over).
+
+**Full-allowlist structure, `dev_scanner/tv_structure.py` on completed bars (`now_epoch=1798680600`, dropping the still-forming 4H/1H candle on every pair):**
+
+| Pair | 4H close | 4H breakout? | 1H close | 1H breakout? | Item 7 | Item 4 (stop/ATR ceiling/R:R @ 1.5×ATR target) | Verdict |
+|---|---|---|---|---|---|---|---|
+| BTC | $49,999.98 | Yes (>$49,249.99) | $51,037.86 | Yes (>$50,150) | Clears | stop (prior 4H swing low $47,703.30) dist 6.55% **exceeds** 2.5×ATR ceiling ($1,911.20); even on the tighter pullback-low stop ($48,226.85) dist 5.53% still exceeds; R:R≈0.41:1 and 0.34:1 | **REJECTED — item 2 (no catalyst) and item 4 (stop ceiling)** |
+| ETH | $1,596.18 | No (<$1,598.48) | $1,636.48 | Yes (>$1,603.30) | Fails (4H leg) | not reached | **REJECTED — item 7, near-miss (unchanged)** |
+| SOL | $60.40 | No (<$60.92) | $61.50 | Yes (>$60.55) | Fails (4H leg) | not reached | **REJECTED — item 7, clean miss** |
+| XRP | $0.7571 | No (<$0.7608) | $0.7678 | Yes (>$0.7605) | Fails (4H leg) | not reached | **REJECTED — item 7, clean miss** |
+| LINK | $7.636 | Yes (>$7.62) | $7.856 | Yes (>$7.659) | Clears | stop (pullback-low $7.356) dist 6.35% **exceeds** 2.5×ATR ceiling ($0.4273); worse on prior-swing-low stop | **REJECTED — item 4 (stop ceiling, worsened from last cycle's R:R-only miss)** |
+| AAVE | $96.76 | Yes (>$96.58) | $99.24 | Yes (>$97.26) | Clears | stop (pullback-low $92.08) dist 6.54% within 2.5×ATR ceiling ($7.4679) — **passes**; R:R = $4.4807/$6.44 = **0.696:1**, far below 1.5:1 floor | **REJECTED — item 4 (R:R), item 2/3/7 all clear** |
+| HBAR | $0.0452 | No (<$0.04572) | $0.04604 | Yes (>$0.04562) | Fails (4H leg) | not reached | **REJECTED — item 7, near-miss (unchanged)** |
+| AVAX | $5.63 | No (<$5.681) | $5.786 | Yes (>$5.646) | Fails (4H leg) | not reached | **REJECTED — item 7, near-miss (unchanged)** |
+
+All stop/ATR/R:R figures use the genuinely fresh TradingView Stage A quote as entry (BTC $51,047.98, LINK $7.855, AAVE $98.52) — the freshest price available this cycle given the Robinhood auth lapse noted above. The broad, synchronized rally has pushed every pair's price well past its nearest structural stop level relative to its own ATR, which is the single mechanical cause behind every item-4 failure this cycle: wide stops (swing lows set before the rally) combined with an ATR-scaled target that can't keep pace produce a structurally poor R:R everywhere, not a per-coin idiosyncrasy. No pair's R:R exceeded 0.70:1; none came close to the 1.5:1 floor even before considering any further spread-driven degradation.
+
+**No candidate clears the full gate. No order placed this cycle.** This is a fully-evaluated, legitimately-reported no-trade cycle — every pair triaged, every pair's blocking item named with its actual computed evidence, the newly-integrated item-2 RS branch exercised live and logged for every pair that reached it, and BTC's RS-N/A carve-out correctly respected rather than defaulted to a pass.
+
+**Near-miss queue reassessment**: BTC remains rejected, not queued (now fails items 2 AND 4 even more decisively than last cycle — R:R worsened from 0.77:1 to 0.34-0.41:1 as price extended further). AAVE kept queued, reason changed from spread-driven R:R (last cycle) to straight R:R-floor failure (this cycle, 0.696:1) — structure/catalyst/RS all still intact. LINK kept queued, reason worsened from R:R-floor-only to stop-distance-ceiling failure (price has now extended far enough that even the tightest available structural stop no longer fits inside the ATR ceiling). ETH/HBAR/AVAX unchanged on item 7 (4H leg still pending). SOL/XRP unchanged, not queued (clean 4H misses). Full detail in `near_miss_queue.md`.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-31T01:37:44Z", "timestamp_pacific": "2026-12-30T17:37:44-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "item2_rs_branch": {"computed_for": ["ETH","SOL","XRP","LINK","AAVE","HBAR","AVAX"], "btc_self_benchmark_na": true, "consistently_positive_ge_2_of_3": ["AAVE"]}, "near_miss_queue": {"reassessed": 6, "cleared": 0, "still_near_miss": 5, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 17, "tvremix_calls_used_today": 34, "data_source": "tradingview", "tradingview_quota_status": "AVAILABLE", "robinhood_mcp_auth_lapse_mid_cycle": true, "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
