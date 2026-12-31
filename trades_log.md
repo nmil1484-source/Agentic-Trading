@@ -135027,3 +135027,29 @@ Catalyst sub-branch not attempted for any pair (TradingView/`mcp-tv-get-news` qu
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-31T20:37:23Z", "timestamp_pacific": "2026-12-31T12:37:23-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "group_equity_cooldown_active_context_only": true, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "item2_rs_branch": {"computed_for": ["ETH","SOL","XRP","LINK","AAVE","HBAR","AVAX"], "btc_self_benchmark_na": true, "consistently_positive_ge_2_of_3": ["ETH","XRP"]}, "item7_cleared": [], "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 16, "tvremix_calls_used_today": 204, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+### 2026-12-31T20:55:29Z (12:55:29 PT / 15:55:29 ET) — Mode B/C End-of-Day Protective Check — routine, account fully flat
+
+**STEP 0**: CLAUDE.md §14 "Status: ACTIVE" confirmed (line 4072). No kill phrase found. Robinhood MCP connectivity: live and confirmed clean (fresh `get_accounts` call).
+
+**Cron/DST check (STEP 0.5):** America/New_York wall-clock time at fire was 15:55:48 EST (EST, not EDT, correctly observed in late December) — the regular session closes 4:00pm ET = 16:00 EST = 21:00 UTC, so this 20:55Z firing lands exactly 5 minutes before close as designed. No drift to flag.
+
+**Account state:** `get_portfolio`/`get_accounts` (••••8058): total_value $3,523.93, cash $3,523.93 (100% cash), equity_value $0, options_value $0, crypto_value $0 (crypto is the separate 24/7 trigger's own concern). `get_equity_positions(nonzero=true)`: empty. `get_option_positions(nonzero=true)`: empty. **Account is fully flat across Mode B, Mode C, and §18/§19 options/LEAPS** — consistent with every cycle since PLTR's stop-out at 16:52Z this morning.
+
+**Stop-audits:** Mode B equities (§16 item 15) — 0 open positions, **0 checked, 0 missing, 0 placed**. Mode C (§20 guardrail item 12) — 0 open positions, **0 checked, 0 missing, 0 placed**.
+
+**§18/§19 options/LEAPS stop-check:** `get_option_positions(nonzero=true)` returned empty — **0 open positions, nothing to compute a stop against.**
+
+**§16 exit-condition check (step 3):** 0 open Mode B positions — no breakeven/peak-retracement/+2R-+3R/momentum-failure/time-stop/gap-rule/final-30-minute-tightening action possible or needed.
+
+**STEP 0.5 mandatory flatten:** 0 open Mode C positions found — **confirmed already flat, no flatten action needed.**
+
+**Mode C daily P&L (step 9):** $0 realized, $0 open-unrealized (no Mode C activity today).
+
+**Context-only checks (no new-entry authority on this trigger regardless):** Group EQUITY's same-day 2-stop-out cooldown remains **active** (3 stop-outs today: STM -$34.08, ZS -$28.63, PLTR -$23.70, combined -$86.41) — clears only at tomorrow's First Scan. Group CRYPTO's cooldown remains clear. No other §6 circuit breaker active. Portfolio heat cap: 6%-of-$3,523.93 ≈ $211.44, fully unconstrained with 0 positions anywhere — the next entry-screening cycle (tomorrow's First Scan) inherits a clean, unconstrained heat-cap picture.
+
+**No new-entry screening performed, by design** — this trigger is protective-management/close-of-day only.
+
+```json
+{"cycle": "Mode B/C End-of-Day Protective Check", "timestamp_utc": "2026-12-31T20:55:29Z", "timestamp_pacific": "2026-12-31T12:55:29-08:00", "modes_covered": ["B","C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "group_equity_cooldown_active": true, "group_crypto_cooldown_active_context_only": false, "positions": {"mode_b_count": 0, "mode_c_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"note": "no new-entry screening this cycle by design — protective-management/close-of-day cycle only"}, "step_0_5_flatten": {"applicable": true, "mode_c_positions_found": 0, "action_taken": "none — confirmed already flat"}, "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
