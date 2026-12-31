@@ -134402,3 +134402,45 @@ Robinhood MCP connectivity: live and confirmed clean (`get_accounts` succeeded).
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-31T07:37:38Z", "timestamp_pacific": "2026-12-30T23:37:38-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "item2_rs_branch": {"computed_for": ["ETH","SOL","XRP","LINK","AAVE","HBAR","AVAX"], "btc_self_benchmark_na": true, "consistently_positive_ge_2_of_3": ["AAVE"]}, "near_miss_queue": {"reassessed": 8, "cleared": 0, "still_near_miss": 8, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 8, "tvremix_calls_used_today": 46, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+**2026-12-31T08:37:41Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv) — §14 Status: ACTIVE, no kill phrase.** Timestamp (Pacific): 2026-12-31T00:37:41-08:00.
+
+Robinhood MCP connectivity: live and confirmed clean (`get_accounts` succeeded). `get_portfolio` (account ••••8058): total_value $3,572.55, cash $2,603.45, equity_value $969.10 (the single Mode B STM position), crypto_value $0, buying_power $1,449.05. `get_crypto_positions`: 0 open — no position management/stop-audit/breakeven/trailing/peak-retracement/time-stop step needed this cycle. SPY $726.95-729.59 vs. prior close $729.61 (~-0.36%) / QQQ $667.00-669.63 vs. prior close $669.63 (~-0.38%) — both modestly softer overnight, well under the 1.5% market-shock threshold, satisfied/inapplicable (equities closed overnight anyway). STM checked for portfolio-heat-cap purposes only (not this trigger's position): trading ~$44.00-44.28 overnight, right at its $44.00 resting stop — equity stops don't trigger during extended hours, so this remains the Mode B/C trigger's concern at the next regular-session check, not this cycle's; treated as negligible remaining open risk for heat-cap purposes regardless. Portfolio heat cap 6% of $3,572.55 ≈ $214 — full headroom. Group CRYPTO same-day 2-stop-out cooldown: checked trades_log.md for today (2026-12-30/31 UTC) — no crypto stop-out fills found in any cycle today (eight consecutive zero-trade cycles: 01:37:44Z through 07:37:38Z) — cooldown clear, not active. No other §6 circuit breaker active.
+
+**Near-miss queue reassessment (`near_miss_queue.md`):** read the Crypto (§21) table — all 8 pairs queued from the 07:37:38Z cycle, all on item 7's 1H leg alone (4H leg clearing for every pair, gaps widened 1.01%-2.47% after a mild broad pullback). Reassessed all 8 on genuinely fresh bars this cycle (no reuse of 07:37:38Z data). **Result: notable shift — item 7's 4H leg, which had cleared for every pair across the last four-plus cycles, now ALSO fails for every pair**, not just the 1H leg. `near_miss_queue.md` updated accordingly (`reassessed: 8, cleared: 0, still_near_miss: 8, invalidated: 0`) — treated as "still near-miss, reason worsened from 1H-leg-only to both-legs-pending" rather than invalidated, since the underlying structure (a recent local high now sitting inside the trailing 5-bar window) is the same kind of pullback dynamic this queue has tracked all session, just deepened.
+
+**TradingView**: `should_attempt_tradingview` returned False — daily quota confirmed still EXHAUSTED for 2026-12-31 (4 attempts recorded earlier today, last success before exhaustion). No TradingView calls attempted this cycle. **Kraken fallback**: full 8-pair, both-timeframe coverage — all 16 pair/interval fetches required a fresh network call (0 cache hits; the prior cycle's cached bars had aged out of `is_cache_fresh_enough`'s freshness window), all returned `status: OK`. `data_source: "kraken_fallback"`.
+
+**Full allowlist screen, all 8 pairs — item 7 (4H-setup-plus-1H-trigger) fails for every pair, both legs:**
+
+| Pair | 4H close | 4H prior swing high | 4H gap | 1H close | 1H prior swing high | 1H gap | Item 7 |
+|---|---|---|---|---|---|---|---|
+| BTC | $51,212.40 | $51,674.00 | +0.901% (below) | $51,212.40 | $51,398.30 | +0.363% (below) | FAILS (both legs) |
+| ETH | $1,643.81 | $1,657.78 | +0.850% | $1,643.81 | $1,653.71 | +0.602% | FAILS (both legs) |
+| SOL | $60.95 | $62.04 | +1.788% | $60.95 | $61.51 | +0.919% | FAILS (both legs) |
+| XRP | $0.76619 | $0.77676 | +1.380% | $0.76619 | $0.77142 | +0.683% | FAILS (both legs) |
+| LINK | $7.75729 | $7.93750 | +2.323% | $7.75729 | $7.86152 | +1.344% | FAILS (both legs) |
+| AAVE | $97.49 | $100.15 | +2.728% | $97.49 | $98.60 | +1.139% | FAILS (both legs) |
+| HBAR | $0.04586 | $0.04697 | +2.420% | $0.04586 | $0.04641 | +1.199% | FAILS (both legs) |
+| AVAX | $5.733 | $5.838 | +1.832% | $5.733 | $5.768 | +0.611% | FAILS (both legs) |
+
+(Gap = prior swing high above current close, as % of close — positive means price has not yet broken out; swing high computed via `swing_points()`, 5-bar trailing fractal, completed bars only, no forming candle.)
+
+**Item 2 (catalyst OR RS)**: catalyst sub-branch not attempted (TradingView/`mcp-tv-get-news` quota exhausted) — moot regardless since item 7 is the active blocker for every pair. RS-vs-BTC computed independently anyway, using this cycle's own fresh completed 1H closes (BTC itself correctly excluded — N/A, never compared to itself):
+- ETH: 6h −0.555pp, 12h −0.448pp, 24h −0.948pp — 0/3 positive, fails.
+- SOL: 6h −0.798pp, 12h −2.165pp, 24h −3.837pp — 0/3, fails.
+- XRP: 6h −0.757pp, 12h −2.939pp, 24h −4.060pp — 0/3, fails.
+- LINK: 6h −1.547pp, 12h −0.654pp, 24h −1.848pp — 0/3, fails.
+- AAVE: 6h −1.278pp, 12h −0.143pp, 24h +0.726pp — 1/3 positive, fails the 2-of-3 consistency bar (first cycle this session AAVE's RS branch has failed, after clearing 2-of-3 for several consecutive cycles).
+- HBAR: 6h −1.491pp, 12h −2.674pp, 24h −2.980pp — 0/3, fails.
+- AVAX: 6h −1.146pp, 12h −1.788pp, 24h −2.567pp — 0/3, fails.
+
+**Item 3/4 (confirmation role-groups, stop-distance/R:R)**: not independently evaluated for any pair this cycle — moot while item 7 fails for all 8; no candidate reached this step.
+
+**Per-symbol coverage labels**: all 8 pairs — **rejected with evidence** (§21 item 3's item-7 bullet, both the 4H and 1H leg), `reused_from_prior_cycle: false` (genuinely fresh Kraken fetch for every pair/timeframe this cycle). 0 not-evaluated, 0 tool failures. `full_gate_evaluated` fields below reflect item-7-level evaluation (the active blocker reached for every pair); item 2 was additionally computed for the 7 non-BTC pairs per CLAUDE.md's standing instruction that the RS branch is independent of which item currently blocks.
+
+**No crypto order placed this cycle.** 0 crypto positions, 0 exits, 0 entries. Stop-audit: N/A (nothing open). Portfolio heat cap: full headroom, not invoked. Coverage state: OBSERVE (full data coverage via Kraken, genuine no-trade outcome, not DATA_BLOCKED). `tvremix_consecutive_failed_cycles`: 0 (unaffected — Kraken supplied clean, fresh, in-budget data for every pair).
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2026-12-31T08:37:41Z", "timestamp_pacific": "2026-12-31T00:37:41-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "item2_rs_branch": {"computed_for": ["ETH","SOL","XRP","LINK","AAVE","HBAR","AVAX"], "btc_self_benchmark_na": true, "consistently_positive_ge_2_of_3": []}, "near_miss_queue": {"reassessed": 8, "cleared": 0, "still_near_miss": 8, "invalidated": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 16, "tvremix_calls_used_today": 46, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "robinhood_mcp_auth_lapse_mid_cycle": false, "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
