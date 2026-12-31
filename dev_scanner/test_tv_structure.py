@@ -25,6 +25,7 @@ from dev_scanner.tv_structure import (
     pullback_depth,
     position_size,
     reconcile_vertical_spread_positions,
+    relative_strength_pct,
     risk_reward,
     rotate_options_leaps_sourcing_queue,
     rsi14,
@@ -212,6 +213,23 @@ def test_atr_target_long_and_short():
     except ValueError:
         pass
     print("PASS test_atr_target_long_and_short")
+
+
+def test_relative_strength_pct_outperformance_and_underperformance():
+    # Asset up 10%, benchmark up 4% over the same window -> +6pp RS (matches AAVE's real
+    # 2026-12-31T00:37Z 24h read: outperforms BTC regardless of catalyst-source availability).
+    rs = relative_strength_pct([100, 110], [100, 104], bars_back=1)
+    assert abs(rs - 6.0) < 1e-9
+    # Asset up 2%, benchmark up 4% -> -2pp (underperformance; still computed, never skipped).
+    rs2 = relative_strength_pct([100, 102], [100, 104], bars_back=1)
+    assert abs(rs2 - (-2.0)) < 1e-9
+    print("PASS test_relative_strength_pct_outperformance_and_underperformance")
+
+
+def test_relative_strength_pct_insufficient_history_is_none():
+    assert relative_strength_pct([100], [100, 104], bars_back=1) is None
+    assert relative_strength_pct([100, 102], [100], bars_back=1) is None
+    print("PASS test_relative_strength_pct_insufficient_history_is_none")
 
 
 def test_risk_reward_long():

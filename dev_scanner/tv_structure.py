@@ -201,6 +201,24 @@ def pullback_depth(bars: Sequence[Bar], as_of_index: int, lookback: int = 5) -> 
     }
 
 
+def relative_strength_pct(
+    asset_closes: Sequence[float], benchmark_closes: Sequence[float], bars_back: int
+) -> Optional[float]:
+    """
+    §21 item 2 RS branch: asset's % change over `bars_back` completed bars minus the
+    benchmark's own % change over the same window, in percentage points.
+
+    Pure/offline — computed entirely from closes already on hand (no news/TradingView
+    call required), so missing catalyst-source data must never block this branch.
+    Returns None if either series doesn't have enough history.
+    """
+    if len(asset_closes) <= bars_back or len(benchmark_closes) <= bars_back:
+        return None
+    asset_chg = (asset_closes[-1] - asset_closes[-1 - bars_back]) / asset_closes[-1 - bars_back] * 100
+    bench_chg = (benchmark_closes[-1] - benchmark_closes[-1 - bars_back]) / benchmark_closes[-1 - bars_back] * 100
+    return asset_chg - bench_chg
+
+
 def atr_target(entry: float, atr_value: float, direction: str, multiple: float = 1.5) -> float:
     """§13.F ATR_TARGET: entry +/- multiple*ATR, used when no real structural target exists."""
     if direction not in ("long", "short"):
