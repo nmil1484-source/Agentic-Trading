@@ -135470,3 +135470,15 @@ TradingView: `should_attempt_tradingview()` returned **False** — confirmed sti
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2027-01-01T13:37:29Z", "timestamp_pacific": "2027-01-01T05:37:29-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "group_equity_cooldown_active_context_only": true, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "item2_rs_branch": {"computed_for": ["ETH","SOL","XRP","LINK","AAVE","HBAR","AVAX"], "btc_self_benchmark_na": true, "consistently_positive_ge_2_of_3": ["ETH","SOL","XRP","LINK","AAVE","HBAR","AVAX"], "failed": []}, "item7_cleared": [], "near_miss_queue": {"reassessed": 7, "cleared": 0, "still_near_miss": 7, "invalidated": 0, "reverted": 0, "ineligible": 0, "expired": 0, "added": 1}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 16, "tvremix_calls_used_today": 4, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+## 2027-01-01T14:02:48Z — AUTONOMOUS (Premarket Preparation Scan, trig_01FRC5Yt8UVcGH8GxcAURYXX) — 14:02:48Z UTC / 2027-01-01T06:02:48-08:00 Pacific
+
+**PREMARKET_PREP tag. Read-only, no order authority — no order-adjacent tool was called.** §14 Status confirmed ACTIVE (context only, this trigger has no order authority to gate). No kill phrase check needed (read-only).
+
+**SPY freshness check (call 1 of 10):** `mcp-tv-get-ohlcv(symbol="AMEX:SPY", interval="5m", count=3)` failed with `TOOL_QUOTA_EXCEEDED` — TradingView's daily quota is exhausted (consistent with the Crypto 24/7 trigger's own independent confirmation earlier this UTC date). This trigger has no Kraken-equivalent fallback for equities data. **Today (2027-01-01, Friday) is also New Year's Day — a market holiday despite being a weekday; cron 1-5 cannot filter holidays.** Both conditions point the same direction: no genuine premarket read is obtainable or would be meaningful today.
+
+Per this trigger's own stale-data branch: `coverage_state: DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE`. **No candidate reported this cycle** — a stale/unobtainable premarket read is worse than no read. `premarket_shortlist.md` not touched (no candidates to persist). Cycle ended well under the 10-call cap (1 call made).
+
+```json
+{"cycle": "premarket_prep", "timestamp_utc": "2027-01-01T14:02:48Z", "read_only": true, "calls_made_this_cycle": 1, "coverage_state": "DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE", "candidates_found": 0, "watchlist_candidates": 0, "offwatchlist_research_only_candidates": 0, "git_push": "pending"}
+```
