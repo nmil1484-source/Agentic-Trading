@@ -475,6 +475,12 @@ structure data for all of them) — not guessed, confirmed working.
 | TQQQ | NASDAQ:TQQQ | SQQQ | NASDAQ:SQQQ | SOXL | AMEX:SOXL |
 | SOXS | AMEX:SOXS | SPXL | AMEX:SPXL | SPXU | AMEX:SPXU |
 | TNA | AMEX:TNA | TZA | AMEX:TZA | AMDG | NASDAQ:AMDG |
+| ANTO | **not yet verified**³ | | | | |
+
+³ ANTO added 2027-01-01 (see CLAUDE.md §22 item 1 and §12 change log) — TradingView exchange
+prefix not yet verified, since TradingView's daily call quota was already exhausted for that UTC
+date at add time. A future screening cycle should resolve it live via `search_symbols` once the
+quota resets, per this file's standing practice, rather than guess.
 
 **Underlyings used for the §22 item 2 bearish-thesis leg** (SQQQ→QQQ, SOXS→SOXX, SPXU→SPY,
 TZA→IWM — already in the main table above for QQQ/SPY/IWM; SOXX is not part of the main

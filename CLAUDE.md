@@ -1,6 +1,6 @@
 # AGENTIC TRADING OPERATING RULES
 
-## EFFECTIVE POLICY — AUTHORITATIVE (EP-v2.4)
+## EFFECTIVE POLICY — AUTHORITATIVE (EP-v2.5)
 *(Header synced 2026-11-04 to match the "Policy version/date" bullet below, which already stated
 EP-v2.1 — the header itself had not been bumped along with it. See §12 change log.)*
 Added 2026-10-29, restructured 2026-11-02 at explicit user instruction to resolve a documented
@@ -54,7 +54,7 @@ parallel source of current authority, per Conflict Resolution item 3 below.
   | Options — single-leg long calls/puts, 21-75 DTE | No | **Permitted** (§18) | No | Underlying must independently clear §5B (call) or the Bearish Mirror Gate (put) in full | Any ticker in the equities candidate pool once it clears the applicable gate — no narrower options-only sub-list (confirmed 2026-10-29) |
   | LEAPS — single-leg long calls/puts, 9-12mo DTE | No | **Permitted** (§19) | No | §19's own longer-horizon research gate (durable multi-quarter thesis, weekly/daily structure) — **does not require §5B's hourly execution trigger**, which §19 item 2 explicitly states is unnecessary for a 9-12 month hold | Same pool, assessed independently of whether the name is a live §5B swing candidate today |
   | Vertical debit spreads — bull call / bear put only, 2 legs/same underlying+expiration/equal quantity/net debit, 21-75 DTE | No | **Approved policy, research/paper-only** — no live order until §24 item 7's connector-capability verification gate passes (§24) | No | Underlying must independently clear §5B (bull call) or the Bearish Mirror Gate (bear put) in full, same as §18 — no relaxation | Same pool as §18 options |
-  | Leveraged/inverse ETFs | No | **Permitted, named allowlist only** (§22) | No | Leveraged-long: ordinary §5B bullish gate, read on the ETF's own chart. Inverse/bear: bearish thesis established on the **underlying index** via the Bearish Mirror Gate, entry timed and sized using a **bullish** technical read on the **inverse ETF's own chart** (§22 item 2 — see the directional note there) | **Named allowlist only**: TQQQ, SQQQ, SOXL, SOXS, SPXL, SPXU, TNA, TZA, AMDG (converted 2026-10-29 from the original full-unlock design) |
+  | Leveraged/inverse ETFs | No | **Permitted, named allowlist only** (§22) | No | Leveraged-long: ordinary §5B bullish gate, read on the ETF's own chart. Inverse/bear: bearish thesis established on the **underlying index** via the Bearish Mirror Gate, entry timed and sized using a **bullish** technical read on the **inverse ETF's own chart** (§22 item 2 — see the directional note there) | **Named allowlist only**: TQQQ, SQQQ, SOXL, SOXS, SPXL, SPXU, TNA, TZA, AMDG, ANTO (converted 2026-10-29 from the original full-unlock design; ANTO added 2027-01-01) |
   | Crypto (spot, long-only) | No | No (separate lane, not a Mode B/C position) | N/A — own dedicated 24/7 lane under §21, not Mode B or C | §21 item 3: catalyst/RS driver + ≥1 of 6 confirmations + 4H-setup-plus-1H-trigger, driven by chart/technical analysis, not catalyst-only or sentiment-only (affirmed 2026-10-29) | **Named allowlist only**: BTC, ETH, SOL, XRP, LINK, AAVE, HBAR, AVAX |
 
   **Margin vs. embedded leverage, stated once here rather than per-section:** "no margin" (§1
@@ -129,19 +129,21 @@ parallel source of current authority, per Conflict Resolution item 3 below.
   check (§18 item 4 / §19 item 3, formulas below), nor a crypto position, which uses
   `get_crypto_orders` (§21 item 5). See the Universal Safety Kernel and §16/§18/§19/§20/§21 for
   the full mechanics; this bullet exists only to keep the three audits from being conflated.
-- **Policy version/date:** EP-v2.4, 2026-12-22 — bumped from EP-v2.3 (2026-12-01) because this
-  pass re-scopes the Universal Safety Kernel item 6 / §6 same-day 2-stop-out cooldown from one
-  combined cross-mode counter into two independent per-group counters (crypto on its own count;
-  every non-crypto instrument combined on a second count), at explicit user instruction. **No
-  risk percentage, cap, floor, or other circuit breaker was changed by this pass** — see §12 change
-  log, "2026-12-22: Same-day 2-stop-out cooldown re-scoped to two independent groups," for the
-  full before/after and the Universal Safety Kernel item 6/§6 text this syncs with.
-  EP-v2.3 (2026-12-01) raised §21's crypto concurrent-position cap from 2 to 4; EP-v2.2 (2026-11-11)
-  added the §24 Vertical Debit Spread Policy; EP-v2.1 (2026-11-03) fixed Mode
-  C's daily-entry maximum (resolved to 8); EP-v2.0 (2026-11-02) itself restructured this block
-  from a non-authoritative "snapshot" into the authoritative source — see the §12 change log for
-  all four. Bump this marker every time a future change edits a number or adds a lane here — and
-  edit the corresponding mode section in the same pass, per the authority rule above.
+- **Policy version/date:** EP-v2.5, 2027-01-01 — bumped from EP-v2.4 (2026-12-22) because this
+  pass adds **ANTO** (Direxion Daily Anthropic Bull 2X ETF) to §22's named leveraged/inverse-ETF
+  allowlist, at explicit user instruction, after comparing it against the other three Anthropic-
+  tracking 2x-long products (ANTU, AIL, ANUU) on liquidity/spread/AUM and finding it the clear
+  best of the four. **No risk percentage, cap, floor, or other circuit breaker was changed by this
+  pass** — see §12 change log, "2027-01-01: ANTO added to the §22 leveraged/inverse-ETF allowlist,"
+  for the full comparison and rationale.
+  EP-v2.4 (2026-12-22) re-scoped the Universal Safety Kernel item 6 / §6 same-day 2-stop-out
+  cooldown into two independent per-group counters; EP-v2.3 (2026-12-01) raised §21's crypto
+  concurrent-position cap from 2 to 4; EP-v2.2 (2026-11-11) added the §24 Vertical Debit Spread
+  Policy; EP-v2.1 (2026-11-03) fixed Mode C's daily-entry maximum (resolved to 8); EP-v2.0
+  (2026-11-02) itself restructured this block from a non-authoritative "snapshot" into the
+  authoritative source — see the §12 change log for all five. Bump this marker every time a future
+  change edits a number or adds a lane here — and edit the corresponding mode section in the same
+  pass, per the authority rule above.
 
 If any other part of this document appears to conflict with this section, **this section
 controls** — see Conflict Resolution below.
@@ -325,8 +327,9 @@ authoritative scope; this prose explains the mechanics, not a competing list:**
   positions, and any coin not on §21's named list remain fully prohibited even under §21.
   **Leveraged/inverse ETFs are no longer a blanket prohibition either** — see §22 (Leveraged/
   Inverse ETF Policy, Mode B), for a **named-allowlist exception** (TQQQ, SQQQ, SOXL, SOXS, SPXL,
-  SPXU, TNA, TZA, AMDG — converted 2026-10-29 from the original full-unlock design; see Effective
-  Policy and §22 item 1 for the current list) subject to §22's own tighter sizing caps. A
+  SPXU, TNA, TZA, AMDG, ANTO — converted 2026-10-29 from the original full-unlock design; ANTO
+  added 2027-01-01; see Effective Policy and §22 item 1 for the current list) subject to §22's
+  own tighter sizing caps. A
   leveraged/inverse ETF off that list remains fully prohibited, same as a coin off §21's list.
   Short selling and margin remain fully prohibited for this instrument class too — a leveraged or
   inverse ETF is still only ever bought long (buy-to-open), never shorted; its embedded 2x/3x
@@ -1211,6 +1214,47 @@ was moved — it was already written as a dated log; this makes its non-operativ
 rather than merely implied.
 
 ## 12. Change log
+- **2027-01-01: ANTO added to the §22 leveraged/inverse-ETF allowlist, at explicit user
+  instruction, after a live comparison of the four Anthropic-tracking 2x-long products available
+  on this account.** Earlier the same day the user asked to add Anthropic (ANT) as a stock —
+  already on `watchlist.md` since 2026-11-21, so no action was needed there — and then asked to
+  "look at the best etf too." Asked directly which direction (bullish vs. bearish) and what to do
+  with the result; user chose **best bullish 2x ETF** and **add it to the §22 allowlist**.
+
+  **Live comparison, 2027-01-01, via `get_equity_tradability`/`get_equity_quotes`/
+  `get_equity_fundamentals` on all four bull-2x candidates** (`ANTO` Direxion, `ANTU` ProShares
+  Ultra, `AIL` GraniteShares, `ANUU` Leverage Shares — all confirmed to track ANT specifically,
+  not a different underlying):
+
+  | Ticker | Avg. volume | Market cap | Bid/ask spread | Fractional | Verdict |
+  |---|---|---|---|---|---|
+  | **ANTO** | ~5.26M (highest, 4-10x the others) | $210.6M (largest) | $34.60/$34.65 (~$0.05, tightest) | Fully tradable | **Best — most liquid, tightest spread, largest AUM** |
+  | ANUU | ~1.20M | $70.9M | $34.57/$34.94 (~$0.37) | Fully tradable | Distant second |
+  | ANTU | ~487K | $67.5M | $56.61/$59.12 (~$2.51, ~4.3% of price) | Fully tradable | Wide spread, weak liquidity |
+  | AIL | ~163K (lowest) | $10.1M (smallest) | $48.47/$63.00 (~$14.53, ~24% of ask) | **Closing-only** — cannot open new fractional positions | Worst by a wide margin — effectively illiquid |
+
+  **ANTO is the clear winner** on every liquidity metric checked, by a wide margin in each case —
+  not a close call. Confirmed tradable, active, individual-account-tradable, not halted via
+  `get_equity_tradability` (2027-01-01). **Risk disclosed before adoption, same as every other §22
+  addition**: ANTO tracks ANT, which is this account's own AI provider's stock (see the
+  2026-11-21 ANT watchlist note for the conflict-of-interest disclosure already made at that
+  time) — adding a 2x-leveraged wrapper on it doesn't change that disclosure, it compounds the
+  existing daily-reset/decay risk already inherent to every §22 holding (disclosed at §22's own
+  2026-10-09 launch) on top of it. **§22 item 1 updated** (nine → ten leveraged/inverse ETFs,
+  ANTO added with its own entry); Effective Policy permissions-matrix ticker-source cell, Status
+  bullet's implicit scope, and §2's instrument-rules list all updated to match in the same pass;
+  Policy version/date bumped EP-v2.4 → EP-v2.5. **No risk percentage, cap, floor, R:R threshold,
+  or any other §22 mechanic was changed** — ANTO trades under the exact same rules as the other
+  nine (15%-of-equity per-position cap, 1%-of-equity per-trade risk, 8%-max stop-distance ceiling,
+  2-concurrent-position cap, ordinary §5B bullish gate read on ANTO's own chart, same mandatory
+  resting-stop/breakeven/trailing/peak-retracement mechanics). **`watchlist.md`'s §22 exchange-
+  prefix reference table updated** with an ANTO row — TradingView prefix not yet verified
+  (TradingView's daily quota was already exhausted for 2027-01-01 at add time); a future
+  screening cycle should resolve it live via `search_symbols` once the quota resets, per this
+  file's standing practice, rather than guess. **Autonomous authority: granted immediately, same
+  as every prior §22 addition** — the weekday Mode B/C trigger screens ANTO under §22's rules
+  starting next eligible cycle; no new trigger created. No order was placed and no account
+  setting was changed to produce this entry — document edit only.
 - **2026-12-22: Same-day 2-stop-out cooldown re-scoped to two independent groups, at explicit
   user instruction, prompted by the user questioning why today's equity-side stop-out cluster
   (RUN, TQQQ, TNA) was blocking crypto entries during a genuine, unrelated crypto rally the same
@@ -5506,7 +5550,7 @@ Mode B's ordinary numbers, and chose the tighter sub-cap, below.
 1. **Named allowlist only (converted 2026-10-29 from the original full unlock, at explicit user
    instruction — "yes etfs need to be stricter" — see §12 change log).** The 2026-10-09 launch
    deliberately chose a full unlock over a named allowlist; this entry reverses that choice.
-   **Only these nine leveraged/inverse ETFs are in scope, bought long only, never shorted:**
+   **Only these ten leveraged/inverse ETFs are in scope, bought long only, never shorted:**
    - **TQQQ** (ProShares UltraPro QQQ) — 3x Nasdaq-100 bull
    - **SQQQ** (ProShares UltraPro Short QQQ) — 3x Nasdaq-100 bear/inverse
    - **SOXL** (Direxion Daily Semiconductor Bull 3X ETF)
@@ -5519,18 +5563,23 @@ Mode B's ordinary numbers, and chose the tighter sub-cap, below.
    - **TZA** (Direxion Daily Small Cap Bear 3x ETF)
    - **AMDG** (Themes ETF Trust Leverage Shares 2X Long AMD Daily ETF) — already on
      `watchlist.md` since 2026-10-19, already verified
-   All nine confirmed live via `get_equity_tradability` (2026-10-29): tradable, individual-account
-   tradable, active, not halted. **Filled in by Claude** — the user specified direction
-   ("stricter") not individual tickers — as a defensible, liquid, major-index/sector starting set
-   spanning the same broad exposure categories (Nasdaq-100, S&P 500, semiconductors, small-cap)
-   in both bull and bear form, plus the one leveraged ETF already in active use on this
-   account's watchlist. Flag if a different list was intended. Any further addition or removal
-   requires the same live-verification-before-adding discipline §21 already uses for crypto,
-   plus a dated §12 entry — this system does not expand its own leveraged/inverse-ETF universe
-   unilaterally, same principle as §21 item 10. Still must independently clear §5A/§5B's "no
-   hard-coded ticker list, every candidate requires independent current verification" principle
-   (§2) on top of allowlist membership — being on this list is eligibility, not a pre-approved
-   trade, same relationship watchlist.md has to equities.
+   - **ANTO** (Direxion Daily Anthropic Bull 2X ETF) — added 2027-01-01, at explicit user
+     instruction, after comparing it against three other Anthropic-tracking 2x-long products
+     (ANTU, AIL, ANUU — ANT itself, the underlying stock, was already on `watchlist.md` as of
+     2026-11-21) on live liquidity/spread/AUM data and finding it the clear best of the four —
+     see the 2027-01-01 §12 change-log entry for the full comparison.
+   All ten confirmed live via `get_equity_tradability`: the original nine on 2026-10-29, ANTO on
+   2027-01-01 — tradable, individual-account tradable, active, not halted. **Filled in by Claude**
+   for the original nine — the user specified direction ("stricter") not individual tickers — as a
+   defensible, liquid, major-index/sector starting set spanning the same broad exposure categories
+   (Nasdaq-100, S&P 500, semiconductors, small-cap) in both bull and bear form, plus the one
+   leveraged ETF already in active use on this account's watchlist. Flag if a different list was
+   intended. Any further addition or removal requires the same live-verification-before-adding
+   discipline §21 already uses for crypto, plus a dated §12 entry — this system does not expand its
+   own leveraged/inverse-ETF universe unilaterally, same principle as §21 item 10. Still must
+   independently clear §5A/§5B's "no hard-coded ticker list, every candidate requires independent
+   current verification" principle (§2) on top of allowlist membership — being on this list is
+   eligibility, not a pre-approved trade, same relationship watchlist.md has to equities.
 2. **Entry gate — directional mechanics corrected 2026-11-02 (see §12 Policy Reconciliation
    entry; a prior version of this item required a bearish technical read on the inverse ETF's own
    chart, which was backwards):**
