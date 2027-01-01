@@ -135480,5 +135480,5 @@ TradingView: `should_attempt_tradingview()` returned **False** — confirmed sti
 Per this trigger's own stale-data branch: `coverage_state: DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE`. **No candidate reported this cycle** — a stale/unobtainable premarket read is worse than no read. `premarket_shortlist.md` not touched (no candidates to persist). Cycle ended well under the 10-call cap (1 call made).
 
 ```json
-{"cycle": "premarket_prep", "timestamp_utc": "2027-01-01T14:02:48Z", "read_only": true, "calls_made_this_cycle": 1, "coverage_state": "DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE", "candidates_found": 0, "watchlist_candidates": 0, "offwatchlist_research_only_candidates": 0, "git_push": "pending"}
+{"cycle": "premarket_prep", "timestamp_utc": "2027-01-01T14:02:48Z", "read_only": true, "calls_made_this_cycle": 1, "coverage_state": "DATA_STALE_LIKELY_HOLIDAY_OR_OUTAGE", "candidates_found": 0, "watchlist_candidates": 0, "offwatchlist_research_only_candidates": 0, "git_push": "success"}
 ```
