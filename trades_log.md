@@ -135772,3 +135772,21 @@ Item 2's RS-vs-BTC branch re-computed for all 7 non-BTC pairs at 6h/12h/24h — 
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2027-01-01T20:37:28Z", "timestamp_pacific": "2027-01-01T12:37:28-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 6, "not_evaluated": 0, "tool_failures": 0}, "near_miss_queue": {"reassessed": 2, "cleared": 0, "still_near_miss": 1, "invalidated": 1, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 16, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+### 2027-01-01T20:55:17Z (12:55:17 PT) — Mode B/C End-of-Day Protective Check — MARKET CLOSED (New Year's Day), routine
+
+**STEP 0**: CLAUDE.md §14 "Status: ACTIVE" confirmed. No kill phrase found. Robinhood MCP connectivity: live and clean (`get_accounts`).
+
+**STEP 0.5 — mandatory final-cycle flatten**: evaluated. Market was closed all day (confirmed live via `get_market_hours` earlier today, New Year's Day holiday) — no Mode C position could have opened. `get_equity_positions`/`get_option_positions` both confirmed empty. Flatten action: N/A, account already flat.
+
+**Stop-audits (Mode B equities/§22; Mode C):** 0 open positions in either mode — 0 checked, 0 missing, 0 placed.
+
+**§18/§19 options/LEAPS stop-check:** 0 open positions — nothing to compute against.
+
+**Mode C running daily P&L:** $0 (no positions, no fills today).
+
+**No new-entry screening this cycle, by design** (protective-management/close-of-day cycle only).
+
+```json
+{"cycle": "Mode B/C End-of-Day Protective Check", "timestamp_utc": "2027-01-01T20:55:17Z", "timestamp_pacific": "2027-01-01T12:55:17-08:00", "coverage_state": "MARKET_CLOSED_HOLIDAY", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "positions": {"mode_b_count": 0, "mode_c_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"note": "no new-entry screening this cycle by design - protective-management/close-of-day cycle only"}, "step_0_5_flatten": {"applicable": true, "mode_c_positions_found": 0, "action_taken": "none - already flat, market closed all day"}, "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
