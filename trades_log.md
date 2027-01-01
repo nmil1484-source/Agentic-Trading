@@ -135721,3 +135721,25 @@ Item 2's RS-vs-BTC branch re-computed for all 7 non-BTC pairs at 6h/12h/24h — 
 ```json
 {"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2027-01-01T19:37:44Z", "timestamp_pacific": "2027-01-01T11:37:44-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "group_equity_cooldown_active_context_only": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": 0, "tool_failures": 0}, "item2_rs_branch": {"computed_for": ["ETH","SOL","XRP","LINK","AAVE","HBAR","AVAX"], "btc_self_benchmark_na": true, "consistently_positive_ge_2_of_3": ["ETH","SOL","XRP","LINK","AAVE","HBAR","AVAX"], "failed": []}, "item7_cleared": [], "near_miss_queue": {"reassessed": 7, "cleared": 0, "still_near_miss": 7, "invalidated": 0, "reverted": 0, "ineligible": 0, "expired": 0, "added": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 8, "tvremix_calls_used_today": 4, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+### 2027-01-01T20:03:17Z (12:03:17 PT) — Mode B/C Fresh Candle Entry Screening — MARKET CLOSED (New Year's Day), routine
+
+**STEP 0**: CLAUDE.md §14 "Status: ACTIVE" confirmed. No kill phrase found. Robinhood MCP connectivity: live and clean (`get_accounts`).
+
+**Market status**: still closed today (New Year's Day) — unchanged from the five prior cycles today; this is the last Fresh Candle cycle of the 16:03-20:03Z window.
+
+**Account state**: confirmed flat in the 16:03:34Z cycle (equity/options positions both empty) and unchanged since — market closed, nothing can move.
+
+**Stop-audits (Mode B equities/§22; Mode C):** 0 open positions in either mode — 0 checked, 0 missing, 0 placed.
+
+**§18/§19 options/LEAPS stop-check:** 0 open positions — nothing to compute against.
+
+**Group EQUITY same-day 2-stop-out cooldown:** cleared this morning's First Scan (15:08:42Z), remains cleared — logged `false`. This trigger never clears it itself regardless.
+
+**Screening:** not run this cycle, same reasoning as the prior cycles today — no regular/extended session exists today. `coverage_state: "MARKET_CLOSED_HOLIDAY"`. Near-miss queue not reassessed (ZETA remains queued, unchanged).
+
+**No order placed.** `orders_placed: 0`.
+
+```json
+{"cycle": "Fresh Candle Entry Screening", "timestamp_utc": "2027-01-01T20:03:17Z", "timestamp_pacific": "2027-01-01T12:03:17-08:00", "coverage_state": "MARKET_CLOSED_HOLIDAY", "modes_covered": ["B", "C"], "status_gate": "ACTIVE", "circuit_breakers_active": [], "group_equity_cooldown_active": false, "positions": {"mode_b_count": 0, "mode_c_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "options_stop_check": {"checked": 0, "breached": 0, "exited": 0}, "coverage": {"universe_size": 74, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": 74, "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0, "amd_pending_eligibility_status": "not_applicable, table empty"}, "leveraged_etf_coverage": {"universe_size": 9, "evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": [{"symbol":"TQQQ","reason":"market closed - no tradable session today"},{"symbol":"SQQQ","reason":"market closed - no tradable session today"},{"symbol":"SOXL","reason":"market closed - no tradable session today"},{"symbol":"SOXS","reason":"market closed - no tradable session today"},{"symbol":"SPXL","reason":"market closed - no tradable session today"},{"symbol":"SPXU","reason":"market closed - no tradable session today"},{"symbol":"TNA","reason":"market closed - no tradable session today"},{"symbol":"TZA","reason":"market closed - no tradable session today"},{"symbol":"AMDG","reason":"market closed - no tradable session today"}], "coverage_complete": true}, "scan_budget_allocation": {"etf_calls": 0, "mode_c_calls": 0, "options_leaps_calls": 0, "mode_b_calls": 0, "mode_b_deferred": true, "options_leaps_deferred": true}, "options_leaps_coverage": {"selected": [], "deferred": [], "evaluated": 0, "rejected": 0, "data_blocked": 0}, "vertical_spread_paper_screening": {"candidates_evaluated": 0, "passed_item4_rr_realistic_basis": [], "sized_ok": [], "skipped_cap_or_heat": []}, "mode_c_orb": {"symbols_checked": [], "no_breakout_yet": [], "fresh_setups": [], "missed_not_evaluated": []}, "calls_made_this_cycle": 0, "tvremix_calls_used_today": 3, "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
