@@ -1,10 +1,10 @@
 # AGENTIC TRADING OPERATING RULES
 
-## EFFECTIVE POLICY — AUTHORITATIVE (EP-v2.7)
+## EFFECTIVE POLICY — AUTHORITATIVE (EP-v2.8)
 *(Header synced 2026-11-04 to match the "Policy version/date" bullet below, which already stated
-EP-v2.1 — the header itself had not been bumped along with it. Re-synced 2027-01-02, twice the
-same day, to EP-v2.6 then EP-v2.7, same discipline, when §25's new-entry pause and then §26's
-architecture were added. See §12 change log.)*
+EP-v2.1 — the header itself had not been bumped along with it. Re-synced 2027-01-02, three times
+the same day, to EP-v2.6, then EP-v2.7, then EP-v2.8, same discipline, when §25's new-entry pause,
+§26's architecture, and then a document-only consistency cleanup were added. See §12 change log.)*
 Added 2026-10-29, restructured 2026-11-02 at explicit user instruction to resolve a documented
 internal-consistency problem (see §12 change-log entries dated 2026-10-29 and 2026-11-02,
 "Effective Policy / Universal Safety Kernel / Conflict Resolution" and "Policy Reconciliation").
@@ -24,7 +24,7 @@ here) is incomplete and non-operative until both sides agree. Superseded rules, 
 history, and the reasoning behind each past adjustment remain fully preserved — see the
 **NON-OPERATIVE ARCHIVE** banner bracketing §12's change log (§12 sits between §11 and §13 in
 this document's numbering, not at the physical end of the file — the archive banner is scoped to
-§12 specifically, with a matching close-of-archive banner immediately before §13, so §13-§23
+§12 specifically, with a matching close-of-archive banner immediately before §13, so §13-§26
 remain unambiguously operative) — but that archived material is explanatory record, not a
 parallel source of current authority, per Conflict Resolution item 3 below.
 
@@ -115,7 +115,11 @@ parallel source of current authority, per Conflict Resolution item 3 below.
   stop-audit, etc.) — a favorable R:R never substitutes for a separately failed condition:
   - **Cross-mode:** portfolio heat cap 6% of equity aggregate, all modes + crypto + leveraged-ETF
     positions combined (§3) · total deployed ceiling 90% / min cash 10% (§3) · daily/weekly loss
-    throttle 2%/5% of equity (§3).
+    throttle 2%/5% of equity (§3). **While §26 is in force, these are superseded the moment any
+    trading resumes by §26.A's tighter provisional 0.5%-daily/1.5%-weekly loss lockouts, computed
+    including unrealized losses, and a 3% peak-to-trough drawdown requires explicit human risk
+    review before new entries resume (partially superseding §14's automatic recovery for that one
+    trigger) — see §26.A.**
   - **Mode B equity/ETF swings:** 40%-of-equity per-position cap, 2%-of-equity-or-stop-implied
     per-trade risk (throttled to 1% if trailing-20-trade profit factor <1.0), 15-position/
     3-per-theme caps, **R:R ≥1.3:1** (equity-thesis basis — entry/stop/target priced on the
@@ -160,8 +164,30 @@ parallel source of current authority, per Conflict Resolution item 3 below.
   check (§18 item 4 / §19 item 3, formulas below), nor a crypto position, which uses
   `get_crypto_orders` (§21 item 5). See the Universal Safety Kernel and §16/§18/§19/§20/§21 for
   the full mechanics; this bullet exists only to keep the three audits from being conflated.
-- **Policy version/date:** EP-v2.7, 2027-01-02 — bumped from EP-v2.6 (same day) because this pass
-  adds new §26 (Advanced Trading System Architecture), at explicit user instruction, elaborating
+- **Policy version/date:** EP-v2.8, 2027-01-02 — bumped from EP-v2.7 (same day) because this pass
+  is a document-only consistency cleanup: fixed nine stale internal cross-references left behind
+  by earlier numeric/scope changes (the §13-§23 → §13-§26 operative range in the Effective Policy
+  intro and both §12 archive banners; a Cross-mode risk-limits reference to §26.A's tighter
+  provisional loss lockouts and 3%-drawdown human-review gate; §5B/§15's stale "80%" per-position
+  figure corrected to the current 40%; §7's stale "two-correlated-positions" language corrected to
+  "3-per-theme"; §13.E's stale "§5B's 2-of-6 bar" corrected to "1-of-5 distinct role-groups";
+  §19 item 1's stale "§18's 30-60 day window" corrected to "21-75 DTE"; §21 item 3's "double-digit
+  RS gap" corrected to the actual "≥5 percentage-point RS gap" threshold; §22 item 4's stale
+  "crypto's 2-concurrent cap" comparison corrected to the current 4-concurrent cap; §24 item 4
+  clarified to require the realistic-exit R:R, not the at-expiration R:R, to clear the ≥1.5:1
+  floor, per the 2026-11-12 §12 entry; and §25 item 10 marked COMPLETE for all three — not four —
+  live triggers with new-entry authority, with the 2027-01-02 §25 §12 entry's own "four" corrected
+  to "three" in the same pass), plus setting three provisional numeric thresholds §26 had left
+  open (§26.C minimum-liquidity/maximum-spread floors for Mode B/C equities and ETFs; §26.F's
+  single-position-loss-exceeds-1.5x-planned-risk execution-loss shutdown trigger, confirmed rather
+  than newly set; §26.G's two-consecutive-trailing-window profit-factor-below-1.0 per-strategy
+  degradation-suspension trigger, likewise confirmed). **This pass places no order, modifies no
+  account setting, and loosens no risk/gate rule — it only fixes drafting drift and fills in
+  numbers §26 had already flagged as open — and does not touch the §25 NEW-ENTRY PAUSE, which
+  remains fully in force** — see §12 change log, "2027-01-02: EP-v2.8 document-consistency
+  cleanup," for the full text and rationale.
+  EP-v2.7 (same day) added new §26 (Advanced Trading System Architecture), at explicit user
+  instruction, elaborating
   §25's validation program into market-regime gating, backtesting-integrity standards, a per-
   strategy approval checklist, a 5-stage controlled-deployment pipeline, ongoing per-strategy
   degradation monitoring, and a formal research-discipline/negative-findings-retention
@@ -674,7 +700,7 @@ autonomously, the same reality-check every prior fast-tracked section carried at
 #### Position Capacity and Sizing (Mode B)
 Added 2026-08-13 at explicit user instruction, replacing the day/week trade-count quota (removed
 above, see §3/§12) with risk-based capacity limits instead. All existing §3 dollar caps
-(per-position 80%, total-deployed 90%/10%-cash, no averaging down, loss throttles) and §15's
+(per-position 40%, total-deployed 90%/10%-cash, no averaging down, loss throttles) and §15's
 Tier-B allocation formula remain unchanged and still apply on top of these:
 
 1. **Simultaneous-position cap**: no more than **fifteen** Mode B positions open at once
@@ -961,7 +987,7 @@ Every proposal must be presented before any confirmation request:
   full §16 exit plan (stop, maximum planned loss in dollars, first profit target, time-stop date)
 - **For Mode B swing entries/exits (2026-08-13, see §5B/§17), also include:** the daily-chart
   setup and the specific hourly execution trigger (§5B item 7); sector/industry/catalyst theme
-  (for the §5B two-correlated-positions check); settled-cash status at order time (§17 item 1);
+  (for the §5B 3-per-theme correlation check); settled-cash status at order time (§17 item 1);
   whether the action involved a same-day protective exception (tag `SAME_DAY_PROTECTIVE_EXIT`
   per §17 item 3) if applicable; and, as of 2026-10-03 (§16 item 14), the resting stop order's id
   and confirmed-resting status
@@ -1247,7 +1273,7 @@ per §5B — the ordering below is unchanged by the mode refactor.)
 ## NON-OPERATIVE ARCHIVE — HISTORICAL RECORD STARTS HERE
 **Corrected 2026-11-04 (see §12 change log): this banner previously said its scope ran "to the end
 of the document," which directly contradicted the matching END OF NON-OPERATIVE ARCHIVE banner
-immediately before §13 — this archive covers §12 only, and §13-§23 are operative.** Everything
+immediately before §13 — this archive covers §12 only, and §13-§26 are operative.** Everything
 from this banner to the matching END OF NON-OPERATIVE ARCHIVE banner immediately before §13 is
 historical record: the complete, dated change log (§12 below), plus the historical procedural
 narrative embedded in §10's funding log and §14's verification-procedure/activation history.
@@ -1261,6 +1287,68 @@ was moved — it was already written as a dated log; this makes its non-operativ
 rather than merely implied.
 
 ## 12. Change log
+- **2027-01-02 (later the same day, after §26 was adopted): EP-v2.8 document-consistency cleanup,
+  at explicit user instruction, document-only — no order placed, no account setting changed, no
+  risk/gate rule loosened, and the §25 NEW-ENTRY PAUSE left fully in force throughout.** Two parts:
+
+  **1. Nine stale internal cross-references fixed**, each a drafting-drift bug left behind by an
+  earlier numeric/scope change that was never propagated to every place it was restated:
+  - Effective Policy intro (line ~27) and both §12 archive banners (the NON-OPERATIVE ARCHIVE
+    opening banner and the END OF NON-OPERATIVE ARCHIVE closing banner): the stated operative
+    range "§13-§23" updated to **"§13-§26"**, now that §25/§26 exist and are themselves operative,
+    non-archived sections following §23.
+  - Effective Policy "Current risk limits" → Cross-mode bullet: added an inline cross-reference
+    noting these numbers are superseded, the moment any trading resumes, by §26.A's tighter
+    provisional 0.5%-daily/1.5%-weekly loss lockouts (computed including unrealized losses) and
+    the 3%-peak-to-trough-drawdown human-review gate.
+  - §5B's Position Capacity and Sizing intro and §15 item 2: a stale "80%" per-position figure
+    (pre-dating the 2026-09-08 tightening to 40%, see that §12 entry) corrected to **40%** in both
+    places.
+  - §7 (Required trade-card format, Mode B swing entries): "the §5B two-correlated-positions
+    check" corrected to **"the §5B 3-per-theme correlation check"** (stale since the 2026-10-28
+    correlation-cap raise from 2 to 3 themes).
+  - §13.E (ATR note): "§5B's 2-of-6 bar" corrected to **"§5B's 1-of-5-distinct-role-group bar"**
+    (stale since the 2026-10-28 confirmation-floor loosening).
+  - §19 item 1 (LEAPS intro): "§18's 30-60 day window" corrected to **"§18's 21-75 DTE window"**
+    (stale since the 2026-10-08 DTE-window widening).
+  - §21 item 3 (2x-ATR crypto target exception): "a double-digit RS gap" corrected to **"a ≥5
+    percentage-point RS gap"**, the actual threshold item 3 itself already states two sentences
+    earlier — this was an imprecise restatement, not a different number.
+  - §22 item 4 (leveraged/inverse ETF position cap comparison): "crypto's 2-concurrent cap"
+    corrected to **"crypto's 4-concurrent cap"** (stale since the 2026-12-01 crypto cap raise from
+    2 to 4).
+  - §24 item 4 (vertical debit spread R:R floor): clarified that the logged max-profit-at-
+    expiration R:R figure is not itself proof the ≥1.5:1 floor is cleared — per the 2026-11-12 §12
+    entry's own NBIS finding (1.82:1 at expiration vs. ~0.425:1-0.62:1 realistic-exit), the
+    **realistic-exit R:R** (via `vertical_spread_realistic_exit_value()`), not the at-expiration
+    figure, is the one that must actually clear the floor; both figures must be logged, labeled.
+  - §25 item 10 and the 2027-01-02 §25 §12 entry: both previously said "four live triggers with
+    new-entry authority" — there are only **three** (Crypto 24/7 Scan, Mode B/C First Scan of Day,
+    Mode B/C Entry Screening — Fresh Candle); corrected in both places, and §25 item 10 marked
+    **Status: COMPLETE** — all three were confirmed updated and live-verified the same date (the
+    08:37:27Z Crypto 24/7 Scan cycle correctly skipped new-entry screening under the updated
+    prompt).
+
+  **2. Three provisional numeric thresholds set for items §26 had explicitly left open**, each
+  subject to future review/revalidation, not yet independently backtested or paper-tested:
+  - **§26.C (liquidity and spread floors, Mode B/C equities and ETFs only — not yet extended to
+    crypto or leveraged/inverse ETFs):** minimum 20-day average volume ≥1,000,000 shares/day (or
+    ≥$10M average daily dollar volume) and maximum bid-ask spread ≤0.25% of mid-price. A candidate
+    failing either floor is NO_TRADE, logged with the observed figures.
+  - **§26.F (execution-loss automatic-shutdown trigger):** confirmed at a single-position loss
+    exceeding **1.5× its own planned risk dollars** — this number was already stated as the
+    provisional figure in §26.F's own original text; this entry confirms it rather than changing
+    it, removing the "not yet given a precise threshold" hedge.
+  - **§26.G (per-strategy degradation-suspension trigger):** confirmed at a trailing profit factor
+    below 1.0 across **two consecutive full §16-item-16-style trailing windows** — likewise
+    already stated as the provisional figure in §26.G's own original text; confirmed, not changed.
+
+  **No risk percentage, position cap, confirmation count, R:R floor, allowlist, or order-placement
+  authority was changed by this entry** — every edit above either fixes a stale restatement to
+  match a number that was already current and correct somewhere else in this document, or confirms
+  a provisional number §26 itself had already proposed the same day. The §25 NEW-ENTRY PAUSE, and
+  every trigger's own pause-check logic confirmed COMPLETE above, are both unaffected and remain
+  fully in force.
 - **2027-01-02 (later the same day): Advanced Trading System Architecture adopted (§26), at
   explicit user instruction ("ADVANCED TRADING SYSTEM UPGRADE"), effective immediately, building
   on — not reopening — the NEW-ENTRY PAUSE adopted earlier the same day (§25, entry directly
@@ -1339,9 +1427,10 @@ rather than merely implied.
   which of §25 item 7's gates it relies on, per §25 item 11.
 
   **Mechanism gap disclosed, not yet closed by this entry (§25 item 10)**: CLAUDE.md text alone
-  does not stop a running scheduled trigger from screening for new entries — each of the four
+  does not stop a running scheduled trigger from screening for new entries — each of the three
   live triggers with new-entry authority (Crypto 24/7 Scan, Mode B/C First Scan of Day, Mode B/C
-  Fresh Candle Entry Screening) needs its own stored prompt updated via `update_trigger` to check
+  Fresh Candle Entry Screening — corrected from "four" 2027-01-02, see the EP-v2.8 §12 entry: there
+  are only three, not four) needs its own stored prompt updated via `update_trigger` to check
   for this pause natively, the same pattern already used for the crypto trigger's own
   2026-12-16→2026-12-19 precedent pause. §25 item 10 states a standing fallback instruction
   (re-read the Effective Policy Status bullet fresh every cycle, skip new-entry steps if the pause
@@ -3728,11 +3817,12 @@ rather than merely implied.
 §12's change log ends here. **Everything from §13 onward is operative policy, not archive** —
 this document's numbering interleaves the historical log (§12) between §11 and §13 rather than
 placing it at the physical end of the file, so the archive banner above is scoped specifically to
-§12's own content and does not extend past this line. §13 through §23 (methodology, autonomous
+§12's own content and does not extend past this line. §13 through §26 (methodology, autonomous
 execution authorization, Tier-B, exit policy, day-trade protection, options, LEAPS, Mode C,
-crypto, leveraged/inverse ETFs, and the rule-change lock) are current, binding rules, subject to
+crypto, leveraged/inverse ETFs, the rule-change lock, the interim trading pause/validation policy,
+and the advanced trading system architecture) are current, binding rules, subject to
 the Effective Policy section's authority exactly like §1-§11 above the archive. Any historical
-narrative embedded *within* §13-§23 (dated parentheticals explaining how a number got to its
+narrative embedded *within* §13-§26 (dated parentheticals explaining how a number got to its
 current value) remains non-operative under Conflict Resolution item 3 on its own terms — it just
 isn't bulk-archived by this banner the way §12 is.
 
@@ -3834,7 +3924,7 @@ Flag if a stricter, hard-gate version (confluence required, not just noted) is w
   Log the current ATR alongside the stop distance on a Trade Card when convenient, as a volatility
   gauge — e.g. whether the documented stop is tight or wide relative to the name's normal daily
   range. Soft/informational only, same treatment as the rest of this subsection: does not change
-  §5B's 2-of-6 bar, the stop-placement methodology in §13.A-D, or any sizing rule.
+  §5B's 1-of-5-distinct-role-group bar, the stop-placement methodology in §13.A-D, or any sizing rule.
 
 ### F. Post-Gap/Crash Target Methodology and RSI-Exhaustion Clarification (Mode B equities/options, 2026-10-29)
 Added at explicit user instruction, following a live session where GOOG and NOW (both post-
@@ -4369,7 +4459,7 @@ HARD_OBSERVE_MODE (§6), account and authority restrictions (§1), and the resea
 
 2. Maximum pilot allocation per position is the **lower of**: $35; 15% of Agentic Account equity;
    a Tier-B-specific per-position sub-cap of 20% of Agentic Account equity (tighter than Tier-A's
-   80% per-position cap in §3); and whatever headroom currently remains under the shared §3 90%-
+   40% per-position cap in §3); and whatever headroom currently remains under the shared §3 90%-
    total-deployed ceiling (i.e., 90% of equity minus everything already deployed across Tier-A and
    Tier-B combined) — a Tier-B pilot is sized within that shared ceiling, not in addition to it.
    **While the FTA Regime Dashboard is UNKNOWN_DEGRADED (§6), halve all four of those figures**
@@ -5048,7 +5138,7 @@ will bind hard on higher-priced underlyings. Flagging this now rather than after
 comes back unaffordable.
 
 1. **Expiration window: 9-12 months to expiration (DTE) at entry** (2026-08-19, explicit user
-   instruction) — distinct from §18's 30-60 day window.
+   instruction) — distinct from §18's 21-75 DTE window.
 
 2. **Research gate: a longer-horizon standard, adapted from §5A's Mode A checklist, not §5B's
    swing gate** (2026-08-19, explicit user instruction) — no hourly execution trigger is required,
@@ -5505,7 +5595,7 @@ halted on this account. `preview_crypto_order` confirmed the order-submission pa
        stricter, more conservative default had just left a real, confirmed AAVE breakout (clearing
        a level that had already rejected it twice) sitting as an unexecuted near-miss for three
        consecutive hourly cycles while it kept climbing. The two objective triggers above are
-       deliberately narrow — a double-digit RS gap plus a multi-rejection level — specifically so
+       deliberately narrow — a ≥5-percentage-point RS gap plus a multi-rejection level — specifically so
        this stays a documented exception for a specific, stronger class of setup, not a routine
        loosening of the ordinary 1.5x case.
    - **Regime filter (ADX/trend-strength, added 2026-10-15) — removed 2026-10-28 at explicit user
@@ -5758,7 +5848,7 @@ Mode B's ordinary numbers, and chose the tighter sub-cap, below.
      geometry, not a dollar constraint — resize only for the separate dollar-risk/heat/allocation/
      deployment constraints below, never for this one).
    - Max **2 concurrent leveraged/inverse ETF positions** (own small cap, separate from Mode B's
-     general position cap, same pattern as crypto's 2-concurrent cap given these products behave
+     general position cap, same pattern as crypto's 4-concurrent cap given these products behave
      as a more correlated, higher-volatility bucket than ordinary equities).
    - These numbers were filled in by Claude (not separately specified by the user beyond choosing
      "tighter, like Tier-B/crypto/options" over Mode B's ordinary sizing) — flag if different
@@ -5908,7 +5998,15 @@ design does not use this instrument.
      single leg's premium. No new percentage is introduced.
    - **Reward-to-risk floor: ≥1.5:1, computed on the spread's own economics** —
      (spread width − net debit) / net debit — same flat floor and same option-economics basis §18
-     item 2 already uses, not the underlying's raw price action.
+     item 2 already uses, not the underlying's raw price action. **Clarified 2026-11-12 (see §12
+     change log): this is the maximum-profit-at-expiration figure and is never, by itself, proof
+     the floor is cleared.** A Mode B swing exit happens well before a 21-75 DTE spread's own
+     expiration, so the realized R:R at a realistic early-exit point can differ sharply from the
+     at-expiration figure (the logged NBIS precedent: 1.82:1 at expiration vs. ~0.425:1-0.62:1
+     realistic-exit). Both figures — the at-expiration R:R and the realistic-exit R:R (via
+     `vertical_spread_realistic_exit_value()`) — must be computed and logged on every Trade Card;
+     **the realistic-exit figure, not the at-expiration figure, is the one that must actually clear
+     the ≥1.5:1 floor.**
    - **Round down to whole spreads.** If even one spread's max modeled loss exceeds the 12%
      position-size cap, the remaining portfolio-heat headroom, or any other applicable dollar cap,
      **skip the trade — classify NO_TRADE.** Never widen the debit, never substitute a partial/
@@ -6388,6 +6486,15 @@ an extended pause — this one included — is always a legitimate, fully accept
 never itself evidence that a gate is too strict or a number needs loosening.
 
 ### 10. Mechanism — how this pause is actually enforced by the scheduled triggers
+**Status: COMPLETE (2027-01-02, see §12 change log).** All three live triggers with new-entry
+authority — Crypto 24/7 Scan (`trig_01UUXAtYHjn7nBgzkdvZU4Rv`), Mode B/C First Scan of Day
+(`trig_01RN6ZbtgxKpoDApzmGswWAs`), and Mode B/C Entry Screening — Fresh Candle
+(`trig_01KrBsTt9mssjU4hPGtM3cBe`) — have had their stored prompts directly updated via
+`update_trigger` to check for this pause natively, confirmed live the same date (the 08:37:27Z
+Crypto 24/7 Scan cycle ran under the updated prompt and correctly skipped new-entry screening).
+The fallback instruction below remains in force as a backstop for any future trigger with
+new-entry authority whose stored prompt has not yet been updated this way.
+
 CLAUDE.md text alone does not stop a running scheduled trigger — each trigger's own prompt text
 must check for this pause explicitly, the same pattern this document has used for every prior
 new-entry pause (e.g. the crypto trigger's own 2026-12-16→2026-12-19 pause). Until each trigger's
@@ -6492,13 +6599,16 @@ future work this entry records as required before resumption, not something this
   existing macro-event/earnings timing blackouts (§4) as the current control until a specific
   gap-exposure sizing adjustment is designed and approved.
 - **Apply minimum liquidity and maximum spread requirements; reject trades when reliable execution
-  is unlikely.** New, explicit numeric thresholds not yet set — the existing tradability checks
-  (`get_equity_tradability`/`get_currency_pairs`, Universal Safety Kernel item 7) confirm a name is
-  tradable and not halted, but do not currently enforce a minimum average-volume or maximum-spread
-  floor. Until specific thresholds are set (a future dated addition, same discipline as every
-  other numeric rule here), use the existing tradability/review checks as the operative control
-  and flag any unusually wide bid-ask spread observed on the Trade Card rather than silently
-  proceeding.
+  is unlikely.** **Provisional thresholds set 2027-01-02 (EP-v2.8, see §12 change log), scoped to
+  Mode B/C equities and ETFs — subject to future review, not yet independently validated:**
+  minimum 20-day average volume **≥1,000,000 shares/day** (or **≥$10M average daily dollar
+  volume**, whichever the available data supports computing) and maximum bid-ask spread
+  **≤0.25% of mid-price**. A candidate failing either floor is NO_TRADE for that cycle, logged
+  with the actual observed figures — never waived for an otherwise-strong setup. These floors are
+  in addition to, not instead of, the existing tradability checks (`get_equity_tradability`/
+  `get_currency_pairs`, Universal Safety Kernel item 7); they do not yet extend to crypto (§21)
+  or leveraged/inverse ETFs (§22), which keep relying on the existing tradability/halted checks
+  alone until their own floors are separately set.
 - Never assume a stop price guarantees an exit price — restates the existing gap-risk principle
   already stated throughout (§16 item 3/4, §18 item 4, §20 subsection 3, §21 item 5, §25 item 5).
 - **Stress-test positions against adverse price gaps** — new, forward-looking requirement: before
@@ -6574,9 +6684,10 @@ right:
 - **Execution losses materially exceed planned losses** — new: this is a distinct trigger from
   §25 item 6's planned-vs-actual-risk *reporting* field — here, a material divergence (e.g. a gap
   that runs realized loss meaningfully past what the entry-to-stop plan anticipated) is itself an
-  automatic new-entry halt and alert, not merely a number tracked after the fact. "Materially" is
-  not yet given a precise numeric threshold — until one is set, treat any single-position loss
-  exceeding 1.5x its own planned risk dollars as the provisional trigger for this item.
+  automatic new-entry halt and alert, not merely a number tracked after the fact. **Provisional
+  threshold confirmed 2027-01-02 (EP-v2.8, see §12 change log), subject to future review:** any
+  single-position loss exceeding **1.5× its own planned risk dollars** is the trigger for this
+  item.
 Every other item in §25 item 8's list (account/transaction reconciliation failure, stale/
 unavailable market data, unverifiable protective stops, sizing-calculation failure, daily/
 aggregate limit breach, duplicate/unexpected positions, broker-verification failure) is unchanged
@@ -6595,10 +6706,11 @@ materially, suspend new entries for that strategy specifically and investigate**
 standing automatic per-strategy suspension trigger, narrower in scope than the account-wide
 circuit breakers in §6/§25 item 8/§26 item F (which halt every lane) — a single strategy's
 degradation suspends only that strategy's new entries, leaving every other, non-degraded strategy
-free to continue once the account-wide NEW-ENTRY PAUSE itself is eventually lifted. "Materially"
-is not yet given a precise numeric threshold here either — until one is set, treat a strategy's
-trailing profit factor falling and staying below 1.0 across two consecutive full §16-item-16-style
-trailing windows (not just one) as the provisional trigger for this item, distinct from the
+free to continue once the account-wide NEW-ENTRY PAUSE itself is eventually lifted. **Provisional
+threshold confirmed 2027-01-02 (EP-v2.8, see §12 change log), subject to future review:** a
+strategy's
+trailing profit factor falling and staying below 1.0 across **two consecutive full
+§16-item-16-style trailing windows** (not just one) is the trigger for this item, distinct from the
 existing single-window profit-factor throttle (§16 item 16), which only halves sizing rather than
 suspending the strategy outright.
 
