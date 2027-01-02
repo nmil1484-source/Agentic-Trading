@@ -136132,3 +136132,23 @@ Stop-audit: N/A (0 open positions). Stop-distance validation: N/A (no candidate 
 ```json
 {"cycle": "Crypto 24/7 Scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2027-01-02T07:37:39Z", "timestamp_pacific": "2027-01-01T23:37:39-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 0, "invalidated": 1, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 8, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "portfolio_heat_pct_of_cap_used": 0.0, "git_push": "success"}
 ```
+
+---
+
+## 2027-01-02T08:37:27Z — AUTONOMOUS (Crypto 24/7 Scan, trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+**STEP 0**: §14 Status confirmed ACTIVE (fresh read). No kill phrase found. Connectivity confirmed live via `get_accounts`.
+
+**NEW-ENTRY PAUSE ACTIVE** (CLAUDE.md §25, adopted 2027-01-02, reconfirmed in force this cycle via a fresh read of the Effective Policy Status bullet — §26 was also added later the same day, building on §25 without reopening it). Per the updated trigger prompt: account/position-management steps (1-3) ran normally; the near-miss-queue reassessment (step 4) ran and was logged, but any "cleared" result would not have been acted on (moot this cycle — queue was already empty); steps 5-6 (the full allowlist screen and any order placement) were **skipped entirely** — no TradingView/Kraken calls made for new-entry evaluation purposes.
+
+**Account**: $3,507.51 total value, 100% cash, confirmed via fresh `get_portfolio`. 0 open crypto positions (`get_crypto_positions`) — no stop-audit/breakeven/trailing/peak-retracement/time-stop actions needed.
+
+**Near-miss queue**: `near_miss_queue.md` Crypto (§21) table confirmed still EMPTY (no entries to reassess). No change to the file this cycle.
+
+**Circuit breakers / caps**: Group CRYPTO stop-out count today (2027-01-02): 1 of 2 — cooldown not triggered. Portfolio heat cap: fully unconstrained (0 open positions, moot regardless since the pause blocks new entries independently). SPY/QQQ market-shock check inapplicable (equities closed, Saturday).
+
+**No order placed.** No allowlist screening performed this cycle — coverage fields reflect the pause, not a data/tool failure.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2027-01-02T08:37:27Z", "timestamp_pacific": "2027-01-02T00:37:27-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "new_entry_pause_active": true, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": [{"symbol": "ALL", "reason": "new-entry pause active"}], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "n/a - pause active", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
+```
