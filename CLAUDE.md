@@ -1,9 +1,10 @@
 # AGENTIC TRADING OPERATING RULES
 
-## EFFECTIVE POLICY — AUTHORITATIVE (EP-v2.6)
+## EFFECTIVE POLICY — AUTHORITATIVE (EP-v2.7)
 *(Header synced 2026-11-04 to match the "Policy version/date" bullet below, which already stated
-EP-v2.1 — the header itself had not been bumped along with it. Re-synced 2027-01-02 to EP-v2.6,
-same discipline, when §25's new-entry pause was added. See §12 change log.)*
+EP-v2.1 — the header itself had not been bumped along with it. Re-synced 2027-01-02, twice the
+same day, to EP-v2.6 then EP-v2.7, same discipline, when §25's new-entry pause and then §26's
+architecture were added. See §12 change log.)*
 Added 2026-10-29, restructured 2026-11-02 at explicit user instruction to resolve a documented
 internal-consistency problem (see §12 change-log entries dated 2026-10-29 and 2026-11-02,
 "Effective Policy / Universal Safety Kernel / Conflict Resolution" and "Policy Reconciliation").
@@ -28,7 +29,14 @@ remain unambiguously operative) — but that archived material is explanatory re
 parallel source of current authority, per Conflict Resolution item 3 below.
 
 - **NEW-ENTRY PAUSE IN FORCE — ALL AUTONOMOUS LANES (added 2027-01-02, explicit user instruction
-  — see §25 and the §12 change log, "Interim Trading Pause and Validation Policy").** No
+  — see §25 and the §12 change log, "Interim Trading Pause and Validation Policy"). Governing
+  architecture extended the same day by §26 (Advanced Trading System Architecture) — market-regime
+  gating, backtesting/strategy-approval standards, a 5-stage controlled-deployment pipeline
+  (§26 item H), tighter provisional 0.5%/1.5% daily/weekly loss lockouts computed including
+  unrealized losses, and a 3%-peak-to-trough-drawdown trigger now requiring a human risk review
+  rather than automatic recovery (§26 item A, tightening §14's Automatic Recovery State Machine
+  for that one trigger specifically) — all apply once any trading resumes; none of this reopens
+  the pause itself.** No
   autonomous lane — Mode B, Mode C, crypto (§21), leveraged/inverse ETFs (§22), options/LEAPS
   (§18/§19), or §24 — may open a new position or add to an existing one until this pause is
   lifted per §25's own terms. **This does not revoke the underlying authorization stated below**
@@ -152,15 +160,24 @@ parallel source of current authority, per Conflict Resolution item 3 below.
   check (§18 item 4 / §19 item 3, formulas below), nor a crypto position, which uses
   `get_crypto_orders` (§21 item 5). See the Universal Safety Kernel and §16/§18/§19/§20/§21 for
   the full mechanics; this bullet exists only to keep the three audits from being conflated.
-- **Policy version/date:** EP-v2.6, 2027-01-02 — bumped from EP-v2.5 (2027-01-01) because this
-  pass adds new §25 (Interim Trading Pause and Validation Policy) and the Effective Policy
-  NEW-ENTRY PAUSE bullet above, at explicit user instruction, pausing every autonomous lane's new
-  entries pending independent performance reconciliation/review, and setting much tighter interim
-  risk limits, a restricted-instrument list, and a formal validation program that must be
-  satisfied before any lane's new-entry authority is restored (full/unrestricted or a limited
-  validation phase). **This pass tightens, it does not loosen, any existing risk number** — see
-  §25 and §12 change log, "2027-01-02: Interim Trading Pause and Validation Policy," for the full
-  text and rationale.
+- **Policy version/date:** EP-v2.7, 2027-01-02 — bumped from EP-v2.6 (same day) because this pass
+  adds new §26 (Advanced Trading System Architecture), at explicit user instruction, elaborating
+  §25's validation program into market-regime gating, backtesting-integrity standards, a per-
+  strategy approval checklist, a 5-stage controlled-deployment pipeline, ongoing per-strategy
+  degradation monitoring, and a formal research-discipline/negative-findings-retention
+  requirement — plus tightening several operative numbers/behaviors for once trading resumes
+  (provisional 0.5%/1.5% daily/weekly loss lockouts computed including unrealized losses, and a
+  3%-peak-to-trough-drawdown trigger now requiring a human risk review rather than §14's automatic
+  recovery). **This pass tightens, it does not loosen, any existing risk number, and does not
+  reopen the §25 NEW-ENTRY PAUSE** — see §26 and §12 change log, "2027-01-02: Advanced Trading
+  System Architecture (§26)," for the full text and rationale.
+  EP-v2.6 (same day, earlier) added new §25 (Interim Trading Pause and Validation Policy) and the
+  Effective Policy NEW-ENTRY PAUSE bullet, at explicit user instruction, pausing every autonomous
+  lane's new entries pending independent performance reconciliation/review, and setting much
+  tighter interim risk limits, a restricted-instrument list, and a formal validation program that
+  must be satisfied before any lane's new-entry authority is restored (full/unrestricted or a
+  limited validation phase) — see §25 and §12 change log, "2027-01-02: Interim Trading Pause and
+  Validation Policy," for the full text and rationale.
   EP-v2.5 (2027-01-01) added **ANTO** (Direxion Daily Anthropic Bull 2X ETF) to §22's named
   leveraged/inverse-ETF allowlist, at explicit user instruction, after comparing it against the
   other three Anthropic-tracking 2x-long products (ANTU, AIL, ANUU) on liquidity/spread/AUM and
@@ -1244,6 +1261,48 @@ was moved — it was already written as a dated log; this makes its non-operativ
 rather than merely implied.
 
 ## 12. Change log
+- **2027-01-02 (later the same day): Advanced Trading System Architecture adopted (§26), at
+  explicit user instruction ("ADVANCED TRADING SYSTEM UPGRADE"), effective immediately, building
+  on — not reopening — the NEW-ENTRY PAUSE adopted earlier the same day (§25, entry directly
+  below).** New §26, ten lettered subsections (A-J, mirroring the user's own instruction)
+  elaborating §25 item 7's validation program and item 9's no-reactive-tuning principle into a
+  complete strategy-governance architecture: market-regime classification as a prerequisite gate
+  (item B — not yet implemented, an open build item); backtesting-integrity conditions including
+  survivorship-bias/corporate-actions handling and a passive-benchmark comparison (item D); a
+  nine-item per-strategy approval checklist, with backtesting alone never sufficient for live
+  promotion (item E); two new standing automatic-shutdown triggers — unconfirmable order status,
+  and execution losses materially exceeding planned losses (item F); ongoing per-strategy
+  performance-degradation monitoring with its own narrower, strategy-scoped suspension trigger,
+  distinct from the account-wide circuit breakers (item G); a formal five-stage controlled-
+  deployment pipeline — research → out-of-sample → paper trading → limited live at minimum
+  approved risk → gradual scaling, each step requiring its own separate explicit authorization,
+  not a single blanket "resume" (item H); and a research-discipline requirement that failed/
+  negative experiments be preserved in the record, not just adopted changes (item I) — pending a
+  dedicated research-log file, recorded for now as its own §12 entry tagged "NOT ADOPTED —
+  negative/inconclusive finding" when one occurs.
+
+  **Numeric/behavioral tightenings, effective the moment any trading resumes (validation-phase or
+  full) — none of these are active right now, since §25's NEW-ENTRY PAUSE blocks all new entries
+  regardless (item A):** provisional daily loss lockout 0.5% of equity, provisional weekly loss
+  lockout 1.5% of equity — both materially tighter than §3's existing 2%/5% realized-loss
+  throttle, and both computed **including open-position (unrealized) losses**, not realized
+  losses alone — a real methodological change in basis, using the existing §16 item 17 daily
+  mark-to-market tracking as the data source. **A 3% peak-to-trough account drawdown (not only a
+  same-session intraday decline) now requires an explicit human risk review before new entries
+  resume — this partially supersedes §14's Automatic Recovery State Machine row for the
+  3%-equity-decline trigger specifically, which previously auto-resumed into DEGRADED_AUTONOMOUS
+  with no manual phase required; that automatic path no longer applies to this trigger while §26
+  is in force.** §14's own table row is cross-referenced to this entry in the same pass rather
+  than rewritten line-by-line, to avoid losing its own dated history.
+
+  **No order was placed and no account setting was changed to produce this entry — document edit
+  only.** Confirmed before drafting: account remains fully flat (0 positions, every lane,
+  $3,507.51, 100% cash) — the same state confirmed for the §25 entry immediately below, unchanged
+  since. The three scheduled triggers with new-entry authority (Crypto 24/7 Scan, Mode B/C First
+  Scan of Day, Mode B/C Fresh Candle) were **not** further edited by this entry — they already
+  defer to CLAUDE.md's own current text for circuit-breaker/recovery behavior rather than
+  hardcoding it, so the §14 tightening above takes effect for them automatically on next read; no
+  trigger-prompt change was needed the way §25's NEW-ENTRY PAUSE itself required one.
 - **2027-01-02: Interim Trading Pause and Validation Policy adopted, at explicit user
   instruction ("IMMEDIATE TRADING POLICY UPDATE"), effective immediately.** New §25; the
   Effective Policy block updated in the same pass — new NEW-ENTRY PAUSE status bullet (placed
@@ -4130,7 +4189,7 @@ are for audit and notification only and create no confirmation requirement.
 |---|---|---|
 | A position trades below its hard stop, or a broad market gap invalidates multiple active long setups (§16 item 4) | Execute the planned protective exit when executable. **(2026-08-24: the same-day new-entry pause was removed — see §12 change log.)** Scanning and new-entry evaluation continue normally for the rest of the session, subject to the standard §5B gates. | N/A — no restricted state to recover from; normal AUTONOMOUS_EXECUTE continues uninterrupted after the exit. |
 | Three stop-outs within a rolling 10-trading-day window (§16 item 10) (corrected 2026-11-04 from a stale "10-calendar-day" restatement that disagreed with §16 item 10's own text — see §12 change log) | Enter **DEGRADED_AUTONOMOUS**, not observe-only. | Continue trading at normal size (1% planned loss per new trade, normal position cap — both loosened 2026-08-21, see §12 change log; the position cap itself was later changed again on 2026-08-26, 10→5, "normal" now means whatever §5B item 1 currently states); the only remaining restriction is prohibiting new entries in the correlated sector/theme that produced the stop-outs. Lift that theme lockout automatically after five completed regular sessions with no additional stop-out and no daily-loss breaker. |
-| Agentic Account equity falls 3%+ intraday (§6) | No additional new positions for the remainder of that regular session; continue managing protective exits and scanning/logging. | At the next pre-market cycle, automatically resume in **DEGRADED_AUTONOMOUS** at normal size (1% planned loss per new trade — loosened 2026-08-21) for one full session; with sizing no longer cut, this trigger's practical effect is limited to the same-session pause above. No new breaker required to resume fully normal the following session. |
+| Agentic Account equity falls 3%+ intraday (§6) | No additional new positions for the remainder of that regular session; continue managing protective exits and scanning/logging. | **Superseded for a 3% *peak-to-trough* drawdown specifically, while §26 is in force (added 2027-01-02, see §12 change log): requires an explicit human risk review before any resumption — no automatic next-cycle recovery for that case.** For an ordinary same-session 3%-intraday decline that does *not* also constitute a 3% peak-to-trough drawdown (a rare distinction in practice, since the two will usually coincide), the original row still applies: automatically resume in **DEGRADED_AUTONOMOUS** at normal size (1% planned loss per new trade — loosened 2026-08-21) for one full session; with sizing no longer cut, this trigger's practical effect is limited to the same-session pause above. No new breaker required to resume fully normal the following session. |
 | Three consecutive Robinhood MCP errors, or reported positions don't match the account (§6) | Suspend new-entry order submission only — protective exits (§16) remain active per the standing exit-management mandate above. Continue scanning/logging; run automatic account/position reconciliation at the next cycle. | Resume new-entry order submission automatically once two consecutive reconciliations agree on account cash, positions, and order states. If reconciliation keeps failing, escalate in the log — no user phrase is required to keep retrying. |
 
 All other hard controls are unaffected and remain in force exactly as elsewhere in this document:
@@ -6354,3 +6413,252 @@ user instruction and a dated addendum/§12 change-log entry, same discipline as 
 that justifies it, not simply a user's go-ahead alone being treated as proof the underlying
 strategy is now sound (the user's authorization is what's required to act; the documented
 evidence is what this section asks to exist before that authorization is given).
+
+## 26. Advanced Trading System Architecture
+Added 2027-01-02 (later the same day as §25), at explicit user instruction ("ADVANCED TRADING
+SYSTEM UPGRADE"), **effective immediately, overriding any conflicting strategy instruction
+elsewhere in this document** — the user's own framing, adopted verbatim as this section's
+authority statement, same basis as §25 (Conflict Resolution items 1-2: the user may tighten any
+rule at any time). This section does not reopen or relax §25's NEW-ENTRY PAUSE — that pause
+remains fully in force exactly as §25 left it. §26 instead (a) fills in, in more detail, what
+§25 item 7's validation program and item 9's no-reactive-tuning principle actually require per
+strategy, and (b) tightens several operative numbers/behaviors that apply the moment any trading
+— limited-validation or fully resumed — is later authorized. Subsections below mirror the user's
+own lettering (A-J) for direct traceability back to the source instruction.
+
+### A. Capital Protection
+- No martingale, revenge trading, or automatic position doubling — restates §25 item 1/§20 item 8's
+  existing no-revenge-sizing principle as a cross-mode rule, explicit about "martingale" by name.
+- **No averaging down unless a separately validated strategy explicitly permits it.** This is a
+  narrow, conditional loosening of the document's current *absolute* no-averaging-down rule (§3/
+  §16 item 9/§18 item 8/§19 item 6/§20 item 7/§21 "never"/§22 item 7) — today, no strategy in this
+  document has been validated to permit averaging down, so in practice the rule remains absolute;
+  this clause only describes the one narrow path by which that could ever change (full §25 item 7
+  validation, for that specific strategy, with the averaging-down behavior itself named and tested
+  in the backtest/OOS/paper record), never a casual exception.
+- **Validation-phase sizing (confirms §25 item 2, no change):** 0.25% of equity max planned risk
+  per trade; 1.5% max aggregate planned open-position risk — across every lane combined, replacing
+  the ordinary §3 6% portfolio heat cap for the duration of any validation-phase trading, exactly
+  as §25 item 2 already states.
+- **Provisional daily loss lockout: 0.5% of account equity. Provisional weekly loss lockout: 1.5%
+  of account equity.** New, and materially tighter than §3's existing 2%-daily/5%-weekly realized-
+  loss throttle — these provisional lockouts are the operative daily/weekly limits the moment any
+  trading (validation-phase or fully resumed) begins again; §3's 2%/5% numbers remain the reference
+  figures for a mode's own *ordinary*, post-validation risk-reduction throttle once §26/§25 are no
+  longer gating new entries, but do not themselves permit exceeding these tighter provisional
+  lockouts while they are the operative rule.
+- **Loss-limit calculation must include open-position (unrealized) losses, not realized losses
+  only.** This is a real methodological change from §3's current realized-only daily/weekly
+  throttle basis and from §6's equity-decline breaker's point-in-time basis — going forward, both
+  the daily and weekly lockouts above, and the 3% drawdown trigger below, are computed against
+  total account equity (realized plus mark-to-market unrealized), using the existing §16 item 17
+  daily mark-to-market tracking infrastructure (net of deposits/withdrawals) as the data source,
+  not a new measurement system.
+- **At a 3% peak-to-trough account drawdown (not merely a same-session intraday decline), pause
+  new entries and require a complete risk review before any resumption.** This tightens, and
+  partially supersedes, §6's existing 3%-equity-decline breaker and §14's Automatic Recovery State
+  Machine row for that same trigger: that row's automatic DEGRADED_AUTONOMOUS auto-resume (no
+  manual phase, no human review) **no longer applies while §26 is in force** — a 3% peak-to-trough
+  drawdown event now requires an explicit human risk review before new entries resume, the same
+  posture as a manual `PAUSE AUTONOMOUS TRADING`, not the lighter automatic state-machine path.
+  "Peak-to-trough" means measured from the account's own running equity high-water mark, not just
+  versus the start of the current session — a slower-building decline over several sessions
+  qualifies exactly the same as a sharp one-session drop.
+- **Loss limits cannot be overridden by strategy signals, under any condition.** No confirmation
+  count, R:R figure, or catalyst strength ever excuses exceeding a loss limit — restates the
+  existing principle (a favorable R:R never substitutes for a separately failed condition,
+  Effective Policy "Current risk limits" bullet) applied specifically to loss limits.
+
+### B. Market Regime Detection
+**New prerequisite gate, not yet implemented — flagged as an open build item, same status as
+§25 item 7's backtesting engine.** Before any strategy trades (once trading resumes), classify
+the current market as one of: uptrend, downtrend, sideways, high volatility, low volatility, or
+abnormal liquidity/market conditions. Each strategy's own §26 item E approval record must state
+which of these regimes it has demonstrated positive performance in; if the live-classified regime
+falls outside a strategy's own validated set, that strategy does not trade this cycle, regardless
+of how well an individual candidate otherwise clears its entry gate. **No regime classifier
+currently exists in this codebase** — §21 item 3 briefly added, then removed (2026-10-28), an
+ADX-based trend-strength filter for crypto specifically; building a general-purpose classifier
+covering all six states above, and wiring it as a precondition into every mode's screening, is
+future work this entry records as required before resumption, not something this pass builds.
+
+### C. Volatility and Liquidity Controls
+- Position sizing from entry-to-stop distance — already the standard method throughout this
+  document (§16 item 2, §18/§20/§21/§22's own formulas, `position_size()`/`finalize_candidate()`).
+- **Adjust for volatility and overnight gap exposure** — the existing ATR-based stop-distance
+  ceilings (§20 item 3, §21 item 4, §22 item 4) already do this for stop placement; extending this
+  explicitly to gap exposure specifically (e.g., a wider effective risk buffer for a position held
+  over a weekend/holiday/earnings print) is a refinement not yet separately quantified — apply the
+  existing macro-event/earnings timing blackouts (§4) as the current control until a specific
+  gap-exposure sizing adjustment is designed and approved.
+- **Apply minimum liquidity and maximum spread requirements; reject trades when reliable execution
+  is unlikely.** New, explicit numeric thresholds not yet set — the existing tradability checks
+  (`get_equity_tradability`/`get_currency_pairs`, Universal Safety Kernel item 7) confirm a name is
+  tradable and not halted, but do not currently enforce a minimum average-volume or maximum-spread
+  floor. Until specific thresholds are set (a future dated addition, same discipline as every
+  other numeric rule here), use the existing tradability/review checks as the operative control
+  and flag any unusually wide bid-ask spread observed on the Trade Card rather than silently
+  proceeding.
+- Never assume a stop price guarantees an exit price — restates the existing gap-risk principle
+  already stated throughout (§16 item 3/4, §18 item 4, §20 subsection 3, §21 item 5, §25 item 5).
+- **Stress-test positions against adverse price gaps** — new, forward-looking requirement: before
+  sizing a position, consider what a plausible adverse gap (the pattern already disclosed for this
+  account's own BTC passive-fill incident, 2027-01-02) would do to realized loss versus planned
+  risk, and size conservatively enough that a single such gap does not itself breach the §26 item A
+  daily/weekly lockouts. No formal stress-test tool exists yet — apply this as a sizing discipline
+  until one is built.
+
+### D. Backtesting Integrity
+Extends §25 item 7's backtesting requirement with the specific integrity conditions a backtest
+must meet before its results may be cited as validation evidence:
+- Use only historical information available at the time of each simulated trade — no lookahead,
+  the same principle already enforced live throughout this document (§13.H, the completed-bars-
+  only rule) applied to historical simulation specifically.
+- Include realistic spreads, fees, slippage, and partial fills — extends §16 item 17's live
+  per-fill fee/slippage logging discipline to the backtest domain.
+- **Account for corporate actions and delisted securities** — a survivorship-bias control with no
+  existing analog in this document; a backtest that only tests names still listed and unadjusted
+  for splits/dividends/mergers materially overstates performance.
+- Use chronological training and testing periods, and preserve an untouched out-of-sample dataset
+  — restates §25 item 7 item 3's out-of-sample requirement with the specific chronological-split
+  and data-preservation mechanics that make it real rather than nominal.
+- **Record every tested strategy variation and parameter change** — extends §23/§25 item 9's
+  no-reactive-tuning principle into a positive record-keeping requirement: every parameter sweep
+  tried during development, not only the one ultimately adopted, must be recorded (see item I
+  below for where/how).
+- Report drawdown, volatility, trade count, expectancy, and profit factor — the same metric set
+  §25 item 6/§16 item 16-17 already require for live performance, applied to backtest output too.
+- **Compare results against an appropriate passive benchmark** (e.g. buy-and-hold SPY for an
+  equity swing strategy, buy-and-hold BTC for a crypto strategy) — new; a strategy that merely
+  beats zero is not the bar, it must be shown to beat a passive alternative net of its own costs.
+- **Never select a strategy solely because it has the highest historical return** — the classic
+  overfitting trap; a strategy's regime-validated robustness (item B), drawdown, and out-of-sample
+  stability matter at least as much as its headline backtest return.
+- **No backtesting engine currently exists in this codebase** (confirmed in §25 item 7's own
+  2027-01-02 entry — `dev_scanner/` holds live-execution and data-sourcing code only). Building one
+  that meets every condition above is substantial future work, explicitly not performed by this
+  entry.
+
+### E. Strategy Approval
+Every strategy (Mode B equities, §18 options, §19 LEAPS, §20 Mode C, §21 crypto, §22 leveraged/
+inverse ETFs, §24 once live) must have, on file, before being promoted to any live trading —
+validation-phase or fully resumed:
+1. A written trading hypothesis.
+2. Exact entry and exit conditions.
+3. Defined invalidation conditions.
+4. A position-sizing method.
+5. A documented execution model (order types, sequencing, slippage assumptions).
+6. Backtest results meeting §26 item D's integrity conditions.
+7. Out-of-sample results.
+8. Paper-trading results (§25 item 7 item 6's 8-week/30-trade standard where practical).
+9. Independent performance reporting, per strategy, never combined with another strategy's results
+   (restates §25 item 6's own anti-combination principle).
+
+**No strategy may be promoted to live trading based solely on backtesting** — items 7-8 above are
+not optional even for a strategy with an excellent backtest; out-of-sample and paper-trading
+evidence are required regardless of how strong the backtest alone looks. None of the strategies
+currently described in §5B/§18/§19/§20/§21/§22/§24 have a complete record against this checklist
+today — this is the same open-gate status already disclosed in §25 item 7, stated here per-item
+rather than as a single paragraph, for a clearer audit trail of which specific item is missing for
+which strategy when that work is eventually done.
+
+### F. Automated Shutdown
+Extends §25 item 8's shutdown-condition list (mechanics cross-referenced there, not duplicated
+here) with two items not previously named explicitly as standing shutdown triggers in their own
+right:
+- **Order status cannot be confirmed** — broader than a protective-stop-verification failure
+  specifically (already covered, §16 item 3/14-15 etc.): any order (entry, exit, or protective)
+  whose resulting state cannot be confirmed via the broker (a `get_equity_orders`/`get_option_
+  orders`/`get_crypto_orders` read that doesn't clearly resolve to filled/open/cancelled/rejected)
+  halts new entries and alerts, same as every other item on this list.
+- **Execution losses materially exceed planned losses** — new: this is a distinct trigger from
+  §25 item 6's planned-vs-actual-risk *reporting* field — here, a material divergence (e.g. a gap
+  that runs realized loss meaningfully past what the entry-to-stop plan anticipated) is itself an
+  automatic new-entry halt and alert, not merely a number tracked after the fact. "Materially" is
+  not yet given a precise numeric threshold — until one is set, treat any single-position loss
+  exceeding 1.5x its own planned risk dollars as the provisional trigger for this item.
+Every other item in §25 item 8's list (account/transaction reconciliation failure, stale/
+unavailable market data, unverifiable protective stops, sizing-calculation failure, daily/
+aggregate limit breach, duplicate/unexpected positions, broker-verification failure) is unchanged
+— **send an alert and require investigation before resuming, in every case**, restating §25 item
+8's own "do not automatically resume without investigating and resolving the cause" principle.
+
+### G. Strategy Monitoring
+Evaluate every strategy independently (same anti-combination principle as §25 item 6/§26 item E
+item 9). Monitor, per strategy: net expectancy, profit factor, win rate, average win and loss,
+maximum drawdown, slippage, execution reliability, performance by market regime (item B), and
+**performance degradation over time** — a new, standing monitoring dimension distinct from a
+one-time validation pass: track whether a strategy's rolling metrics (the existing §16 item 16
+trailing-window profit-factor tally is the natural basis) are trending down over successive
+windows, not just whether the latest window clears 1.0. **If a strategy's performance deteriorates
+materially, suspend new entries for that strategy specifically and investigate** — this is a new,
+standing automatic per-strategy suspension trigger, narrower in scope than the account-wide
+circuit breakers in §6/§25 item 8/§26 item F (which halt every lane) — a single strategy's
+degradation suspends only that strategy's new entries, leaving every other, non-degraded strategy
+free to continue once the account-wide NEW-ENTRY PAUSE itself is eventually lifted. "Materially"
+is not yet given a precise numeric threshold here either — until one is set, treat a strategy's
+trailing profit factor falling and staying below 1.0 across two consecutive full §16-item-16-style
+trailing windows (not just one) as the provisional trigger for this item, distinct from the
+existing single-window profit-factor throttle (§16 item 16), which only halves sizing rather than
+suspending the strategy outright.
+
+### H. Controlled Deployment
+Formalizes §25's two-stage "pause → limited validation → full resumption" structure into the
+explicit five-stage pipeline the user specified, each stage gating the next:
+1. Research and historical testing (§26 item D).
+2. Out-of-sample validation (§26 item D/E).
+3. Paper trading (§25 item 7 item 6/§26 item E item 8).
+4. **Limited live trading with minimum approved risk** — this is §25 item 2's validation-phase
+   numbers (0.25%/trade, 1.5% aggregate, 2-position cap, equities/ETFs only per §25 item 3),
+   confirmed as the correct stage-4 sizing, not a separate number.
+5. **Gradual scaling, only after independently verified live performance from stage 4** — new,
+   explicit stage beyond §25's original two-stage design: full resumption is not a single jump
+   back to the Effective Policy's ordinary sizing the moment stage 4 looks clean. Scaling up from
+   stage 4's minimal size toward ordinary sizing happens in explicit, separately-authorized steps
+   (e.g. a sequence of intermediate risk percentages between 0.25% and the mode's ordinary number),
+   with each step requiring its own go-ahead, not a single blanket "resume normally" instruction
+   covering the whole path back to full size.
+**Scaling requires explicit authorization, at every step, not only the initial step-4 validation
+go-ahead** — restates and sharpens §25 item 11's change-control requirement: "lifting the pause"
+is no longer read as a single binary event once stage 4 succeeds; it is this five-stage pipeline,
+with a separate explicit instruction required to advance from any one stage to the next.
+
+### I. Research Discipline
+Extends §23 (Rule-Change Cadence Lock) and §25 item 9's no-reactive-tuning principle with the
+specific documentation every proposed strategy modification must carry, and a requirement this
+document did not previously state explicitly:
+- **Do not continually change parameters to improve historical results** — restates §23/§25 item
+  9's existing principle; this item's real addition is the required documentation below.
+- Every proposed modification must document: the problem being addressed; the hypothesis; the
+  expected improvement; the tests performed; the results on unseen (out-of-sample) data; and any
+  negative or inconclusive findings — not just the positive ones that motivated adopting it.
+- **The system must preserve failed experiments in its research record** — a genuinely new
+  requirement: a parameter variation or strategy idea that was tried and did NOT improve results
+  (or made them worse) must still be recorded, not discarded, so a future reviewer (human or this
+  system) can see what was already tried and ruled out rather than re-testing it blind. **Location,
+  not yet formalized**: this document's existing §12 change log already records the reasoning
+  behind every *adopted* change in detail; it has never had a parallel record of *rejected*
+  experiments. Until a dedicated research-log file is created, record a rejected/negative
+  experiment as its own dated §12 entry exactly like an adopted change, explicitly labeled **"NOT
+  ADOPTED — negative/inconclusive finding"** in the entry's own heading, so it remains searchable
+  in the same place as everything else, rather than being silently dropped from the record the way
+  an experiment that doesn't make it into a final change log entry normally would be.
+
+### J. Primary Objective
+**Maximize long-term risk-adjusted net profitability while minimizing avoidable losses, execution
+failures, and drawdowns.** Restates and sharpens §25 item 9's "sustainable positive net
+expectancy, not trade frequency" objective — risk-adjusted, not raw, profitability is the target,
+and minimizing avoidable losses/execution failures/drawdowns is co-equal with maximizing profit,
+not a secondary concern. **The system is permitted to make no trades. Cash is an acceptable
+position.** Restates §25 item 9's own closing principle verbatim in substance: a no-trade cycle,
+day, or extended pause is always a legitimate outcome, never itself evidence a gate is too strict.
+**Capital preservation takes priority over trade frequency, and no strategy is assumed profitable
+until verified by evidence** — the entire premise behind §25/§26 existing at all: this session's
+own Dec 1 – Jan 1 audit (profit factor 0.23, net realized −$564.16) is the concrete, disclosed
+reason no strategy in this document currently gets the benefit of the doubt.
+
+### Change control
+Same discipline as every other section: any change to this section's own numbers, thresholds, or
+requirements (including setting the still-open numeric values flagged above — the maximum-spread
+floor in item C, the "materially exceeds" multiple in item F, the degradation threshold in item G)
+requires explicit user instruction and a dated §12 change-log entry.
