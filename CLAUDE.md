@@ -1009,7 +1009,11 @@ Every proposal must be presented before any confirmation request:
   `VERTICAL_DEBIT_SPREAD` tag; spread type (bull call / bear put); both strikes (long and short)
   and expiration/DTE at entry; net debit paid per spread and total; spread width; max modeled loss
   in dollars (= net debit × multiplier × quantity + fees — the full figure, never reduced by an
-  assumed stop); breakeven price; reward-to-risk on the spread's own economics; and the same
+  assumed stop); breakeven price; reward-to-risk on the spread's own economics — **both figures,
+  per §24 item 4 (clarified 2027-01-02, see §12 change log): the at-expiration figure AND the
+  realistic-exit figure via `vertical_spread_realistic_exit_value()`, explicitly labeled, with
+  the realistic-exit figure being the one that must actually clear the ≥1.5:1 floor, never the
+  at-expiration figure alone** — and the same
   daily-setup/hourly-trigger/catalyst/sector-theme fields required for an equity Mode B entry,
   since the underlying still has to clear §5B/the Bearish Mirror Gate in full. **Research/paper
   evaluations under §24 (before the capability-verification gate passes) use this same format,
@@ -6492,8 +6496,14 @@ authority — Crypto 24/7 Scan (`trig_01UUXAtYHjn7nBgzkdvZU4Rv`), Mode B/C First
 (`trig_01KrBsTt9mssjU4hPGtM3cBe`) — have had their stored prompts directly updated via
 `update_trigger` to check for this pause natively, confirmed live the same date (the 08:37:27Z
 Crypto 24/7 Scan cycle ran under the updated prompt and correctly skipped new-entry screening).
-The fallback instruction below remains in force as a backstop for any future trigger with
-new-entry authority whose stored prompt has not yet been updated this way.
+**Two other live scheduled triggers exist in this system but correctly have no new-entry
+authority to pause in the first place** — Premarket Preparation Scan (`trig_01FRC5Yt8UVcGH8GxcAURYXX`,
+read-only by its own explicit design, never calls any order-adjacent tool) and Mode B/C
+End-of-Day Protective Check (`trig_01PpS6WWjQ6Wxdpa2sSuLsm2`, protective-management/flatten only,
+never screens for a new entry) — so "three" is the correct and complete count of triggers this
+item needs to cover, verified live 2027-01-02 via `list_triggers`, not an undercount. The fallback
+instruction below remains in force as a backstop for any future trigger with new-entry authority
+whose stored prompt has not yet been updated this way.
 
 CLAUDE.md text alone does not stop a running scheduled trigger — each trigger's own prompt text
 must check for this pause explicitly, the same pattern this document has used for every prior
