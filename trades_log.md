@@ -136007,3 +136007,42 @@ Stop-audit: N/A (0 open positions). Stop-distance validation: N/A (no candidate 
 ```json
 {"cycle": "Crypto 24/7 Scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2027-01-02T03:37:18Z", "timestamp_pacific": "2027-01-01T19:37:18-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 8, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "portfolio_heat_pct_of_cap_used": 0.0, "git_push": "success"}
 ```
+
+---
+
+## 2027-01-02T04:37:35Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, first new 4H bar in 4 cycles — partial stabilization, no trade)
+**UTC 2027-01-02T04:37:35Z / Pacific 2027-01-01T20:37:35-08:00.** §14 Status confirmed ACTIVE, no kill phrase found. Robinhood MCP connectivity confirmed live (`get_accounts`). Account (••••8058): `get_portfolio` total_value $3,507.51, 100% cash, crypto_value $0. `get_crypto_positions`: 0 open positions — no position-management/stop-audit step needed this cycle. Group CRYPTO stop-out count today (2027-01-02): **1 of 2** (the 00:37:38Z cycle's BTC protective exit, -$16.42) — cooldown not yet triggered, confirmed unchanged. Portfolio heat cap: 6% of $3,507.51 ≈ $210.45, fully unconstrained (0 open positions anywhere). SPY/QQQ market-shock check inapplicable (Saturday, equities closed).
+
+**Data sourcing**: TradingView confirmed still EXHAUSTED for 2027-01-02 (`should_attempt_tradingview()` → False, 4 attempts recorded, last success 2027-01-02T00:38:45Z). Routed through Kraken fallback for all 8 allowlisted pairs, both timeframes — all `status: "OK"`. `calls_made_this_cycle`: 0 (TradingView not attempted; Kraken calls not counted against the TradingView budget). **First new 4H bar since the 20:37:28Z cycle**: the cached 4H series was stale (last cached bar 20:00-24:00Z on 01-01); fetched fresh, advancing to the newly-completed **00:00-04:00Z bar on 2027-01-02** for all 8 pairs. 1H series also refreshed, advancing to the 03:00-04:00Z completed bar.
+
+**Full 8-pair re-screen on the new 4H bar — the first genuine partial-stabilization signal this session, though nothing clears the gate:**
+
+- **BTC, ETH, XRP, LINK — 4H structure now reads "inside range," not a confirmed breakdown** (`current_above_prior_swing_high: False`, `current_below_prior_swing_low: False` for all four — a real change from the prior 3 cycles' uniform `current_below_prior_swing_low: True` reading). RSI4h improved for all four vs. the prior completed bar (BTC 40.28→42.36, ETH 44.74→46.70, XRP 39.62→38.75 [declined, only exception], LINK 41.12→42.76), but MACD hist4h deteriorated (more negative) for every one of them — mixed signal, not a clean reversal.
+- **SOL, AAVE, HBAR, AVAX — 4H structure still shows a confirmed breakdown** (`current_below_prior_swing_low: True`) even on this new bar — the deterioration continued for these four specifically.
+- **Role-groups (bullish thesis only — crypto is long-spot-only, no short thesis evaluated):**
+  - **Trend/State: fails for all 8** — no pair shows a clean bullish EMA9>EMA20>EMA50 cascade or price reclaiming EMA50. (BTC/ETH/SOL/AAVE show a mixed, non-cascading order; XRP/LINK/HBAR/AVAX show a clean bearish cascade.)
+  - **Momentum: confirms for ETH, SOL, AAVE** (RSI4h >45 and improving vs. the prior bar: ETH 44.74→46.70, SOL 43.15→45.74, AAVE 43.89→47.12 — MACD hist4h deteriorating for all three, but the RSI sub-branch alone clears). **Fails for BTC, XRP, LINK, HBAR, AVAX** (RSI4h ≤45 for all five, and MACD hist4h not improving for any).
+  - **Location: fails for all 8** — `pullback_depth()` returns `None` for every pair (no clean impulse-then-pullback structure), and `swing_points()` confirms no breakout (`current_above_prior_swing_high: False` for all 8) on this bar.
+  - Volume baseline not separately computed this cycle — moot given Location and (for 5 of 8) Trend/State already fail, and the 3 pairs with only Momentum confirming (1-of-5) already fail item 7 below on structure.
+- **Item 2 (catalyst OR RS vs. BTC, 1H closes, bars_back 6/12/24) — catalyst sub-branch unreachable for every pair this cycle (TradingView exhausted, no alternate catalyst source used via the Kraken path):**
+  - ETH: -0.600/-0.811/+0.873pp (1/3 positive) — **fails**.
+  - SOL: -1.230/-0.467/+0.656pp (1/3 positive) — **fails**.
+  - XRP: -0.924/+0.392/+1.527pp (2/3 positive) — **clears**.
+  - LINK: -1.239/-1.027/+0.958pp (1/3 positive) — **fails**.
+  - AAVE: -0.972/-1.917/+0.870pp (1/3 positive) — **fails**.
+  - HBAR: -1.097/-1.071/+1.127pp (1/3 positive) — **fails**.
+  - AVAX: -2.087/-1.860/+1.298pp (1/3 positive) — **fails**.
+  - BTC: N/A — no valid self-benchmark, catalyst sub-branch unreachable — **fails** (as always).
+- **Item 7 (genuine 4H setup + 1H trigger): fails for all 8.** ETH/SOL/AAVE's isolated Momentum uptick is not paired with any Location-confirmed structure (pullback or breakout/retest) — SOL and AAVE are, in fact, still actively breaking the prior 4H swing low on the same bar, the same role-group-contradiction pattern flagged repeatedly this session (an isolated improving indicator against an unconfirmed or actively-failing structure is not a real setup). No pair has both a qualifying 4H setup and a 1H trigger to evaluate.
+
+**No candidate clears every §21 item 3 gate item this cycle — NO ORDER PLACED.** No pair clears both item 2 and item 3 (≥1 role-group) simultaneously: XRP clears item 2 but has 0 confirming role-groups; ETH/SOL/AAVE clear item 3 via Momentum alone but fail item 2. BTC/LINK/HBAR/AVAX fail both.
+
+**Per-symbol labels**: BTC/XRP/LINK/HBAR/AVAX — rejected with evidence (multi-item failure, cited above). ETH/SOL/AAVE — rejected with evidence (item 2 fails; item 7 also fails on structure, so none qualifies as a single-item near-miss — not added to the queue).
+
+**Near-miss queue reassessment**: read `near_miss_queue.md` fresh — confirmed still EMPTY entering this cycle. No pair this cycle fails only one gate item (every evaluated pair fails at least two), so the queue remains EMPTY — `near_miss_queue.md` unchanged, not committed this cycle.
+
+**Stop-audit**: 0 open crypto positions — N/A. **Robinhood MCP connectivity**: confirmed live throughout.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2027-01-02T04:37:35Z", "timestamp_pacific": "2027-01-01T20:37:35-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 8, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "portfolio_heat_pct_of_cap_used": 0.0, "git_push": "success"}
+```
