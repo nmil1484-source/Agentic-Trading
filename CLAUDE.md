@@ -1,8 +1,9 @@
 # AGENTIC TRADING OPERATING RULES
 
-## EFFECTIVE POLICY — AUTHORITATIVE (EP-v2.5)
+## EFFECTIVE POLICY — AUTHORITATIVE (EP-v2.6)
 *(Header synced 2026-11-04 to match the "Policy version/date" bullet below, which already stated
-EP-v2.1 — the header itself had not been bumped along with it. See §12 change log.)*
+EP-v2.1 — the header itself had not been bumped along with it. Re-synced 2027-01-02 to EP-v2.6,
+same discipline, when §25's new-entry pause was added. See §12 change log.)*
 Added 2026-10-29, restructured 2026-11-02 at explicit user instruction to resolve a documented
 internal-consistency problem (see §12 change-log entries dated 2026-10-29 and 2026-11-02,
 "Effective Policy / Universal Safety Kernel / Conflict Resolution" and "Policy Reconciliation").
@@ -26,6 +27,22 @@ this document's numbering, not at the physical end of the file — the archive b
 remain unambiguously operative) — but that archived material is explanatory record, not a
 parallel source of current authority, per Conflict Resolution item 3 below.
 
+- **NEW-ENTRY PAUSE IN FORCE — ALL AUTONOMOUS LANES (added 2027-01-02, explicit user instruction
+  — see §25 and the §12 change log, "Interim Trading Pause and Validation Policy").** No
+  autonomous lane — Mode B, Mode C, crypto (§21), leveraged/inverse ETFs (§22), options/LEAPS
+  (§18/§19), or §24 — may open a new position or add to an existing one until this pause is
+  lifted per §25's own terms. **This does not revoke the underlying authorization stated below**
+  (Mode B/Mode C AUTONOMOUS_EXECUTE remains ACTIVE as a framework, exactly as the Universal Safety
+  Kernel item 12 execution-origin check already requires it to be verified) **and does not affect
+  protective management of any existing position** — every mandatory stop-audit, breakeven/
+  trailing move, peak-retracement exit, time-stop, and the Mode C same-day flatten continue
+  exactly as specified in their own sections, every cycle, unchanged; this pause governs
+  new/exposure-increasing entries only, the same principle Conflict Resolution item 5 already
+  establishes for NO_TRADE/blackout states. **Every scheduled trigger must check for this pause
+  explicitly, every cycle, and skip new-entry screening/order-placement while continuing position
+  management and logging** — see §25 item 10 for the trigger-prompt mechanism. Account equity,
+  as of the pause's adoption (2027-01-02), was $3,507.51, 100% cash, 0 open positions in any mode
+  — the pause currently has no existing position to apply its "continue protecting" carve-out to.
 - **Status: LIVE.** Mode B (SWING_TRADING) AUTONOMOUS_EXECUTE is ACTIVE (§14). Mode C
   (DAY_TRADING) has live autonomous authority from its own activation (§20). Mode A
   (CORE_LUC_ACCUMULATION) is research/alert-only — **no execution authority of any kind**, in
@@ -78,7 +95,13 @@ parallel source of current authority, per Conflict Resolution item 3 below.
   spreads, calendar spreads, iron condors, or any other multi-leg structure beyond the one named
   vertical-debit-spread exception above; short sales; margin orders of any kind.
 - **Current risk limits — authoritative; mode sections must match these numbers, not restate their
-  own.** Reward-to-risk floors are intentionally **not** flattened to one number — each is its own
+  own. While the §25 NEW-ENTRY PAUSE is in force (added 2027-01-02), these numbers govern no new
+  entry at all — no new entry is being taken at any size.** They remain the reference sizing for
+  any *existing* position's own protective exit math, and they become relevant again only once the
+  pause is lifted: either full resumption under these exact numbers unchanged, or — if the user
+  separately authorizes it first — a limited validation phase under §25 item 2's much tighter
+  interim numbers instead of these. Reward-to-risk floors are intentionally **not** flattened to
+  one number — each is its own
   canonical value, computed on its own basis, and a trade that clears its R:R floor still must
   independently clear every other required gate item (catalyst, confirmation count, timing,
   stop-audit, etc.) — a favorable R:R never substitutes for a separately failed condition:
@@ -129,13 +152,20 @@ parallel source of current authority, per Conflict Resolution item 3 below.
   check (§18 item 4 / §19 item 3, formulas below), nor a crypto position, which uses
   `get_crypto_orders` (§21 item 5). See the Universal Safety Kernel and §16/§18/§19/§20/§21 for
   the full mechanics; this bullet exists only to keep the three audits from being conflated.
-- **Policy version/date:** EP-v2.5, 2027-01-01 — bumped from EP-v2.4 (2026-12-22) because this
-  pass adds **ANTO** (Direxion Daily Anthropic Bull 2X ETF) to §22's named leveraged/inverse-ETF
-  allowlist, at explicit user instruction, after comparing it against the other three Anthropic-
-  tracking 2x-long products (ANTU, AIL, ANUU) on liquidity/spread/AUM and finding it the clear
-  best of the four. **No risk percentage, cap, floor, or other circuit breaker was changed by this
-  pass** — see §12 change log, "2027-01-01: ANTO added to the §22 leveraged/inverse-ETF allowlist,"
-  for the full comparison and rationale.
+- **Policy version/date:** EP-v2.6, 2027-01-02 — bumped from EP-v2.5 (2027-01-01) because this
+  pass adds new §25 (Interim Trading Pause and Validation Policy) and the Effective Policy
+  NEW-ENTRY PAUSE bullet above, at explicit user instruction, pausing every autonomous lane's new
+  entries pending independent performance reconciliation/review, and setting much tighter interim
+  risk limits, a restricted-instrument list, and a formal validation program that must be
+  satisfied before any lane's new-entry authority is restored (full/unrestricted or a limited
+  validation phase). **This pass tightens, it does not loosen, any existing risk number** — see
+  §25 and §12 change log, "2027-01-02: Interim Trading Pause and Validation Policy," for the full
+  text and rationale.
+  EP-v2.5 (2027-01-01) added **ANTO** (Direxion Daily Anthropic Bull 2X ETF) to §22's named
+  leveraged/inverse-ETF allowlist, at explicit user instruction, after comparing it against the
+  other three Anthropic-tracking 2x-long products (ANTU, AIL, ANUU) on liquidity/spread/AUM and
+  finding it the clear best of the four — see §12 change log, "2027-01-01: ANTO added to the §22
+  leveraged/inverse-ETF allowlist," for the full comparison and rationale.
   EP-v2.4 (2026-12-22) re-scoped the Universal Safety Kernel item 6 / §6 same-day 2-stop-out
   cooldown into two independent per-group counters; EP-v2.3 (2026-12-01) raised §21's crypto
   concurrent-position cap from 2 to 4; EP-v2.2 (2026-11-11) added the §24 Vertical Debit Spread
@@ -1214,6 +1244,51 @@ was moved — it was already written as a dated log; this makes its non-operativ
 rather than merely implied.
 
 ## 12. Change log
+- **2027-01-02: Interim Trading Pause and Validation Policy adopted, at explicit user
+  instruction ("IMMEDIATE TRADING POLICY UPDATE"), effective immediately.** New §25; the
+  Effective Policy block updated in the same pass — new NEW-ENTRY PAUSE status bullet (placed
+  immediately above the existing Status bullet so it cannot be missed), the Policy version/date
+  bullet and header both bumped EP-v2.5 → EP-v2.6, and a new lead sentence added to the "Current
+  risk limits" bullet stating those numbers govern no new entry at all while this pause is in
+  force. **Every autonomous lane's new-entry authority is paused** — Mode B equities/ETFs, §18/§19
+  options/LEAPS, §20 Mode C, §21 crypto, §22 leveraged/inverse ETFs, and §24 (already paper-only) —
+  pending the validation program in §25 item 7. **Nothing in this entry loosens any existing rule
+  — every change is a tightening or a restatement of an existing principle as a standing,
+  cross-mode rule** (no revenge-sizing, mandatory stop verification, no stale resting orders, no
+  reactive rule-tuning after a losing stretch). §25 item 2's much tighter interim numbers
+  (0.25%-of-equity per-trade risk, 1.5%-of-equity aggregate open risk, 2-position cap) are **not
+  active now** — they apply only if and when the user separately authorizes a limited
+  validation-trading phase; right now every lane is fully paused, not operating under those
+  numbers. §25 item 3 restricts any eventual validation-phase trading to ordinary equities/ETFs
+  only (Mode B/Mode C) — crypto, leveraged/inverse ETFs, and options/LEAPS are excluded from
+  validation trading until each is independently validated in its own right, per item 7.
+
+  **Immediate context checked before this was logged**: confirmed via fresh `get_equity_positions`
+  (empty), `get_option_positions` (every position shows quantity 0.0000 — historical closed/
+  expired contracts only, nothing open), and `get_crypto_positions` (empty, confirmed earlier the
+  same cycle after the 00:37:38Z BTC protective exit) that the account is fully flat, $3,507.51,
+  100% cash — so this pause's "continue protecting existing positions" carve-out (§25 item 1) has
+  nothing to apply to as of this entry; it governs going forward. No order was placed and no
+  account setting was changed to produce this entry — document edit only.
+
+  **§25 item 7's validation program is recorded as a set of open gates, not satisfied by this
+  entry** — no backtesting engine exists in this codebase today (`dev_scanner/` holds live-
+  execution and data-sourcing code, not a historical backtest harness), no full broker-record
+  reconciliation beyond this session's own narrative-based Dec 1 – Jan 1 audit has been performed,
+  and no out-of-sample or paper-trading program has been run under this section's own terms yet.
+  Lifting this pause, in either direction, requires a separate, explicit user instruction citing
+  which of §25 item 7's gates it relies on, per §25 item 11.
+
+  **Mechanism gap disclosed, not yet closed by this entry (§25 item 10)**: CLAUDE.md text alone
+  does not stop a running scheduled trigger from screening for new entries — each of the four
+  live triggers with new-entry authority (Crypto 24/7 Scan, Mode B/C First Scan of Day, Mode B/C
+  Fresh Candle Entry Screening) needs its own stored prompt updated via `update_trigger` to check
+  for this pause natively, the same pattern already used for the crypto trigger's own
+  2026-12-16→2026-12-19 precedent pause. §25 item 10 states a standing fallback instruction
+  (re-read the Effective Policy Status bullet fresh every cycle, skip new-entry steps if the pause
+  is active) that governs even before each trigger's own prompt text is updated — but updating
+  each trigger's stored prompt directly is the durable fix and should be completed as a follow-up
+  to this entry, tracked separately, not assumed done by this document edit alone.
 - **2027-01-01: ANTO added to the §22 leveraged/inverse-ETF allowlist, at explicit user
   instruction, after a live comparison of the four Anthropic-tracking 2x-long products available
   on this account.** Earlier the same day the user asked to add Anthropic (ANT) as a stock —
@@ -5995,3 +6070,287 @@ design does not use this instrument.
 11. **Change control:** any change to this section's own numbers, permitted shapes, or the item 7
     gate's pass/fail status requires explicit user instruction and a dated §12 change-log entry,
     same as every other section.
+
+## 25. Interim Trading Pause and Validation Policy
+Added 2027-01-02 at explicit user instruction ("IMMEDIATE TRADING POLICY UPDATE"), **effective
+immediately, overriding any conflicting instruction elsewhere in this document** — the user's own
+framing, adopted verbatim as this section's own authority statement, consistent with Conflict
+Resolution item 1 (the Effective Policy and Universal Safety Kernel always control) and item 2 (an
+overlay may only tighten, never weaken, an existing rule). Every rule below is a tightening of
+this document's existing posture, not a loosening, so this section needs no §23 Rule-Change
+Cadence Lock override the way several historical loosening passes did — §23 exists to stop this
+system from impulsively loosening its own numbers after a losing stretch; it was never meant to,
+and does not, block the user from imposing a stricter pause at any time. Prompted directly by this
+session's own read-only Dec 1 – Jan 1 performance audit (36 completed round trips, net realized
+−$564.16, 16.7% win rate, combined profit factor 0.23 — every lane net-losing that period) and the
+2027-01-02 forced BTC protective exit on a passively-filled dormant order.
+
+### 1. Trading authorization — the pause itself, effective now
+- **All autonomous new trade entries are paused**, across every lane (Mode B equities/ETFs,
+  §18/§19 options/LEAPS, §20 Mode C, §21 crypto, §22 leveraged/inverse ETFs, §24 vertical debit
+  spreads), until historical performance has been independently reconciled and reviewed per item 7
+  below. This is a full pause, not a partial one — no new entry of any kind, at any size, in any
+  lane, until the user explicitly authorizes either (a) a **limited validation-trading phase**
+  under item 2's tight interim limits and item 3's restricted-instrument list, or (b)
+  **unrestricted resumption** once item 7's validation program is satisfied. Neither is
+  self-authorizing — silence, the passage of time, or a clean cycle's own log entry never lifts
+  this pause on their own; only an explicit user instruction does, and that instruction should be
+  logged here with a dated addendum when it happens, same discipline as every other change in this
+  document.
+- **Do not increase trading frequency or risk to recover previous losses**, in any mode, ever —
+  this restates and generalizes the existing no-revenge-trading principle already in §20 item 8
+  (Mode C) to every lane in this document.
+- **Do not resume unrestricted autonomous trading without explicit authorization.** A future
+  cycle's own clean log entry, a rebuilt near-miss queue, or a quiet stretch with no circuit
+  breaker firing are none of them a substitute for the user's own explicit instruction to resume —
+  this is the same principle already stated for every other pause mechanism in this document
+  (§6/§14's reconciliation gate, the manual `PAUSE AUTONOMOUS TRADING` kill phrase), applied here.
+- **Existing open positions must continue to be monitored and managed according to their
+  protective exit rules** — §16 (Mode B equities/ETFs), §18 item 4/§19 item 3 (options/LEAPS
+  stop-ratchet), §20 (Mode C, including the mandatory same-day flatten), §21 item 5 (crypto), and
+  §22 item 5 (leveraged/inverse ETFs) all continue completely unchanged. This pause governs
+  new/exposure-increasing entries only, the same principle already stated in Conflict Resolution
+  item 5 for NO_TRADE and every timing blackout in this document — it is not a new carve-out, it is
+  this document's existing standing rule applied to a new pause. **As of this section's adoption
+  (2027-01-02), the account is fully flat — 0 positions in every lane** — so this carve-out
+  currently has nothing to apply to; it governs going forward, including the brief window before
+  every scheduled trigger's prompt text is updated to check for this pause explicitly (§25 item 10).
+
+### 2. Temporary risk limits — apply only once, and if, limited validation trading is explicitly authorized
+These numbers are **not active under the current full pause** (item 1) — they are the tighter
+numbers that govern a future limited validation-trading phase specifically, the moment (and only
+if) the user separately authorizes one. They supersede every mode's ordinary sizing in the
+Effective Policy "Current risk limits" block for the duration of that validation phase only,
+across every lane (one shared set of interim numbers, not a separate set per mode):
+- **Maximum planned risk per trade: 0.25% of current account equity.**
+- **Maximum aggregate open-position risk: 1.5% of account equity** — this replaces, and is far
+  tighter than, the existing 6%-of-equity §3 portfolio heat cap for the duration of validation
+  trading; the §3 cap itself is unchanged and resumes being the binding ceiling once validation
+  trading ends and ordinary sizing resumes (by explicit instruction, per item 1).
+- **Maximum simultaneous open positions: 2**, across every lane combined — not 2 per lane.
+- **Never increase position size to compensate for losses** — restates item 1's no-revenge-sizing
+  principle at the position-sizing level specifically.
+- **Position size must be calculated from the actual entry price, stop price, and account
+  equity** — an ordinary, already-standard computation in this document (§16 item 2's position-
+  sizing formula and its equivalents in §18/§20/§21/§22), restated here because it is a hard
+  precondition for item 2's own 0.25%/1.5%/2-position numbers to mean anything: a planned-risk
+  percentage computed against a stale or assumed entry/stop price is not a real risk calculation.
+
+### 3. Restricted instruments — until independently validated
+Until independently validated per item 7:
+- **No new cryptocurrency positions** (§21).
+- **No new leveraged or inverse ETF positions** (§22).
+- **No new options positions** (§18/§19; this also covers §24's still-paper-only vertical debit
+  spreads, which have no live order authority of their own regardless — see §24 item 7).
+- **Prioritize testing ordinary, unleveraged equities and ETFs** (Mode B's baseline equity/ETF
+  lane, and Mode C) once any validation trading actually begins — these are the only instrument
+  classes eligible for the item 2 limited validation phase at all; crypto/leveraged-ETF/options
+  remain ineligible for validation trading until each is independently validated in its own right.
+- **Each strategy and instrument category must be evaluated independently** — restates item 6's
+  own "do not combine unrelated strategy results" principle at the instrument-category level; a
+  clean validation result for Mode B equities never by itself qualifies Mode C, crypto, leveraged
+  ETFs, or options for resumption.
+
+### 4. Mandatory pre-trade validation
+Before every entry (once any trading — limited-validation or fully resumed — is authorized),
+verify all of the following; if any check fails, reject the trade (classify NO_TRADE, per Conflict
+Resolution item 4):
+1. The original setup remains valid (re-checked fresh this cycle, never carried forward from an
+   earlier cycle's read — this document's existing no-lookahead/fresh-data discipline throughout
+   §5B/§13/§20/§21 already requires this; stated here as its own explicit, named check).
+2. All required independent confirmation signals are present (the applicable gate's role-group/
+   confirmation-count floor, read fresh — §5B item 3, the Bearish Mirror Gate item 3, §20 item 5,
+   §21 item 3).
+3. Entry, stop-loss, and profit target are all defined and computed, not estimated or assumed.
+4. **Expected reward-to-risk ratio is at least 1.5:1** — for the duration of any validation-phase
+   trading under this section, this flat 1.5:1 floor governs every instrument class eligible under
+   item 3, regardless of what a given mode's own ordinary R:R floor is in the Effective Policy
+   "Current risk limits" block (several of which are currently below 1.5:1 — e.g. Mode B's 1.3:1,
+   Mode C's 1.3:1). This section's 1.5:1 floor is the higher, binding one while this section's
+   validation-phase trading is active; each mode's own ordinary floor resumes being the operative
+   number once full resumption is authorized under item 7.
+5. Position size complies with item 2's risk limits (validation phase) or the mode's own ordinary
+   caps (full resumption).
+6. Market conditions and liquidity are acceptable — tradability/halted-status checks
+   (`get_equity_tradability`/`get_currency_pairs` or equivalent) immediately before the order, same
+   discipline already required throughout this document (Universal Safety Kernel item 7).
+7. **No duplicate or conflicting order exists** — check current open orders for that
+   instrument/position before submitting a new one; this closes the exact gap that let a 2026-12-23
+   dormant BTC limit order sit unresolved for over a week and finally fill passively overnight,
+   already flagged repeatedly in `trades_log.md` as a stuck order but never cancelled or resolved.
+8. The order is not based on stale market data — the existing freshness/no-forming-candle
+   discipline already required throughout §13.H/§5B/§21 item 3; restated here as its own named
+   pre-trade check, not a new mechanism.
+
+### 5. Order and stop-loss safety
+- **Revalidate the setup immediately before order submission** — the fresh-data re-check already
+  required by item 4's own items, restated at the point of submission specifically.
+- **Cancel pending orders when their original setup becomes invalid or their expiration condition
+  is reached.** Do not leave a stale resting entry order active indefinitely, waiting to fill
+  passively on stale logic — this directly closes the gap the 2027-01-02 BTC incident exposed: a
+  resting GTC buy order placed under a specific, dated thesis and stop level sat unfilled and
+  unreviewed for over a week until it filled passively into a market that had already moved well
+  past its original invalidation level. A resting order's own continuing validity must be part of
+  every cycle's ordinary position/order check, not assumed stable indefinitely once placed.
+- **After a fill, immediately verify the protective stop is accepted and active** — restates the
+  existing mandatory resting-stop-placement-and-verification requirement already in §16 item 14,
+  §18 item 4/§19 item 3, §20 subsection 3, §21 item 5, and §22 item 5; stated here as a cross-mode
+  principle so it is never read as specific to one lane only.
+- **If protective stop placement or confirmation fails, halt new entries and immediately alert the
+  operator** — restates the existing URGENT EXIT FAILURE alert mechanic already required
+  throughout this document (§16 item 3, §18 item 4, §20 subsection 3, §21 item 5/6, §22 item 5) as
+  a standing cross-mode rule, never a lane-specific one.
+- **Record actual fills, partial fills, slippage, fees, rejected orders, and execution errors** —
+  restates §16 item 17's existing per-fill fee/slippage logging requirement as a cross-mode rule.
+- **Never assume a stop order guarantees the intended exit price** — restates the existing gap-risk
+  principle already stated throughout this document (§16 item 3/4, §18 item 4's gap/slippage note,
+  §20 subsection 3) as a standing cross-mode rule.
+
+### 6. Performance reporting
+Track each strategy (Mode B equities, §18 options, §19 LEAPS, §20 Mode C, §21 crypto, §22
+leveraged/inverse ETFs, §24 once live) **independently** — never combine unrelated strategies'
+results to make an unprofitable one look profitable. Required fields, each already substantially
+covered by §16 items 16-17 (cross-referenced rather than duplicated where an equivalent already
+exists) and augmented here:
+- Total completed round trips (§16 item 16's existing round-trip-position definition — a
+  **partially closed position must not be counted as a completed round trip until the entire
+  position is closed**, exactly as §16 item 16 already states).
+- Winning and losing trades, win rate, profit factor (§16 item 16, existing).
+- Net realized profit and loss after costs (§16 item 17's existing fee/slippage-net rollup).
+- **Average winning trade, average losing trade** — new fields, derived from §16 item 16's
+  existing gross-profit/gross-loss and win/loss-count tally (average winner = gross profit ÷ win
+  count; average loser = gross loss ÷ loss count) — add these as explicit reported fields
+  alongside the existing tally, not a new computation method.
+- **Average reward-to-risk actually achieved** — new field: for each closed round-trip position,
+  log the R-multiple actually realized (realized P&L ÷ original planned risk dollars) and report
+  the average across each strategy's closed positions, distinct from the R:R *planned* at entry
+  (item 4's own pre-trade check) — this is the first place this document requires tracking planned
+  vs. achieved R:R as its own reported figure.
+- **Maximum drawdown** — new field, per strategy: the largest peak-to-trough decline in that
+  strategy's own cumulative realized P&L curve, distinct from §16 item 17's existing account-level
+  net-of-flows drawdown figure (which remains, unchanged, as the account-wide figure).
+- **Planned versus actual risk** — new field: for each closed round-trip, log the originally
+  planned risk dollars (entry-to-stop × size) against the risk actually realized on a loss (which
+  can differ from plan due to slippage or a gap bypassing the stop, per item 5's gap-risk note) —
+  report the average and the largest single divergence per strategy.
+- **Slippage and transaction costs** — §16 item 17's existing per-fill logging, reported here as
+  an aggregate per-strategy figure.
+- **Performance by instrument and market environment** — new field: break out each strategy's
+  results by individual ticker/pair and, where practical, by the broader market condition at the
+  time (e.g. trending vs. choppy, per the regime/ADX-style reads already available in §21 item 3's
+  history) — this does not require building a new market-regime classifier; use whatever regime
+  context this document's existing sources already provide (§8 items 2/10) and report it
+  descriptively where a clean classification isn't available, rather than omitting the field.
+
+### 7. Strategy validation requirements — before autonomous trading is restored (full or limited)
+Before this pause is lifted, in either direction (item 1):
+1. **Reconcile historical transactions against broker records** — a full, itemized reconciliation
+   of every `trades_log.md`-recorded fill against the broker's own order/fill history
+   (`get_equity_orders`/`get_option_orders`/`get_crypto_orders` and their historical equivalents),
+   not a spot-check. This session's own Dec 1 – Jan 1 audit is a starting point, not a substitute —
+   that audit read `trades_log.md`'s own narrative, it did not independently cross-check every fill
+   against the broker's own raw order records end to end.
+2. **Backtest with realistic commissions, spreads, slippage, and execution assumptions** — no
+   backtesting engine currently exists in this codebase (`dev_scanner/` currently holds
+   `tv_structure.py`, `kraken_fallback.py`, and `data_budget.py` — live-execution and data-sourcing
+   plumbing, not a historical backtest harness). Building one is substantial future work, not
+   something this pass performs; it is recorded here as an open gate, not a completed item.
+3. **Use out-of-sample testing to reduce overfitting.**
+4. **Seek at least 100 historical trades per strategy where sufficient data exists** — per the
+   mode-separated counts in §16 item 16's tally; several lanes (Mode C, §19 LEAPS, §24) currently
+   have far fewer closed trades than this, which by this item's own "where sufficient data exists"
+   qualifier does not block their validation outright, but does mean any validation conclusion for
+   those thin-sample lanes carries materially lower statistical confidence, and should say so
+   explicitly rather than implying a 100-trade-grade result from a handful of closes.
+5. **Require positive net expectancy and a profit factor above 1.2 in out-of-sample testing** —
+   measured per strategy, independently (item 3/6's own independent-evaluation principle); the most
+   recent combined read (Dec 1 – Jan 1, profit factor 0.23 across every lane) is far below this
+   bar and is exactly the kind of result this validation gate exists to catch before more capital
+   is put at risk under the old numbers.
+6. **Complete at least 8 weeks of paper trading and 30 completed paper trades per strategy where
+   practical** — §24 already has a working paper-only precedent for this (tagged
+   `PAPER — NOT EXECUTED`, §24 item 9/10); extend the same paper-logging discipline to every other
+   lane while this pause is in force, so the 8-week/30-trade paper record actually accumulates
+   during the pause rather than only once resumption is separately requested.
+7. **Investigate any material discrepancy between expected and actual execution** — e.g. the
+   2027-01-02 BTC incident (a dormant resting order's passive fill landing the account in an
+   already-stop-breached position) is exactly this kind of discrepancy and should be treated as a
+   concrete case study when this validation program is carried out, not merely logged and left.
+8. **These are minimum investigation gates, not guarantees of future profitability** — stated
+   here verbatim as the user's own framing: satisfying every item above is a precondition for
+   resuming autonomous trading, never itself a claim that the resumed strategy will be profitable.
+
+### 8. Automatic shutdown conditions
+Immediately stop new entries and alert the operator if any of the following occur — most of these
+already exist as named circuit breakers elsewhere in this document (cross-referenced, not
+duplicated); this item consolidates them into one list and adds the items not previously named
+explicitly:
+- Account or transaction data cannot be reconciled (existing — Universal Safety Kernel item 8,
+  §6's reconciliation-gated pause).
+- Market data is stale or unavailable (existing — Conflict Resolution item 4, the DATA_BLOCKED
+  mechanism in every trigger's Outage reporting section).
+- Protective stops cannot be verified (existing — §16 item 3/14-15, §18 item 4, §20 subsection 3,
+  §21 item 5, §22 item 5's URGENT EXIT FAILURE mechanic).
+- **Position sizing calculations fail** — new, explicit: if a position-sizing formula (§16 item 2
+  and its equivalents) produces an invalid result (e.g. a negative or undefined share/contract
+  count, a stop on the wrong side of entry per the 2026-11-04 Mode C sizing-formula fix), do not
+  proceed with any fallback or estimate — classify NO_TRADE and alert.
+- **Daily or aggregate risk limits are breached** — existing (§3 portfolio heat cap, §20
+  items 1.3/1.4, the mode-specific daily/weekly throttles), restated here as a standing shutdown
+  trigger rather than only a sizing constraint.
+- **Duplicate orders or unexpected positions are detected** — new, explicit, directly closing the
+  2027-01-02 BTC-incident gap: if `get_equity_positions`/`get_option_positions`/
+  `get_crypto_positions` returns a position this system did not itself just open this cycle and
+  cannot immediately explain from a logged, still-open resting order, treat it as this item's
+  "unexpected position" trigger — stop new entries, investigate (was it a previously-logged
+  resting order filling passively, per item 5's own stale-order-review requirement, or something
+  else), and log the finding, even if (as in the BTC case) the immediate practical response is a
+  protective exit rather than a literal halt of an already-flat account.
+- Execution or monitoring failures occur (existing — Universal Safety Kernel item 7's
+  broker-verification requirement, the three-consecutive-error reconciliation trigger).
+- **Do not automatically resume trading after a shutdown without investigating and resolving the
+  cause** — restates the existing §6/§14 reconciliation-gate principle (two consecutive clean
+  reconciliations before new-entry authority resumes) as a standing cross-mode rule.
+
+### 9. Profitability objective
+The objective is sustainable positive net expectancy, not maximum trade frequency — restates the
+principle already implicit throughout §23 (the Rule-Change Cadence Lock) and now made explicit and
+binding: **do not modify entry thresholds, stops, indicators, or risk limits simply because recent
+performance is poor.** Every strategy modification — to an entry gate, a stop/target formula, a
+confirmation count, or a risk-sizing number, in any mode — must have a documented hypothesis, a
+historical test, an out-of-sample evaluation, and paper-trading validation (item 7) **before** live
+deployment, no exception. This closes the exact failure pattern already documented at length in
+this file's own §12 change log — repeated same-day, same-session loosening of entry/risk numbers
+specifically in response to a losing or quiet stretch, sometimes reversed and re-reversed within
+hours, most explicitly acknowledged in the 2026-10-28 entry's own admission that it was "close to
+the exact failure pattern that prompted creating §23 in the first place." **Capital preservation
+and reliable execution take priority over trading activity.** A no-trade cycle, a no-trade day, or
+an extended pause — this one included — is always a legitimate, fully acceptable outcome; it is
+never itself evidence that a gate is too strict or a number needs loosening.
+
+### 10. Mechanism — how this pause is actually enforced by the scheduled triggers
+CLAUDE.md text alone does not stop a running scheduled trigger — each trigger's own prompt text
+must check for this pause explicitly, the same pattern this document has used for every prior
+new-entry pause (e.g. the crypto trigger's own 2026-12-16→2026-12-19 pause). Until each trigger's
+stored prompt is updated to perform this check natively, the check is added here as a **standing,
+mandatory override any trigger must apply regardless of what its own stored prompt text says**:
+before any new-entry screening or order-placement step, every autonomous trigger (Crypto 24/7
+Scan, Mode B/C First Scan of Day, Mode B/C Fresh Candle Entry Screening, and any future trigger
+with new-entry authority) must re-read this section's own Effective Policy Status bullet fresh; if
+the NEW-ENTRY PAUSE is still in force, skip all new-entry screening and order-placement for that
+cycle, but continue — without exception — every existing position's stop-audit, breakeven/
+trailing/peak-retracement/time-stop management, the Mode C same-day flatten, and the mandatory
+`trades_log.md`/JSON-summary logging and git push, exactly as already specified in each lane's own
+section. Log explicitly, every cycle, that the pause was checked and found active (or lifted).
+**Each trigger's own stored prompt should still be updated to state this natively** (via
+`update_trigger`) as a durable fix, rather than relying indefinitely on this fallback instruction
+being re-read correctly every cycle — track that update separately and note here once complete.
+
+### 11. Change control
+Lifting this pause (in either direction — limited validation trading or full resumption),
+changing any number in item 2, or narrowing item 3's restricted-instrument list requires explicit
+user instruction and a dated addendum/§12 change-log entry, same discipline as every other section
+— and, per item 9, each such change must itself point to the specific validation evidence (item 7)
+that justifies it, not simply a user's go-ahead alone being treated as proof the underlying
+strategy is now sound (the user's authorization is what's required to act; the documented
+evidence is what this section asks to exist before that authorization is given).
