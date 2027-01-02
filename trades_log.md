@@ -135877,3 +135877,54 @@ Item 2's RS-vs-BTC branch re-computed for all 7 non-BTC pairs at 6h/12h/24h — 
 ```json
 {"cycle": "Crypto 24/7 Scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2027-01-01T23:37:27Z", "timestamp_pacific": "2027-01-01T15:37:27-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 7, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 8, "data_source": "kraken_fallback", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "group_crypto_cooldown_active": false, "portfolio_heat_pct_of_cap_used": 0.0, "git_push": "success"}
 ```
+
+---
+
+## 2027-01-02T00:37:38Z (Crypto 24/7 Scan) — AUTONOMOUS (trigger-fired, PRE-EXISTING BTC LIMIT ORDER FILLED AND IMMEDIATELY STOPPED OUT)
+
+**Execution-origin validation (Universal Safety Kernel item 12)**: genuine scheduler-delivered trigger notification, `trigger_id` = `trig_01UUXAtYHjn7nBgzkdvZU4Rv`, matches the currently-enabled Crypto 24/7 Scan trigger — autonomous order authority applies.
+
+**UTC 2027-01-02T00:37:38Z / Pacific 2027-01-01T16:37:38-08:00.** §14 Status confirmed ACTIVE, no kill phrase found. Robinhood MCP connectivity confirmed live (`get_accounts`).
+
+**STEP 3 finding — a real position existed that no prior cycle placed.** `get_crypto_positions` returned a live position: 0.024614 BTC, cost basis $1,153.64 (avg $46,868.86). This is the pre-existing resting GTC limit buy order (id `6b2c4652-ee38-40c1-a806-62844f45a160`, BTC-USD buy limit $46,900, 0.024614 BTC, created 2026-12-23T17:08:18-05:00 under an explicit one-time user-authorized permission retry after BTC cleared the full §21 item 3 gate that cycle — see the 2026-12-23T21:37:34Z/21:52:00Z entries: 4H Trend/State+Momentum confirmed, volume-confirmed 1H breakout, stop $46,591.60 = confirmed 1H swing low at the time, target $48,079.80 = real 4H structural swing high, R:R 3.83:1) — it had remained open/unfilled for over a week and was repeatedly flagged in this log as an unresolved buying-power constraint. It finally filled passively overnight: `get_crypto_orders` confirms fill at **2027-01-02T00:25:26Z**, average price $46,868.86, net cost $1,153.64.
+
+**Discovered unprotected, already past its own documented stop.** A fresh `get_crypto_quotes` (BTC-USD) at 2027-01-02T00:38:58Z showed mark $46,644.16, bid $46,210.69, ask $47,077.63 — the bid was already below the position's original invalidation level ($46,591.60). Confirmed directly: `preview_crypto_order` for a stop_loss sell at $46,591.60 was rejected outright — "Stop sell orders can't have a stop price at or above the current bid price, or the order would trigger immediately" — meaning the documented stop had already been effectively breached before a resting stop could even be placed. This is the crypto-side equivalent of §16 item 3's equity gap-rule fallback: when price is already through the documented invalidation level, execute the exit immediately rather than place a stop that would instantly trigger or leave the position unprotected any longer.
+
+**Protective exit executed immediately.** `preview_crypto_order` (clean, no alerts, no approval required) then `place_crypto_order` — BTC-USD sell, market, 0.024614 BTC, ref_id `btc-protective-exit-20270102-0039`. **Filled** at 2027-01-02T00:39:33Z: average price $46,202.27, net proceeds $1,137.22. Confirmed via fresh `get_crypto_positions` (`[]`) and `get_portfolio` (total_value $3,507.51, 100% cash, down from $3,523.93) — position fully closed, account flat.
+
+**Realized P&L this cycle: −$16.42** ($1,137.22 net proceeds − $1,153.64 net cost). This is a qualifying stop-out for **Group CRYPTO**, dated 2027-01-02 (the new UTC day) — **stop-out count today: 1 of 2**, cooldown not yet triggered.
+
+#### TRADE CARD — BTC-USD (CRYPTO)
+| Field | Entry leg | Exit leg |
+|---|---|---|
+| STRATEGY | §21 Crypto (spot) | §21 protective exit |
+| Side | Buy (GTC limit, placed 2026-12-23) | Sell (market) |
+| Quantity | 0.024614 BTC | 0.024614 BTC |
+| Price | $46,900 limit → filled avg $46,868.86 | filled avg $46,202.27 |
+| Fill time | 2027-01-02T00:25:26Z | 2027-01-02T00:39:33Z |
+| Net $ | $1,153.64 cost | $1,137.22 proceeds |
+| Gate basis at entry | §21 item 3 cleared 2026-12-23T21:37:34Z: 4H Trend/State+Momentum confirm, volume-confirmed 1H breakout, R:R 3.83:1 | §16-analog stop-execution fallback — invalidation ($46,591.60) already breached on discovery |
+| Realized P&L | — | **−$16.42** |
+
+**Near-miss queue and full allowlist re-screen — see `near_miss_queue.md` for the complete per-pair detail.** The 4H candle completed for the first time since the 20:37:28Z cycle (the 20:00-24:00Z bar on 2027-01-01), revealing a severe bearish breakdown candle on every pair, consistent with the deep 1H RSI readings of the last several cycles. **TradingView recovered today** — `should_attempt_tradingview('2027-01-02')` returned True (new UTC date, untested); the real Stage A attempt (`mcp-tv-get-symbol-data-batch`, all 8 pairs) succeeded cleanly, recorded via `record_tradingview_result`/`save_state`. Followed with a full Stage B pull (`mcp-tv-get-ohlcv`, 4H+1H, all 8 pairs, 16 calls) — all succeeded. **`data_source: "tradingview"` this cycle** (Kraken fallback not needed). `calls_made_this_cycle`: 17.
+
+Computed via `dev_scanner/tv_structure.py` (`completed_bars`/`ema`/`rsi14`/`macd`/`atr14`/`swing_points`/`pullback_depth`/`relative_strength_pct`) on the genuinely completed bars (forming candle excluded):
+
+- **AAVE** — item 7 (no genuine bullish 4H setup): Trend/State nominally confirms (EMA9 $94.79>EMA20 $94.68>EMA50 $94.27) but the same 4H bar shows `current_below_prior_swing_low: True` (a fresh breakdown) and `pullback_depth()` returns null — no actual setup pattern exists to time an entry from. RS vs. BTC −1.52/+0.42/+1.52pp (2/3 positive), clears item 2. 1H also now bearish-aligned (RSI1 32.3). Kept queued, item 7, character changed (active contradiction, not mere absence).
+- **ETH** — re-screened, stays unqueued: 4H Trend/State confirms (EMA9 $1595.8>EMA20 $1592.1>EMA50 $1576.4) but `current_below_prior_swing_low: True` on the new bar; 1H bearish (RSI1 24.2). RS −0.61/+0.27/+0.97pp (2/3 positive). Directional mismatch persists.
+- **SOL** — re-screened, stays unqueued, structure degraded: 4H EMA9/20/50 now essentially flat/tied ($60.04/$60.05/$60.05) — no longer a clean bullish alignment; RSI4h 43.0 (<45); 4H breakdown confirmed. 1H bearish (RSI1 27.1). RS −0.12/+0.81/+2.08pp (2/3 positive) but zero role-groups actually confirm bullish now.
+- **BTC** — re-screened, stays unqueued, now failing structurally too: new 4H completed close $47,381.01 (down from the stale $49,034.30 read of the last several cycles) shows no clean EMA alignment (RSI4h 40.3, MACD hist4h −206, 4H breakdown confirmed). 1H cleanly bearish (RSI1 17.0). Item 2 still fails outright (no self-benchmark, catalyst sub-branch not separately pursued given the decisive structural rejection).
+- **XRP** — rejected with evidence, unchanged: 4H bearish EMA ($0.7448<$0.7513<$0.7709), RSI4h 39.6. RS +0.70/+1.59/+2.70pp (3/3 positive) — same bearish-trend/positive-RS contradiction as every prior cycle.
+- **LINK** — rejected with evidence: 4H bearish EMA ($7.452<$7.507<$7.629), RSI4h 40.9. RS −1.00/−0.04/+1.45pp — only 1/3 positive, item 2 itself now fails too.
+- **HBAR** — rejected with evidence: 4H bearish EMA ($0.0435<$0.0442<$0.0452), RSI4h 33.2. RS −0.65/+0.14/+1.80pp (2/3 positive, relative strength not weakness — fails the bearish-direction test); no bullish role-group.
+- **AVAX** — re-screened, role-group contradiction resolved toward clean bearish: 4H now cleanly bearish-aligned on both Trend/State (EMA9 $5.562<EMA20 $5.585<EMA50 $5.677) and Momentum (RSI4h 40.5, MACD hist4h ≈+0.0008, negligible). RS −0.69/+0.67/+2.28pp (2/3 positive) clears item 2 but no bullish role-group confirms.
+
+**No candidate clears every §21 item 3 gate item this cycle — NO NEW ORDER PLACED** (the BTC fill above was a pre-existing resting order discovered and closed, not a new-entry decision made this cycle).
+
+**Circuit breakers / caps**: Group CRYPTO stop-out count today (2027-01-02): 1 of 2 — cooldown not yet triggered. Portfolio heat cap: 6% of $3,507.51 ≈ $210.45, fully unconstrained (0 open positions after the exit). SPY/QQQ market-shock check inapplicable (equities closed, New Year's Day holiday, and this cycle crosses into 2027-01-02).
+
+**Logging**: `near_miss_queue.md` Crypto (§21) table updated — AAVE reassessed and kept queued (changed basis); ETH/SOL/BTC/XRP/LINK/HBAR/AVAX re-screened and kept unqueued/rejected; zero net additions or removals.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2027-01-02T00:37:38Z", "timestamp_pacific": "2027-01-01T16:37:38-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "TRADE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 1, "missing_found": 1, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 8, "full_gate_evaluated": 8, "rejected_with_evidence": 7, "not_evaluated": [], "tool_failures": 0}, "near_miss_queue": {"reassessed": 1, "cleared": 0, "still_near_miss": 1, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 17, "data_source": "tradingview", "tradingview_quota_status": "AVAILABLE", "exits": [{"symbol": "BTC", "reason": "stop_breached_on_discovery", "realized_pl": -16.42}], "entries": [], "orders_placed": 1, "portfolio_heat_pct_of_cap_used": 0.0, "git_push": "success"}
+```
