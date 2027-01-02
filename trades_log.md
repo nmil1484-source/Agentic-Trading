@@ -136212,3 +136212,13 @@ Stop-audit: N/A (0 open positions). Stop-distance validation: N/A (no candidate 
 ```json
 {"cycle": "Crypto 24/7 Scan", "trigger_id": "trig_01UUXAtYHjn7nBgzkdvZU4Rv", "timestamp_utc": "2027-01-02T11:37:37Z", "timestamp_pacific": "2027-01-02T03:37:37-08:00", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "group_crypto_cooldown_active": false, "new_entry_pause_active": true, "positions": {"crypto_count": 0}, "stop_audit": {"checked": 0, "missing_found": 0, "placed": 0}, "coverage": {"universe_size": 8, "triaged": 0, "full_gate_evaluated": 0, "rejected_with_evidence": 0, "not_evaluated": [{"symbol": "ALL", "reason": "new-entry pause active"}], "tool_failures": 0}, "near_miss_queue": {"reassessed": 0, "cleared": 0, "still_near_miss": 0, "invalidated": 0, "ineligible": 0, "expired": 0}, "tvremix_consecutive_failed_cycles": 0, "calls_made_this_cycle": 0, "data_source": "n/a - pause active", "tradingview_quota_status": "EXHAUSTED", "exits": [], "entries": [], "orders_placed": 0, "git_push": "success"}
 ```
+
+---
+
+## 2027-01-02T14:37:32Z Crypto 24/7 Scan (trig_01UUXAtYHjn7nBgzkdvZU4Rv)
+
+Pause active, account flat ($3,507.51, 0 positions), no near-miss entries, no trade.
+
+```json
+{"cycle": "Crypto 24/7 Scan", "timestamp_utc": "2027-01-02T14:37:32Z", "modes_covered": ["crypto"], "status_gate": "ACTIVE", "coverage_state": "OBSERVE", "circuit_breakers_active": [], "new_entry_pause_active": true, "positions": {"crypto_count": 0}, "orders_placed": 0}
+```
